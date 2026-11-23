@@ -1,0 +1,2690 @@
+[00:00 -> 00:02] Hey everyone, welcome to week three.
+[00:02 -> 00:05] This week is probably going to be more exciting compared to
+[00:05 -> 00:09] the previous two weeks and that's because we are going to talk about agents.
+[00:09 -> 00:13] Agents probably you've heard the term over the last year.
+[00:13 -> 00:15] It's very popular commonly used.
+[00:15 -> 00:18] A lot of teams or startups or companies are building
+[00:18 -> 00:19] agent systems.
+[00:19 -> 00:24] So we're going to focus on those and also different agency levels.
+[00:24 -> 00:27] We'll go over workflows and learn different patterns like
+[00:27 -> 00:30] prompt-chaining, routing, parallelization, and so on.
+[00:30 -> 00:32] Then we'll introduce tools, and we'll
+[00:32 -> 00:35] understand what is tool calling or function calling
+[00:35 -> 00:39] and tool execution, and also MCP, model context protocol.
+[00:39 -> 00:42] After that, we'll switch to multi-step agents,
+[00:42 -> 00:46] and we'll go over some frameworks like React.
+[00:46 -> 00:49] After that, we have multi-agent systems,
+[00:49 -> 00:51] and a popular example is deep research, which we are going
+[00:51 -> 00:54] to heavily focus on next week.
+[00:54 -> 00:56] And then we'll talk about A to A protocol
+[00:56 -> 00:59] and finally we'll go over some available
+[00:59 -> 01:02] agent frameworks that we can use to build systems.
+[01:02 -> 01:04] And after that, we have Project 3,
+[01:04 -> 01:07] which is building an Ask the Web agent.
+[01:07 -> 01:09] Project 3 is also very interesting
+[01:09 -> 01:12] because we see in practice how can we really take advantage
+[01:12 -> 01:14] of all these different frameworks
+[01:14 -> 01:17] and what we learned to build an actual system,
+[01:17 -> 01:20] something very similar to Perpilexity.
+[01:20 -> 01:22] And of course, a lot simpler,
+[01:22 -> 01:26] but basically we'll get the intuition and high level idea.
+[01:26 -> 01:28] So it's going to be probably an exciting week.
+[01:28 -> 01:29] Let's start.
+[01:32 -> 01:34] Okay, so what are agents?
+[01:34 -> 01:36] Before we define agents formally,
+[01:36 -> 01:38] basically I want to point out
+[01:38 -> 01:40] that agents are everywhere these days.
+[01:40 -> 01:43] Whenever I go to social media, I see agents,
+[01:43 -> 01:46] I go to YouTube, I see a lot of videos or tutorials,
+[01:46 -> 01:50] or even ads about companies or startups building agents
+[01:50 -> 01:52] or providing agent services.
+[01:53 -> 01:54] Also there are a lot of ads.
+[01:54 -> 01:56] whenever I come here to San Francisco,
+[01:56 -> 01:59] I see a lot of billboards that are advertising
+[01:59 -> 02:01] their agent system.
+[02:01 -> 02:06] And this is a real example, a real picture from San Francisco.
+[02:06 -> 02:07] And basically, they are advertising
+[02:07 -> 02:11] that something like put AI agents to work for people.
+[02:11 -> 02:13] And there are a lot of similar examples, again,
+[02:13 -> 02:15] in San Francisco, at least.
+[02:15 -> 02:17] So agents are everywhere.
+[02:17 -> 02:18] But what are they?
+[02:18 -> 02:23] Before formally defining it, let's get some intuition.
+[02:23 -> 02:27] Basically, when we add more capability to LLMs,
+[02:27 -> 02:28] then we have agents.
+[02:28 -> 02:32] So it's just a more capable LLM.
+[02:32 -> 02:34] And of course, with some additional tools and components added
+[02:34 -> 02:37] to the LLM and some coordinator or software
+[02:37 -> 02:41] that coordinates all these using different components.
+[02:41 -> 02:43] But at the very high level, basically,
+[02:43 -> 02:48] our goal is to how to make LLMs more powerful.
+[02:48 -> 02:52] Because LLMs are static, we saw in the previous weeks.
+[02:52 -> 02:55] LLMs are just a model trained on internet data,
+[02:55 -> 02:58] and they know how to predict their next token.
+[02:58 -> 03:00] And the statistically, those predicted tokens
+[03:00 -> 03:02] are mimicking internet data.
+[03:02 -> 03:07] So they don't have really any autonomy or agency
+[03:07 -> 03:11] to plan or perform actions or break complex tasks
+[03:11 -> 03:12] into sub-tasks.
+[03:12 -> 03:15] And we know that these are all things that we desire.
+[03:15 -> 03:19] If we have a system or agent that can plan or has autonomy
+[03:19 -> 03:22] or has more agency and it can plan,
+[03:22 -> 03:25] Basically, it gives those systems the ability
+[03:25 -> 03:30] to perform tasks on behalf of users or humans.
+[03:31 -> 03:35] So now, basically here is an example.
+[03:36 -> 03:37] Let's say we have a simple prompt
+[03:37 -> 03:41] like write an email to my boss to take one day off.
+[03:41 -> 03:43] Now, something like this, if it goes to LLM
+[03:43 -> 03:47] or advanced LLM's that we have seen in previous lectures,
+[03:47 -> 03:51] LLM's are very likely to successfully respond to them.
+[03:51 -> 03:55] And by successfully, I mean they respond in a way that we would end up happy.
+[03:56 -> 04:00] However, if we ask something like write a full report on housing market and
+[04:00 -> 04:04] share existing opportunities and pass this to the LLM,
+[04:04 -> 04:09] it's very likely that the LLM would fail because this prompt is simply too complex
+[04:09 -> 04:11] for the LLM to solve it.
+[04:11 -> 04:15] There is, it requires a lot of cognitive load and then the LLM also requires,
+[04:16 -> 04:20] do certain things in order to answer to this prompt.
+[04:20 -> 04:22] For example, it needs to search the web,
+[04:22 -> 04:26] understanding how the market looks like,
+[04:26 -> 04:29] what are some reports, and then after that,
+[04:29 -> 04:32] it has to analyze those reports, and then find some trends,
+[04:32 -> 04:35] and after that, share existing opportunities.
+[04:35 -> 04:37] So it's simply a lot of work for an LLEM,
+[04:37 -> 04:39] which is simply a next-door can predict
+[04:39 -> 04:40] or to do all these things.
+[04:40 -> 04:41] So it would fail.
+[04:43 -> 04:45] Now, with agents, the same prompt,
+[04:45 -> 04:49] when it goes to the agent, the agents are basically built
+[04:49 -> 04:53] or aimed so that they can address these kind of complex prompts.
+[04:53 -> 04:55] So it's going to be very useful for people,
+[04:55 -> 04:59] because now we can easily automate more complex tasks,
+[04:59 -> 05:04] and they can just complete those tasks on behalf of users.
+[05:04 -> 05:07] And there are lots of different examples of agents these days.
+[05:07 -> 05:09] We have legal agents.
+[05:09 -> 05:12] Basically, they automate legal research, drafting,
+[05:12 -> 05:15] and analysis, and so on.
+[05:15 -> 05:17] And there are some examples of different startups
+[05:17 -> 05:19] that are building those agents.
+[05:19 -> 05:22] We have AI sales agents that automate sales
+[05:22 -> 05:26] and for prospecting, lead, and so on.
+[05:27 -> 05:30] We have phone agents that automate phone calls
+[05:30 -> 05:34] to handle customers' conversations end to end.
+[05:34 -> 05:35] We have also computer-using agents.
+[05:35 -> 05:39] And these agents are using a computer to complete tasks.
+[05:39 -> 05:41] Basically, they have access to a computer
+[05:41 -> 05:45] and a browser to complete those tasks.
+[05:45 -> 05:48] And one popular example is OpenAI S operator.
+[05:48 -> 05:50] We have also coding agents that are becoming
+[05:50 -> 05:52] very popular these days.
+[05:52 -> 05:56] And basically coding agents perform software development tasks
+[05:56 -> 05:56] automatically.
+[05:56 -> 06:01] So they are making software engineers a lot more productive
+[06:01 -> 06:03] and automating a lot of those workflows for them.
+[06:03 -> 06:07] And one popular example, again, is OpenAI S codecs.
+[06:07 -> 06:09] And then we have also some generic agents
+[06:09 -> 06:14] that can just perform complex tasks for their users.
+[06:14 -> 06:22] users. And OpenAI agent is one example. Before moving to the formal definition of agents and
+[06:22 -> 06:30] more technical definition, let's go to chat GPT. So this is the chat GPT UI. And here is,
+[06:30 -> 06:34] for instance, the codecs. And if you click on it, you would go to this very similar environment,
+[06:34 -> 06:40] but now the difference is that in this environment, it's basically giving you an agent system, meaning
+[06:40 -> 06:44] that you can connect it to your codebase or to your Git repo.
+[06:44 -> 06:46] And then from there, you can just describe a task,
+[06:46 -> 06:52] and it would just take care of all those software development
+[06:52 -> 06:53] process.
+[06:53 -> 06:56] And then it can also send you a pull request.
+[06:56 -> 06:57] So those kind of things.
+[06:57 -> 07:00] You can see here it's connected to the repo,
+[07:00 -> 07:04] and then it has branches and has also versionings.
+[07:04 -> 07:06] So basically, you can just easily say,
+[07:06 -> 07:09] hey, there is a bug in this branch,
+[07:09 -> 07:12] which regard to this and can you find it and fix it.
+[07:12 -> 07:15] And then this agent would just take care of all of their steps.
+[07:17 -> 07:21] There is also this operator which we just saw.
+[07:21 -> 07:25] And basically this is an agent that can use its own browser
+[07:25 -> 07:27] to perform tasks for you.
+[07:27 -> 07:30] So here you can see an example.
+[07:30 -> 07:31] Basically there was some prompt here
+[07:31 -> 07:34] and then the agent is opening the browser,
+[07:34 -> 07:37] setting up the environment, searching the web
+[07:37 -> 07:40] And then based on the web search and results,
+[07:40 -> 07:43] it decides to search or going to more websites
+[07:43 -> 07:44] and continue searching.
+[07:44 -> 07:47] Or once it has some good results,
+[07:47 -> 07:49] it would just share with the user.
+[07:49 -> 07:51] And I know there are a lot of other companies
+[07:51 -> 07:54] that are working on building similar agent systems
+[07:54 -> 07:58] to ask to basically browse on their own.
+[07:59 -> 08:01] So that's very interesting.
+[08:01 -> 08:06] And then another agent that TragedPT provides
+[08:06 -> 08:08] is basically the generic agent.
+[08:08 -> 08:13] And here we can just choose agent mode,
+[08:13 -> 08:16] and it's new, it's recently introduced.
+[08:16 -> 08:18] And then here we can ask something, and it could be anything.
+[08:18 -> 08:21] And it would just decide what to do.
+[08:21 -> 08:23] It would plan, it would search the web,
+[08:23 -> 08:25] it would use a lot of different tools,
+[08:25 -> 08:29] and it would try to complete the task for us.
+[08:29 -> 08:31] And it generally takes some time.
+[08:31 -> 08:33] For example, when you enter something like,
+[08:33 -> 08:35] can you plan our trip or something,
+[08:35 -> 08:40] it may take minutes or 10 minutes or 20 minutes or even more.
+[08:40 -> 08:44] For example, I searched just to see how it works.
+[08:44 -> 08:46] I searched this agent with something like,
+[08:46 -> 08:50] can you list five star hotels in BoraBora that are available?
+[08:50 -> 08:52] We are planning a five-day strip.
+[08:52 -> 08:54] I mean, this is just imaginary.
+[08:54 -> 08:55] We are not going to BoraBora.
+[08:55 -> 08:57] But I just wanted to know how capable the model is
+[08:57 -> 09:01] if I specify certain details or filters
+[09:01 -> 09:04] that we are hoping to have in our trip.
+[09:04 -> 09:10] So basically I'm saying five days trip and we are flexible and the date range is here.
+[09:10 -> 09:14] Provide me with the best available options and also flight options from San Francisco.
+[09:14 -> 09:21] I prefer this and that and not too long flights and not crazy expensive but also something premium
+[09:21 -> 09:23] and manageable.
+[09:23 -> 09:27] So here you can see this agent worked for 10 minutes on my behalf.
+[09:27 -> 09:30] And this is its results.
+[09:30 -> 09:36] are some five-star hotels and it's giving sharing all the highlights and features. And then after
+[09:36 -> 09:41] that it's giving me different options that I have to go from to fly to Bora Bora and then
+[09:41 -> 09:48] like different options based on what I specified. And then finally some books and sources. Now what
+[09:48 -> 09:54] is interesting is that if we click here, basically it says work for 10 minutes. And it's basically
+[09:54 -> 09:57] 35 searches, 44 sources.
+[09:57 -> 10:01] Now if I click here, I would see the entire process.
+[10:01 -> 10:03] And basically, it's incredible.
+[10:03 -> 10:06] It's just going, setting up its environment, going to browser,
+[10:06 -> 10:10] searching a lot of different things, opening tabs,
+[10:10 -> 10:11] and just doing all this stuff.
+[10:11 -> 10:16] So I think it's just very interesting.
+[10:16 -> 10:18] So here, it's just, it's basically here,
+[10:18 -> 10:21] it's showing how the agent is thinking,
+[10:21 -> 10:27] and also some searches that are happening on the background.
+[10:27 -> 10:29] So here is going to booking.com and then
+[10:29 -> 10:31] trying to search for hotels.
+[10:31 -> 10:33] And then, again, searching.
+[10:38 -> 10:40] It also sometimes get access denied.
+[10:44 -> 10:44] Let's see.
+[10:44 -> 10:45] OK.
+[10:45 -> 10:46] And here is in the united.com.
+[10:46 -> 10:49] It's trying to search for flights for me from San Francisco
+[10:49 -> 11:01] to Borobora. And then it searches again. So obviously, if I wanted to all of this, it would
+[11:01 -> 11:05] have taken me more than 10 minutes. It would have taken me at least one hour or even more
+[11:05 -> 11:10] to just collect all those information, go to all these different websites, just to figure
+[11:10 -> 11:14] out simple things like what are different hotels and what are the highlights. But this
+[11:14 -> 11:20] This agent has just did this for me in just 10 minutes and it just made life a lot easier
+[11:20 -> 11:21] for me.
+[11:21 -> 11:22] It's also including some rates and everything.
+[11:22 -> 11:27] So at least it would be a very good starting point for me to do something.
+[11:27 -> 11:32] It's just simplifying a lot of the initial exploration and research.
+[11:32 -> 11:36] And then after that it would just take me a lot less time to just do my task or complete
+[11:36 -> 11:39] my task.
+[11:39 -> 11:43] So these are some different examples that we've seen.
+[11:43 -> 11:50] But now let's switch to a more technical definition of agents.
+[11:50 -> 11:55] So again, the goal of building agents is basically the main question to answer is how can we make
+[11:55 -> 11:56] LLMs more capable?
+[11:56 -> 11:59] So that's the desire.
+[11:59 -> 12:03] And that's because for certain questions, for example, if we ask how is the weather today
+[12:03 -> 12:07] in San Francisco, if we ask from the LLM, the LLM would have no idea how is the weather
+[12:07 -> 12:11] today, if it's not augmented with additional components.
+[12:11 -> 12:15] And that's because LLMs do not have access to live data or live information and they can
+[12:15 -> 12:19] simply just use their internal weights to predict the next token.
+[12:19 -> 12:25] So in this case, they may just output something, something like, you know, the weather is this,
+[12:25 -> 12:28] which is obviously not accurate.
+[12:28 -> 12:34] Or if they are more basically smart, they would know that they are not capable of answering
+[12:34 -> 12:35] these type of questions.
+[12:35 -> 12:38] So they may say something like, hey, I'm an AI.
+[12:38 -> 12:43] I am an LLM and then I cannot just provide live data.
+[12:43 -> 12:45] And just to get an idea about this,
+[12:45 -> 12:47] let's go to hyperbolic.
+[12:57 -> 13:01] Then I'm going to choose the llama 3.3, 70 billion.
+[13:02 -> 13:04] And then here I'm going to ask the same question,
+[13:04 -> 13:06] let me reduce this to 60.
+[13:06 -> 13:11] how is the weather in San Francisco today?
+[13:12 -> 13:14] So again, this is just a model.
+[13:14 -> 13:15] This is just an instruct model.
+[13:15 -> 13:17] It doesn't have access to anything extra,
+[13:17 -> 13:21] like different components or APIs or tools.
+[13:21 -> 13:23] So it really cannot answer these kind of questions.
+[13:23 -> 13:25] But let's see how it responds.
+[13:27 -> 13:30] Okay, this model is capable enough
+[13:30 -> 13:33] that it recognizes that this kind of prompt
+[13:33 -> 13:34] is not something that it can answer.
+[13:34 -> 13:37] So it's not hallucinating, which is good.
+[13:37 -> 13:38] It's just saying that I'm a large language model.
+[13:38 -> 13:41] I don't have real-time access to current better conditions.
+[13:41 -> 13:46] So again, this is very good that the model knows that it cannot answer and it says I cannot.
+[13:46 -> 13:47] But that's not ideal.
+[13:47 -> 13:53] Ideally, what we want is that we want a model that can tell us how's the better.
+[13:53 -> 13:59] And for this, one possible way to make this LLM more capable is to augment it with
+[13:59 -> 14:02] some external APIs, like better API,
+[14:02 -> 14:06] that can provide those information to this LLM.
+[14:06 -> 14:10] There are also other questions, like asking mathematical calculations.
+[14:10 -> 14:13] For example, what is this plus this?
+[14:13 -> 14:17] And LLMs are not generally good at these kind of problems,
+[14:17 -> 14:21] because, again, they have some learned weights,
+[14:21 -> 14:23] and then they use those weights to predict the tokens.
+[14:23 -> 14:26] And they have not really learned the instructions
+[14:26 -> 14:29] to make additions or multiply two big numbers.
+[14:29 -> 14:34] And in order to make LLM more capable for this kind of
+[14:34 -> 14:36] questions, one way is to just augment it with a
+[14:36 -> 14:38] calculator tool.
+[14:38 -> 14:40] And there are lots of different examples.
+[14:40 -> 14:44] For where is my order, the LLM should give access to some
+[14:44 -> 14:47] database for the LLM to answer these kind of questions,
+[14:47 -> 14:50] let's say for specialized use cases, like a
+[14:50 -> 14:52] retail store.
+[14:52 -> 14:54] Or when we have questions like who is scored in some game,
+[14:54 -> 14:56] it requires web search.
+[14:56 -> 14:59] So we can augment it with web search capability.
+[14:59 -> 15:02] Then we want to write a full report on something.
+[15:02 -> 15:04] You can we can augment it with different things,
+[15:04 -> 15:06] including a memory, adding a memory to the LLM.
+[15:06 -> 15:09] So it can just refine its answers.
+[15:10 -> 15:12] Or something like, what is your refund policy?
+[15:12 -> 15:14] We saw this in the last week,
+[15:14 -> 15:17] that we can add RAG or retrieval component to the LLM.
+[15:17 -> 15:19] And basically RAG was one way
+[15:19 -> 15:21] that we can make LLM is more capable.
+[15:21 -> 15:24] And then it can answer these kinds of questions.
+[15:24 -> 15:27] But there are all these different types of questions
+[15:27 -> 15:30] that initially the LLM is not capable of answering,
+[15:30 -> 15:32] but by just adding more components
+[15:32 -> 15:35] and augmenting the LLM with those components,
+[15:35 -> 15:38] the LLM becomes capable to answer these questions.
+[15:39 -> 15:44] Before going to the definition,
+[15:44 -> 15:45] let's just spend a little bit more time
+[15:45 -> 15:48] on these kind of calculations to better understand
+[15:48 -> 15:49] what that means.
+[15:50 -> 15:55] So again, this is the same model.
+[15:55 -> 15:59] Now, if I ask a question like, what is 3 plus 3?
+[15:59 -> 16:03] In this case, it's very likely that the model would output 6,
+[16:03 -> 16:08] because it has probably seen a very similar example
+[16:08 -> 16:09] in its training data.
+[16:09 -> 16:10] You know, somewhere on the internet,
+[16:10 -> 16:13] there might be 3 plus 3 equals 6.
+[16:13 -> 16:18] And then the model has probably learned it or memorized it.
+[16:18 -> 16:20] So let's see if it can really answer.
+[16:20 -> 16:22] Yes, it can answer it correctly.
+[16:22 -> 16:26] Now if we ask more complex mathematical calculations,
+[16:26 -> 16:30] like what is this times like this,
+[16:35 -> 16:38] I don't know if this is really correct or not.
+[16:38 -> 16:41] Let me use my system calculator.
+[16:41 -> 16:43] Okay, and this is the,
+[16:45 -> 16:46] okay, that's impressive.
+[16:46 -> 16:50] The model has also done correctly for this multiplication.
+[16:50 -> 16:54] Now let me make it more even more complicated.
+[17:01 -> 17:03] Let's see if it can answer this question.
+[17:12 -> 17:15] And let me use my, let me copy it here,
+[17:15 -> 17:18] the correct answer so we can compare it.
+[17:18 -> 17:21] So, okay, so this time the model couldn't make it,
+[17:21 -> 17:23] and it's obviously incorrect.
+[17:23 -> 17:25] It's close enough, but it's incorrect.
+[17:25 -> 17:27] So what I wanted to show here is that
+[17:27 -> 17:30] these kind of questions are very simple for humans,
+[17:30 -> 17:31] because we have some instructions.
+[17:31 -> 17:33] We have also access to some tools.
+[17:33 -> 17:37] I mean, for me as a human, to solve this question,
+[17:37 -> 17:38] it was just a few seconds.
+[17:38 -> 17:40] I had to just search my system
+[17:40 -> 17:43] and use its calculator to calculate this.
+[17:43 -> 17:45] And it's also very reliable,
+[17:45 -> 17:47] because calculator is also implemented
+[17:47 -> 17:50] such that it follows certain instructions.
+[17:50 -> 17:52] So these kind of questions are very easy
+[17:52 -> 17:54] if we are given access to certain tools,
+[17:54 -> 17:57] and it can be impossible to solve if we are not
+[17:57 -> 18:01] having access to those tools, especially for a computer
+[18:01 -> 18:02] or for an LLM.
+[18:02 -> 18:04] And that's why it becomes very important
+[18:04 -> 18:07] to provide LLMs with additional tools or components
+[18:07 -> 18:11] so that they can become more capable.
+[18:11 -> 18:13] So this was just an example, but we
+[18:13 -> 18:16] can see very similar things with all these examples.
+[18:16 -> 18:21] So now let's go to the more technical definition
+[18:21 -> 18:25] of making LLMs more capable.
+[18:25 -> 18:28] All right, so what is an AI agent?
+[18:28 -> 18:35] If I search Google with AI agents or what is an AI agent,
+[18:35 -> 18:37] basically there are lots of different links.
+[18:37 -> 18:40] And many of these links are coming from credible websites
+[18:40 -> 18:44] or like Databricks and Google Cloud.
+[18:44 -> 18:47] And they all are having a page dedicated to explaining
+[18:47 -> 18:49] AI agents and defining them.
+[18:49 -> 18:51] And many of these are defining differently
+[18:51 -> 18:54] with different terminology.
+[18:54 -> 18:57] But all of them are basically talking about something very
+[18:57 -> 18:57] similar.
+[18:57 -> 18:58] They overlap.
+[18:58 -> 19:01] At their core, they are explaining something similar.
+[19:01 -> 19:04] They're just having using different terminologies.
+[19:04 -> 19:07] For example, Google Cloud is saying that AI agents are
+[19:07 -> 19:10] software systems that use AI to pursue goals and complete
+[19:10 -> 19:14] tasks on behalf of users.
+[19:14 -> 19:17] IBM has their own definition, Microsoft has, you know,
+[19:17 -> 19:19] what are AI agents.
+[19:19 -> 19:20] And then I'm sure there are a lot more examples
+[19:20 -> 19:25] like GitHub, Amazon, NVIDIA Salesforce.
+[19:25 -> 19:29] So again, there is not a single correct definition.
+[19:29 -> 19:32] There are different ways that we can put this into words.
+[19:32 -> 19:34] But at the very high level, basically an agent
+[19:34 -> 19:37] is just a software system that use an LLM
+[19:37 -> 19:42] to pursue goals and complete tasks on behalf of users.
+[19:42 -> 19:46] So all those definitions that we just saw on different websites,
+[19:46 -> 19:48] they all emphasize on key things.
+[19:48 -> 19:53] So one key thing is that it complete tasks on behalf of users.
+[19:53 -> 19:55] And the other is that it pursues some goals.
+[19:55 -> 20:00] And also, they basically plan reason, call tools,
+[20:00 -> 20:05] and rely on memory to complete those complex tasks.
+[20:05 -> 20:06] So what that means is that they have
+[20:06 -> 20:09] their given access to different components.
+[20:09 -> 20:10] And they are also more capable.
+[20:10 -> 20:12] they can plan and reason.
+[20:12 -> 20:15] So, and this whole thing can be visualized something like this.
+[20:15 -> 20:16] Basically, there is agent.
+[20:16 -> 20:20] This is this pink rectangle is agent.
+[20:20 -> 20:22] And basically it's a software.
+[20:22 -> 20:24] So agent is also a software.
+[20:24 -> 20:27] But we call it agent because it can coordinate
+[20:27 -> 20:29] and talking with different components and pieces
+[20:29 -> 20:32] and services to get tasks done.
+[20:32 -> 20:34] So we call them agents.
+[20:34 -> 20:36] Occasionally we may call them software,
+[20:36 -> 20:39] but again, all that matters is that
+[20:39 -> 20:43] It's just some software sitting here in between different components
+[20:43 -> 20:45] so that it can complete tasks.
+[20:45 -> 20:48] So whenever there is a prompt, the prompt goes to this agent.
+[20:48 -> 20:51] And the agent has access to LLM, obviously,
+[20:51 -> 20:56] as the core next token predictor component.
+[20:56 -> 21:00] So this LLM helped the agent with planning and reasoning.
+[21:00 -> 21:02] The agent has also access to tools,
+[21:02 -> 21:04] such as calculator, web search, and so on.
+[21:04 -> 21:09] And these tools are allowing the agent to execute actions.
+[21:09 -> 21:12] It has access to memory, to store or retrieve information.
+[21:12 -> 21:15] They can be also given additional access
+[21:15 -> 21:20] to more components like Braggs for retrieval.
+[21:20 -> 21:24] And then after the agent just coordinates with all these things
+[21:24 -> 21:28] and orchestrates some set of a sequence of tasks,
+[21:28 -> 21:31] then once the final output is ready and the agent believes
+[21:31 -> 21:33] that the task is complete, it would then
+[21:33 -> 21:36] send a response back to the user.
+[21:36 -> 21:40] And this entire thing, we can think of it as an agent system.
+[21:40 -> 21:42] Basically, we are having a system which
+[21:42 -> 21:47] this agent orchestrates between these different components.
+[21:47 -> 21:48] And again, there are different websites
+[21:48 -> 21:52] explaining what our agents, one example is HuggingFace,
+[21:52 -> 21:54] has this agent course, and they have their own definition.
+[21:54 -> 21:56] It's an interesting guide.
+[21:56 -> 21:58] If you are interested to learn more,
+[21:58 -> 22:00] you can just go to this website.
+[22:00 -> 22:03] But this is basically an agent.
+[22:03 -> 22:06] Now, this agent can, ideally, these agents
+[22:06 -> 22:10] should have given a lot of autonomy and agency,
+[22:10 -> 22:12] so that they can complete whatever complex task
+[22:12 -> 22:13] that we have in mind.
+[22:14 -> 22:18] So, but that can be very complex in the beginning.
+[22:18 -> 22:21] So, a lot of times we, so what is ideal is that we move
+[22:21 -> 22:22] like a step-by-step.
+[22:22 -> 22:27] So we slowly increase the agency or autonomy of the software.
+[22:28 -> 22:31] And because of that, there are different levels of agency
+[22:31 -> 22:32] that are defined.
+[22:32 -> 22:36] Basically, agents have autonomy, LLMs don't.
+[22:36 -> 22:41] So the goal is that to slowly give LLMs more autonomy to complete tasks.
+[22:41 -> 22:46] And there are different levels of giving this autonomy or agency.
+[22:46 -> 22:48] And they can be divided in this way.
+[22:48 -> 22:52] And different websites are relying on something like this.
+[22:52 -> 22:57] So the first and lowest autonomy that are available is simple processor.
+[22:57 -> 23:06] Again, we'll talk about all five of these different agency levels in very detail, but
+[23:06 -> 23:12] basically the lowest is simple processor, then we have workflows, then we have tool colors,
+[23:12 -> 23:16] then we have multi-step agent, and finally we have multi-agent systems.
+[23:16 -> 23:24] And these are just referring to different, basically agents with different agency levels.
+[23:24 -> 23:29] And there are a lot of arguments about at each level, we can really say something is agent versus
+[23:29 -> 23:31] not and we'll talk about that.
+[23:31 -> 23:33] We'll talk more about that.
+[23:33 -> 23:39] But this is the overall picture of different agency levels that we can add to the LLMs.
+[23:39 -> 23:45] So in the next lecture, we'll start with simple processor and then we'll switch to workflows.
+[23:45 -> 23:48] All right.
+[23:48 -> 23:53] So the lowest agency level in an agent exist is a simple processor.
+[23:53 -> 23:58] And basically in this case we have this software and it's just a simple, it's a very simple
+[23:58 -> 24:00] software.
+[24:00 -> 24:03] And it only interacts with the LLM to answer the prompts.
+[24:03 -> 24:06] Basically just samples from this LLM using sampling method like TopK.
+[24:06 -> 24:09] So whenever the user has some prompt,
+[24:09 -> 24:11] the prompt directly goes to the software.
+[24:11 -> 24:13] The software sends this prompt with
+[24:13 -> 24:16] maybe some additional prompt engineering to this LLM.
+[24:16 -> 24:22] The LLM response in a generation loop generate tokens one by one.
+[24:22 -> 24:25] Then when the token generation is done,
+[24:25 -> 24:27] the software would output the response.
+[24:27 -> 24:30] So this is again, it has the lowest agency level.
+[24:30 -> 24:35] It's not really capable of planning or handling complex prompts.
+[24:35 -> 24:40] It only samples, basically model this process as a one step process.
+[24:40 -> 24:42] Then whatever the prompt is,
+[24:42 -> 24:43] it just sends it to the LLM,
+[24:43 -> 24:46] get the response and show it to the user.
+[24:46 -> 24:50] So this is not really considered an agent.
+[24:50 -> 24:52] It's more like a simple software.
+[24:52 -> 24:57] So this system is more like it's not agentic system,
+[24:57 -> 25:00] because it has lowest agency.
+[25:00 -> 25:05] Remember, LLMs are just a model that predict the next token.
+[25:05 -> 25:08] So we have LLM here,
+[25:08 -> 25:12] and if we want to be precise,
+[25:12 -> 25:14] then something like this goes to the LLM,
+[25:14 -> 25:16] like how is the weather today in San Francisco,
+[25:16 -> 25:18] the LLM would produce their probabilities,
+[25:18 -> 25:20] and then from the probabilities,
+[25:20 -> 25:22] we can pick the next token.
+[25:22 -> 25:29] So basically, all the LLM does is just outputting the next token.
+[25:29 -> 25:33] So in practice, there is this loop where this software just
+[25:33 -> 25:37] interacts with the LLM and generates the final response.
+[25:37 -> 25:39] And there are more things that are happening in this software.
+[25:39 -> 25:42] For example, tokenization, how to go from this text
+[25:42 -> 25:43] to a sequence of IDs.
+[25:43 -> 25:46] Also prompt engineering, also making sure
+[25:46 -> 25:49] that the input to this LLM is following the template
+[25:49 -> 25:52] that this LLM was trained on.
+[25:52 -> 25:55] So all these are happening by this software.
+[25:55 -> 25:58] And a lot of times in the lecture, we
+[25:58 -> 26:00] for simplicity, for visual simplicity,
+[26:00 -> 26:04] we may show that this sentence goes into the LLM
+[26:04 -> 26:07] and the LLM output, the final sentence.
+[26:07 -> 26:09] And that's more for only for visual simplicity.
+[26:09 -> 26:13] In practice, we always need to have a software that
+[26:13 -> 26:18] is interacting with this LLM to generate text.
+[26:18 -> 26:21] So this software looks something like this.
+[26:21 -> 26:23] Again, it's just a function.
+[26:23 -> 26:28] and it starts from the messages, like the user prompt.
+[26:29 -> 26:30] And then it creates,
+[26:30 -> 26:32] apply this chat template, it get prompt text,
+[26:32 -> 26:34] and then it converts them to token IDs.
+[26:34 -> 26:39] And then here is the main loop to generate text token by token.
+[26:39 -> 26:41] And then it just keeps doing this,
+[26:41 -> 26:43] and whenever the stop token is reached,
+[26:43 -> 26:46] is basically it's breaking from this loop.
+[26:46 -> 26:48] And then finally, it decodes the IDs
+[26:48 -> 26:50] back into the generated text,
+[26:50 -> 26:54] and then it would show it to the user or return it.
+[26:54 -> 27:00] So that's the lowest agency level, simple processor.
+[27:00 -> 27:02] In order to make this set up a little bit more complex
+[27:02 -> 27:06] and make this our agent system give it more agency,
+[27:06 -> 27:07] next we have workflows.
+[27:10 -> 27:13] So workflows, basically the idea here
+[27:13 -> 27:17] is that we basically an AI workflow
+[27:17 -> 27:21] is a fixed series of steps.
+[27:21 -> 27:25] So whatever the specific task is, we can come up
+[27:25 -> 27:28] with a sequence of steps like this,
+[27:28 -> 27:29] and it's a predefined.
+[27:29 -> 27:32] It's basically just a predefined workflow
+[27:32 -> 27:36] that is implemented by the developer.
+[27:36 -> 27:40] And this specifies how the information flows.
+[27:40 -> 27:44] So whenever the prompt comes, basically it follows
+[27:44 -> 27:48] these fixed set of steps and sequences.
+[27:48 -> 27:52] And each of these basically can be an LLM call,
+[27:52 -> 27:54] or just some classical code steps.
+[27:54 -> 27:55] It can be machine learning model,
+[27:55 -> 27:57] it can be some heuristics.
+[27:57 -> 28:01] But basically, there is this logic where the information flows.
+[28:01 -> 28:04] And some of these might be LLMs.
+[28:04 -> 28:07] So basically, the developer designs
+[28:07 -> 28:11] a predefined code path and implements an orchestrator to
+[28:11 -> 28:14] just orchestrate this flow of information.
+[28:14 -> 28:18] And then at runtime, there is no planning involved.
+[28:18 -> 28:22] There is not an agent that plans depending on the prompt.
+[28:22 -> 28:26] The plan is already predefined by the developer.
+[28:26 -> 28:29] All needs to happen is that an orchestrator
+[28:29 -> 28:32] just passing the information through this workflow.
+[28:32 -> 28:35] So basically each step is executed in
+[28:35 -> 28:37] a known and deterministic order.
+[28:37 -> 28:41] And each of these steps can be LLM calls,
+[28:41 -> 28:44] they can be classical code steps or some heuristics.
+[28:45 -> 28:48] So this is workflows and they are very powerful.
+[28:50 -> 28:52] And there are different patterns to create these workflows.
+[28:52 -> 28:57] So if you look at all different workflows that are available out there,
+[28:57 -> 29:02] all of them can be categorized into these five patterns mostly,
+[29:02 -> 29:04] and there might be some other patterns,
+[29:04 -> 29:07] but these are very popular patterns for workflows.
+[29:07 -> 29:11] We have prompt chaining, we have routing, parallelization,
+[29:11 -> 29:14] reflection, and orchestrator workers.
+[29:14 -> 29:18] So we'll go over each of these in more detail to understand how can we really build
+[29:18 -> 29:23] AI workflows that are more capable than just LLMs.
+[29:23 -> 29:26] So let's start with prompt chaining.
+[29:27 -> 29:31] The first pattern that we would explore is prompt chaining.
+[29:31 -> 29:35] It's a popular pattern to build AI workflows.
+[29:35 -> 29:37] So, and here's the idea.
+[29:37 -> 29:39] For complex tasks,
+[29:39 -> 29:41] a single prompt can overwhelm the LLM,
+[29:41 -> 29:42] meaning that it would add a lot of
+[29:42 -> 29:44] cognitive load to this LLM,
+[29:44 -> 29:47] that the LLM is no longer able to answer correctly.
+[29:47 -> 29:51] It may neglect part of the instructions.
+[29:51 -> 29:53] It may face context drift,
+[29:53 -> 29:55] meaning that the LLM would at some point
+[29:55 -> 29:59] may lose track of the initial ask or context.
+[29:59 -> 30:02] We have also the problem of error propagation,
+[30:02 -> 30:06] meaning that to answer these to address these tasks,
+[30:06 -> 30:09] there is a sequence of steps or reasonings that are required.
+[30:09 -> 30:11] At some point, the LLM,
+[30:11 -> 30:13] if one step has some errors,
+[30:13 -> 30:16] it just propagate to the next steps.
+[30:16 -> 30:18] So during the generation,
+[30:18 -> 30:21] if the answer is going to be too long,
+[30:21 -> 30:24] just because it requires multiple reasoning steps,
+[30:24 -> 30:27] the errors would just propagate and accumulate.
+[30:27 -> 30:30] So by the time that the user would see the final answer,
+[30:30 -> 30:31] there is a lot of error.
+[30:31 -> 30:38] Also, the model may hallucinate because of this increased cognitive load that is just provided
+[30:38 -> 30:42] to the LLM in a single prompt.
+[30:42 -> 30:43] Imagine one example.
+[30:43 -> 30:51] Let's say we want to build an agent system to do market research and basically it's capable
+[30:51 -> 30:56] of completing market research tasks.
+[30:56 -> 31:01] Common, like a normal request or prompt can be something like this.
+[31:01 -> 31:04] Analyze housing market, summarize findings,
+[31:04 -> 31:07] identify trends and share current opportunities.
+[31:07 -> 31:12] So it's something very typical if somebody wants to learn about certain market and
+[31:12 -> 31:14] find the opportunities.
+[31:14 -> 31:17] However, this prompt can be very complex for this LLM,
+[31:17 -> 31:21] because there are lots of things that the LLM needs to do.
+[31:21 -> 31:25] And again, inherently, these LLMs are not capable of doing planning or
+[31:25 -> 31:27] reasoning.
+[31:27 -> 31:32] So something like this, it would be too much for the LLM.
+[31:32 -> 31:33] And that's the idea of prompt-chaining.
+[31:33 -> 31:39] What prompt-chaining propose is to decompose these kind of tasks
+[31:39 -> 31:42] into a fixed, simpler sub-tasks.
+[31:42 -> 31:44] Basically, instead of having one LLM
+[31:44 -> 31:48] to process the input prompt and generate the response,
+[31:48 -> 31:51] if we know ahead of time that the nature of our tasks
+[31:51 -> 31:54] is about market research, we can come up with this workflow.
+[31:54 -> 31:57] and we can decompose the task into three steps, let's say.
+[31:58 -> 32:03] And these steps are basically processed sequentially.
+[32:03 -> 32:05] So the output of one step is basically going to the,
+[32:05 -> 32:08] as the input to the second step.
+[32:09 -> 32:12] And then for each step, we have certain prompts,
+[32:12 -> 32:14] and we use those to just chain the output of this
+[32:14 -> 32:17] into that prompt, and then we pass the new prompt
+[32:17 -> 32:19] to this LLM.
+[32:19 -> 32:20] And we'll just keep doing this
+[32:20 -> 32:23] and following this workflow sequentially.
+[32:23 -> 32:26] And the final output, which is the output of the last LLM,
+[32:26 -> 32:30] is the final response that we can show to the user.
+[32:30 -> 32:31] And this can be very powerful.
+[32:31 -> 32:33] If it's designed carefully, basically,
+[32:33 -> 32:36] it can engage in requests or tasks that
+[32:36 -> 32:38] require multi-step re-signing and planning.
+[32:38 -> 32:42] Because ahead of time, we are just planning ahead
+[32:42 -> 32:46] and coming up with this workflow of the required multi-step
+[32:46 -> 32:49] planning that is required for this particular task.
+[32:49 -> 32:53] So once we have that, basically, this workflow
+[32:53 -> 32:59] is now capable of addressing more complex tasks.
+[32:59 -> 33:01] Let's see the same example.
+[33:01 -> 33:04] We saw the prompt, like analyzing the housing market
+[33:04 -> 33:07] and summarizing findings and so on.
+[33:07 -> 33:11] Now, in this workflow, we can easily answer those questions.
+[33:11 -> 33:14] So whenever the user query comes, which
+[33:14 -> 33:17] is supposed to be around doing some market research
+[33:17 -> 33:19] around some topics, we can build
+[33:19 -> 33:25] prompt one something like this, analyze the market a specified end and then we have user query here.
+[33:25 -> 33:30] So basically whatever the user query is, we will just place it here and we construct prompt one.
+[33:30 -> 33:35] And this can be done automatically, meaning that the same software that we just showed can just
+[33:35 -> 33:42] build this prompt. And then this prompt now goes to LLM and this LLM at this stage is only responsible
+[33:42 -> 33:48] to analyzing a market and nothing more. It's not responsible for any summarization task or identifying
+[33:48 -> 33:51] in trains or sharing opportunities.
+[33:51 -> 33:54] It has only one single responsibility,
+[33:54 -> 33:56] and that's just analyzing a particular market.
+[33:56 -> 33:58] So it's a lot simpler task.
+[33:58 -> 34:02] It doesn't really require multi-step planning or reasoning.
+[34:02 -> 34:04] And this LLM would output something.
+[34:04 -> 34:08] And then we can construct the second prompt.
+[34:08 -> 34:11] We can have something like summarize findings in output one,
+[34:11 -> 34:13] which is the output of this LLM.
+[34:13 -> 34:17] Again, the software would construct these prompts
+[34:17 -> 34:20] and chain all these things and take care of
+[34:20 -> 34:22] orchestrating this setup or this workflow.
+[34:22 -> 34:24] So we don't have to worry about that.
+[34:24 -> 34:27] That's the entire purpose of building these workflows.
+[34:27 -> 34:29] Now this prompt 2 goes into the LLM.
+[34:29 -> 34:31] The LLM would at this stage is only
+[34:31 -> 34:33] responsible for summarization tasks.
+[34:33 -> 34:35] So it's a lot simpler task.
+[34:35 -> 34:40] Most of the times, good LLM's can just handle those tasks.
+[34:40 -> 34:42] There is some output.
+[34:42 -> 34:46] Now at this stage, basically we tackle the third task,
+[34:46 -> 34:48] which is identify trends.
+[34:48 -> 34:51] So whatever the output is, we construct prompt three
+[34:51 -> 34:53] as identify trends in output two.
+[34:54 -> 34:56] And then finally, we just keep doing this.
+[34:56 -> 34:58] The fourth step is prompt four,
+[34:58 -> 35:01] which is share opportunities given output one and output two.
+[35:01 -> 35:04] And we pass these two outputs to this LL.
+[35:04 -> 35:05] And basically at this stage,
+[35:05 -> 35:07] still the LLM has a simpler task
+[35:07 -> 35:10] because it doesn't have to worry about analyzing the market
+[35:10 -> 35:11] or summarizing it.
+[35:11 -> 35:14] Those are already done in previous steps.
+[35:14 -> 35:16] So this LLM is basically just needs to look
+[35:16 -> 35:20] these two outputs in its context and try to find the opportunities and share them.
+[35:22 -> 35:28] So again, by carefully designing these kind of workflows and doing prompt-chaining for tasks
+[35:28 -> 35:34] that are possible to do prompt-chaining, we can build some AR workflows that are more capable.
+[35:36 -> 35:41] Now, where to use prompt-chaining? Basically, we can use prompt-chaining in tasks that can easily
+[35:41 -> 35:46] we decomposed into fixed subtasks.
+[35:46 -> 35:49] And remember, we are trading off latency for accuracy.
+[35:49 -> 35:52] We are not getting this increased accuracy for free.
+[35:52 -> 35:54] Basically, we are having more LLM calls,
+[35:54 -> 35:58] and that means that more cost and also more latency
+[35:58 -> 36:01] takes longer to process the user's request.
+[36:02 -> 36:03] But instead, we get better accuracy
+[36:03 -> 36:07] because now each LLM has a lower cognitive load
+[36:07 -> 36:10] and can address simpler tasks.
+[36:10 -> 36:15] And also in cases where we want to enhance reliability,
+[36:15 -> 36:19] because now we can easily monitor the output of each step
+[36:19 -> 36:21] and see if something goes wrong,
+[36:21 -> 36:23] we can see where the problem is happening.
+[36:23 -> 36:26] And in general, it's expected that the overall output
+[36:26 -> 36:28] is going to be more reliable.
+[36:28 -> 36:31] And there are certain examples that prompt-chaining
+[36:31 -> 36:35] is typically used and a good fit, for example,
+[36:35 -> 36:37] in content generation workflows.
+[36:37 -> 36:39] Imagine we want to generate some content
+[36:39 -> 36:43] like an article or some chapters in a book,
+[36:43 -> 36:46] we can basically decompose it into some steps,
+[36:46 -> 36:48] like writing an outline of a document.
+[36:48 -> 36:50] So that could be the first step, the first thing
+[36:50 -> 36:52] that the LLM does.
+[36:52 -> 36:54] And then the next step, once we have the outline,
+[36:54 -> 36:58] we can basically check that the outline meets certain criteria.
+[36:58 -> 37:02] And finally, we can have another LLM, the last step,
+[37:02 -> 37:06] to write the document based on the outline, a step-by-step.
+[37:06 -> 37:09] So content generation workflows are a very good example,
+[37:09 -> 37:11] and fit for prompt-chaining.
+[37:11 -> 37:15] The other example can be data extraction workflows.
+[37:15 -> 37:20] And that's because a lot of times to convert an unstructured text
+[37:20 -> 37:23] or data into a structured format that we want for our, let's
+[37:23 -> 37:28] say, internal use, basically it's a sequential process.
+[37:28 -> 37:30] There are a sequence of the steps that we typically
+[37:30 -> 37:33] go from unstructured data to something
+[37:33 -> 37:35] in a various structured format.
+[37:35 -> 37:39] So those tasks are also ideal for prompt-chaining.
+[37:39 -> 37:42] And another example I have here is for information processing
+[37:42 -> 37:43] workflows.
+[37:43 -> 37:45] And again, very similar.
+[37:45 -> 37:47] A lot of times when we have some information or data
+[37:47 -> 37:50] that we want to process, it has to go through certain number
+[37:50 -> 37:51] of transformations.
+[37:51 -> 37:55] So the first step is we transform the raw data into something.
+[37:55 -> 37:58] And then we keep transforming and transforming.
+[37:58 -> 38:01] So these are also good examples for using in prompt-chaining.
+[38:01 -> 38:04] And these three are just some examples.
+[38:04 -> 38:06] I'm sure there are a lot of other examples that prompt
+[38:06 -> 38:12] chaining can be very useful and make it a lot simpler and easier.
+[38:12 -> 38:15] So that's all about prompt chaining.
+[38:15 -> 38:17] Now the next thing that we are going to talk about
+[38:17 -> 38:19] is the router or routing pattern.
+[38:23 -> 38:27] So routing is the second pattern that we would learn for AI
+[38:27 -> 38:28] workflows.
+[38:28 -> 38:30] And basically, the intuition here is
+[38:30 -> 38:33] that for complex tasks, a single LLM
+[38:33 -> 38:38] may not be good enough to handle different purposes or tasks.
+[38:38 -> 38:42] And here in routing, we want to go beyond just
+[38:42 -> 38:44] deterministic sequential processing
+[38:44 -> 38:45] that we saw in prompt-chaining.
+[38:45 -> 38:49] And we want to introduce conditional logic.
+[38:49 -> 38:53] And the workflow has two steps, the routing workflow.
+[38:53 -> 38:56] The first step is first we analyze the incoming query,
+[38:56 -> 38:59] which is the user prompt, to determine its intent
+[38:59 -> 39:02] or its nature.
+[39:02 -> 39:07] Once the router determines the intent of the prompt,
+[39:07 -> 39:11] then it can direct it to the specialized branch.
+[39:11 -> 39:13] And each of these branches are basically
+[39:13 -> 39:15] a specialized, let's say, LLM that are very good
+[39:15 -> 39:17] at that particular task.
+[39:17 -> 39:19] So as soon as the router determines
+[39:19 -> 39:21] what is the intent of the prompt,
+[39:21 -> 39:23] it just sends it to that particular LLM,
+[39:23 -> 39:26] which is really good at handling those kind of requests.
+[39:26 -> 39:29] And that final output, the final output
+[39:29 -> 39:31] would be coming from the chosen branch.
+[39:31 -> 39:35] In this case, the solid line is showing that this LLM was chosen.
+[39:37 -> 39:42] Now, let's talk a little bit more about these two and see how can we really build this router.
+[39:45 -> 39:48] There are different ways routers can be built in practice.
+[39:48 -> 39:51] The simplest way is we follow some rule-based methods.
+[39:52 -> 39:56] And basically, in rule-based methods, we have some predefined rules or logics
+[39:56 -> 39:58] to determine the intent of the prompt.
+[39:58 -> 40:01] It can be just a bunch of if else as statements.
+[40:01 -> 40:04] And based on those, we can determine which branch
+[40:04 -> 40:06] should we send this request.
+[40:06 -> 40:10] The other, a little bit more complex approach, is ML-based.
+[40:10 -> 40:12] And basically, in ML-based methods,
+[40:12 -> 40:14] we employ a traditional machine learning model.
+[40:14 -> 40:17] It can be a discriminative model that
+[40:17 -> 40:21] is capable of classifying the intent of a given text.
+[40:21 -> 40:24] And then based on that, machine learning models output,
+[40:24 -> 40:27] we can then chose the correct branch.
+[40:28 -> 40:35] The third approach, which is a little bit more focused on semantic routing,
+[40:35 -> 40:41] is the idea here is we use something similar to what we learned in the RAG week.
+[40:42 -> 40:47] And here we want to use some embedding models that are good at converting any text or query
+[40:47 -> 40:48] to some numerical vectors.
+[40:49 -> 40:54] And then the way that we build this router is that when the query comes, the user's query,
+[40:54 -> 40:56] we use the same model to get its embedding.
+[40:56 -> 40:59] Then the embedding is compared to the embedding of
+[40:59 -> 41:01] all these different branches or topics,
+[41:01 -> 41:04] and these embeddings are computed beforehand.
+[41:04 -> 41:08] It can be based on the topic or the way that this logic,
+[41:08 -> 41:12] this workflow logic we have in mind or is implemented.
+[41:12 -> 41:16] Then once it's compared the embedding of the prompt to
+[41:16 -> 41:18] embedding of different topics,
+[41:18 -> 41:21] we can choose the most similar topic,
+[41:21 -> 41:24] and then route this request to that particular branch.
+[41:24 -> 41:27] Again, this method is more useful for semantic routing
+[41:27 -> 41:31] because based on the semantic meaning of the input prompt,
+[41:31 -> 41:34] the router can choose the branch.
+[41:34 -> 41:37] Then finally, we have LLM routers.
+[41:37 -> 41:40] Here basically, the idea is just use another LLM
+[41:40 -> 41:43] and give it the responsibility of the routing.
+[41:43 -> 41:46] It works generally quite well in practice.
+[41:46 -> 41:49] What we do here is just prompt the LLM to
+[41:49 -> 41:53] classify the intent of this prompt from the list of,
+[41:53 -> 41:58] let's say, given prompts, given intents.
+[41:58 -> 42:01] So these are different ways that these routers can be built.
+[42:01 -> 42:04] And also, regarding these specialized branches,
+[42:04 -> 42:08] they can be LLMs, but they don't have to be LLMs only.
+[42:08 -> 42:11] They can be just traditional models, machine learning models,
+[42:11 -> 42:13] that are good at doing certain things.
+[42:13 -> 42:16] They can be also humans or some manual work.
+[42:16 -> 42:18] Imagine when the router believes that the prompt
+[42:18 -> 42:23] is requires escalation, it can just send it to some manual
+[42:24 -> 42:28] to some department for manual verification or escalation.
+[42:29 -> 42:31] So again, these branches can be LLMs
+[42:31 -> 42:33] or they can be other things.
+[42:34 -> 42:37] So this is routing.
+[42:38 -> 42:42] And then the next thing is when to use routing.
+[42:44 -> 42:46] The routing pattern is typically preferred
+[42:46 -> 42:49] And then we have, when we are dealing with tasks
+[42:49 -> 42:52] that can be, we can think of those tasks as
+[42:52 -> 42:55] distinct categories that are better handled separately.
+[42:56 -> 43:00] And also for those tasks, we also need to make sure
+[43:00 -> 43:02] that we can classify the intent.
+[43:02 -> 43:05] So classification should be also handled accurately.
+[43:05 -> 43:07] And for those kind of complex tasks,
+[43:07 -> 43:11] routing workflow works very good.
+[43:11 -> 43:12] Some examples are for instance,
+[43:12 -> 43:14] building customer support agents.
+[43:14 -> 43:18] And the router first determines what is the intent of the request.
+[43:18 -> 43:19] It can be a general question.
+[43:19 -> 43:22] It could be a refund request.
+[43:22 -> 43:23] It can be technical support.
+[43:23 -> 43:25] It can be escalation and so on.
+[43:25 -> 43:27] And then depending on that, the router
+[43:27 -> 43:30] would just send it to that particular specialized Elena.
+[43:30 -> 43:33] That is really good at handling those kind of requests.
+[43:33 -> 43:35] For example, for various my order,
+[43:35 -> 43:37] the router believes that the category is shipping.
+[43:37 -> 43:41] So it would just route it to the shipping element.
+[43:41 -> 43:44] There are also other examples that routers are generally used.
+[43:44 -> 43:49] And one very important purpose of using routers is for efficiency.
+[43:50 -> 43:53] A lot of times we can use this setup, this workflow,
+[43:53 -> 43:58] to route requests based on their level of complexity.
+[43:58 -> 44:01] For example, if there are easy or common questions,
+[44:01 -> 44:03] we can just send them to smaller models
+[44:03 -> 44:07] that are more efficient and faster and less costly.
+[44:07 -> 44:10] And for hard or unusual questions,
+[44:10 -> 44:11] the router can just send them
+[44:11 -> 44:13] to the most capable model that we have.
+[44:13 -> 44:16] So this way we can optimize cost and speed.
+[44:16 -> 44:19] For example, again, for simple questions like,
+[44:19 -> 44:22] where is the capital of some country?
+[44:22 -> 44:23] It's an easy question.
+[44:23 -> 44:25] So we don't really need to use,
+[44:25 -> 44:29] for instance, OpenAI doesn't really need to use its best
+[44:29 -> 44:31] thinking or reasoning model to answer that.
+[44:31 -> 44:33] It can just use its most efficient,
+[44:33 -> 44:35] the smallest model to answer that question.
+[44:35 -> 44:38] All it needs to have is just a simple router.
+[44:38 -> 44:41] So in case those questions are coming,
+[44:41 -> 44:46] It doesn't have to just pass it to the very complex and capable models.
+[44:46 -> 44:49] So this way they can optimize for cost.
+[44:49 -> 44:53] So that's all I wanted to share for routing.
+[44:53 -> 44:58] The next pattern that we would talk about is reflection.
+[44:59 -> 45:02] So what is reflection?
+[45:02 -> 45:05] It's also called evaluator optimizer,
+[45:05 -> 45:08] or you may see different terminology here.
+[45:08 -> 45:13] But basically, the intuition is that the LLM's initial output might not be
+[45:13 -> 45:16] optimal or accurate or it might be incomplete.
+[45:16 -> 45:18] In previous workflows that we've seen,
+[45:18 -> 45:24] if LLM generates something that is not correct or that's not optimal,
+[45:24 -> 45:27] there is no way that the workflow can fix that.
+[45:27 -> 45:32] The purpose of reflection is to address that limitation.
+[45:32 -> 45:35] Basically, reflection puts
+[45:35 -> 45:38] generation and evaluation in a loop.
+[45:38 -> 45:42] So there is this feedback loop, and then there are two components,
+[45:42 -> 45:47] a generator, and then evaluator, or it's also called critic.
+[45:47 -> 45:49] And the idea is just to put these two in a loop.
+[45:49 -> 45:51] The LLM generates something.
+[45:51 -> 45:58] The same LLM evaluate the solution and provide some feedback.
+[45:58 -> 46:00] And this LLM, again, relies on the feedback
+[46:00 -> 46:03] and the initial solution to propose a different solution.
+[46:03 -> 46:08] So this loop, this loop basically keeps going until,
+[46:08 -> 46:12] let's say, this LLM feels that this response is complete
+[46:12 -> 46:14] and correct and it can end the loop
+[46:14 -> 46:17] and then generate the final response to the user.
+[46:20 -> 46:23] In other words, this reflection is a form of self-correction
+[46:23 -> 46:26] or self-improvement because now we iteratively refine
+[46:26 -> 46:28] the output based on some feedback.
+[46:28 -> 46:31] And the feedback is coming from the same model.
+[46:31 -> 46:34] So that's the idea behind reflection.
+[46:34 -> 46:38] It's more, it makes the workflow more dynamic
+[46:38 -> 46:41] instead of following a very static fixed workflow.
+[46:41 -> 46:44] So this loop goes as long as needed,
+[46:44 -> 46:47] and it determines at runtime dynamically,
+[46:47 -> 46:50] based on when the LLM fields that response is good enough.
+[46:52 -> 46:56] So let's talk more about each piece, generate and critique.
+[46:56 -> 47:00] Again, you might see different terminologies on online.
+[47:00 -> 47:04] But basically the idea is that this LLM is just responsible to generate.
+[47:04 -> 47:06] So it has a very clear responsibility.
+[47:07 -> 47:10] It process the conversation and generate a correct solution.
+[47:10 -> 47:14] That's its goal, that's its final responsibility.
+[47:15 -> 47:21] And in order to do that, it often helps a lot if it keeps a memory of the past interactions or the previous conversation.
+[47:21 -> 47:25] So basically starting from the first solution that it proposed and
+[47:25 -> 47:28] the first feedback that evaluator provided
+[47:28 -> 47:30] all the way to the most recent, recent,
+[47:30 -> 47:33] and minus one solution and feedback.
+[47:33 -> 47:37] So that basically creates the memory of this LLM.
+[47:37 -> 47:40] And by memory, it means just we include all this information
+[47:40 -> 47:44] in its context and then just pass it as the input.
+[47:45 -> 47:48] So the LLM just generates some solution.
+[47:48 -> 47:51] And then the evaluator or the critic LLM,
+[47:51 -> 47:55] its primary responsibility is to examine the proposed solution by this LLM.
+[47:57 -> 48:02] And identify the potential issues or flaws and provide the feedback.
+[48:02 -> 48:05] So basically it checks for things like factual accuracy,
+[48:05 -> 48:09] coherence, completeness, instruction,
+[48:09 -> 48:12] following adherence to the instructions and so on.
+[48:13 -> 48:15] And one more thing I want to note here
+[48:15 -> 48:18] is that a lot of times in practice,
+[48:18 -> 48:21] it's better to employ two specialized LLMs,
+[48:21 -> 48:22] than a single LLM.
+[48:22 -> 48:26] Although one LLM can just take care of both,
+[48:26 -> 48:28] and have these both these responsibilities,
+[48:28 -> 48:30] we can just have a different prompt.
+[48:30 -> 48:32] For example, when it's time for a generation,
+[48:32 -> 48:35] we can say, hey, you are a generator,
+[48:35 -> 48:37] and when it's time for a critic,
+[48:37 -> 48:40] you can say your good evaluator
+[48:40 -> 48:42] and your responsibility is to evaluate.
+[48:42 -> 48:44] However, if we use two specialized LLMs,
+[48:44 -> 48:46] it usually works better.
+[48:47 -> 48:50] And that's because it basically,
+[48:50 -> 48:52] basically there might be some bias
+[48:52 -> 48:55] if the same LLM tries to evaluate its own proposed solution.
+[48:55 -> 48:59] So this way, by separating these two as two different LLMs,
+[48:59 -> 49:04] the evaluation would be less biased and also more robust.
+[49:04 -> 49:06] So this setup would generally lead
+[49:06 -> 49:08] to more robust responses.
+[49:09 -> 49:11] So that's all about reflection.
+[49:11 -> 49:13] and then when to use reflection.
+[49:13 -> 49:15] Reflection is good in tasks
+[49:15 -> 49:19] where we have a clear evaluation criteria.
+[49:19 -> 49:22] And also we know that iterative refinement helps.
+[49:22 -> 49:25] Even the analogy would be, for example,
+[49:25 -> 49:26] writing tasks for humans.
+[49:26 -> 49:30] Humans write something and then they read it
+[49:30 -> 49:34] and evaluate it, they find places where it's not written well,
+[49:34 -> 49:37] then they try to make it better or rewrite it.
+[49:37 -> 49:41] So for those kind of tasks, reflection usually works
+[49:41 -> 49:45] a lot better compared to other patterns.
+[49:45 -> 49:49] And examples are, for instance, code generation.
+[49:49 -> 49:51] Evaluator run tests and identifies errors
+[49:51 -> 49:54] in the generated code by the generator.
+[49:54 -> 49:58] And then the generator write code and try to fix those errors.
+[49:58 -> 50:00] And there is this loop until at some point
+[50:00 -> 50:04] evaluator feels that the generated code is now good
+[50:04 -> 50:06] and complete.
+[50:06 -> 50:10] Another very popular example is vendor tasks which
+[50:10 -> 50:12] require complex searches.
+[50:12 -> 50:14] So a lot of times we have tasks that
+[50:14 -> 50:16] require multiple rounds of searching
+[50:16 -> 50:19] and analyzing different websites and so on.
+[50:19 -> 50:22] So in those tasks, also, this reflection setup
+[50:22 -> 50:25] is usually very helpful, because evaluator decides
+[50:25 -> 50:28] whether further searches are needed based on some collected
+[50:28 -> 50:30] information and solution.
+[50:30 -> 50:32] And then the generator performs more searches,
+[50:32 -> 50:35] if needed, and collects more information.
+[50:35 -> 50:37] And there is this loop until evaluator at some point
+[50:37 -> 50:39] fields that the collected information
+[50:39 -> 50:43] or sufficient to be shown to the user.
+[50:43 -> 50:46] And again, another example is creating detailed plans,
+[50:46 -> 50:50] because it requires lots of planning and multi-step reasoning
+[50:50 -> 50:51] and strategy.
+[50:51 -> 50:54] So in those tasks also evaluate or decides
+[50:54 -> 50:58] if a proposed plan has flaws or it can be improved.
+[50:58 -> 51:00] And then the generator improves the plan
+[51:00 -> 51:01] based on that feedback.
+[51:01 -> 51:05] So these are some common examples that reflection pattern
+[51:05 -> 51:09] is usually very helpful to build AI workflows.
+[51:09 -> 51:12] But again, there are also other types of workflows.
+[51:12 -> 51:15] After this, we are going to talk about parallelization.
+[51:19 -> 51:23] So parallelization is another pattern
+[51:23 -> 51:25] in to build AI workflows.
+[51:25 -> 51:28] And the idea in parallelization is very simple.
+[51:28 -> 51:31] For some complex tasks, we can simultaneously process
+[51:31 -> 51:33] some of its subtasks.
+[51:33 -> 51:37] So if a task perhaps has multiple sub-tasks,
+[51:37 -> 51:39] we can simultaneously have branches
+[51:39 -> 51:41] and process those sub-tasks.
+[51:41 -> 51:42] And then after they are done,
+[51:42 -> 51:44] we can programmatically aggregate the results
+[51:44 -> 51:47] using a component, let's say, called aggregator.
+[51:48 -> 51:51] So basically for a question that comes here,
+[51:51 -> 51:55] the sub-tasks can go to different three branches, let's say.
+[51:55 -> 51:57] Each of these branches would simultaneously work
+[51:57 -> 51:59] on their own task or sub-task.
+[51:59 -> 52:02] They would use tools, search web, collect information,
+[52:02 -> 52:05] and then generate some output.
+[52:05 -> 52:08] And then the aggregator would just look at all their outputs
+[52:08 -> 52:12] and try to aggregate them and generate the final response.
+[52:12 -> 52:15] So this setup, this pattern is more efficient
+[52:15 -> 52:19] because there is no sequential processing involved.
+[52:19 -> 52:21] Basically, we don't have to wait on one task
+[52:21 -> 52:24] to be complete in order to start another task.
+[52:24 -> 52:26] Everything is happening in parallel.
+[52:26 -> 52:31] And simultaneously, these branches are working all together
+[52:31 -> 52:32] at the same time.
+[52:32 -> 52:35] So it's generally more efficient.
+[52:35 -> 52:38] And another value that parallelization often brings
+[52:38 -> 52:40] is robustness.
+[52:40 -> 52:42] And that's because a lot of times the same prompt
+[52:42 -> 52:44] can go to these LLMs.
+[52:44 -> 52:48] So we don't have to necessarily divide it into subtasks
+[52:48 -> 52:49] and then pass it to LLMs.
+[52:49 -> 52:51] We can just pass the same prompt to these LLMs
+[52:51 -> 52:55] to do some sort of, let's say, research on the VIB.
+[52:55 -> 52:57] And then basically the aggregator
+[52:57 -> 53:00] then can look at all their results
+[53:00 -> 53:03] and generate some final response.
+[53:03 -> 53:06] But for validation, basically if one of these branches
+[53:06 -> 53:08] did something wrong, let's say LLM
+[53:08 -> 53:12] have failed to do right researchers or miss some information,
+[53:12 -> 53:13] the aggregator would figure that out
+[53:13 -> 53:18] because other branches are including those kind of information.
+[53:18 -> 53:19] So this setup can be also helpful
+[53:19 -> 53:21] to validate different solutions
+[53:21 -> 53:24] and generate some one final response.
+[53:25 -> 53:28] And there are two variations in parallelization pattern.
+[53:28 -> 53:31] As I just explained,
+[53:31 -> 53:34] basically one is sectioning and the other is voting.
+[53:34 -> 53:36] Sectioning is we break the task into
+[53:36 -> 53:39] independent sub-tasks and then run them in parallel.
+[53:39 -> 53:43] Voting is when we run the same task multiple times to get
+[53:43 -> 53:47] diverse outputs and benefits from validation.
+[53:47 -> 53:49] So for example, sectioning,
+[53:49 -> 53:50] let's say we have a question like,
+[53:50 -> 53:52] help me learn about gene AI and recs,
+[53:52 -> 53:54] recommendation systems.
+[53:54 -> 53:57] In this case, let's say one LLM,
+[53:57 -> 53:59] One branch can process the request for GenAI.
+[53:59 -> 54:02] It goes, searches the web, collect information for GenAI,
+[54:02 -> 54:04] and create some output.
+[54:04 -> 54:08] And then another branch would focus on recommendation systems.
+[54:08 -> 54:11] So this way, basically, things are more efficient.
+[54:11 -> 54:14] Basically, we have two parallel efforts going on,
+[54:14 -> 54:17] one for GenAI, one for Rec systems.
+[54:17 -> 54:19] So it's faster.
+[54:19 -> 54:21] And for voting, basically the same question,
+[54:21 -> 54:24] let's say research and give me some area of current estate
+[54:24 -> 54:26] of the art image generators.
+[54:26 -> 54:29] Now, in this case, the same prompt
+[54:29 -> 54:31] goes into two different branches.
+[54:31 -> 54:37] And each branch try to solve this task and collect information
+[54:37 -> 54:40] and generate some responses on their own.
+[54:40 -> 54:43] So the benefit of this voting setup
+[54:43 -> 54:46] is that if one branch is missing something
+[54:46 -> 54:48] or doing something wrong, the other branch
+[54:48 -> 54:52] might capture that or not miss that kind of information
+[54:52 -> 54:54] during its own research.
+[54:54 -> 54:58] So these are two variations of parallelization.
+[54:58 -> 55:02] And then the last thing is when to use parallelization.
+[55:02 -> 55:07] Sorry, this has to be parallelization.
+[55:08 -> 55:11] Basically, we can use parallelization in tasks
+[55:11 -> 55:14] where we can divide them into subtasks
+[55:14 -> 55:16] and we can then parallelize them for a speed.
+[55:17 -> 55:21] The other scenario where parallelization is helpful
+[55:21 -> 55:24] is when we want multiple perspectives or attempts.
+[55:24 -> 55:26] for a certain task.
+[55:26 -> 55:29] Basically, this means that we would end up having
+[55:29 -> 55:31] results with higher confidence,
+[55:31 -> 55:33] and that's due to the validation mechanism
+[55:33 -> 55:35] that we just discussed.
+[55:35 -> 55:38] So some examples or some scenarios where we can use
+[55:38 -> 55:41] parallelization to build workflows is research.
+[55:41 -> 55:46] A lot of times when we want to research and collect a lot of
+[55:46 -> 55:48] information on the web about the topic,
+[55:48 -> 55:50] it often helps to have parallelization,
+[55:50 -> 55:54] have multiple LLMs or even agents working
+[55:54 -> 55:57] on addressing that question or collecting information.
+[55:58 -> 56:02] So it's a lot faster, and also if one or two branches
+[56:02 -> 56:04] miss some information or hallucinate,
+[56:04 -> 56:06] the other branches are likely not to have
+[56:06 -> 56:08] suffer from the same issue,
+[56:08 -> 56:10] and then overall the aggregator would be able
+[56:10 -> 56:13] to generate something that is correct and comprehensive.
+[56:14 -> 56:17] Additionally, for use cases like information gathering
+[56:17 -> 56:21] or multi-apid interactions or tool callings,
+[56:21 -> 56:23] parallelization is helpful.
+[56:23 -> 56:27] So let's say we have a prompt that requires a lot of requests
+[56:27 -> 56:31] to some external APIs or using a lot of tools.
+[56:31 -> 56:35] So these requests, these API requests to external services
+[56:35 -> 56:40] might be slow and requires has latency.
+[56:40 -> 56:43] So by parallelizing these kind of problems,
+[56:43 -> 56:46] basically we are trying to make things faster
+[56:46 -> 56:49] by in parallel processing and sending these requests
+[56:49 -> 56:51] to different APIs.
+[56:51 -> 56:53] And then finally, for code generation,
+[56:53 -> 56:56] let's say we want to review some code for Walner,
+[56:56 -> 57:01] Walner, Walner, Walner, Walner abilities.
+[57:02 -> 57:05] And that's because, again, for the same code,
+[57:05 -> 57:07] we can just create multiple branches
+[57:07 -> 57:09] and send a code to each branch,
+[57:09 -> 57:14] and each branch is responsible to figure out on its own
+[57:14 -> 57:18] if there are some Walner, Walner abilities in that code.
+[57:18 -> 57:20] And then finally, the aggregator would be able
+[57:20 -> 57:23] to just combine all of them and generate some final
+[57:23 -> 57:27] list of items to the output.
+[57:27 -> 57:29] So this is parallelization.
+[57:29 -> 57:32] Also, there are other patterns which we are not going to go
+[57:32 -> 57:36] into the detail, but there is this website published
+[57:36 -> 57:37] by Anthropic.
+[57:37 -> 57:40] And they are having also a good discussion
+[57:40 -> 57:41] over workflows versus agents.
+[57:41 -> 57:47] And we've discussed most of their patterns in workflows.
+[57:47 -> 57:48] But it's also an interesting read.
+[57:48 -> 57:51] And there might be some other additional workflows
+[57:51 -> 57:52] that they are talking about.
+[57:52 -> 57:55] For example, they have orchestrator workers.
+[57:55 -> 57:57] So you can take a look at these.
+[57:57 -> 57:59] These might be a little bit less common
+[57:59 -> 58:01] compared to what we discussed.
+[58:01 -> 58:05] Those are the most popular patterns that we talked about.
+[58:05 -> 58:07] But again, there are also other patterns
+[58:07 -> 58:11] and they are designed for different purposes.
+[58:11 -> 58:16] And then finally, they have also this evaluator optimizer.
+[58:16 -> 58:17] And then they talk about agents.
+[58:17 -> 58:23] So that's an interesting article to read.
+[58:23 -> 58:24] And then the other thing I want to share
+[58:24 -> 58:29] is that there are also lots of different good resources
+[58:29 -> 58:31] or links out there to build these.
+[58:31 -> 58:35] And you would see how it looks like in practice
+[58:35 -> 58:37] to build some of these workflows.
+[58:37 -> 58:40] So it's still under an entropy codebook.
+[58:40 -> 58:42] And it talks about different workflows.
+[58:42 -> 58:44] And then there is some actual code.
+[58:44 -> 58:47] You can see basic workflows, how you can build them.
+[58:47 -> 58:50] We would also see some examples in Project 3
+[58:50 -> 58:53] to actually build some of these workflows.
+[58:53 -> 58:57] So that's all about workflows.
+[58:57 -> 59:00] In the next video, we'll switch our focus
+[59:00 -> 59:07] to the third level of agency, which is tool calling or tools.
+[59:07 -> 59:09] Hey, everyone.
+[59:09 -> 59:11] Continue talking about different agency levels
+[59:11 -> 59:13] when building agent systems.
+[59:13 -> 59:16] And then the third agency level is tool color,
+[59:16 -> 59:18] or the ability to call tools.
+[59:18 -> 59:20] In the last lecture, we talked about workflows,
+[59:20 -> 59:24] and we saw that how we can follow certain patterns
+[59:24 -> 59:28] to make LLMs more capable by making multiple LLM calls
+[59:28 -> 59:31] instead of one and creating a fixed workflow.
+[59:32 -> 59:35] However, still with those workflows,
+[59:35 -> 59:38] the models cannot, the agent system cannot really answer
+[59:38 -> 59:40] certain types of questions.
+[59:40 -> 59:43] For example, we also saw that for questions
+[59:43 -> 59:45] like how is the weather today in San Francisco,
+[59:45 -> 59:50] some mathematical questions or some questions which require live data,
+[59:50 -> 59:52] for example, who is caught in Barcelona game today.
+[59:53 -> 59:56] The LMS won't be able to answer those questions,
+[59:56 -> 59:59] and that's because simply they don't have access to the work,
+[59:59 -> 60:00] to the web or to other tools.
+[60:01 -> 60:03] All they have is some internal weights,
+[60:03 -> 60:05] which they try to predict tokens one by one.
+[60:06 -> 60:08] And then even with workflows,
+[60:08 -> 60:11] still they would fail with answering these questions,
+[60:11 -> 60:14] because even workflows is basically multiple LLM calls.
+[60:14 -> 60:17] and different patterns including reflection,
+[60:17 -> 60:21] they won't be able to answer these questions because it doesn't matter how many times,
+[60:21 -> 60:25] the evaluator, evaluate the generators response for the weather.
+[60:25 -> 60:29] Both of them has no idea about what is the right answer.
+[60:29 -> 60:32] So tool color basically tries to fix this issue.
+[60:32 -> 60:37] It tries to make these LLMs more capable by augmenting them with tools.
+[60:37 -> 60:40] So let's understand how that happens.
+[60:40 -> 60:42] Basically at a very high level,
+[60:42 -> 60:46] We have this software here, which we saw in also previous
+[60:46 -> 60:50] agency's agent systems that we were discussing.
+[60:50 -> 60:53] We can also call this agent, but let's just say it's a software.
+[60:53 -> 60:55] Then the prompt comes here,
+[60:55 -> 60:57] it has access to the LLM.
+[60:57 -> 61:01] Now, one thing that we add is we give it access to tools.
+[61:01 -> 61:03] Then based on the LLM and tools,
+[61:03 -> 61:08] the software makes some arrangements and coordinate between these two,
+[61:08 -> 61:11] and make sure there is some enough back and forth between
+[61:11 -> 61:15] all these different components and then it responds.
+[61:15 -> 61:17] Now, this is to abstract.
+[61:17 -> 61:22] We will talk more in more detail what does it mean to introduce tools.
+[61:22 -> 61:24] But before that, let's see a real example.
+[61:24 -> 61:28] For example, when there is a question like what is this number plus that number,
+[61:28 -> 61:31] it goes to the software, the software starts talking with the LL.
+[61:31 -> 61:36] Then the software would also recognize that this kind of prompt
+[61:36 -> 61:40] require accessing to certain tools.
+[61:40 -> 61:43] And after communicating with LLM,
+[61:43 -> 61:45] it believes that the calculator tool is
+[61:45 -> 61:47] the best tool for this kind of prompt.
+[61:47 -> 61:51] And remember, these tools are basically multiple things.
+[61:51 -> 61:53] It can be calculator, it can be web search,
+[61:53 -> 61:56] can be some APIs like weather API,
+[61:56 -> 62:01] it can be some giving it access to some internal databases,
+[62:01 -> 62:03] and code interpreters,
+[62:03 -> 62:07] and there are lots of other different examples of tools.
+[62:07 -> 62:09] But in this case, the software believes that
+[62:09 -> 62:11] the calculator is very useful.
+[62:11 -> 62:12] It talks with the LLM.
+[62:12 -> 62:14] The LLM says to the software,
+[62:14 -> 62:17] hey, use the calculator and pass these two numbers
+[62:17 -> 62:20] and tell me what the response is.
+[62:20 -> 62:24] And then as soon as the calculator returns the correct answer,
+[62:24 -> 62:25] the software again talks with the LLM
+[62:25 -> 62:29] and then finally it would output the final answer,
+[62:29 -> 62:30] which is obviously correct
+[62:30 -> 62:32] because now it's using various specialized tools
+[62:32 -> 62:34] for this particular question.
+[62:35 -> 62:37] But again, there are lots of open questions now
+[62:37 -> 62:40] which we are going to talk about in this video.
+[62:40 -> 62:42] For example, who executed these tools?
+[62:42 -> 62:43] There is the calculator tool.
+[62:43 -> 62:45] How can we really execute it?
+[62:45 -> 62:48] Who decides which tool to use, given a prompt?
+[62:48 -> 62:50] How are these tools defined, and so on?
+[62:50 -> 62:54] So all these questions we would cover shortly.
+[62:54 -> 62:56] This is the tool calling workflow.
+[62:56 -> 62:58] There are three steps involved.
+[62:58 -> 63:00] First step is we define a tool.
+[63:00 -> 63:03] First of all, the first step is basically to ensure
+[63:03 -> 63:05] that there is something out there that we can use it.
+[63:05 -> 63:08] or if it's not, we have to define it.
+[63:08 -> 63:12] After that is when we let the LLM know about the tool.
+[63:12 -> 63:15] And that's the second step, because if the LLM has no idea
+[63:15 -> 63:17] about the existence of these tools,
+[63:17 -> 63:19] it won't be able to use them.
+[63:19 -> 63:23] So we'll see how we really let LLM know about that.
+[63:23 -> 63:26] And then the third step is now when LLM wants to use it,
+[63:26 -> 63:28] there should be some way to execute those tools
+[63:28 -> 63:32] and get the correct answer.
+[63:32 -> 63:35] So that's the step three, which when LLM wants to use it,
+[63:35 -> 63:37] there should be some procedure to call the tool
+[63:37 -> 63:38] and return the response.
+[63:40 -> 63:43] So let's start, let's use a real example.
+[63:43 -> 63:46] And for example, let's say we want to introduce
+[63:46 -> 63:48] a simple addition capability to an LLM.
+[63:49 -> 63:53] And ideally what we want to do is we want to add a new tool
+[63:53 -> 63:55] to this LLM, augment it with that tool,
+[63:55 -> 63:57] we call it addition tool.
+[63:57 -> 63:58] And then make questions like this come,
+[63:58 -> 64:00] like what is this plus that.
+[64:00 -> 64:04] The LLM should ideally realize that it can use the tool,
+[64:04 -> 64:07] it use the tool, and then get the response back,
+[64:07 -> 64:08] and then output.
+[64:08 -> 64:11] So let's just see for this simple example,
+[64:11 -> 64:13] what these steps look like.
+[64:13 -> 64:15] The first step is defining a tool.
+[64:15 -> 64:18] Defining a tool is very simple.
+[64:18 -> 64:20] All we need to do is we need to write a function,
+[64:20 -> 64:23] a Python function, and then in the function,
+[64:23 -> 64:27] we can do the thing that we want to do.
+[64:27 -> 64:29] In this case, it's just addition.
+[64:29 -> 64:32] So we write a function like this, def add,
+[64:32 -> 64:36] and then it has two arguments, x and y,
+[64:36 -> 64:38] and then it outputs x plus y.
+[64:38 -> 64:39] And it's going to be always correct,
+[64:39 -> 64:44] because we are programmatically calculating this addition.
+[64:44 -> 64:46] So it's no longer an LLM prediction
+[64:46 -> 64:50] or using some learned weights to make those kind of predictions.
+[64:50 -> 64:51] It's very accurate.
+[64:51 -> 64:54] So now we call this Python file, add.py,
+[64:54 -> 64:56] and there is this function add,
+[64:56 -> 64:58] and it's clearly adding two numbers.
+[64:58 -> 64:59] So that's the first system.
+[64:59 -> 65:01] we define the tool.
+[65:01 -> 65:03] It meaning that we are just writing a function.
+[65:03 -> 65:05] So that's why a lot of times,
+[65:05 -> 65:07] there are different terminologies for
+[65:07 -> 65:09] between function calling or tool calling,
+[65:09 -> 65:12] because tools at their core are basically a function.
+[65:14 -> 65:15] So let's go back here.
+[65:15 -> 65:18] This is a step one, which is very straightforward.
+[65:18 -> 65:21] Now a step two is when we have to let the LLM know
+[65:21 -> 65:22] about the tool.
+[65:23 -> 65:27] Now before we see this, let's go to a real example.
+[65:27 -> 65:30] Let me copy base this.
+[65:30 -> 65:32] So again, let's go to hyperbolic.
+[65:32 -> 65:36] We use the stick to llama 3.18 billion.
+[65:36 -> 65:48] And in the prompt, now instead of saying what is like two very large numbers.
+[65:48 -> 65:52] So I don't know really if this answer is correct or not, we can verify it.
+[65:52 -> 65:57] But now let me enter this prompt as the user prompt.
+[65:57 -> 66:02] So it says you can use a tool called add to add two numbers.
+[66:02 -> 66:05] It takes two inputs, number one and number two.
+[66:05 -> 66:06] It returns their sum.
+[66:06 -> 66:08] Use it like this.
+[66:08 -> 66:15] So we have this tool, a special token tool or this kind of a special format for the LLM
+[66:15 -> 66:18] to communicate that I want to use a tool.
+[66:18 -> 66:23] And then here is basically the name of the tool, which we explained here.
+[66:23 -> 66:25] It's the name is add.
+[66:25 -> 66:30] And then these are the two input numbers that we explained here it expects to receive as
+[66:30 -> 66:31] input.
+[66:31 -> 66:37] And then after that, it basically closes the tool tag.
+[66:37 -> 66:41] And here we say just replace n1 and n2 with the numbers you want to add.
+[66:41 -> 66:44] So now this is part of the prompt now.
+[66:44 -> 66:52] in the prompt we are just explaining some tools to the LLM and how to use it and after that then we
+[66:52 -> 66:58] include our question. So for example here I can say now what is this plus this.
+[67:01 -> 67:08] Now what I expect is that the LLM should learn from this kind of question that it can rely on its
+[67:08 -> 67:14] add tool and then it outputs something like this and also from this prompt it should extract
+[67:14 -> 67:20] these two numbers and replace n1 and n2 with these numbers. Let's see if it really does that or not.
+[67:24 -> 67:30] And in the meantime let me also find the correct number of these two from the calculator.
+[67:32 -> 67:37] So this is the correct number just for our reference. So this was, this is incorrect. So
+[67:37 -> 67:43] So initially, the model was outputting the addition incorrectly.
+[67:43 -> 67:46] This is not equal to this.
+[67:46 -> 67:52] Now with this new prompt, it says, let me use the add tool to calculate the sum.
+[67:52 -> 67:56] So it correctly realized that it can use this tool.
+[67:56 -> 68:03] And then it says tool add, and then it's including those two numbers.
+[68:03 -> 68:07] Again, in this case, you just continue printing something.
+[68:07 -> 68:10] But we'll talk about that, how to stop the generation here.
+[68:10 -> 68:13] And as soon as the model, the LLM believes
+[68:13 -> 68:15] that it can use some tool.
+[68:15 -> 68:21] We stop the generation, we use the tool, pass this input
+[68:21 -> 68:23] to the function, get the response back,
+[68:23 -> 68:26] and pass the response to the LLM to continue the generation.
+[68:26 -> 68:28] We'll talk about that in a bit.
+[68:28 -> 68:31] But what is interesting to see here is that the model
+[68:31 -> 68:35] was able to realize that it can rely on this tool
+[68:35 -> 68:37] for this particular prompt.
+[68:37 -> 68:42] Now, if I ask, if I include the same instructions here,
+[68:43 -> 68:45] and then I ask something very irrelevant,
+[68:45 -> 68:47] like how is the better?
+[68:49 -> 68:52] The LLM is probably no longer gonna use any of its tools
+[68:52 -> 68:54] because it's just irrelevant.
+[68:54 -> 68:57] The usage of this tool is not going to help
+[68:57 -> 68:59] to answer this question.
+[68:59 -> 69:01] Let's see if that's really the case or not.
+[69:02 -> 69:05] Okay, again, it's not really using any of those tools
+[69:05 -> 69:06] that we just explained to it.
+[69:06 -> 69:09] It says I'm just a large language model,
+[69:09 -> 69:11] I don't have access to real time and so on.
+[69:11 -> 69:15] So there is no really using any tools.
+[69:15 -> 69:17] And by the way, I'll use, oh, and by the way,
+[69:17 -> 69:20] I'll use the add tool to answer your original question
+[69:20 -> 69:21] about the sum of two numbers.
+[69:21 -> 69:23] Okay, this is something different,
+[69:23 -> 69:25] and I forgot to reduce the max tokens,
+[69:25 -> 69:27] so it just keeps going and going.
+[69:27 -> 69:32] But again, we basically saw that we can easily explain
+[69:33 -> 69:35] to the LLM in the prompt that, hey,
+[69:35 -> 69:35] This is the tool.
+[69:35 -> 69:37] This is how you can use it.
+[69:37 -> 69:39] And feel free to use it when you want.
+[69:40 -> 69:43] Now, in previous week,
+[69:43 -> 69:46] we saw that each prompt has two parts,
+[69:46 -> 69:49] has system prompt and user prompt.
+[69:49 -> 69:51] System prompt is basically what we defined once,
+[69:51 -> 69:54] and we expect the LLM to rely on those kind of prompt
+[69:54 -> 69:56] every time there is a request.
+[69:57 -> 69:59] And then user prompt is basically what the user wants to
+[70:00 -> 70:01] know or learn about.
+[70:01 -> 70:04] It's basically the user's query.
+[70:04 -> 70:07] So a better way to structure this is that instead of including
+[70:07 -> 70:10] this in the user query, which is not really practical
+[70:10 -> 70:14] when we, each time we have a question, we include this.
+[70:14 -> 70:17] What we can do is we can just copy paste this
+[70:17 -> 70:18] into the system prompt here.
+[70:20 -> 70:21] So now in the system prompt, basically,
+[70:21 -> 70:24] we are just explaining that every time there is a question,
+[70:24 -> 70:27] the model would have this system prompt
+[70:27 -> 70:29] as part of its input.
+[70:30 -> 70:33] Or let me actually refresh again,
+[70:33 -> 70:38] And then I paste this here, I reduce this.
+[70:39 -> 70:42] And then I'd say what is, do I have it?
+[70:42 -> 70:46] No, what is this plus this?
+[70:49 -> 70:52] Now, even though there is no longer any explanation
+[70:52 -> 70:56] of tools in the user query or user prompt,
+[70:56 -> 70:58] it would still very likely use this tool
+[70:58 -> 71:00] because it's already present in the system prompt.
+[71:00 -> 71:04] Okay, it's exactly outputting what I wanted.
+[71:04 -> 71:11] It just says use the tool and this is how you need to call it and then it stops here.
+[71:11 -> 71:15] So let's now back to our lecture and see the second step.
+[71:15 -> 71:17] We already saw that in a real example.
+[71:17 -> 71:19] In this system, in this step,
+[71:19 -> 71:26] we just include the tool and tool usage and the expected inputs or the name of the tool
+[71:26 -> 71:28] in the system prompt.
+[71:28 -> 71:31] And then from this point forward, the LLM is aware of this tool.
+[71:31 -> 71:34] So whenever there is a relevant question,
+[71:34 -> 71:36] which it believes that the tool can help,
+[71:36 -> 71:41] it would just use the tool instead of trying to guess the answer.
+[71:41 -> 71:42] So this is the second step.
+[71:42 -> 71:44] We write the tool,
+[71:44 -> 71:47] we explain the tool to the LLM in the system prompt.
+[71:47 -> 71:51] Next is, now when LLM wants to use it,
+[71:51 -> 71:54] it called the tool and returns this response.
+[71:54 -> 71:55] So basically at this step,
+[71:55 -> 71:57] we have the user prompt ready,
+[71:57 -> 72:00] which is the mathematical calculation request.
+[72:00 -> 72:02] We have also the system prompt here ready,
+[72:02 -> 72:05] and it's provided to the software.
+[72:05 -> 72:08] Now, the software starts sampling from the LLM,
+[72:08 -> 72:10] token by token.
+[72:10 -> 72:13] So basically, it passes a system prompt and user prompt to the LLM,
+[72:13 -> 72:18] and the LLM starts to generate tokens as normal.
+[72:18 -> 72:20] However, the difference now is that the
+[72:20 -> 72:22] and
+[72:20 -> 72:25] LLM is aware of this system prompt and this tool functionality.
+[72:26 -> 72:30] So at some point it may produce this special token tool
+[72:30 -> 72:31] as its output.
+[72:31 -> 72:33] And then it says, okay, call this function,
+[72:33 -> 72:35] and these are the arguments,
+[72:35 -> 72:38] and then it closes the tag.
+[72:38 -> 72:40] At this point, the software would realize that, okay,
+[72:40 -> 72:44] the LLM is definitely needing to call the tool
+[72:44 -> 72:46] and gets the response back.
+[72:46 -> 72:48] So at this point, it stops, the software stops
+[72:48 -> 72:50] the generation loop.
+[72:50 -> 72:52] And it parses this response.
+[72:52 -> 72:55] It gets it extract this part, which is the tool calling,
+[72:55 -> 72:56] tool calling.
+[72:56 -> 72:59] And from this part, the software recognizes
+[72:59 -> 73:02] which tool to call, in this case it's add.
+[73:02 -> 73:05] And it also knows what are the arguments.
+[73:05 -> 73:08] So now the software can easily call that function,
+[73:08 -> 73:10] which is just a Python file.
+[73:10 -> 73:13] It would call add has these two numbers.
+[73:13 -> 73:15] This function would be called.
+[73:15 -> 73:17] And then the function would return the accurate
+[73:17 -> 73:20] and correct response.
+[73:20 -> 73:22] And then from this point forward, now the software has this,
+[73:22 -> 73:24] and it sends it back to the LLM.
+[73:24 -> 73:26] Now LLM knows that the answer is this,
+[73:26 -> 73:28] and then after this is this number.
+[73:28 -> 73:31] The LLM knows that this is coming from the tool call.
+[73:31 -> 73:35] And then the LLM continue to generate tokens one by one.
+[73:35 -> 73:37] And then whenever the generation is complete,
+[73:37 -> 73:39] there would be something like, the answer is this.
+[73:41 -> 73:46] So this is the third step of calling functions.
+[73:47 -> 73:49] and giving LLMs the ability to call functions
+[73:49 -> 73:52] and augmenting them with tools.
+[73:52 -> 73:55] So we saw all three steps of tool calling.
+[73:55 -> 73:59] All right, we saw how easy it is to introduce tools
+[73:59 -> 74:02] to the LLM, we can just explain it in the system prompt.
+[74:02 -> 74:05] Now let's just go one step further
+[74:05 -> 74:06] and try to add more tools.
+[74:06 -> 74:08] If it's that easy, so it's great,
+[74:08 -> 74:10] we can just explain more tools in the system prompt
+[74:10 -> 74:14] and then we'll basically just simply the LLM
+[74:14 -> 74:16] would become more powerful.
+[74:16 -> 74:18] So we saw this example, we saw when we have system prompt,
+[74:18 -> 74:23] we say to use this tool, how it would use it.
+[74:23 -> 74:28] Now, let me also add one more tool for getting better.
+[74:28 -> 74:29] So let me rerun this.
+[74:31 -> 74:33] And I have this already here.
+[74:33 -> 74:37] I'll paste it temporarily here so we can easily read it.
+[74:37 -> 74:40] So basically here, I'm saying that you can use a tool
+[74:40 -> 74:41] called add to add two numbers.
+[74:41 -> 74:44] So this is basically the same one as we had before.
+[74:44 -> 74:48] And now here I'm also explaining it in plain English that, hey,
+[74:48 -> 74:52] additionally you have another tool called getForcast.
+[74:52 -> 74:56] It takes latitude, longitude, and returns the weather forecast.
+[74:56 -> 74:59] The arcs are lat, float, and lot float.
+[74:59 -> 75:02] It returns a dictionary of weather predictions
+[75:02 -> 75:03] for the next few days.
+[75:03 -> 75:05] You can use it like this.
+[75:05 -> 75:08] And then here I'm basically saying, say that you want to use tool,
+[75:08 -> 75:10] and then here close it.
+[75:10 -> 75:11] And this is the function.
+[75:11 -> 75:14] And these are the two arguments.
+[75:14 -> 75:17] So I'm going to now remove it from here
+[75:17 -> 75:19] because it's already in the system prompt.
+[75:19 -> 75:22] I'm going to now reduce this to 60.
+[75:22 -> 75:25] And now let me ask questions like,
+[75:25 -> 75:27] first let's start with something very generic.
+[75:27 -> 75:28] Hi, how are you?
+[75:31 -> 75:33] I'm doing well, thanks for asking.
+[75:33 -> 75:35] So it's not talking anything about,
+[75:35 -> 75:39] it's not really demanding any tool usage at this point.
+[75:39 -> 75:43] And by the way, it's interesting because here it says,
+[75:43 -> 75:46] by the way, it looks like you have some tools available.
+[75:46 -> 75:48] Generally, with more capable models,
+[75:48 -> 75:49] these things are not happening.
+[75:49 -> 75:51] Like if we switch to something like
+[75:51 -> 75:55] 405 billion parameter models and so on.
+[75:55 -> 75:57] These things are less likely.
+[75:57 -> 75:59] But it's also not bad here.
+[75:59 -> 76:03] In this case, it's just saying that there are some tools if you want to use it.
+[76:03 -> 76:06] So for generic questions, it's not desiring to use tools.
+[76:06 -> 76:10] Now let me say what is this plus this.
+[76:14 -> 76:18] You can use the add tool to calculate the sum.
+[76:18 -> 76:21] And then here it's just outputting its desire
+[76:21 -> 76:23] to use this tool.
+[76:23 -> 76:26] And then at this point, again, it's just hallucinating
+[76:26 -> 76:28] because it doesn't have access to tools.
+[76:28 -> 76:31] But if we modify the generation loop,
+[76:31 -> 76:33] this usually won't happen.
+[76:33 -> 76:38] because after this part, the generation would learn about this.
+[76:38 -> 76:41] It would run the add tool, get the response back,
+[76:41 -> 76:44] append it to here, something like this,
+[76:44 -> 76:45] hey, this is the response.
+[76:45 -> 76:47] And then when it passes this response,
+[76:47 -> 76:49] then continue the generation loop,
+[76:49 -> 76:52] then the LLM would be able to correctly predict
+[76:52 -> 76:56] the print the correct answer.
+[76:56 -> 76:59] Now, let me also ask a question about weather.
+[76:59 -> 77:04] how is the weather in San Francisco today?
+[77:04 -> 77:10] So now again, this is tricky because the way that the tool usage was defined was based on latitude, longitude,
+[77:10 -> 77:12] and here we are asking a question about a city.
+[77:12 -> 77:15] So let's see if the model can really handle this or not.
+[77:15 -> 77:22] In general, it should be easy to know for popular places what are latitude longitude.
+[77:22 -> 77:28] Also more capable models, they are generally able to go from some city or county or
+[77:28 -> 77:35] even a smaller like neighborhood to the correct latitude longitude by using other tools like web search.
+[77:35 -> 77:37] But let's see what it does here.
+[77:39 -> 77:45] You can use the get forecast tool to get this San Francisco, which is located at here and here.
+[77:45 -> 77:47] I don't know if this is correct or not.
+[77:47 -> 77:51] And I think it stopped the generation.
+[77:51 -> 77:54] So probably it's because it's 60.
+[77:54 -> 77:59] If I change this to like 90 and ask this question again,
+[77:59 -> 78:01] it's probably going to complete its answer.
+[78:04 -> 78:06] All right, so it says, hey, use this tool.
+[78:06 -> 78:08] And again, that's all we want
+[78:08 -> 78:11] because then the generation loop can just use the tool.
+[78:11 -> 78:15] So now we are easily allowing this LLM to use two tools.
+[78:16 -> 78:17] But remember, this system prompt
+[78:17 -> 78:20] is becoming more and more complicated.
+[78:20 -> 78:23] Basically, I just need to explain in plain English that,
+[78:23 -> 78:24] hey, these are the tools.
+[78:24 -> 78:29] I can, like however I want, I can just explain it.
+[78:29 -> 78:33] And then it's just getting more and more and more complicated
+[78:33 -> 78:34] as we want to introduce more tools.
+[78:34 -> 78:38] Now imagine I want to introduce the third tool or fourth tool.
+[78:38 -> 78:40] Each time I have to go to the system prompt
+[78:40 -> 78:41] and add something else.
+[78:41 -> 78:44] And if another person wants to also introduce these tools,
+[78:44 -> 78:49] it's very likely that they would basically explain it
+[78:49 -> 78:51] in a different way.
+[78:51 -> 78:52] It's going to be very, very subjective.
+[78:52 -> 78:55] Basically, each person would have their own kind of tone
+[78:55 -> 78:57] and language to explain something.
+[78:57 -> 79:00] So it's not really best practice.
+[79:00 -> 79:05] It's not a standard way to do this.
+[79:05 -> 79:07] Now we saw this example and demo.
+[79:07 -> 79:10] Now let's go to the lecture.
+[79:10 -> 79:14] So with more tools, as we saw, we have a better API.
+[79:14 -> 79:16] So we can simply add this better API
+[79:16 -> 79:19] and let the software be aware of it.
+[79:19 -> 79:22] And the first step was to defining the tool.
+[79:22 -> 79:24] Here we have this function, get forecast.
+[79:24 -> 79:27] And then it's relying on some external APIs
+[79:27 -> 79:29] from API.weather.gov.
+[79:29 -> 79:31] And then from there it's getting the points,
+[79:31 -> 79:33] and then from there it's getting the actual forecast
+[79:33 -> 79:35] and then returning it.
+[79:35 -> 79:36] So now we have this function.
+[79:36 -> 79:40] We have to write it as the team or as a company
+[79:40 -> 79:43] that we want to make our LLM more capable
+[79:43 -> 79:49] to rely on getting better information,
+[79:49 -> 79:52] we have to write this function.
+[79:52 -> 79:55] And after we write these two functions, we can, as we saw,
+[79:55 -> 79:57] we can just add it to the system prompt.
+[79:57 -> 79:58] Then whenever there is a question like this,
+[79:58 -> 80:02] the system would be able to handle that.
+[80:02 -> 80:03] And again, we can add more tools.
+[80:03 -> 80:05] We can add web search tool.
+[80:05 -> 80:07] And it's still very simple.
+[80:07 -> 80:09] And web search is very powerful.
+[80:09 -> 80:12] It suddenly makes the LLM a lot more powerful
+[80:12 -> 80:16] because it suddenly has access to all the live data available
+[80:16 -> 80:18] and going on in the world.
+[80:18 -> 80:23] So a lot of times when we need live data or we need more context,
+[80:23 -> 80:29] the LLM can decide to use search tool to search the web with a query.
+[80:29 -> 80:31] So these are all different tools that we can add.
+[80:31 -> 80:36] But again, we saw that the system prompt keeps getting more and more and more complicated.
+[80:36 -> 80:41] And also the way that we explain this, it's going to be very not in a standard way.
+[80:41 -> 80:43] different people would explain differently.
+[80:43 -> 80:48] So it's very messy way of augmenting LLMs with tools.
+[80:49 -> 80:54] And here is when this whole concept of a standardization
+[80:54 -> 80:56] or a standardizing this process comes into play.
+[80:58 -> 81:01] Basically the idea is manually creating the system prompt
+[81:01 -> 81:05] from each tool is not scalable, it's not best practice,
+[81:05 -> 81:07] and it's not a standard.
+[81:08 -> 81:11] So we may want to provide the LLM with hundreds of tools,
+[81:11 -> 81:17] at some point and really explaining each tool in the system prompt can be super annoying.
+[81:17 -> 81:22] As we change our models, we have to write those system prompts and write those explanations again and again.
+[81:23 -> 81:32] And it's just not really easy and a scalable way of doing this. So what can we do to make this
+[81:32 -> 81:40] more standard? Basically, there's this concept of auto formatting and it's very simple.
+[81:40 -> 81:47] The idea is that we all agree and come to an agreement on how to write these functions or write these tools.
+[81:47 -> 81:55] And then if we all agree on something and make sure we always follow those particular formats or structures when we are writing tools,
+[81:55 -> 82:01] then we can automate this process. We can write a piece of software here, we name it AutoFormatter,
+[82:01 -> 82:09] And basically it's responsible to look at this function definition and extracts the explanation of,
+[82:09 -> 82:13] extract basically the important information from this function,
+[82:13 -> 82:19] and then output a textual description or explanation of this function.
+[82:19 -> 82:22] And basically that's exactly our goal.
+[82:22 -> 82:27] What we were trying to do previously in the system prompt was to look at this function and explain it.
+[82:27 -> 82:29] Now we are automating it.
+[82:29 -> 82:33] We are saying that let's come to an agreement how to write these tools.
+[82:33 -> 82:36] And then if we all follow certain structures, for example,
+[82:36 -> 82:39] we always include some function description here.
+[82:39 -> 82:43] We always include types here in front of the arguments.
+[82:43 -> 82:45] We also specify what is the output type.
+[82:45 -> 82:48] And similarly here, we say that,
+[82:48 -> 82:51] hey, these two values are float, the output is dictionary,
+[82:51 -> 82:54] and this function is returning the full forecast JSON for
+[82:54 -> 82:57] the given latitude longitude using API.
+[82:57 -> 83:01] As long as these things are present as we write these functions,
+[83:01 -> 83:05] the auto format here can automate that process and handle it for us.
+[83:05 -> 83:08] It can just go there, parse, and output something like this.
+[83:08 -> 83:13] It can say tool name add because the name of the tool is add.
+[83:13 -> 83:15] Then it can say description,
+[83:15 -> 83:19] it can extract the description here add two integers.
+[83:19 -> 83:21] So it says add two integers comma.
+[83:21 -> 83:26] arguments a int, b int, outputs int.
+[83:27 -> 83:30] So basically this is a nice way to automate this process
+[83:30 -> 83:31] and also a standardize.
+[83:31 -> 83:33] Now for all these different tools,
+[83:33 -> 83:35] there is a very standard way of explaining those
+[83:35 -> 83:40] in textual format to the LLM.
+[83:41 -> 83:44] And you see this is now coming from GetForecast
+[83:44 -> 83:47] and it's following the exact same structure.
+[83:47 -> 83:50] So it's a standard and it says
+[83:50 -> 83:53] tool name, get forecast, description, return the full forecast,
+[83:53 -> 83:57] it's coming from here, and then input output.
+[83:57 -> 83:59] So that's auto-formater.
+[83:59 -> 84:05] Now we can suddenly scale to 100 or even thousands of tools
+[84:05 -> 84:08] with this auto-formater software.
+[84:08 -> 84:11] So now let's say we have lots of different tools in our company.
+[84:11 -> 84:14] We have lots of different Python files and functions,
+[84:14 -> 84:18] and we want to make LLM capable by introducing all those tools
+[84:18 -> 84:20] to the LLM when it wants to use them.
+[84:20 -> 84:24] And all we need to do is we need to use this auto-form matter
+[84:24 -> 84:28] and pass all these functions, get the descriptions.
+[84:28 -> 84:29] And then from these descriptions,
+[84:29 -> 84:32] we can basically construct our system prompt.
+[84:32 -> 84:36] And this can be also automated using some code.
+[84:36 -> 84:39] And in the code, first we can start with some,
+[84:39 -> 84:42] the things that we learned in the prompt engineering video.
+[84:42 -> 84:45] We can include like, you are an AI AI system designed
+[84:45 -> 84:46] to help users and so on and so forth.
+[84:46 -> 84:49] and then a few shot prompts and all those things.
+[84:49 -> 84:51] And at the end, we can say you have also access
+[84:51 -> 84:53] to the following tools.
+[84:53 -> 84:56] And then we can just copy paste all these textual descriptions
+[84:56 -> 84:57] here.
+[84:57 -> 85:03] So automatically, we are going from thousands of functions
+[85:03 -> 85:08] to a system prompt that is explaining each of those tools.
+[85:08 -> 85:11] So this is awesome.
+[85:11 -> 85:13] But then still, there is a problem.
+[85:13 -> 85:18] It requires manual integration.
+[85:18 -> 85:23] So what that means is that I have this here.
+[85:23 -> 85:26] What manual integration means is that now, let's say,
+[85:26 -> 85:28] for the same use case, for example,
+[85:28 -> 85:33] let's say we all want to use a Slack API as one of our tools.
+[85:33 -> 85:36] Different companies are providing these APIs,
+[85:36 -> 85:38] so we can use them.
+[85:38 -> 85:39] And then we can write a wrapper.
+[85:39 -> 85:41] Basically, we can write a Python function
+[85:41 -> 85:43] to call those APIs.
+[85:43 -> 85:47] We saw that how we write a function to get the weather forecast
+[85:47 -> 85:48] from some API.
+[85:48 -> 85:52] We can do that by relying on a Slack APIs.
+[85:52 -> 85:55] So now let's say we are company one,
+[85:55 -> 85:58] and we write this wrapper, we call it a Slack Tools.
+[85:58 -> 86:01] And then we use all our automation,
+[86:01 -> 86:04] like auto-format and everything to introduce these tools
+[86:04 -> 86:05] in the system prompt.
+[86:07 -> 86:10] Now, this is called a manual integration
+[86:10 -> 86:12] because we write a wrapper or a function
+[86:12 -> 86:16] to use those, rely on some external APIs.
+[86:16 -> 86:18] And then we integrate it into our set of tools
+[86:18 -> 86:21] by running it through auto-format here,
+[86:21 -> 86:25] get textual descriptions and placing this as lag tools
+[86:25 -> 86:27] somewhere in our code base.
+[86:27 -> 86:28] And this way the L&M would be able to,
+[86:28 -> 86:32] and the generation piece would be able to use these things.
+[86:34 -> 86:37] Now, let's say company do,
+[86:37 -> 86:39] one also wants to also do this same thing,
+[86:39 -> 86:41] because this is a common use case,
+[86:41 -> 86:44] and it's generally very helpful for LLMs.
+[86:44 -> 86:48] Now, in this case, Company 2 also has
+[86:48 -> 86:49] to write their own wrapper.
+[86:49 -> 86:51] So they may call it something differently,
+[86:51 -> 86:54] like a slag integration.py.
+[86:54 -> 86:57] And then they have to manually also integrate that
+[86:57 -> 86:59] into their tools.
+[86:59 -> 87:01] And then let's say there are lots of different companies
+[87:01 -> 87:02] and their startups.
+[87:02 -> 87:05] They each would manually integrate a slag API
+[87:05 -> 87:08] as one of their tools into their chatbot.
+[87:08 -> 87:11] So it's still not as efficient.
+[87:11 -> 87:17] I mean, we were successfully able to automate this here.
+[87:17 -> 87:23] We were able to standardize this process of introducing tools
+[87:23 -> 87:26] to LLMs in the system prompt.
+[87:26 -> 87:29] But still, this integration part is not a standard yet,
+[87:29 -> 87:31] meaning that different people may write these different
+[87:31 -> 87:35] whether.py or Slack APIs.
+[87:35 -> 87:37] So now the purpose, the problem of this setup
+[87:37 -> 87:38] is that it's not efficient.
+[87:38 -> 87:40] For example, all these different companies
+[87:40 -> 87:42] have to spend time writing their own implementation
+[87:42 -> 87:45] of a Slack tools or a Slack integration,
+[87:45 -> 87:47] and then they manually integrate them.
+[87:47 -> 87:50] So if there are any different companies,
+[87:50 -> 87:52] there would be any different integration.
+[87:54 -> 87:58] Now, the next topic we want to talk about is MCP
+[87:58 -> 88:02] or Model Context Protocol introduced by Anthropic.
+[88:02 -> 88:03] And basically what it tries to do
+[88:03 -> 88:05] is it tries to automate this process,
+[88:05 -> 88:08] basically go from this manual integration
+[88:08 -> 88:10] to something more standardized.
+[88:10 -> 88:13] So basically it's still a standardizing mechanism,
+[88:13 -> 88:16] but it's not happening at this level,
+[88:16 -> 88:21] at that we saw earlier, at this creating the system prompt level.
+[88:21 -> 88:24] It's happening at the integration level.
+[88:24 -> 88:27] So we'll go over that in the next video.
+[88:30 -> 88:31] Hello everyone.
+[88:31 -> 88:35] Let's continue our discussion and focus on MCP in this lecture.
+[88:35 -> 88:40] In the previous lecture, we saw that in order to add tools,
+[88:41 -> 88:43] we have to do a lot of manual integrations.
+[88:43 -> 88:46] For example, if there are N companies here,
+[88:46 -> 88:50] and there are lots of different services and APIs out there,
+[88:50 -> 88:52] let's say M services and APIs,
+[88:52 -> 88:55] including our desire to connect certain tools
+[88:55 -> 88:58] to certain databases that we have internally,
+[88:59 -> 89:03] the total number of integrations would be N times M.
+[89:03 -> 89:08] And each arrow is basically showing one required integration.
+[89:08 -> 89:11] So basically if company one decides to use a Slack API,
+[89:11 -> 89:14] they have to write a wrapper or function.
+[89:14 -> 89:16] In the function, they would call the API.
+[89:16 -> 89:18] And then that function becomes part of their toolset.
+[89:18 -> 89:22] And they just keep it as part of their tools.
+[89:22 -> 89:24] So this was before MCP.
+[89:24 -> 89:27] Now MCP, basically what it does,
+[89:27 -> 89:30] it tries to simplify this manual integration process.
+[89:30 -> 89:32] Instead of each company manually integrating
+[89:32 -> 89:35] it's service or API, it tries to simplify that.
+[89:35 -> 89:38] But let's see what that is.
+[89:38 -> 89:43] Basically, MCP was introduced by Anthropic on November 25th.
+[89:43 -> 89:45] And this is just an announcement.
+[89:45 -> 89:47] It explains that this is MCP and this
+[89:47 -> 89:49] is what it tries to address.
+[89:49 -> 89:55] And also some initial tutorial to get started.
+[89:55 -> 89:58] But basically, at its core, what model context protocol is,
+[89:58 -> 90:03] based on their definition is a universal open standard
+[90:03 -> 90:06] for connecting AI systems with data sources.
+[90:07 -> 90:09] So we'll see what that means.
+[90:09 -> 90:12] But basically here, what it's saying is that it's,
+[90:12 -> 90:14] first it's an open standard, it's a protocol,
+[90:14 -> 90:17] to connect AI systems which are on the left.
+[90:17 -> 90:20] For example, company one may have an LLM
+[90:20 -> 90:23] and they want to connect this LLM to certain tools
+[90:23 -> 90:25] or data sources.
+[90:25 -> 90:27] And data sources is basically where the companies,
+[90:27 -> 90:35] company-1 data lives. It could be some databases and it could be in some other formats. But basically
+[90:35 -> 90:43] the idea of MCP is to get simplified this process so we can easily connect our LLM or host to certain
+[90:43 -> 90:54] services or tools or databases. So what is the approach? Basically the idea is instead of each
+[90:54 -> 91:01] company writing their own wrapper on top of external services or APIs, why not
+[91:01 -> 91:09] the service provider writes some functions or some tools and then expose it
+[91:09 -> 91:15] as a server to the public. So basically the idea is let's say company one wants to
+[91:15 -> 91:20] use a Slack. Previously they had to write a wrapper, company one had to write a
+[91:20 -> 91:26] a wrapper and in the wrapper in the function, they have to call Slack API.
+[91:26 -> 91:34] Now with MCP, what happens is that why not what basically a Slack writes a bunch of functions
+[91:34 -> 91:36] depending on what they want to offer to the public.
+[91:36 -> 91:42] For instance, things like a Slack list channel, a Slack get channel history and so on.
+[91:42 -> 91:50] And then they follow some protocol, which is MCP protocol, to basically expose them as
+[91:50 -> 91:51] servers.
+[91:51 -> 92:00] So what Slack does as a company is create these functions and then expose them as servers.
+[92:00 -> 92:05] So now these MCP servers can be called by people from outside, from like company one
+[92:05 -> 92:08] or any other companies, to send a request.
+[92:08 -> 92:13] The server would simply send your request or company wants
+[92:13 -> 92:16] request to this function, get the response,
+[92:16 -> 92:20] and send it back to the company.
+[92:20 -> 92:21] And the same thing happens by a company.
+[92:21 -> 92:24] Basically, they also need to create an MCP client.
+[92:24 -> 92:30] It can be their, basically, company ones host or IDE or LLM
+[92:30 -> 92:31] or also tools.
+[92:31 -> 92:34] Basically, it's just a piece of software at the end of the day
+[92:34 -> 92:39] that creates an MCP client by following the same protocol.
+[92:39 -> 92:44] Now, this MCP client can easily send requests to this MCP server
+[92:44 -> 92:49] and get the response back and then send it back to this software.
+[92:49 -> 92:51] So this way, Company 1 does not need
+[92:51 -> 92:55] to worry about writing wrappers or writing functions
+[92:55 -> 92:58] on top of available services.
+[92:58 -> 93:00] Basically, Company 1 never has to write any function
+[93:00 -> 93:04] to call a Slack API, like a Slack list channels,
+[93:04 -> 93:05] this and that.
+[93:05 -> 93:07] So that's the high-level idea of MCP.
+[93:08 -> 93:13] And here basically you can see after MCP,
+[93:13 -> 93:15] this is how life would look like.
+[93:15 -> 93:18] Basically, there are a bunch of different services,
+[93:18 -> 93:22] like Slack, Google Drive, and so on.
+[93:22 -> 93:27] And then each of these services can create their own MCP server
+[93:27 -> 93:29] and then make it available to the public.
+[93:29 -> 93:33] For example, Slack can just create this Slack MCP server.
+[93:33 -> 93:38] Google Drive can create one or multiple MCP servers.
+[93:38 -> 93:43] We can also create MCP server by following the same protocol
+[93:43 -> 93:45] and connecting it to our database.
+[93:45 -> 93:48] This database is basically internal to our company.
+[93:48 -> 93:50] But regardless, basically,
+[93:50 -> 93:53] there are a bunch of MCP servers being created here.
+[93:53 -> 93:56] Now, each company, depending on what they need,
+[93:56 -> 94:00] They can just send their request, send their request,
+[94:00 -> 94:01] get their response back.
+[94:01 -> 94:03] For example, if company one wants to use a Slack
+[94:03 -> 94:07] and let's say drive MCP server too,
+[94:07 -> 94:10] they can just send their request to these two servers
+[94:10 -> 94:12] and get their response back.
+[94:12 -> 94:14] So basically automatically this way,
+[94:14 -> 94:17] they can easily have used lots of different tools
+[94:17 -> 94:19] that are available out there.
+[94:19 -> 94:23] They just need to be aware of the server
+[94:23 -> 94:24] that is offering that service,
+[94:24 -> 94:26] send their request, get response back,
+[94:26 -> 94:31] and then move on with their whatever, with their generation.
+[94:31 -> 94:35] And you can see how now this part is simplified.
+[94:35 -> 94:38] We no longer need a lot of manual integrations.
+[94:38 -> 94:41] Basically, there is just one wrapper on top of Slack APIs,
+[94:41 -> 94:44] which is developed by the Slack team, for instance.
+[94:44 -> 94:47] And then every other company, whenever they want to use it,
+[94:47 -> 94:49] they would just call this server.
+[94:49 -> 94:51] They no longer need to create any function
+[94:51 -> 94:55] or any manual integration.
+[94:55 -> 94:57] So that's MCP.
+[94:57 -> 95:03] And then I also search Google MCP and here on their images.
+[95:03 -> 95:06] You can see there are a bunch of different images and visuals.
+[95:06 -> 95:10] And I found this in particular interesting because basically,
+[95:10 -> 95:12] it's showing here a laptop.
+[95:12 -> 95:13] And this laptop is the host.
+[95:13 -> 95:14] It can be your LLM.
+[95:14 -> 95:18] It can be your LLM IDE.
+[95:18 -> 95:22] Or you can think of it basically as client, MCP client.
+[95:22 -> 95:26] And these are some other services that are external,
+[95:26 -> 95:31] for example, the Slack, like Gmail, Google Calendar, and so on.
+[95:31 -> 95:34] So what MCP does, MCP basically sits
+[95:34 -> 95:40] in between different laptops and different external services
+[95:40 -> 95:43] and simplify the process and make it a standard.
+[95:43 -> 95:48] So from now on, whenever any laptop and any service
+[95:48 -> 95:51] wants to get connected, they can just connect themselves
+[95:51 -> 95:56] to this MCP server, to this MCP protocol.
+[95:56 -> 95:58] So basically a Slack just connects here,
+[95:58 -> 96:01] and then exposes itself as a server,
+[96:01 -> 96:06] and then any client can also get itself connected to this MCP.
+[96:06 -> 96:10] And this way they can easily just deal with this MCP component
+[96:10 -> 96:14] instead of going over all different services.
+[96:14 -> 96:16] So I found that this visual interesting,
+[96:16 -> 96:20] so I just wanted to show you if it helps
+[96:20 -> 96:27] get the intuition better. Now back to our lecture.
+[96:27 -> 96:33] Let's now see how the overall workflow looks like when we want to use MCP and create some tools for our LLM.
+[96:35 -> 96:37] So,
+[96:38 -> 96:46] Basically, there are a bunch of remote repository of MCP servers. These are the ones that are developed by external services or providers.
+[96:46 -> 96:50] They can be a Slack, they can be Git, they can be Google Drive,
+[96:50 -> 96:56] basically any service that they have already developed and set a server for it.
+[96:56 -> 97:01] These are available, let's say, and we may want to use some of them.
+[97:01 -> 97:05] We may also want to implement our own MCP servers.
+[97:05 -> 97:11] Now, let's say we have some databases, for example, for, we saw in a retail store example.
+[97:11 -> 97:13] There might be questions like, where is my order?
+[97:13 -> 97:19] For those kind of questions, there needs to be a query to some databases that we have internally,
+[97:19 -> 97:23] to understand where the order, where a particular order is.
+[97:23 -> 97:29] Because of that, we also need to write some MCP servers
+[97:29 -> 97:32] and connect them to our internal databases.
+[97:32 -> 97:35] So those become our local MCP servers.
+[97:35 -> 97:39] We follow the exact same MCP protocol to create these servers,
+[97:39 -> 97:42] so that everything is still,
+[97:42 -> 97:45] we keep it simple and consistent.
+[97:45 -> 97:49] So let's say we also implement three MCP servers,
+[97:49 -> 97:52] and we have three wrappers or functions,
+[97:52 -> 97:57] we connect them to our database and then expose them as servers.
+[97:57 -> 98:02] Now, the third step is to introduce these tools now,
+[98:02 -> 98:05] which are a bunch of MCP servers to the LMM.
+[98:05 -> 98:09] This is exactly when MCP shines,
+[98:09 -> 98:13] because we no longer need to connect this software,
+[98:13 -> 98:16] which we saw previously with lots of different tools.
+[98:16 -> 98:21] All we need to do is we provide this just a text file or a JSON file,
+[98:21 -> 98:24] we call it servers.json.
+[98:24 -> 98:27] Then inside this, we can just list a bunch of servers
+[98:27 -> 98:31] that we want to be made available to our LLM or to this software.
+[98:31 -> 98:34] So for example, here we have MCP Server,
+[98:34 -> 98:39] and one MCP server that we are including here is GitHub.
+[98:39 -> 98:42] Basically, here we are just saying how to use it,
+[98:42 -> 98:45] how to use this server,
+[98:45 -> 98:48] how to send a request and get your response.
+[98:48 -> 98:51] So once software,
+[98:51 -> 98:53] basically once the server that
+[98:53 -> 98:55] the JSON is given to the software,
+[98:55 -> 98:57] this software knows how to deal with
+[98:57 -> 98:59] all different services that are out there,
+[98:59 -> 99:01] how to call them, call their MCP server,
+[99:01 -> 99:03] and get their response back.
+[99:03 -> 99:07] So that simple, we no longer need to
+[99:07 -> 99:10] really change code in our code base,
+[99:10 -> 99:13] or add new things in the software.
+[99:13 -> 99:16] All we need to do is we just write this software once,
+[99:16 -> 99:19] to know how to deal with servers.json.
+[99:19 -> 99:23] And then from that one forward, everything should be fine.
+[99:23 -> 99:28] Because Cef software starts interacting with LLM generating tokens one by one.
+[99:28 -> 99:33] As soon as the LLM generate that special token to use some tool,
+[99:33 -> 99:38] the software would figure out which tool the LLM wants to be used.
+[99:38 -> 99:44] It goes to its server, it finds the MCP server for that particular tool.
+[99:44 -> 99:47] It would send a request to that particular server,
+[99:47 -> 99:48] get the response back,
+[99:48 -> 99:50] and once it has the response,
+[99:50 -> 99:54] it would send it back to the LLM and continue the generation process.
+[99:54 -> 100:03] So that simple, everything becomes a lot simpler once we have just a bunch of local or remote MCP servers.
+[100:03 -> 100:08] Finally, it's very easy to maintain this system,
+[100:08 -> 100:12] because as we decide to add more tools,
+[100:12 -> 100:16] It's just as simple as adding a new,
+[100:16 -> 100:20] basically adding a new MCP server to this list.
+[100:20 -> 100:22] Just including that, that's it.
+[100:22 -> 100:24] We don't need to do anything else.
+[100:24 -> 100:25] We don't need to change our software.
+[100:25 -> 100:28] We don't need to add any code or change any code.
+[100:28 -> 100:30] We just update the servers.json.
+[100:30 -> 100:35] Even if you also, if you decide to remove some tool or update tools,
+[100:35 -> 100:39] we can just easily come here and just make some changes.
+[100:39 -> 100:42] And as soon as servers.json is updated,
+[100:42 -> 100:44] the software still knows how to interact with it.
+[100:44 -> 100:47] So it can continue to rely on it and use it
+[100:47 -> 100:51] for sending requests, getting responses.
+[100:51 -> 100:56] And this should be four.
+[100:56 -> 100:59] So that's about MCP.
+[100:59 -> 101:02] Before we wrap up this video,
+[101:02 -> 101:05] there are a couple of more things I want to show.
+[101:05 -> 101:13] First, we saw how LLMs know to output a special tokens whenever we include in the system prompt
+[101:13 -> 101:16] that, hey, these are the tools that you can use.
+[101:16 -> 101:22] We saw this here that if we provide something like this to the system prompt, in the system
+[101:22 -> 101:29] prompt and provide it to the LLM, the LLM would know to some extent when to use which tool
+[101:29 -> 101:30] and how to use it.
+[101:30 -> 101:32] And it would just output those tokens.
+[101:32 -> 101:34] Follow this format.
+[101:34 -> 101:36] Now this is not always ideal.
+[101:36 -> 101:41] If we think of the original LLMs that were being trained,
+[101:41 -> 101:43] they were being trained on internet data.
+[101:43 -> 101:45] And we rarely have those kind of function
+[101:45 -> 101:47] callings on the internet data.
+[101:47 -> 101:51] It's basically a bunch of text, and the LLM learns to use those.
+[101:51 -> 101:54] Now, because of its capabilities,
+[101:54 -> 101:57] it learns from the few shot examples that we provide,
+[101:57 -> 102:01] or certain formats that we ask the LLM to follow.
+[102:01 -> 102:03] But it may not always be reliable,
+[102:03 -> 102:06] or have high accuracy.
+[102:06 -> 102:09] And again, that's because if the LLM is not trained
+[102:09 -> 102:13] to call functions or do those kind of things,
+[102:13 -> 102:16] it may not be as accurate.
+[102:16 -> 102:19] So one thing that a lot of companies do
+[102:19 -> 102:21] is they fine-tune for function calling.
+[102:21 -> 102:24] So after they train the LLM,
+[102:24 -> 102:27] they also add some data to their data set,
+[102:27 -> 102:31] which has this kind of function calling whenever needed.
+[102:31 -> 102:35] And then they just continue training the LLM on that kind of data.
+[102:35 -> 102:38] And this way, the model would become more reliable
+[102:38 -> 102:39] into function calling.
+[102:39 -> 102:42] It's basically, it's going to be more capable.
+[102:42 -> 102:46] It would have some idea about tools, when to call tools,
+[102:46 -> 102:48] what happens, how to follow the format,
+[102:48 -> 102:50] and those kind of things.
+[102:50 -> 102:54] So I also wanted to say that this is one direction,
+[102:54 -> 102:58] that a lot of good advanced LLM nowadays
+[102:58 -> 103:01] are also being trained on.
+[103:01 -> 103:03] Basically, they're fine-tuned for function calling.
+[103:03 -> 103:08] And that's because we want the LLM, basically,
+[103:08 -> 103:11] it increased function calling accuracy and reliability.
+[103:11 -> 103:13] And again, there are a bunch of different documents
+[103:13 -> 103:14] how to do it.
+[103:14 -> 103:18] This one is published by OpenAI, and it's just an interesting grid.
+[103:18 -> 103:24] If you are interested, it says how to start training your LLM
+[103:24 -> 103:28] and then fine-tuning it on function calling.
+[103:28 -> 103:31] So in case you want to take a look at this.
+[103:31 -> 103:35] The other thing I want to share is that we talked about MCP
+[103:35 -> 103:39] and we saw there is this protocol and I create this MCP
+[103:39 -> 103:48] servers and basically how to show some, how to basically write
+[103:48 -> 103:52] some tools and let the LLM know about those tools.
+[103:52 -> 103:55] In practice, we really don't need to implement a lot of things.
+[103:55 -> 103:58] A lot of those are already implemented for us.
+[103:58 -> 104:01] For example, here I have Langchain open,
+[104:01 -> 104:02] and Langchain is just a library that
+[104:02 -> 104:06] simplifies a lot of LLM development.
+[104:06 -> 104:08] And you can see in Langchain, basically, there
+[104:08 -> 104:10] is these tools section.
+[104:10 -> 104:16] It gives an overview how to include Python functions
+[104:16 -> 104:19] and add them to some LLMs and expected arguments.
+[104:19 -> 104:21] So it is also an interesting read.
+[104:21 -> 104:24] But what I want to show is that, in practice,
+[104:24 -> 104:27] it's very simple to introduce tools.
+[104:27 -> 104:34] All we need to do, for example, if we decide to use Langchain for this purpose, is that we import tool.
+[104:34 -> 104:40] And then if we have a function that we want to use it as a tool and introduce it as a tool to the LLM,
+[104:40 -> 104:44] we just add this decorator at tool, that's it.
+[104:44 -> 104:52] So this way, basically, later, when during the generation process, when we are generating tokens from the LLM.
+[104:52 -> 104:57] And when LLM requests some outputs some data special token
+[104:57 -> 105:00] that it wants to use, it's already aware of that.
+[105:00 -> 105:01] This is one of its tools.
+[105:02 -> 105:04] So it's very simple.
+[105:04 -> 105:08] My whole point is that there are a lot of details
+[105:08 -> 105:11] in the theories, but when it comes to practice,
+[105:11 -> 105:12] most of these are already implemented
+[105:12 -> 105:15] and it's just a few lines of code that are needed to
+[105:15 -> 105:17] add new functions, introduce them to the LLM
+[105:17 -> 105:20] and make the LLM more capable.
+[105:20 -> 105:22] And whenever the LLM wants to use it,
+[105:22 -> 105:25] or that particular software wants to use it,
+[105:25 -> 105:27] it just as simple as this,
+[105:27 -> 105:30] multiply dot invoke and multiply is this tool.
+[105:30 -> 105:33] And basically it invokes it with the arguments
+[105:33 -> 105:35] that the LLM asks for.
+[105:36 -> 105:39] So you can take a look at this to learn about the details,
+[105:39 -> 105:42] but again, it's generally very simple
+[105:42 -> 105:46] to write tools, introduce them to the LLM,
+[105:46 -> 105:47] and make the LLM and call them,
+[105:47 -> 105:50] execute them by using that invoke.
+[105:52 -> 105:55] And also this is another documentation here
+[105:55 -> 105:58] for how to do tool or function calling.
+[105:58 -> 106:01] So I also wanted to show this,
+[106:01 -> 106:03] if you are interested, you can go over it.
+[106:03 -> 106:07] Again, here it's just explaining how easy it is
+[106:07 -> 106:10] to write new functions and then specify them as tool
+[106:10 -> 106:14] and then later invoke them whenever needed.
+[106:14 -> 106:16] So once we have those tools, see here it says,
+[106:16 -> 106:18] my tools are add and multiply.
+[106:18 -> 106:21] When it's creating the LLM,
+[106:21 -> 106:27] it specifies the model and then it says LLM bind tools.
+[106:27 -> 106:28] Now, this is a new LLM,
+[106:28 -> 106:33] but it's already aware of all the available tools and it can invoke them.
+[106:33 -> 106:36] So, yeah, just take a look at this.
+[106:36 -> 106:37] It may help a lot,
+[106:37 -> 106:41] especially for recent developments like at the application level,
+[106:41 -> 106:43] at the application level,
+[106:43 -> 106:48] which a lot of times we want to rely on these additional functionalities or tools and use some LLM.
+[106:49 -> 106:56] These libraries are very powerful, very helpful. So that's it. And this is also another page. It
+[106:56 -> 107:01] shows some options to use different tools. And it's interesting because you can see there are a bunch
+[107:01 -> 107:12] of available tools that we can just use with a very small number of changes and codes and lines in the
+[107:12 -> 107:18] code. So for example, here we have search, like Bing search, and you know, like Google search,
+[107:18 -> 107:25] and a bunch of other searches, and you know, we have code interpreter, we have productivity
+[107:25 -> 107:31] tools and so on. So most of these are available to be used whenever we want to use these libraries
+[107:31 -> 107:39] to build some applications. Now, that's it. I think I covered everything for tool functions,
+[107:39 -> 107:41] we'll calling an MCP protocol.
+[107:41 -> 107:43] Now in the next lecture, we are going
+[107:43 -> 107:45] to switch to the next agency level, which
+[107:45 -> 107:46] is building multi-step agents.
+[107:49 -> 107:53] Hey, let's continue talking about different agency levels.
+[107:53 -> 107:56] And the focus of this lecture would be on multi-step agents.
+[107:56 -> 107:59] In the workflow, we saw that how we can create a workflow
+[107:59 -> 108:00] like this.
+[108:00 -> 108:04] And then whenever a prompt comes, it goes through this workflow.
+[108:04 -> 108:07] And then the information would flow according to that.
+[108:07 -> 108:10] And then finally, we would have their response.
+[108:10 -> 108:12] Now, workflows are very powerful because they
+[108:12 -> 108:17] can handle complex tasks through this predefined plan.
+[108:17 -> 108:19] However, they have two major limitations.
+[108:19 -> 108:22] One limitation is that they are fixed,
+[108:22 -> 108:26] meaning that this execution plan or this flow of information
+[108:26 -> 108:29] is something fixed and it's predefined.
+[108:29 -> 108:31] So that is not ideal.
+[108:31 -> 108:34] The second limitation is that this workflow,
+[108:34 -> 108:37] they don't have access to live information.
+[108:37 -> 108:40] So no matter how complex this workflow is,
+[108:40 -> 108:43] if we ask a question like, how's the weather today
+[108:43 -> 108:45] in San Francisco, it would still fail.
+[108:45 -> 108:51] Because they really cannot get live updates or live information,
+[108:51 -> 108:53] even if the workflow is very complex,
+[108:53 -> 108:57] or even if there is like mechanisms like reflection employed
+[108:57 -> 108:58] in workflows.
+[108:58 -> 109:03] So this access to live information can be easily solved
+[109:03 -> 109:05] by combining workflows with tools.
+[109:05 -> 109:08] We saw that how tools work in the last lecture.
+[109:08 -> 109:10] And basically, the idea is we can still come up
+[109:10 -> 109:14] with nice predefined workflows depending on our task.
+[109:14 -> 109:16] And then we can augment each LLM with tools.
+[109:16 -> 109:20] So when the prompt comes here, still the same LLM
+[109:20 -> 109:23] continues to process it and then the information
+[109:23 -> 109:26] would continue to flow according to this plan.
+[109:26 -> 109:28] But now the difference is that all these LLMs
+[109:28 -> 109:31] are given system prompts that specify which tools
+[109:31 -> 109:33] are available and they can use.
+[109:33 -> 109:36] so they can use different tools, get their information they want,
+[109:36 -> 109:38] and pass it to the next step.
+[109:38 -> 109:41] So when we combine workflows with tools,
+[109:41 -> 109:45] we are fixing the live information limitation.
+[109:45 -> 109:47] And now we have basically access to live information.
+[109:47 -> 109:50] We have access to external services and APIs.
+[109:50 -> 109:54] But still, the same problem that we had before with workflows
+[109:54 -> 110:01] is that it's fixed, meaning that this flow of information
+[110:01 -> 110:05] cannot be changed depending on the input prompt.
+[110:05 -> 110:11] Now this is exactly what multi-step agents trying to fix.
+[110:11 -> 110:15] Basically, the idea is to go from this fixed workflow
+[110:15 -> 110:19] to a dynamic workflow that is determined at runtime.
+[110:19 -> 110:21] So this is the very high level definition.
+[110:21 -> 110:23] And basically, you can think of it
+[110:23 -> 110:26] as we are giving autonomy to the agentic system
+[110:26 -> 110:27] for decision making.
+[110:27 -> 110:29] We are not going to predefine something for it.
+[110:29 -> 110:33] we are just letting the system, the agent,
+[110:33 -> 110:37] decide what are the next steps.
+[110:37 -> 110:41] For example, an agent may analyze a customer's message,
+[110:41 -> 110:43] decide to retrieve information from a database,
+[110:43 -> 110:45] then generate a response.
+[110:45 -> 110:50] And all this can happen without having a very fixed workflow.
+[110:50 -> 110:52] This can happen at runtime.
+[110:52 -> 110:55] And dynamically, the agent can decide
+[110:55 -> 110:58] how to what are the right steps.
+[110:58 -> 111:01] So again, the high-level idea in agents
+[111:01 -> 111:05] is to plan, act, and then adapt.
+[111:05 -> 111:08] Basically, we are giving autonomy in decision-making
+[111:08 -> 111:10] or planning today to the system.
+[111:12 -> 111:14] So these are the three main things
+[111:14 -> 111:16] that in this setup in agents,
+[111:16 -> 111:19] the agent is expected to perform.
+[111:19 -> 111:22] The agent understands the current situation and the goal.
+[111:22 -> 111:23] This is based on the prompt
+[111:23 -> 111:26] and any additional context that we include in the prompt.
+[111:26 -> 111:30] So it understands what is the request,
+[111:30 -> 111:32] what is the final goal,
+[111:32 -> 111:38] and then it basically use all those information to plan.
+[111:38 -> 111:40] Then the next thing is it plans.
+[111:40 -> 111:44] Basically, it tries to come up with a sequence of actions that can go from
+[111:44 -> 111:46] the current situation to the goal,
+[111:46 -> 111:49] and then this plan will be executed,
+[111:49 -> 111:54] and then it would decide what are the right tools to use in real time.
+[111:54 -> 111:59] After it execute those plans and get the outputs from the tools,
+[111:59 -> 112:03] it then resends and handle errors or tweaks the plan as needed.
+[112:03 -> 112:07] Basically, the agent keeps iterating until the goal is met.
+[112:07 -> 112:10] So visually, we can represent it like this.
+[112:10 -> 112:12] The agent is here again, as always,
+[112:12 -> 112:14] and then prompt comes in,
+[112:14 -> 112:16] the agent has access to an LLM,
+[112:16 -> 112:21] and it has also access to tools in order to execute some tools when needed,
+[112:21 -> 112:23] and then it has also memory.
+[112:23 -> 112:27] The tools are basically, these are different tools such as web browsers,
+[112:27 -> 112:29] APIs, databases, Python execution,
+[112:29 -> 112:33] file systems or any custom function that we saw in previous lecture.
+[112:33 -> 112:37] Memory is simply basically we just keep track of all the interactions
+[112:37 -> 112:44] and all the outputs from the tools and we keep them in the context.
+[112:44 -> 112:52] This is useful so that the agent can iteratively improve its response and plan and adapt.
+[112:52 -> 112:54] So this is all very abstract.
+[112:54 -> 113:00] This is just a high level workflow of agents.
+[113:00 -> 113:05] Now let's make it more concrete and detailed.
+[113:07 -> 113:10] So how agents really plan?
+[113:10 -> 113:13] Agents work in a continuous cycle.
+[113:13 -> 113:17] They have typically, we can think of it as three components,
+[113:17 -> 113:22] thinking or thought, acting or act and observing.
+[113:22 -> 113:24] So there is this loop here,
+[113:24 -> 113:26] basically the agent thinks or
+[113:26 -> 113:29] some component that the agent has access to things.
+[113:29 -> 113:31] Then some actions is happening,
+[113:31 -> 113:33] and then from the action there is
+[113:33 -> 113:35] an observation phase which will reflect,
+[113:35 -> 113:38] and then those observations are passed to this think module,
+[113:38 -> 113:41] so that it can think again and plan.
+[113:41 -> 113:44] For example, the thought can be something like,
+[113:44 -> 113:47] I need to check the current better for New York.
+[113:47 -> 113:48] So this is a thinking.
+[113:48 -> 113:51] Then as a result of that, an action is required,
+[113:51 -> 113:53] something like this structured format.
+[113:53 -> 113:56] Action get weather, which is one of our tools,
+[113:56 -> 113:58] and then the arguments.
+[113:58 -> 114:01] Now, the action module would parse this,
+[114:01 -> 114:02] run this, get the output,
+[114:02 -> 114:04] send the output to observation.
+[114:04 -> 114:07] Now, the observation would see something like,
+[114:07 -> 114:09] I need to check the current weather for New York action,
+[114:09 -> 114:10] and then right after this,
+[114:10 -> 114:13] you would see the actual output from the tool.
+[114:13 -> 114:16] This whole thing is now passed to the think module
+[114:16 -> 114:18] so that you can think again and plan
+[114:18 -> 114:20] whether more steps are needed or we are good
+[114:20 -> 114:22] to show the final response to the user.
+[114:25 -> 114:29] So let's just think a little bit more deeply about these three
+[114:29 -> 114:31] components.
+[114:31 -> 114:34] Basically, during, I think, the stage, the LLM plans
+[114:34 -> 114:39] and decides what the next step should be to solve the task.
+[114:39 -> 114:42] This is where the actual reasoning happens
+[114:42 -> 114:45] and also the actual planning happens.
+[114:45 -> 114:48] During this process, the LLM breaks down complex problems
+[114:48 -> 114:51] into a smaller, more manageable steps,
+[114:51 -> 114:53] it can also reflect on the past experiences
+[114:53 -> 114:56] based on the tools that were previously called.
+[114:56 -> 114:58] And also it continuously adjusts.
+[114:58 -> 115:01] It's planned based on the new information that it's getting.
+[115:01 -> 115:04] And these are different types of thoughts
+[115:04 -> 115:06] that can happen at this stage by the LLM.
+[115:06 -> 115:09] It can happen, planning can happen.
+[115:09 -> 115:11] There could be other types of thoughts,
+[115:11 -> 115:17] like decision making, reflexing, goal setting, and so on,
+[115:17 -> 115:18] and also setting the priorities.
+[115:19 -> 115:21] So this step is very important,
+[115:21 -> 115:24] and it's basically the main, the core of the agents.
+[115:24 -> 115:26] And this is, as you can imagine,
+[115:26 -> 115:27] can is happening by the LLM.
+[115:28 -> 115:29] Then we have actions.
+[115:30 -> 115:32] For actions, basically the LLM requests
+[115:34 -> 115:36] to use a certain tool with some arguments.
+[115:36 -> 115:38] And then the agents takes care of it.
+[115:38 -> 115:43] It basically pars the requested function,
+[115:43 -> 115:46] and then it takes an action by calling the tools
+[115:46 -> 115:47] with the provided arguments.
+[115:49 -> 115:51] So this is the action step.
+[115:51 -> 115:53] And then observation is basically
+[115:53 -> 115:56] when we incorporate feedback into our memory,
+[115:56 -> 115:59] and then we let the LLM adapt again.
+[115:59 -> 116:02] Basically the LLM reflects on the response from the tool,
+[116:02 -> 116:03] and these are the three steps.
+[116:03 -> 116:06] First in the observation, we collect feedback,
+[116:06 -> 116:09] and this is basically just receiving tool execution results
+[116:09 -> 116:12] and checking if the action was successful or not.
+[116:12 -> 116:13] Because these are important,
+[116:13 -> 116:16] because sometimes the actions are not necessarily successful
+[116:16 -> 116:18] for any reason it may fail.
+[116:18 -> 116:21] And we can include those as the feedback
+[116:21 -> 116:24] and then pass it again to the think module
+[116:24 -> 116:27] so that it can figure out why there was some failure
+[116:27 -> 116:29] and perhaps request more actions again.
+[116:30 -> 116:33] So during observation, we collect the feedback,
+[116:33 -> 116:36] whatever the results from the tools are.
+[116:36 -> 116:38] And then we append them to integrate this new information
+[116:38 -> 116:41] into the existing memory.
+[116:41 -> 116:47] Basically, append everything and include it in the context.
+[116:47 -> 116:49] And then finally, the LLM now can use this
+[116:49 -> 116:50] to adapt its strategy.
+[116:50 -> 116:55] It can update or refine subsequent thoughts and actions.
+[116:55 -> 116:58] And these three steps are happening in a loop.
+[116:58 -> 117:00] Basically, this is the loop.
+[117:00 -> 117:02] It just keeps happening until at some point,
+[117:02 -> 117:06] the LLM believes that it accomplished the task,
+[117:06 -> 117:10] and it has the final output or response to show to the user.
+[117:10 -> 117:13] So this is still a little bit abstract.
+[117:13 -> 117:16] So let's see how these three modules
+[117:16 -> 117:18] really translates in practice.
+[117:21 -> 117:24] So basically this continuous loop in practice,
+[117:24 -> 117:27] it's just, it combines reasoning at its core.
+[117:27 -> 117:29] It's combining reasoning and acting.
+[117:29 -> 117:32] So this is the loop when we translate it
+[117:32 -> 117:35] to the LLM and agent system board.
+[117:35 -> 117:37] The prompt comes here,
+[117:37 -> 117:40] which has the system and user prompt.
+[117:40 -> 117:44] the LLM reasons and processes the prompt,
+[117:44 -> 117:46] and then requests for some actions
+[117:46 -> 117:48] and send it to the environment.
+[117:48 -> 117:50] And then this environment would execute those actions
+[117:50 -> 117:52] and then get some feedback
+[117:52 -> 117:54] and then return those feedback to the LLM.
+[117:54 -> 117:57] So this is the actual loop until at some point,
+[117:57 -> 118:01] this whole agent system decides that the final result is ready.
+[118:02 -> 118:04] And basically all the rules and guidelines
+[118:04 -> 118:07] that we just talked about regarding the loop
+[118:07 -> 118:09] and these are the three steps, observe, collect feedback
+[118:09 -> 118:11] and everything, basically all of those
+[118:11 -> 118:16] can be integrated into the system prompt.
+[118:16 -> 118:18] So you can think of a system prompt like this.
+[118:18 -> 118:20] It took this screenshot.
+[118:20 -> 118:23] And you would see different variations of system prompt.
+[118:23 -> 118:27] But again, the idea here is just to show that all of these
+[118:27 -> 118:30] multi-step agent workflows can be really described
+[118:30 -> 118:31] in a system prompt.
+[118:31 -> 118:36] And then the LLM would know how to create, how to think,
+[118:36 -> 118:40] and how to iteratively try to improve it.
+[118:40 -> 118:43] So a system prompt here is you are an AI assistant designed
+[118:43 -> 118:45] to help users efficiently and accurately.
+[118:45 -> 118:47] Your primary goal is to provide helpful, precise, and clear
+[118:47 -> 118:48] responses.
+[118:48 -> 118:50] You have access to the following tools.
+[118:50 -> 118:52] And this is the tool.
+[118:52 -> 118:54] And then here is basically the part where
+[118:54 -> 118:58] we are defining that we want you to operate
+[118:58 -> 119:03] in a multi-step as a multi-step agent setup.
+[119:03 -> 119:05] Basically, we say you should think a step-by-step
+[119:05 -> 119:07] in order to fulfill the objective
+[119:07 -> 119:11] with a reasoning divided into taught action observation steps
+[119:11 -> 119:14] that can be repeated multiple times if needed.
+[119:14 -> 119:18] So we are exactly describing the process in the system prompt.
+[119:19 -> 119:21] And then here we say about the reflection
+[119:21 -> 119:24] and collecting feedback, we say you should first reflect
+[119:24 -> 119:26] on the current situation using taught
+[119:26 -> 119:31] and then your taught, we are giving it very specific structure
+[119:31 -> 119:35] to follow, so taught and then your thoughts here.
+[119:35 -> 119:39] Then if necessary, call the tool with the proper JSON formatting,
+[119:39 -> 119:42] and then follow this format action JSON block.
+[119:42 -> 119:44] Or print your final answer, starting
+[119:44 -> 119:45] with the prefix final answer.
+[119:45 -> 119:47] And this is when you want the system
+[119:47 -> 119:51] decides to stop this iteration and show the final response
+[119:51 -> 119:53] to the user.
+[119:53 -> 119:56] So this is how really in practice these multi-step agents
+[119:56 -> 119:57] are working.
+[119:57 -> 120:00] Still, we have this agent, which is just a software.
+[120:00 -> 120:05] It communicates with the LLM and some tools,
+[120:05 -> 120:07] and then the LLM is given the system prompt
+[120:07 -> 120:10] that it needs to follow this multi-step setup.
+[120:10 -> 120:12] All right, so we saw multi-step agents,
+[120:12 -> 120:15] and we saw that it's in practice, it's just a loop.
+[120:15 -> 120:17] And but these are all the high levels.
+[120:17 -> 120:19] There are different patterns and different frameworks
+[120:19 -> 120:23] or techniques that we can use to make this happen.
+[120:23 -> 120:26] And over the years, there have been multiple papers,
+[120:26 -> 120:28] and there were proposing different ways
+[120:28 -> 120:33] or different paradigms to make this plan act at the up top.
+[120:33 -> 120:34] So these are.
+[120:34 -> 120:38] This is just a small but not comprehensive list.
+[120:38 -> 120:41] React, reflection, and some other methods.
+[120:41 -> 120:43] And this list is probably more.
+[120:43 -> 120:47] React is probably the most popular one
+[120:47 -> 120:50] to make this plan act adapt happen.
+[120:50 -> 120:55] And so we'll briefly go over react reflection and these two.
+[120:55 -> 120:58] And then after that, we would basically wrap up
+[120:58 -> 121:01] this multi-step agent and switch to evaluation.
+[121:01 -> 121:09] So, React, basically what it does is just it's a simple prompting technique, which combines
+[121:09 -> 121:11] reasoning and action.
+[121:11 -> 121:16] Basically in their paper they're saying that they're adding reasoning and act in a loop.
+[121:16 -> 121:19] It's just a loop and then it has two steps.
+[121:19 -> 121:24] Resoning, which traces help the model induce, track and update action plans and then is
+[121:24 -> 121:29] the act stage where actions allow it to gather additional information from external sources
+[121:29 -> 121:33] such as knowledge base or environments.
+[121:33 -> 121:35] So, and this is from their paper.
+[121:35 -> 121:37] Here I have their paper open.
+[121:37 -> 121:41] It was published in 23.
+[121:41 -> 121:43] And they were just using a prompting technique
+[121:43 -> 121:47] to make this multi-step agent happen,
+[121:47 -> 121:52] or basically creating these multi-step agent systems.
+[121:52 -> 121:55] And they are following a certain way of creating this system
+[121:55 -> 121:57] prompt and then showing different examples
+[121:57 -> 122:01] to interleave thoughts and actions and observations.
+[122:01 -> 122:06] And they're also comparing it with different other setups,
+[122:06 -> 122:12] like a standard COT, reason only, so only things.
+[122:12 -> 122:13] And then it answers.
+[122:13 -> 122:14] And also act only.
+[122:14 -> 122:17] So it requests for some tools.
+[122:17 -> 122:18] It sees the observation.
+[122:18 -> 122:21] Again, it requests for some tool, see the observation.
+[122:21 -> 122:25] And then finally, it shows the final output.
+[122:25 -> 122:28] And basically the difference of this setup and their React
+[122:28 -> 122:30] setup is that they're also adding a reasoning step.
+[122:30 -> 122:34] So at each step, their model would reason and think.
+[122:34 -> 122:37] And then it would request for some tools.
+[122:37 -> 122:38] So this is an interesting paper.
+[122:38 -> 122:42] It's very simple at its core, but it's very also novel,
+[122:42 -> 122:43] in a sense that it works quite well when
+[122:43 -> 122:50] we follow this approach to build this loop that we saw here,
+[122:50 -> 122:54] to build this think action observation loop.
+[122:54 -> 122:57] So back here, so again, they're following something like this.
+[122:57 -> 123:01] They give a system prompt to the model.
+[123:01 -> 123:04] And then the model would be capable to follow something like this.
+[123:04 -> 123:08] This is one example output from the model.
+[123:08 -> 123:09] It just reasons.
+[123:09 -> 123:13] And then some actions are called by the agent.
+[123:13 -> 123:16] And then the result of this agent tool call
+[123:16 -> 123:19] is going back to the LLM with this observation.
+[123:19 -> 123:22] So again, after this observation, the LLM think again
+[123:22 -> 123:25] and plans and requests for more actions.
+[123:25 -> 123:28] Here it says do more search.
+[123:28 -> 123:30] And then again, we have observations
+[123:30 -> 123:34] that is the result of search, could not find these similar
+[123:34 -> 123:35] and so on.
+[123:35 -> 123:37] And then again, it would think based on that.
+[123:37 -> 123:39] And you can see based on all these contexts,
+[123:39 -> 123:43] now, thought three is LLM is thinking that front row is not
+[123:43 -> 123:43] found.
+[123:43 -> 123:47] And that's because the observation is that could not find.
+[123:47 -> 123:51] And then it says I need to search front row software.
+[123:51 -> 123:53] And then it requests, again, a search
+[123:53 -> 123:58] tool called with a new updated prompt, with the new updated query.
+[123:58 -> 124:00] And now this time, the observation is basically,
+[124:00 -> 124:04] front row is a now discontinued media center software.
+[124:04 -> 124:06] Now, again, it thinks.
+[124:06 -> 124:09] So at this point, basically, it has some good observations.
+[124:09 -> 124:13] So then it's ready to produce the final answer.
+[124:13 -> 124:16] So then here it says, so the answer is, and then
+[124:16 -> 124:21] for, finish keyboard function keys.
+[124:21 -> 124:23] So I took this screenshot from their paper.
+[124:23 -> 124:26] They have a lot other different examples and more details
+[124:26 -> 124:29] about and also evaluation, how it's
+[124:29 -> 124:31] compared to different models and so on.
+[124:31 -> 124:33] So it's an interesting grid.
+[124:33 -> 124:37] And basically, it's one way to make this multi-step agent
+[124:37 -> 124:39] happens.
+[124:39 -> 124:42] Now, there are also different papers after that.
+[124:42 -> 124:43] I mean, there is this reflection
+[124:43 -> 124:46] is basically based on linguistic feedback.
+[124:46 -> 124:49] So the idea here is that we improve agent
+[124:49 -> 124:52] through self-reflection by turning feedback
+[124:52 -> 124:54] from into a natural language.
+[124:54 -> 124:56] So basically the idea is that whatever the feedback is,
+[124:56 -> 125:00] we use the LLM to convert it to a natural language.
+[125:00 -> 125:03] And then we use that and that summary
+[125:03 -> 125:05] as a context for future attempts.
+[125:05 -> 125:07] So basically next time that LLM wants to think,
+[125:07 -> 125:09] it would just go over that
+[125:09 -> 125:14] like the natural language feedback or summary.
+[125:15 -> 125:18] And it has some similarities to React.
+[125:18 -> 125:19] It has also some differences.
+[125:19 -> 125:23] And again, I have the paper here open.
+[125:23 -> 125:26] It's interesting to take a look.
+[125:26 -> 125:28] And it's also comparing this method
+[125:28 -> 125:30] with different methods.
+[125:31 -> 125:36] But basically the core idea is to convert the tools output,
+[125:36 -> 125:38] which can be, let's say, when you run a tool call,
+[125:38 -> 125:43] you may get some errors or failures or some warnings.
+[125:44 -> 125:45] And then an LLM would go over that
+[125:45 -> 125:50] and convert it to a nice summary in a natural language.
+[125:50 -> 125:52] And then that is used as the observation
+[125:52 -> 125:53] and pass to the LLM again.
+[125:55 -> 125:57] This is another way we can follow
+[125:57 -> 126:00] to build our multi-step agent.
+[126:00 -> 126:01] And there are more examples.
+[126:01 -> 126:05] There is this review, I don't know if I'm pronouncing it
+[126:05 -> 126:08] correctly, but basically the idea is that they are proposing
+[126:08 -> 126:13] modular setup. They're saying that instead of having one LLM to perform both
+[126:13 -> 126:20] reasoning and observation, basically they are separating these two and allowing two
+[126:20 -> 126:26] different models to do these different tasks. So basically it detaches the reasoning
+[126:26 -> 126:32] from the external observations. And you can look at the paper again here, I think
+[126:32 -> 126:37] this is the one. Yes, they are proposing three components, a planner, a worker, a
+[126:37 -> 126:41] a solver and they're saying that this setup works better compared to React.
+[126:41 -> 126:43] I think they have also compared, yes,
+[126:43 -> 126:46] they are comparing it with React and saying that
+[126:46 -> 126:52] Revu is working better by following this setup and having a more modular setup.
+[126:52 -> 126:55] Here, they have a nice comparison between
+[126:55 -> 126:58] their modular setup versus the non-majular setup,
+[126:58 -> 127:02] basically one that presenting and observations are
+[127:02 -> 127:05] happening by handling by the same model.
+[127:05 -> 127:08] And then again, there are more examples,
+[127:08 -> 127:11] there are more advanced examples.
+[127:11 -> 127:13] This is another paper called
+[127:13 -> 127:15] Tree Search for the Language Model Agents.
+[127:15 -> 127:19] And basically the idea here is that I have it in the lecture too.
+[127:19 -> 127:22] The idea is to run some sort of search,
+[127:22 -> 127:23] like a BFS search,
+[127:23 -> 127:25] within the environment as step.
+[127:25 -> 127:27] So this way we explicitly perform
+[127:27 -> 127:29] exploration and multi-step planning.
+[127:29 -> 127:34] It's basically a more accurate way of figuring out which plans is better.
+[127:34 -> 127:37] And this is an interesting grid as well.
+[127:37 -> 127:42] It says that we can start with something and then we can run BFS or
+[127:42 -> 127:49] some search algorithm to see which plans seems to be working better and has a higher score.
+[127:49 -> 127:53] So, yeah, just wanted to include this here and say that there are lots of different papers
+[127:53 -> 128:00] exploring different directions and different search strategies to create multi-step agents.
+[128:00 -> 128:03] But at the core, they all are doing the same.
+[128:03 -> 128:07] they are basically following something like React.
+[128:07 -> 128:10] They are having different components and then all of them are put together in a loop
+[128:11 -> 128:16] so that they can think and perform some actions and then observe and then think again.
+[128:18 -> 128:24] Now before concluding the multi-step agents, let's quickly compare between workflow and
+[128:24 -> 128:29] multi-step agents now that we learned about both. They have differences in different aspects,
+[128:29 -> 128:31] For example, in terms of predictability,
+[128:31 -> 128:33] workflows offer predictable and more
+[128:33 -> 128:37] consistent outputs for well-defined tasks.
+[128:37 -> 128:40] That makes sense because for tasks that we can
+[128:40 -> 128:44] easily define it and come up with some predefined path,
+[128:44 -> 128:48] it usually works better and more consistent because the LLM
+[128:48 -> 128:51] does not have to now plan or come up with
+[128:51 -> 128:53] some reasonings to plan.
+[128:53 -> 128:57] They already know what predefined workflow
+[128:57 -> 129:00] works well for those kind of tasks and we have created those.
+[129:00 -> 129:04] But agents are better when we want more flexibility.
+[129:04 -> 129:09] Basically, we want the model to make decisions autonomously.
+[129:09 -> 129:11] Then we have also adaptability.
+[129:11 -> 129:15] Agents can adapt to new situations, but workflows not.
+[129:15 -> 129:19] For example, if there is a question and if the customers has
+[129:19 -> 129:20] a very unique question,
+[129:20 -> 129:24] then workflows may fail because they have this predefined path.
+[129:24 -> 129:27] but agents, they have autonomy,
+[129:27 -> 129:30] they can plan and make decisions at runtime.
+[129:30 -> 129:34] So this is a quick comparison between
+[129:34 -> 129:36] workflows and multi-step agents.
+[129:36 -> 129:40] There is also an interesting article here by HuggingFace,
+[129:40 -> 129:42] which compares agents versus workflows.
+[129:42 -> 129:46] Basically, there is also another article here which is saying
+[129:46 -> 129:49] that there are differences between workflows and agents.
+[129:49 -> 129:52] Then a lot of the startups that are
+[129:52 -> 129:57] advertising their product as agents are, in fact, AI workflows.
+[129:58 -> 130:00] So this is also an interesting grid.
+[130:00 -> 130:04] That's also a good sign because it shows that a lot can happen
+[130:04 -> 130:06] by just creating AI workflows.
+[130:08 -> 130:13] So yeah, this is also another article I wanted to show.
+[130:13 -> 130:16] Now, the next thing that I have here is when to use
+[130:16 -> 130:18] multi-step agents.
+[130:18 -> 130:26] Basically, the autonomous nature of agents means that they have higher cost and also there is
+[130:26 -> 130:28] more potential for compounding errors.
+[130:28 -> 130:29] So we have to be careful.
+[130:29 -> 130:34] It's not necessarily always better to use multi-step agents compared to workflows.
+[130:34 -> 130:40] And also the other down or complexity with multi-step agents is that they are challenging
+[130:40 -> 130:43] due to their dynamic nature to implement.
+[130:43 -> 130:46] So a lot of times their output can be unreliable.
+[130:46 -> 130:53] they can be logical or they may stock in some infinite loops and so on.
+[130:53 -> 130:59] So to answer this question, when to use multi-step agents, in general, if a problem solution is
+[130:59 -> 131:05] well understood and repeatable, so in those cases, constraining the agent to a predetermined
+[131:05 -> 131:10] fixed workflow is usually more effective.
+[131:10 -> 131:14] On the other hand, when the problem is not well understood,
+[131:14 -> 131:18] or it may have a very different range
+[131:18 -> 131:21] in terms of different questions may come,
+[131:21 -> 131:23] then agents might be more suitable,
+[131:23 -> 131:26] because agents can be used for more open-ended problems.
+[131:26 -> 131:28] And also for more difficult problems,
+[131:28 -> 131:32] which it's not easy to predict the number of steps
+[131:32 -> 131:35] or the exact workflow ahead of time.
+[131:36 -> 131:39] So in those cases, usually agents work better.
+[131:39 -> 131:42] And then some common examples where multi-step agents are used
+[131:42 -> 131:45] is basically, for example, encoding setups,
+[131:45 -> 131:47] where we want an agent to actually go and solve
+[131:47 -> 131:49] some software development tasks.
+[131:49 -> 131:52] Because in those cases, basically, we cannot really come up
+[131:52 -> 131:53] with a workflow.
+[131:53 -> 131:57] The agent needs to come up with some planning,
+[131:57 -> 131:59] then execute those codes, and then write some codes,
+[131:59 -> 132:02] execute those codes, and then run those codes,
+[132:02 -> 132:04] and run some tests on them.
+[132:04 -> 132:08] And then depending on how those tests turn out to be,
+[132:08 -> 132:12] then the agent has to, or the LLM has to come up with a better plan.
+[132:12 -> 132:17] So coding agents are typically good examples to use multi-step agents or
+[132:17 -> 132:20] even multi-agent systems which we will cover shortly.
+[132:21 -> 132:24] The other example is robotics and autonomous navigation and
+[132:24 -> 132:28] that's straightforward because in those scenarios we also need to,
+[132:28 -> 132:31] there is no predefined path to define.
+[132:32 -> 132:36] Another example which multi-step agents are used frequently is
+[132:36 -> 132:40] when we are dealing with structured information synthesis.
+[132:40 -> 132:43] And a good example is when we want to,
+[132:43 -> 132:46] we want our agent to do some research on some topic.
+[132:46 -> 132:52] So we saw on Chagepiti, there is this tool called Deep Research.
+[132:52 -> 132:55] And that's basically when you want to learn about some topic,
+[132:55 -> 132:58] and you want this agent to go and explore the web
+[132:58 -> 133:03] and create a detailed report about that particular topic.
+[133:03 -> 133:06] So those are also good problems and good fit
+[133:06 -> 133:08] for multi-step agents.
+[133:08 -> 133:12] All right, so that's it about multi-step agents.
+[133:13 -> 133:18] We have some coding examples in Project,
+[133:18 -> 133:20] and then there we will practice how to really create
+[133:20 -> 133:22] some of these workflows and use them.
+[133:23 -> 133:26] So yeah, just wanted to say we have
+[133:26 -> 133:28] some good coding practices there.
+[133:28 -> 133:31] And then the next thing I want to switch to
+[133:31 -> 133:34] is the next level of, or the final level of agency,
+[133:34 -> 133:35] which is multi-step.
+[133:35 -> 133:39] multi-agent systems.
+[133:39 -> 133:41] So let's go to multi-step agents here.
+[133:44 -> 133:46] Basically, this is going to be brief,
+[133:46 -> 133:49] because we already learned about all the key components.
+[133:49 -> 133:54] But basically here, the idea is to, the motivation
+[133:54 -> 133:57] is that a single agent may not be capable.
+[133:57 -> 134:00] For example, one agent may fail or move
+[134:00 -> 134:03] in some incorrect directions.
+[134:03 -> 134:06] And because of that, more agents can probably correct
+[134:06 -> 134:09] or validate, they can validate each other.
+[134:10 -> 134:13] And in multi-agent systems, we use multiple agents,
+[134:13 -> 134:15] and they work together to complete the task.
+[134:15 -> 134:17] And this way, the hope is that
+[134:17 -> 134:19] it's going to be more reliable.
+[134:20 -> 134:23] And this is going to be some visual explanation of it.
+[134:23 -> 134:26] We have, typically, there is a manager agent.
+[134:26 -> 134:31] This is responsible to coordinate between different agents.
+[134:31 -> 134:34] And then it has, of course, access to one LLM
+[134:34 -> 134:36] to reason and think and plan.
+[134:37 -> 134:41] And then as soon as this manager agent starts planning
+[134:41 -> 134:45] and talking with this LLM to know what are the right agents
+[134:45 -> 134:49] to activate, then it would start interacting with those agents.
+[134:49 -> 134:52] And those agents by themselves are like full multi-step agents.
+[134:52 -> 134:55] They can do something for you end to end.
+[134:56 -> 134:59] For example, if you look at, look inside this web search agent,
+[134:59 -> 135:03] it would still look like something like this that we saw.
+[135:03 -> 135:05] It has one LLM, it has tools, it has memories,
+[135:05 -> 135:08] and there is this continuous loop.
+[135:09 -> 135:13] So, multi-agents setups are also very powerful
+[135:13 -> 135:18] and provide the most agency to users.
+[135:19 -> 135:24] And there is also one, some challenges
+[135:24 -> 135:25] that I want to point out.
+[135:25 -> 135:28] In practice, building multi-agent systems are not easy.
+[135:28 -> 135:38] A lot of advanced labs or companies are building these systems with a lot of caution and a lot
+[135:38 -> 135:43] of engineering efforts to make sure that the system would work and is reliable.
+[135:43 -> 135:50] Some of the common challenges are coordination because now different agents have to communicate
+[135:50 -> 135:55] and share their results and share their planning also.
+[135:55 -> 136:00] So it's not, coordination can be one challenge in general.
+[136:00 -> 136:04] And memory management, because all these agents have their own memory and then they're not
+[136:04 -> 136:07] really seeing the memory from other agents.
+[136:07 -> 136:12] However, the memory from other agents might be useful at some point.
+[136:12 -> 136:17] And then they're also facing these compounding errors because again, one error would compound
+[136:17 -> 136:22] because these systems are built in a kind of loop.
+[136:22 -> 136:25] And then whenever something is wrong, it would just compound over time.
+[136:25 -> 136:31] And now that it's multi-agent system, basically each agent might have these compounding errors.
+[136:31 -> 136:37] And as they are working together, the errors might even amplify that, and the error might
+[136:37 -> 136:38] be even more.
+[136:38 -> 136:40] So I have two links open here.
+[136:40 -> 136:42] One is from Anthropic.
+[136:42 -> 136:46] The title is how we build our multi-agent research systems.
+[136:46 -> 136:51] Basically they are hinting us that the research system is based on a multi-agent setup.
+[136:51 -> 136:56] And they have a very nice article about how they are building it and what is their system
+[136:56 -> 136:57] look like.
+[136:57 -> 137:02] There is this lead agent and then there are different subagents like search, subagent.
+[137:02 -> 137:08] And in parallel, they are just starting subagents, search subagents to do exploration and collect
+[137:08 -> 137:09] information.
+[137:09 -> 137:15] And then this lead agent would just orchestrate all of this and then return the final report.
+[137:15 -> 137:16] So it's an interesting grid.
+[137:16 -> 137:26] And also it's a very interesting use case that is relying on multi-agent setup to serve users.
+[137:26 -> 137:32] So this is a very interesting grid and then here they have the process, the system process
+[137:32 -> 137:36] that just starts from the user, they send it to the system and then all these steps that
+[137:36 -> 137:40] are involved and then here it's this iterative research process.
+[137:40 -> 137:44] So it's a nice read.
+[137:44 -> 137:46] And also, OpenAI here, they have open source
+[137:46 -> 137:48] they reap the research prompt right there.
+[137:48 -> 137:50] And if you just look at these,
+[137:50 -> 137:53] they're also hinting us that they might be using,
+[137:53 -> 137:56] and this is their prompt, the system prompt.
+[137:57 -> 137:58] And some coding, basically,
+[137:58 -> 138:02] this is also hinting us that their deep research system
+[138:02 -> 138:05] is also based on a multi-agent setup.
+[138:05 -> 138:07] You can also take a look at some of these,
+[138:07 -> 138:08] they could be interesting.
+[138:08 -> 138:11] And finally, here is a nice guide,
+[138:11 -> 138:13] a practical guide to build agents
+[138:13 -> 138:16] published by OpenAI.
+[138:16 -> 138:17] So this is also an interesting grid.
+[138:17 -> 138:20] It talks about all the challenges that we may face,
+[138:20 -> 138:26] different use cases, and which agency level is more appropriate.
+[138:26 -> 138:31] So yeah, they talk about different models, tools, instructions,
+[138:31 -> 138:35] and how to select your model, defining tools.
+[138:35 -> 138:38] So this is also a very good guide.
+[138:38 -> 138:43] Now back to our lecture, very similar to what we saw in tools
+[138:43 -> 138:46] that they have to communicate somehow with some protocol.
+[138:46 -> 138:50] We have this similar need when we are building multi-ajest
+[138:50 -> 138:51] systems.
+[138:51 -> 138:54] Ideally, we want to have a standard protocol
+[138:54 -> 138:57] so that different agents can communicate.
+[138:57 -> 139:01] If we do that, basically, we would have the same benefits
+[139:01 -> 139:05] that we saw previously with tools and MCP.
+[139:05 -> 139:07] And then the good news is that there is also a protocol for
+[139:07 -> 139:08] that.
+[139:08 -> 139:12] It's called Agent to Agent, and it was announced by Google,
+[139:12 -> 139:17] And this is their article in April 25th.
+[139:17 -> 139:19] And they're talking about all the benefits and need
+[139:19 -> 139:20] and different ways.
+[139:20 -> 139:24] And also they go over the design and principles
+[139:24 -> 139:29] and how this A to A works and how different agents can really
+[139:29 -> 139:33] speak with each other and discover each other.
+[139:33 -> 139:37] So this is, again, another way to define some protocol
+[139:37 -> 139:40] so that agents can talk with each other.
+[139:40 -> 139:42] And again, one thing I want to share here
+[139:42 -> 139:46] is that there has been other proposals also previously.
+[139:46 -> 139:48] And there are lots of different works around what
+[139:48 -> 139:50] is the good way and a standard way for agents
+[139:50 -> 139:54] to talk to each other or tools to talk to each other and so on.
+[139:54 -> 139:55] And this survey might be interesting
+[139:55 -> 140:03] because it's talking about all different proposals, like MCP
+[140:03 -> 140:08] and A2A, and what each of those are handling MCP here, A2A,
+[140:08 -> 140:11] and also other different proposals or protocols
+[140:11 -> 140:14] that are available.
+[140:14 -> 140:18] So it has a very nice and comprehensive discussion
+[140:18 -> 140:22] around all these agent and protocols.
+[140:22 -> 140:24] I suggest you take a look if you haven't seen,
+[140:24 -> 140:27] and they have these nice timelines.
+[140:27 -> 140:28] So that's it.
+[140:28 -> 140:31] That's all about it, eight way protocol.
+[140:31 -> 140:35] It's simply an open protocol that AI agents can communicate.
+[140:35 -> 140:39] And finally, the last thing I want to talk about
+[140:39 -> 140:40] is about evaluation.
+[140:42 -> 140:45] We learned how to build these agents
+[140:45 -> 140:46] and they are very capable,
+[140:46 -> 140:47] but very important question,
+[140:47 -> 140:52] how can we really compare these agents?
+[140:53 -> 140:55] So I included some common metrics here,
+[140:55 -> 140:58] but again, they're very good surveys
+[140:58 -> 141:01] for lots of evaluation metrics out there,
+[141:01 -> 141:03] but a couple of very important metrics
+[141:03 -> 141:04] that we generally want to take a look
+[141:04 -> 141:06] when we are evaluating different agents
+[141:06 -> 141:09] is one is token consumption.
+[141:09 -> 141:13] Basically, what is the average token usage per request?
+[141:13 -> 141:18] And that's important because it affects the cost per request.
+[141:19 -> 141:21] Then there are more tokens involved in the thinking process
+[141:21 -> 141:23] and accomplishing the task.
+[141:24 -> 141:26] It means that there would be higher cost
+[141:26 -> 141:29] to accomplish each task.
+[141:29 -> 141:31] And it's very important because ideally we want agents
+[141:31 -> 141:35] that are more capable but less expensive.
+[141:35 -> 141:39] Then there are other metrics like tool execution success rate.
+[141:39 -> 141:44] This is important because a lot of times if the system is not set up correctly or the LLM is not good,
+[141:44 -> 141:48] there might be a lot of failures in executing the tools.
+[141:48 -> 141:52] Also, there are other metrics like observability,
+[141:52 -> 141:54] like how to observe if something goes wrong,
+[141:54 -> 141:57] how can we figure out which component is causing it,
+[141:57 -> 142:02] how can we fix those, and finally task success rate.
+[142:02 -> 142:05] So if we have a good benchmark with certain tasks,
+[142:05 -> 142:08] let's say software development benchmarks,
+[142:08 -> 142:10] and then with karek solution,
+[142:10 -> 142:13] basically this is also good metric to measure,
+[142:13 -> 142:14] because at the end of the day,
+[142:14 -> 142:15] what we want is whether we want to know
+[142:15 -> 142:18] if the agent can really complete a task or not.
+[142:20 -> 142:21] And similar to LLMs,
+[142:21 -> 142:23] there are different leaderboards for agents.
+[142:23 -> 142:25] I have one open here.
+[142:27 -> 142:29] You can also take a look at their leaderboards
+[142:29 -> 142:31] and their different agents listed.
+[142:32 -> 142:34] So I think, let's see.
+[142:34 -> 142:41] So yeah, they have some just lists and in different domains,
+[142:41 -> 142:43] and they're different metrics.
+[142:43 -> 142:48] So you can also take a look also different banking, healthcare, insurance.
+[142:48 -> 142:51] And again, they're just leaderboards.
+[142:51 -> 142:56] And as we are getting more into agents and companies are starting to build these agents,
+[142:56 -> 142:57] it's important to have a leaderboard.
+[142:57 -> 143:00] So we know in different tasks, how capable
+[143:00 -> 143:02] are these different agents are.
+[143:02 -> 143:04] So it just exists.
+[143:04 -> 143:06] It's basically these leaderboards exist.
+[143:08 -> 143:09] That's it.
+[143:09 -> 143:11] And finally, before we wrap up, I want
+[143:11 -> 143:13] to briefly talk about the frameworks.
+[143:13 -> 143:18] And I took this screenshot from this website.
+[143:18 -> 143:24] And then they are just giving an overview of the AI agent stack
+[143:24 -> 143:28] and some of the frameworks that can be used to build agents.
+[143:28 -> 143:34] So again, the whole point is that there are lots of different tools and frameworks out there.
+[143:34 -> 143:38] We can easily rely on those to create these agent systems.
+[143:38 -> 143:42] In practice, it's usually simpler compared to theory.
+[143:42 -> 143:45] There are a lot of theories involved in each of these papers.
+[143:45 -> 143:48] We saw there are lots of details evaluation.
+[143:48 -> 143:51] But when it comes to implementation,
+[143:51 -> 143:55] Usually, libraries like Langchain are very easy to use,
+[143:55 -> 143:59] and we can implement these different multi-step agents,
+[143:59 -> 144:02] multi-agent systems easily.
+[144:02 -> 144:06] There is also one, OpenAI has also this agents SDK.
+[144:06 -> 144:10] It's very easy to use, and some examples here.
+[144:10 -> 144:15] I know that Google has also one SDK to build agent systems.
+[144:16 -> 144:19] These are lots of different libraries,
+[144:19 -> 144:21] and some of them are open source,
+[144:21 -> 144:24] some are give you more flexibility,
+[144:24 -> 144:26] some give you less flexibility.
+[144:26 -> 144:30] But we'll see also some examples to use
+[144:30 -> 144:31] these frameworks to build
+[144:31 -> 144:35] some multi-step agents in our project.
+[144:35 -> 144:39] So that's it. That's all I wanted to cover for week three.
+[144:39 -> 144:41] So yeah.
