@@ -1,0 +1,1988 @@
+[00:00 -> 00:02] Hello everyone, welcome to week two.
+[00:02 -> 00:05] In week one, we focused on LLM Foundations,
+[00:05 -> 00:08] and we learned how LLMs work internally.
+[00:08 -> 00:11] We saw how we can build general-purpose LLMs,
+[00:11 -> 00:14] train them, and use them to power chatbots.
+[00:14 -> 00:15] Now, in this week,
+[00:15 -> 00:18] our focus would be on building a customer-stopper chatbot.
+[00:18 -> 00:20] So, along the way,
+[00:20 -> 00:23] we would learn all the techniques and topics that are
+[00:23 -> 00:26] very important to make this possible.
+[00:26 -> 00:29] In particular, we will talk about how can we adapt LLMs,
+[00:29 -> 00:32] meaning we go from general purpose LLMs,
+[00:32 -> 00:35] which we saw in week one, to specialized LLMs.
+[00:35 -> 00:39] We would learn various techniques and topics here,
+[00:39 -> 00:41] such as fine-tuning, prompt engineering,
+[00:41 -> 00:44] and retrieval, augmented generation, or RAG.
+[00:44 -> 00:48] Then we'll zoom in to RAG and learn all the components of it,
+[00:48 -> 00:51] how it can be built and its system design.
+[00:51 -> 00:54] Finally, we'll have Project 2,
+[00:54 -> 00:56] which is a hands-on exercise to build
+[00:56 -> 00:59] a customer support chatbot using all the techniques we learned
+[00:59 -> 01:02] and available tools and libraries.
+[01:02 -> 01:03] So let's start.
+[01:03 -> 01:05] The first question that we want to answer
+[01:05 -> 01:07] is why should we bother ourselves?
+[01:07 -> 01:09] Why even adaptation is needed?
+[01:09 -> 01:13] And to better understand that, let's see some examples.
+[01:13 -> 01:15] So imagine this is a general purpose LLM,
+[01:15 -> 01:18] and we have some general purpose use cases.
+[01:18 -> 01:21] For example, we can ask this LLM some math questions,
+[01:21 -> 01:23] like what is 2 plus 2?
+[01:23 -> 01:25] Or we can ask brainstorming questions,
+[01:25 -> 01:27] like help me write an email to my manager
+[01:27 -> 01:29] to ask for a time off.
+[01:29 -> 01:32] Or we can also ask coding questions, like my code is not running,
+[01:32 -> 01:35] read it and fix the bug with the code.
+[01:35 -> 01:38] And then the LLM would process these inputs,
+[01:38 -> 01:41] and it's very likely to answer these questions correctly.
+[01:41 -> 01:43] And the reason for that is because it
+[01:43 -> 01:46] has seen a lot of similar examples in its training data,
+[01:46 -> 01:50] so it already knows how to answer these questions.
+[01:50 -> 01:54] Now, imagine we use the same general purpose LLM
+[01:54 -> 01:56] and ask some specific use case.
+[01:56 -> 01:59] So let's say we have a retail store,
+[01:59 -> 02:02] and we want to have an LLM and offer it as a chatbot
+[02:02 -> 02:04] to our customers.
+[02:04 -> 02:07] So the customers can easily ask relevant questions,
+[02:07 -> 02:09] and the LLM should answer that.
+[02:09 -> 02:12] Now, if a customer for a retail store
+[02:12 -> 02:17] asks our LLM a question like, what is your refund policy?
+[02:17 -> 02:19] The LLM is very likely to hallucinate,
+[02:19 -> 02:21] meaning that it would generate something
+[02:21 -> 02:23] that is not accurate or correct.
+[02:23 -> 02:27] Let me go to Chagepiti and see a real example.
+[02:27 -> 02:34] Let me ask a question like what is your refund policy.
+[02:35 -> 02:39] This is basically a common question
+[02:39 -> 02:41] that our customers may want to ask us.
+[02:41 -> 02:44] So our LLM, it's very important to be able to answer them,
+[02:44 -> 02:45] answer it correctly.
+[02:45 -> 02:51] Now if we use a model like Chagepiti to serve our customers,
+[02:51 -> 02:54] This is what Chajibati would respond.
+[02:54 -> 02:57] OpenAI is refund policy depends on the situation and how the purchase was made.
+[02:57 -> 03:04] So basically, this model is answering this question and assuming that my question is about OpenAI.
+[03:04 -> 03:11] So it's not going to really answer the question based on the retail store that we have in mind.
+[03:11 -> 03:17] Now, if I ask another question, like, what is how long shipping take?
+[03:17 -> 03:21] How long does the shipping take?
+[03:25 -> 03:28] Could you clarify what you are referring to?
+[03:28 -> 03:31] Basically, it's open array model is very smart,
+[03:31 -> 03:36] so it asks for clarification because it knows that this prompt is ambiguous,
+[03:36 -> 03:41] but a lot of LLMs may not even ask that and may just start hallucinating
+[03:41 -> 03:46] and just throwing out some numbers, which is obviously incorrect.
+[03:47 -> 03:49] So that's the problem.
+[03:49 -> 03:51] That's why we want to adapt LLMs.
+[03:51 -> 03:54] Basically, we want to adapt an LLM to
+[03:54 -> 03:57] a domain-specific use case such as Retail Store.
+[03:57 -> 04:00] So when these questions come to the LLM,
+[04:00 -> 04:01] like what is the return policy,
+[04:01 -> 04:03] how long does the shipping take,
+[04:03 -> 04:05] and what is the contact of customer service,
+[04:05 -> 04:07] the LLM can respond to this.
+[04:07 -> 04:11] More formally, we have a problem statement which is,
+[04:11 -> 04:15] adapt a general purpose LLM so it can accurately answer
+[04:15 -> 04:18] questions in a specific domain using additional documents.
+[04:18 -> 04:20] So basically, let's say we have a retail store and we have
+[04:20 -> 04:23] a bunch of internal documents or knowledge base,
+[04:23 -> 04:26] and then this can be anything like PDFs,
+[04:26 -> 04:27] it could be images, HTML,
+[04:27 -> 04:29] VQPDS and so on.
+[04:29 -> 04:34] Then we want to use to start from this general purpose LLM,
+[04:34 -> 04:36] and somehow adapt it.
+[04:36 -> 04:39] So when questions come,
+[04:39 -> 04:43] the LLM can use this information to answer the question.
+[04:43 -> 04:44] For example, if a question come like,
+[04:44 -> 04:46] What is the refund policy?
+[04:46 -> 04:51] The LLM should answer based on the document database.
+[04:51 -> 04:53] You can return items for any reason
+[04:53 -> 04:54] within 30 days of your purchase.
+[04:55 -> 04:57] So this is the goal.
+[04:57 -> 04:58] And there are different techniques
+[04:58 -> 05:01] that this adaptation is possible.
+[05:02 -> 05:04] Three main techniques that we would learn
+[05:04 -> 05:08] is first fine-tuning, second prompt engineering,
+[05:08 -> 05:10] and third retrieval augmented generation,
+[05:10 -> 05:12] or RAGs for short.
+[05:12 -> 05:14] We would learn about each of these,
+[05:14 -> 05:18] and we discussed the limitations and a strength of each technique.
+[05:21 -> 05:25] All right, the first way to adapt an LLM is fine-tuning.
+[05:25 -> 05:29] And it's basically the most obvious way to adapt a general purpose LLM
+[05:29 -> 05:31] into a specialized LLM.
+[05:31 -> 05:35] And the idea behind it is to continue training the general purpose LLM
+[05:35 -> 05:37] on our document database.
+[05:37 -> 05:42] And document database is basically our internal knowledge base,
+[05:42 -> 05:45] or it could be a bunch of PDFs, images, HTMLs,
+[05:45 -> 05:49] Wikipedias, and things like that, which we want to ultimately
+[05:49 -> 05:53] the LLM to learn from and can answer according to them.
+[05:53 -> 05:58] So after we train the general purpose LLM on this document
+[05:58 -> 06:00] database, we would get this output which
+[06:00 -> 06:02] is a specialized LLM.
+[06:02 -> 06:04] Now this specialized LLM is ready to be used.
+[06:04 -> 06:07] It's basically having the tuned weights,
+[06:07 -> 06:09] and those tuned weights allows it
+[06:09 -> 06:15] to produce responses according to this provided document database.
+[06:15 -> 06:17] So after its trend, it can be used.
+[06:17 -> 06:19] For example, if we ask questions like,
+[06:19 -> 06:21] what is the return policy,
+[06:21 -> 06:23] it would be able to answer,
+[06:23 -> 06:25] you can return items for any reason
+[06:25 -> 06:27] within 30 days of your purchase.
+[06:27 -> 06:32] And basically, this answer is coming directly from its learned weights,
+[06:32 -> 06:34] or in other words,
+[06:34 -> 06:38] from its compressed knowledge of the new training data
+[06:38 -> 06:40] that we use to train.
+[06:40 -> 06:43] If we also ask questions like how long does the shipping
+[06:43 -> 06:47] take, it may answer typically 14 days, and so on.
+[06:47 -> 06:51] Now, there are two options to fine-tune the LLM.
+[06:51 -> 06:53] And we have them here.
+[06:53 -> 06:56] Option one is we update all the parameters of the LLM.
+[06:56 -> 07:00] And option two is basically parameter-efficient fine-tuning,
+[07:00 -> 07:02] which refers to a set of techniques
+[07:02 -> 07:07] that do not update all the parameters of the LLM.
+[07:07 -> 07:09] So we would learn about both of these in a second.
+[07:09 -> 07:13] So updating all the parameters, as the name suggests,
+[07:13 -> 07:15] is very obvious.
+[07:15 -> 07:18] We allow the training algorithm and the optimizer
+[07:18 -> 07:21] to tune all the weights inside the LLM,
+[07:21 -> 07:24] as it's being trained on the training data.
+[07:24 -> 07:26] So remember LLM has these blocks,
+[07:26 -> 07:31] and each block has attention layer, MLP layer, and so on.
+[07:31 -> 07:34] And then each MLP is basically two linear layers.
+[07:34 -> 07:37] And each linear layer has their own weight.
+[07:37 -> 07:39] So when we are updating all the parameters, the optimizer
+[07:39 -> 07:42] may go back and just change or tune a little bit
+[07:42 -> 07:47] each of these weights, so that the model can better answer
+[07:47 -> 07:50] given its new data set.
+[07:50 -> 07:52] However, the problem with this approach
+[07:52 -> 07:55] is that it can be very expensive.
+[07:55 -> 07:58] Remember, LLMs might have billions of parameters.
+[07:58 -> 08:02] So training an LLM and allowing the training algorithm
+[08:02 -> 08:04] to update all its parameters, it means
+[08:04 -> 08:08] that it can be computationally very, very expensive.
+[08:08 -> 08:12] And because of that, we have the second option, which
+[08:12 -> 08:15] is parameter-efficient fine-tuning.
+[08:15 -> 08:18] Parameter-efficient fine-tuning is basically
+[08:18 -> 08:20] referring to a set of techniques that
+[08:20 -> 08:25] allows us to adapt an LLM and fine-tuned
+[08:25 -> 08:28] without updating all its parameters.
+[08:28 -> 08:32] Basically, the idea is to only update
+[08:32 -> 08:36] a subset of parameters or a small number of parameters.
+[08:36 -> 08:39] And again, there are different techniques
+[08:39 -> 08:40] that allows us to do that.
+[08:40 -> 08:42] For example, we have adapters.
+[08:42 -> 08:45] We have LoRa, Prom Tuning, Activation Scallors,
+[08:45 -> 08:48] BIOS-only, sparse weight, the altars, and so on.
+[08:48 -> 08:51] And then the first two are very popular and widely used.
+[08:51 -> 08:53] Adapters and LoRa.
+[08:54 -> 08:56] So we'll zoom into these two and understand
+[08:56 -> 08:58] how they work internally.
+[09:00 -> 09:01] And then there are some other papers
+[09:01 -> 09:03] and interesting grades for other methods,
+[09:03 -> 09:06] so which you can refer to later.
+[09:06 -> 09:08] So let's start with adapters.
+[09:10 -> 09:13] So the idea behind adapters is very simple.
+[09:13 -> 09:16] It says that instead of updating all the parameters
+[09:16 -> 09:18] of the LLM, we just freeze them,
+[09:18 -> 09:21] meaning that we do not allow the optimizer
+[09:21 -> 09:22] to update them during training.
+[09:22 -> 09:26] So this is gray means that they are frozen.
+[09:26 -> 09:29] We are not really updating their weights.
+[09:29 -> 09:32] And then we inject some new trainable layers
+[09:32 -> 09:35] inside this architecture.
+[09:35 -> 09:37] So for example, between these,
+[09:37 -> 09:40] we can add three more layers in red,
+[09:40 -> 09:45] and red means we allow the optimizer to update its weights.
+[09:45 -> 09:48] And then we train this model under training data.
+[09:48 -> 09:50] So all these weights of the original LLM
+[09:50 -> 09:51] would remain unchanged,
+[09:51 -> 09:53] and then everything new would be learned
+[09:53 -> 09:57] such that whenever we have a new prompt,
+[09:57 -> 10:00] the prompt now can be answered according to the dataset,
+[10:00 -> 10:02] using these newly learned weights.
+[10:03 -> 10:05] And then this is the initial paper.
+[10:05 -> 10:09] It was released in 2019,
+[10:09 -> 10:12] parameter efficient transfer learning for NLP.
+[10:12 -> 10:15] If you are interested to understand the details of it,
+[10:15 -> 10:17] you can take a look at this paper.
+[10:17 -> 10:19] And, but what they are doing basically,
+[10:19 -> 10:21] they are just injecting these adapter layers
+[10:21 -> 10:23] inside the transformer architecture,
+[10:23 -> 10:25] and then they train it on their new data
+[10:25 -> 10:28] to adapt the LLM for a new task.
+[10:28 -> 10:30] So it's going to be an interesting grid.
+[10:30 -> 10:34] You can take a look at it, but high-level idea is the same.
+[10:34 -> 10:37] It just goes into the transformer architecture,
+[10:37 -> 10:43] and then after attention and MLP, it just adds an adapter layer.
+[10:43 -> 10:44] So that's all the change.
+[10:44 -> 10:47] And only adapter layers are learned during fine tuning,
+[10:47 -> 10:50] and everything else is frozen.
+[10:50 -> 10:52] So this is adapters.
+[10:52 -> 10:54] Now, the other approach is Laura.
+[10:54 -> 10:57] This is basically another technique,
+[10:57 -> 10:59] which was introduced after adapters.
+[10:59 -> 11:03] And it's kind of following a very similar style.
+[11:03 -> 11:06] The idea is to add some new weights,
+[11:06 -> 11:09] such that we can freeze the rest of the model
+[11:09 -> 11:12] and only learn those new weights.
+[11:12 -> 11:15] And the way it does this is by introducing
+[11:15 -> 11:17] two lower-ank matrices, and it refers to them
+[11:17 -> 11:19] as the lower layers.
+[11:19 -> 11:22] So let's understand what that means.
+[11:22 -> 11:25] Again, an MLP layer has two linear layers.
+[11:25 -> 11:29] And if we zoom in into this linear layer,
+[11:29 -> 11:32] it's, it transforms some input to output.
+[11:32 -> 11:34] And then internally, it absorbs a weight.
+[11:34 -> 11:38] And it's just a weight matrix of size dout by din.
+[11:38 -> 11:40] dout is the dimension of the output.
+[11:40 -> 11:42] din is the dimension of the input.
+[11:43 -> 11:49] Now, what Laura does is injects layers here.
+[11:49 -> 11:51] So it basically targets all the linear layers
+[11:51 -> 11:53] inside the model.
+[11:53 -> 11:55] And then it keeps it frozen.
+[11:55 -> 11:58] So everything in this branch is as normal.
+[11:58 -> 12:01] X goes still into the same linear transformation.
+[12:01 -> 12:04] The weight is frozen, so it's not being changed.
+[12:04 -> 12:06] And then the output is WX.
+[12:06 -> 12:11] But now it also adds two lower-ank matrices, B and A.
+[12:12 -> 12:15] And then the idea is to also pass the X in this branch.
+[12:15 -> 12:18] And this branch also transforms X,
+[12:18 -> 12:20] and the output is ABX,
+[12:20 -> 12:22] if we just think of it mathematically.
+[12:22 -> 12:26] And then this ABX would have the same shape of WX.
+[12:26 -> 12:28] So we can just add them up,
+[12:28 -> 12:31] and then it forms the final output.
+[12:31 -> 12:35] And these two newly introduced matrices are learnable,
+[12:35 -> 12:37] meaning that the parameters can be tuned
+[12:37 -> 12:38] during the training.
+[12:39 -> 12:41] So these are LORA layers.
+[12:42 -> 12:44] And it's very powerful technique.
+[12:44 -> 12:47] It also has some advantages over adapters.
+[12:47 -> 12:49] And if you are interested,
+[12:49 -> 12:51] This is their original paper, Laura, Laura,
+[12:51 -> 12:54] adaptation of large language models.
+[12:54 -> 12:56] And then they talk in detail about this,
+[12:56 -> 13:00] but again, the high level idea is to target all the linear layers
+[13:00 -> 13:03] and just add this branch with two Laura,
+[13:03 -> 13:05] and matrices and only learn those matrices
+[13:05 -> 13:08] and freeze everything else.
+[13:08 -> 13:11] And again, they discuss why this method has some advantages
+[13:11 -> 13:15] over adapters and why at inference time it's faster.
+[13:15 -> 13:18] But that's a high level idea.
+[13:18 -> 13:19] and it's very powerful technique.
+[13:21 -> 13:25] Now, there are lots of libraries that allows us to apply
+[13:25 -> 13:29] some of these parameter efficient fine tuning techniques.
+[13:29 -> 13:33] One popular library is HuggingFacePefed.
+[13:33 -> 13:36] And it basically just gives you a set of tools
+[13:36 -> 13:40] that we can easily wrap a model
+[13:40 -> 13:43] and introduce new layers or new parameters to it
+[13:43 -> 13:48] and train the model such that only those layers gets updated.
+[13:49 -> 13:52] So this is just, you can take a look at it.
+[13:52 -> 13:57] It has some numbers and talks about advantages and so on.
+[13:57 -> 14:02] And then here I have also a very short demo
+[14:02 -> 14:05] to see how it looks like in practice.
+[14:05 -> 14:09] So this is my Jupyter Notebook and here basically
+[14:09 -> 14:13] I can use the, I can rely on PIFT
+[14:13 -> 14:15] and import some configs.
+[14:15 -> 14:17] Again, these are not important.
+[14:17 -> 14:21] What is important here is I can use the transformers library
+[14:21 -> 14:22] to pull a model.
+[14:22 -> 14:26] For example, here I'm pulling a coin 2.53 billion instruct.
+[14:26 -> 14:29] It's basically a post-trained model by a coin
+[14:29 -> 14:32] and it has 3 billion parameters.
+[14:32 -> 14:34] So let me load this.
+[14:37 -> 14:39] It may take a while.
+[14:43 -> 15:02] Okay. So now we have this model and this model again, it's an instruct model. So we can inspect
+[15:02 -> 15:07] it here. If we print a model, it will show us all the layers. It has these layers, embed
+[15:07 -> 15:12] tokens and these are the shapes and it has layers and self attention, you know, things
+[15:12 -> 15:18] that are very normal things in decoder-only transformer,
+[15:18 -> 15:21] and we have MLP here with some linear layers and so on.
+[15:21 -> 15:23] We can also inspect these parameters
+[15:23 -> 15:27] to see if they are to make sure there are 3 billion.
+[15:27 -> 15:29] So for that, if we print parameters,
+[15:29 -> 15:34] it would give us a generator.
+[15:34 -> 15:37] And then to just see the actual numbers,
+[15:37 -> 15:42] if we do something like this, P for P in model dot parameters,
+[15:42 -> 15:46] let's just print this to see the shapes.
+[15:46 -> 15:49] So here we can see that these are the weight matrices
+[15:49 -> 15:53] of all different layers in the model.
+[15:53 -> 15:57] And in order to get the actual sum of all these weights,
+[15:57 -> 16:05] we can just do sum of all these.
+[16:05 -> 16:10] And this number is basically 3 billion, 85 million,
+[16:10 -> 16:12] and so on.
+[16:12 -> 16:16] And so it is consistent with the 3 billion naming.
+[16:16 -> 16:19] Now, let's say we want to, we loaded this model,
+[16:19 -> 16:20] now we want to train it,
+[16:20 -> 16:22] but we want to use parameter efficient fine tuning,
+[16:22 -> 16:24] meaning that we don't want to really update
+[16:24 -> 16:26] all the parameters of this model.
+[16:27 -> 16:30] And for that, we can apply Pest.
+[16:30 -> 16:34] So again, you can refer to the document
+[16:35 -> 16:37] to understand all the details and inputs.
+[16:37 -> 16:40] But at the very high level, what I'm doing here
+[16:40 -> 16:43] is basically I'm creating a config for Lora.
+[16:43 -> 16:46] And once I have that, I have this wrapper,
+[16:46 -> 16:50] getPefModel, I pass the initial model
+[16:50 -> 16:53] and the config that I created to get this new model.
+[16:53 -> 16:55] And now this new model is basically
+[16:55 -> 16:59] have this newly added Lora layers and only trains those.
+[16:59 -> 17:01] So everything else is frozen.
+[17:01 -> 17:04] So if I print trainable parameters,
+[17:04 -> 17:07] It would say total parameters is this and
+[17:07 -> 17:14] note that this is higher than this and that's because now we are adding lower layers.
+[17:14 -> 17:17] Sorry, this is not the trend.
+[17:17 -> 17:26] So all parameters is this and now note that this is higher than this slightly.
+[17:26 -> 17:29] And that's because we are having this additional lower layers.
+[17:29 -> 17:34] And only these many parameters are trainable.
+[17:34 -> 17:38] So it's very small compared to the 3 billion parameters.
+[17:38 -> 17:42] It's only 3 million, so only 0.1.
+[17:42 -> 17:45] This is the trainable percentage.
+[17:45 -> 17:54] Only 10% of the original, not 10%, 0.1% of the original parameters
+[17:54 -> 17:54] are trainable.
+[17:54 -> 17:56] So that's why it's a lot more efficient.
+[17:56 -> 18:01] We only need to learn these many parameters during training.
+[18:01 -> 18:02] And then now the model is ready.
+[18:02 -> 18:04] We can just simply use some data set to train it.
+[18:04 -> 18:06] And then once it's trained, we can save it.
+[18:06 -> 18:07] And we can just name it something.
+[18:07 -> 18:10] We can have the same name and the lower at the end.
+[18:10 -> 18:13] And then later at inference, we can just load this model instead
+[18:13 -> 18:16] of the original lower model.
+[18:16 -> 18:18] And it could be as easy as this.
+[18:18 -> 18:22] So we have Pef model from pre-trained and then load our model.
+[18:22 -> 18:23] And then we can pass whatever.
+[18:23 -> 18:29] input we have, what is the refund policy and if we generate and decode, we would get responses.
+[18:29 -> 18:34] And those responses now are more consistent with the new data that we're used to train this model.
+[18:34 -> 18:42] So I just showed this example to say that it's very easy in practice to utilize some of these
+[18:42 -> 18:53] methods and algorithms to fine-tune LLMs. Yeah, so let's back to our lecture. We talked about fine-tuning
+[18:53 -> 18:58] and we saw our two options updating all parameters
+[18:58 -> 19:01] and parameter efficient fine-tuning like adaptors and LORA.
+[19:01 -> 19:03] In the next lecture, we will switch to
+[19:03 -> 19:05] the second way of adapting LLMs,
+[19:05 -> 19:07] which is prompt engineering.
+[19:08 -> 19:12] Hey everyone. We'll continue learning about different techniques to
+[19:12 -> 19:16] adapt a general purpose LLM to a domain specific LLM.
+[19:16 -> 19:18] In the last lecture, we learned about fine-tuning,
+[19:18 -> 19:19] and we saw that how by
+[19:19 -> 19:23] continue training a base model on our documents or knowledge base,
+[19:23 -> 19:26] We can get a specialized model that is capable of answering
+[19:26 -> 19:28] various specific questions.
+[19:28 -> 19:31] In this lecture, we'll focus on another important and very
+[19:31 -> 19:34] popular technique called prompt engineering.
+[19:34 -> 19:36] And we'll discuss various techniques under prompt engineering.
+[19:36 -> 19:39] And also, we'll learn how prompt engineering can be used
+[19:39 -> 19:42] to adapt the LLM to our specific use case, which
+[19:42 -> 19:44] is a retail store.
+[19:44 -> 19:45] So let's start.
+[19:48 -> 19:50] So what is prompt engineering?
+[19:50 -> 19:51] At a very high level, prompt engineering
+[19:51 -> 19:55] is basically a way to craft or design prompts
+[19:55 -> 19:59] so that we can extract the desired output from the LLM.
+[19:59 -> 20:00] So it's very simple.
+[20:00 -> 20:02] Normally, a workflow is like this.
+[20:02 -> 20:05] We have the prompt, which is a user's query,
+[20:05 -> 20:07] and it goes directly to the LLM.
+[20:07 -> 20:09] And then the LLM processes that prompt
+[20:09 -> 20:11] and output some response.
+[20:11 -> 20:15] And this is the response that is being shown to the user.
+[20:15 -> 20:17] Now, in order to incorporate prompt engineering,
+[20:17 -> 20:19] we'll change this simple workflow
+[20:19 -> 20:22] by adding this yellow rectangle here.
+[20:22 -> 20:24] We'll call it prompt engineering.
+[20:24 -> 20:30] And it's just a logic that changes the user's query prompt.
+[20:30 -> 20:33] It takes that as an input, makes some changes or additions
+[20:33 -> 20:36] to that, and the output is another prompt.
+[20:36 -> 20:39] And now this new prompt goes into the LLM,
+[20:39 -> 20:41] and then the LLM generates response.
+[20:41 -> 20:43] So the only difference is that we are not
+[20:43 -> 20:47] going to pass the raw user's query to the LLM,
+[20:47 -> 20:52] but we are going to make some changes to it or make some additions to it
+[20:52 -> 20:54] and then pass the new prompt to the LLM.
+[20:55 -> 20:59] Now, this is the very high level what prompt engineering is,
+[20:59 -> 21:02] but there are a lot of techniques under prompt engineering.
+[21:02 -> 21:06] For example, we have few shot promptings, zero shot promptings,
+[21:06 -> 21:09] chain of taught or COT promptings, which is very powerful,
+[21:10 -> 21:13] role-specific user context and probably there are other examples too.
+[21:13 -> 21:18] And there are also more advanced algorithmic prompt optimizations,
+[21:18 -> 21:21] which makes this process more automatic.
+[21:21 -> 21:26] So in this lecture, we're going to focus on very popular techniques,
+[21:26 -> 21:31] including few shot, zero shot, and COT to better understand
+[21:31 -> 21:36] what they do, how they do it, and why they are very powerful.
+[21:36 -> 21:40] And then after that, we'll see how we can use some of these techniques
+[21:40 -> 21:44] for our use case, which is a retail store.
+[21:44 -> 21:47] So let's start with few-shot prompting.
+[21:47 -> 21:49] To better understand few-shot prompting,
+[21:49 -> 21:50] I have some real examples,
+[21:50 -> 21:52] and I want to show how in practice it works.
+[21:54 -> 21:57] Again, I have hyperbolic service open here,
+[21:57 -> 21:58] and we saw that in previous lectures,
+[21:58 -> 22:00] it's basically a service that allows us
+[22:00 -> 22:02] to use some pre-trained models
+[22:02 -> 22:05] and send some questions and get some responses.
+[22:06 -> 22:09] And here I continue to use the base model,
+[22:09 -> 22:11] which we used in the previous lectures.
+[22:11 -> 22:13] And the reason for that is because base model is just
+[22:13 -> 22:14] a continuation model.
+[22:14 -> 22:16] So it continues the prompt.
+[22:16 -> 22:19] And I want to show that how powerful prompt engineering can
+[22:19 -> 22:20] be.
+[22:20 -> 22:24] And even in base model, it can influence the generation
+[22:24 -> 22:25] process.
+[22:25 -> 22:27] And then after that, we'll also switch to some post-trained
+[22:27 -> 22:30] models and see how prompt engineering helps there.
+[22:30 -> 22:36] So let's start with a prompt, like how can I learn machine
+[22:36 -> 22:39] learning.
+[22:39 -> 22:42] So, and let me also reduce this to 60.
+[22:42 -> 22:43] So, before I press this,
+[22:43 -> 22:48] what we expect to see here is that it's just going to mimic what it has seen on internet.
+[22:48 -> 22:53] So, it may just ask more questions or it may not even directly answer my question.
+[22:53 -> 22:56] It may include something that are irrelevant.
+[22:56 -> 22:59] Let me see how it responds.
+[23:00 -> 23:03] Okay, it's just very irrelevant.
+[23:03 -> 23:06] It's coming from somewhere probably on the internet and it says,
+[23:06 -> 23:09] a few years ago, I was wondering the same thing.
+[23:09 -> 23:12] I had just started my PhD and so on.
+[23:12 -> 23:14] So it's obviously not answering one questions.
+[23:14 -> 23:18] And again, in this case, it responded this way.
+[23:18 -> 23:23] It may be ask again, it may just generate more questions.
+[23:24 -> 23:26] Let me run this again.
+[23:26 -> 23:27] How can I learn ML?
+[23:36 -> 23:42] What are the prerequisites? How can I learn ML? See again, it just asking more questions.
+[23:43 -> 23:48] Now, what I want to show next is that if we switch to few shot prompting, we can actually
+[23:48 -> 23:54] force this model and influence its generation, regenerated response to follow the format that we want.
+[23:56 -> 24:05] So for that, I have examples here, and let me just copy paste this here. So what I'm
+[24:05 -> 24:09] I'm entering here this time is I'm actually showing
+[24:09 -> 24:12] some examples to the model in the prompt.
+[24:12 -> 24:16] Then this way I hope that the model would just follow the same format.
+[24:16 -> 24:21] So what I'm having here is that I have here this particular format QA, QA,
+[24:21 -> 24:24] and then I have a couple of random questions like,
+[24:24 -> 24:25] what is a good place to eat?
+[24:25 -> 24:29] Then the answer is very clear has lots of good restaurants.
+[24:29 -> 24:32] Another question is what is the process of losing a car?
+[24:32 -> 24:34] You can go to dealership and talk with the salesman.
+[24:34 -> 24:37] What is the capital of France, Paris?
+[24:37 -> 24:39] Then on the last line,
+[24:39 -> 24:43] I have my actual question that I want the model to answer.
+[24:43 -> 24:44] How can I learn ML?
+[24:44 -> 24:48] Now, this time, the difference is that the model is not really
+[24:48 -> 24:51] have all this flexibility to generate however it wants.
+[24:51 -> 24:54] It's going to follow this particular format,
+[24:54 -> 24:55] and this particular format is
+[24:55 -> 24:59] designed such that it actually answer my last question.
+[24:59 -> 25:02] So let me send this to see if it works now.
+[25:13 -> 25:15] I don't know why this keeps happening.
+[25:18 -> 25:19] All right.
+[25:19 -> 25:21] It's answering and it says take the class.
+[25:21 -> 25:28] And the reason that it's such a useless answer is because the examples that we showed
+[25:28 -> 25:31] showed are also not too comprehensive or not too helpful.
+[25:31 -> 25:33] For example, we say just go to Dilarshiv and talk
+[25:33 -> 25:34] with the salesman.
+[25:34 -> 25:40] And then as a result, the model is also telling us take the class.
+[25:40 -> 25:42] And what basically the important part
+[25:42 -> 25:46] is that even a base model can respond to our questions
+[25:46 -> 25:48] when we use few shot prompt engineering,
+[25:48 -> 25:51] meaning that we show some actual examples to the model.
+[25:51 -> 25:54] Now let me switch to a post-trained model.
+[25:54 -> 25:59] and I can choose llama here, 405.
+[25:59 -> 26:03] So it's the post-trained model, equivalent of the base model.
+[26:03 -> 26:05] And then what I'm going to do here,
+[26:05 -> 26:11] I'm going to send this example.
+[26:11 -> 26:15] So this is what we normally ask our questions.
+[26:15 -> 26:18] We would say, for example, if we have a math question,
+[26:18 -> 26:19] we can have this.
+[26:19 -> 26:21] John has four books and boys three more.
+[26:21 -> 26:24] How many books does he have?
+[26:24 -> 26:28] Now, in this example, the model would respond however it wants.
+[26:28 -> 26:32] We have no control over the generation process.
+[26:32 -> 26:36] For example, we may want the model to answer in short format
+[26:36 -> 26:38] and just say seven or something like that,
+[26:38 -> 26:40] but we have no control over it.
+[26:40 -> 26:43] So now if I send this, the model would probably say,
+[26:43 -> 26:45] easy one, John has four books initially,
+[26:45 -> 26:48] and buys three more, so four plus three seven,
+[26:48 -> 26:51] John now has seven books, which is great.
+[26:51 -> 26:54] It's very relevant and it's really helpful.
+[26:54 -> 26:58] But let's say I don't want the model to answer this way.
+[26:58 -> 27:00] And I have another prompt here.
+[27:05 -> 27:08] What I want is that the model, I want
+[27:08 -> 27:10] the model to answer in a particular format.
+[27:10 -> 27:12] And I have it here as an example.
+[27:12 -> 27:17] So I only show the model one example that, if you have three
+[27:17 -> 27:19] apples and get two more, how many apples do you have?
+[27:19 -> 27:21] And it just follows this format.
+[27:21 -> 27:24] answer and five here.
+[27:24 -> 27:28] Now, next I ask my real question.
+[27:28 -> 27:32] And what I expect to see is that the model would generate
+[27:32 -> 27:32] something like this.
+[27:32 -> 27:35] So it no longer would say easy one and lots of explanations
+[27:35 -> 27:38] and thinking and logics.
+[27:38 -> 27:39] So let's see if it actually works.
+[27:43 -> 27:46] All right, it exactly followed what I was hoping.
+[27:46 -> 27:48] So it's following this format.
+[27:48 -> 27:52] And this is why FU Shot Prompting can be very helpful
+[27:52 -> 27:55] because it can basically guide the generation process
+[27:55 -> 27:57] and guide the element to generate something
+[27:57 -> 27:59] in the format that we want.
+[28:00 -> 28:03] Now let me go back to the lecture.
+[28:03 -> 28:05] So we saw FU Shot Prompting
+[28:05 -> 28:08] and then the next thing we want to talk about
+[28:08 -> 28:10] is zero shot prompting.
+[28:10 -> 28:14] Okay, so FU Shot Prompting was showing some examples.
+[28:14 -> 28:17] Zero shot prompting is not showing any example.
+[28:17 -> 28:20] and still guide the generation process.
+[28:20 -> 28:22] So how does that work?
+[28:22 -> 28:24] Let's go back to the base model again.
+[28:27 -> 28:29] And then I ask the same question,
+[28:29 -> 28:32] how can I learn ML?
+[28:35 -> 28:39] And let me just decrease this to even lower like 20.
+[28:39 -> 28:42] So for these, let's see if it's asked more questions or not.
+[28:43 -> 28:45] All right, it's exactly asking more questions
+[28:45 -> 28:47] as we were expecting.
+[28:47 -> 28:47] Where do I start?
+[28:47 -> 28:48] I want to learn ML.
+[28:48 -> 28:50] Where should I start?
+[28:50 -> 28:52] Now let's say I want to ask the same question,
+[28:52 -> 28:56] but now I want to use zero shot prompting technique
+[28:56 -> 28:59] to guide the model to answer my questions,
+[28:59 -> 29:02] instead of just asking more questions.
+[29:02 -> 29:02] It's very simple.
+[29:02 -> 29:04] What I'm going to do is here,
+[29:04 -> 29:06] I'm going to say, hey, this is Q,
+[29:07 -> 29:09] and then here is A.
+[29:09 -> 29:11] So with such a simple change,
+[29:11 -> 29:13] it's very likely now that the model
+[29:13 -> 29:16] would actually start responding to it.
+[29:16 -> 29:17] Let me try.
+[29:20 -> 29:21] All right, exactly as we were hoping,
+[29:21 -> 29:23] you can learn ML by reading books,
+[29:23 -> 29:25] watching videos, taking online courses,
+[29:25 -> 29:27] or attending boot camps.
+[29:27 -> 29:30] So with some very, very minor changes,
+[29:31 -> 29:34] and applying zero-shot prompting,
+[29:34 -> 29:36] we see that how we can change a base model
+[29:36 -> 29:39] to a model that can actually answer questions.
+[29:40 -> 29:43] Now, let's also go to the post-trained model,
+[29:43 -> 29:48] like llama three, four or five.
+[29:50 -> 29:52] And I have another prompt here ready.
+[29:54 -> 29:56] And actually let me not enter that
+[29:56 -> 29:57] because it's very obvious.
+[29:57 -> 29:59] So we'll just go over it.
+[30:00 -> 30:04] Another example of zero shell prompting is that,
+[30:04 -> 30:09] for example, let's say we have a resume of some candidates.
+[30:10 -> 30:13] And then we want the LLM to extract the years of experience.
+[30:13 -> 30:20] So one way we can prompt the model is something like ticks extract the candidates years of experience from this resume.
+[30:21 -> 30:25] However, in this example, we have no control over the output.
+[30:25 -> 30:32] So we can rely on zero shot prompting and enforce the model to output in a structured format.
+[30:32 -> 30:42] For example, we can say something like return only JSON like and in this format, years experience number from the resume or for the resume.
+[30:43 -> 30:47] Now by just this simple change,
+[30:47 -> 30:52] now the model is capable of generating responses
+[30:52 -> 30:54] in the exact format that we want.
+[30:54 -> 30:57] So this is at a very high level zero shot prompting.
+[30:57 -> 31:01] We basically just write in
+[31:01 -> 31:05] the prompt as the instruction that we want the model to follow.
+[31:05 -> 31:12] We either include some formats as a hint or we actually explain it in a text that,
+[31:12 -> 31:19] Hey, do this in this format and make sure your output always follows this particular format.
+[31:19 -> 31:25] And this is zero shot prompting and it is very popular and used a lot.
+[31:25 -> 31:30] Now, the next thing that we want to talk about is chain of thought prompting.
+[31:30 -> 31:34] So chain of thought prompting is probably the most popular technique under
+[31:34 -> 31:38] prompt engineering and later it was a starting point for thinking models,
+[31:38 -> 31:41] which we would discuss in future weeks.
+[31:41 -> 31:47] But it is very powerful and also it not only helps at
+[31:47 -> 31:49] inference time in a prompt engineering format,
+[31:49 -> 31:51] but it can also help the model to
+[31:51 -> 31:54] actually learning to think during training.
+[31:54 -> 31:56] So again, for the training part,
+[31:56 -> 31:59] we'll learn that in future weeks.
+[31:59 -> 32:02] In this lecture, we'll only focus on the prompting technique.
+[32:02 -> 32:05] So everything was started from this paper,
+[32:05 -> 32:07] chain of taught prompting.
+[32:07 -> 32:11] It was released in 23.
+[32:11 -> 32:15] January 10th by Google Brain.
+[32:15 -> 32:22] Then basically the idea here is that if we ask the model to answer something that is difficult,
+[32:22 -> 32:24] the model is probably going to fail.
+[32:24 -> 32:29] But if we show some examples to the model and in the examples,
+[32:29 -> 32:33] we show how to think in a logical step-by-step way,
+[32:33 -> 32:35] the model would probably follow that.
+[32:35 -> 32:37] If the model followed that,
+[32:37 -> 32:39] it would be able to answer correctly.
+[32:39 -> 32:41] And this is the example that they have,
+[32:41 -> 32:44] some mathematical question.
+[32:44 -> 32:48] And then it's basically few shot prompting here.
+[32:48 -> 32:50] They say standard prompting.
+[32:50 -> 32:51] So what they mean is that they're not using
+[32:51 -> 32:52] chain-off dot prompting,
+[32:52 -> 32:54] and they're just using few shot prompting,
+[32:54 -> 32:56] meaning that they are showing the model
+[32:56 -> 32:58] a question and an answer,
+[32:58 -> 33:00] and then they ask their question.
+[33:00 -> 33:03] And then the question is basically the cafeteria
+[33:03 -> 33:06] has had 23 apples if they use
+[33:06 -> 33:08] 20 to make lunch and what six more,
+[33:08 -> 33:10] how many apples do they have?
+[33:11 -> 33:13] So the correct answer is nine,
+[33:13 -> 33:16] but the model is outputting the answer is 27,
+[33:16 -> 33:19] because it's exactly following this format, the answer is,
+[33:19 -> 33:24] and then it doesn't get enough time to think and reason,
+[33:24 -> 33:29] therefore it just throw a number, which is 27 here.
+[33:29 -> 33:31] Now, the idea behind chain-off-taught prompting
+[33:31 -> 33:34] is that instead of showing the model
+[33:34 -> 33:38] this very small short kind of answer,
+[33:38 -> 33:42] You show the model how to reason and how to think.
+[33:42 -> 33:46] So the only change here is that instead of saying
+[33:46 -> 33:48] the answer is three, they change this answer
+[33:48 -> 33:52] to something more logical.
+[33:52 -> 33:55] So for example, they say it started with five balls,
+[33:55 -> 33:57] two cans of three tennis balls,
+[33:57 -> 34:01] each is six tennis balls, five plus six equal 11,
+[34:01 -> 34:03] the answer is 11.
+[34:03 -> 34:06] So this way, the model would learn to follow the same format.
+[34:06 -> 34:10] And as it follows this, as it's following the same format,
+[34:10 -> 34:13] it basically it pushes the model to think
+[34:13 -> 34:16] and, and figure out the correct answer
+[34:16 -> 34:21] like a step by step in a smaller, by a smaller computations.
+[34:22 -> 34:25] So here you can see exact same question.
+[34:25 -> 34:28] And then now the output is the cafeteria had 23 apples
+[34:28 -> 34:30] originally, they used 20 to make lunch.
+[34:30 -> 34:34] So they had 23 minus 23, they bought six more apples.
+[34:34 -> 34:38] so they have 3 plus 6 equal 9, the answer is 9.
+[34:38 -> 34:42] So that's why it's very powerful because it basically somehow
+[34:42 -> 34:47] indirectly teaches the model to think and to reason.
+[34:47 -> 34:50] So this is very powerful and here they're having
+[34:50 -> 34:54] some evaluation metrics and they're saying that the solve rate,
+[34:54 -> 34:58] it goes especially mathematical problems,
+[34:58 -> 35:00] it becomes significantly better.
+[35:00 -> 35:03] So here yellow is basically their problem,
+[35:03 -> 35:07] five, forty billion model and they're using a standard prompting.
+[35:07 -> 35:10] And then the Solv rate is 18%.
+[35:10 -> 35:13] And by just switching to chain of thought prompting,
+[35:13 -> 35:15] meaning that the model is exactly the same.
+[35:15 -> 35:17] All the weights and parameters are the same.
+[35:17 -> 35:18] We are not training anything.
+[35:18 -> 35:20] We are just using the same old model.
+[35:20 -> 35:22] But now instead of asking our questions,
+[35:22 -> 35:26] normally we would show an example with chain of thought answer.
+[35:26 -> 35:28] And by just this simple change,
+[35:28 -> 35:33] the model would be able to improve its performance and
+[35:33 -> 35:38] solverate now becomes suddenly 57%.
+[35:38 -> 35:43] So this is the this is where Chain of Thought started initially.
+[35:43 -> 35:44] And it's very interesting paper.
+[35:44 -> 35:45] You can take a look.
+[35:45 -> 35:47] There are more examples in different benchmarks,
+[35:47 -> 35:52] how they are teaching the model to think and reason.
+[35:52 -> 35:53] And then so, yeah.
+[35:53 -> 35:58] So that's Chain of Thought prompting.
+[35:58 -> 36:00] And we saw the examples in the paper.
+[36:00 -> 36:01] I have also more examples here.
+[36:01 -> 36:03] For example, if we show the model,
+[36:03 -> 36:07] you have some mathematical questions with one letter
+[36:07 -> 36:10] or one token answer, the model would follow that
+[36:10 -> 36:12] so it may fail, especially if the questions become
+[36:12 -> 36:16] more difficult, but if we have some reasoning traces
+[36:16 -> 36:19] and some logical explanations,
+[36:19 -> 36:21] the model is very likely to do better.
+[36:23 -> 36:28] And then remember, so this paper came out on January 10th,
+[36:28 -> 36:31] and it was basically a few shot chain of dot prompting
+[36:31 -> 36:34] because we are showing some examples in the prompt.
+[36:34 -> 36:35] So it's few shot.
+[36:35 -> 36:36] And it's chain of thought because those answers
+[36:36 -> 36:39] are having reasoning traces.
+[36:39 -> 36:43] Now, nine days later, this paper came out,
+[36:44 -> 36:46] sorry, 19 days later.
+[36:46 -> 36:47] This paper came out.
+[36:47 -> 36:50] out from Google-printing.
+[36:50 -> 36:52] And now, the only difference is that they're saying that we
+[36:52 -> 36:55] can also have chain of thought, but in a zero shot format,
+[36:55 -> 36:58] not a few shot.
+[36:58 -> 37:02] So basically, what they're saying is that we don't necessarily
+[37:02 -> 37:07] need to show some examples to the model, so it resents.
+[37:07 -> 37:09] And again, it's very interesting paper.
+[37:09 -> 37:10] You can take a look.
+[37:10 -> 37:15] Let me go back to our lecture because I have that here.
+[37:15 -> 37:19] So they propose a very simple change.
+[37:19 -> 37:21] They're saying that we don't have to show all these examples.
+[37:21 -> 37:23] What we can do instead, we can ask our question,
+[37:23 -> 37:26] and we can just say, let's think a step by step.
+[37:26 -> 37:27] And that's it.
+[37:27 -> 37:30] And just by this simple change, we are guiding
+[37:30 -> 37:32] the generation process of the LLM.
+[37:32 -> 37:36] And we are pushing the model to think a step by step.
+[37:36 -> 37:39] And what that means is that the model would try to break the task
+[37:39 -> 37:43] into a smaller logical pieces or reasonings.
+[37:43 -> 37:47] And then it tries to just come up with the calculation
+[37:47 -> 37:49] step by step.
+[37:49 -> 37:52] So it's very interesting observation
+[37:52 -> 37:56] that just by adding this line of five words at the end
+[37:56 -> 38:01] of each prompt, they would be able to get a lot better
+[38:01 -> 38:03] responses.
+[38:03 -> 38:05] Here you can see they're saying that this is few shot,
+[38:05 -> 38:07] and then zero shot.
+[38:07 -> 38:09] And this is few shot, chain of thought,
+[38:09 -> 38:11] which was this previous paper.
+[38:11 -> 38:15] And then they are proposing zero shot chain of thought,
+[38:15 -> 38:19] which the only change is let's think a step by step.
+[38:19 -> 38:19] And now by this change,
+[38:19 -> 38:23] you can see how the model is actually generating a response
+[38:23 -> 38:24] with some reasonings.
+[38:26 -> 38:28] And again, this is the zero shot version of that.
+[38:28 -> 38:30] So same question, just zero shot.
+[38:30 -> 38:33] So the model only outputs eight.
+[38:33 -> 38:36] But now here the model just keep reasoning
+[38:36 -> 38:38] over this question.
+[38:38 -> 38:50] So that's a very interesting observation and this is zero shot COT and again later this became the foundation to build thinking models and training models such that they can think.
+[38:50 -> 38:54] And we'll go over that in future weeks.
+[38:54 -> 39:03] But again, yeah, that's chain of thought and it's very, very popular and very, very powerful because it makes a big difference without chain of thought.
+[39:03 -> 39:04] many difficult questions.
+[39:04 -> 39:06] The model may not be able to answer,
+[39:06 -> 39:07] but we just chain of thought.
+[39:07 -> 39:08] The model would be able to answer,
+[39:08 -> 39:10] because it can just break down the task
+[39:10 -> 39:13] into a smaller pieces and then solve the task step by step.
+[39:15 -> 39:18] So we also cover chain of thought.
+[39:18 -> 39:20] And there are also more, for example,
+[39:20 -> 39:21] we have role-specific prompting,
+[39:21 -> 39:23] which we would briefly cover.
+[39:23 -> 39:26] But we are not gonna cover every single different way
+[39:26 -> 39:27] of prompt engineering.
+[39:27 -> 39:28] There are lots of different methods.
+[39:28 -> 39:31] If you search Google with prompt engineering,
+[39:31 -> 39:36] there would be lots of articles, papers, and so on.
+[39:36 -> 39:40] These first two links are pretty interesting.
+[39:40 -> 39:42] This one is a Git repo, prompting engineering guide,
+[39:42 -> 39:47] and it has lots of resources and information.
+[39:47 -> 39:49] And then they have also a web version,
+[39:49 -> 39:51] which goes over all these things,
+[39:51 -> 39:54] zero shot prompting, few shot prompting, chain of tut.
+[39:54 -> 39:56] And you can see there are a bunch of other ways of prompting,
+[39:56 -> 40:00] meta prompting, and prompt chaining, three of tuts.
+[40:00 -> 40:02] Again, many of these we would cover later,
+[40:02 -> 40:05] but this could be an interesting documentation
+[40:05 -> 40:05] to take a look.
+[40:08 -> 40:11] Let's go to the role-specific prompting
+[40:11 -> 40:14] and understand why it can be helpful.
+[40:14 -> 40:19] So role-specific prompting is also very simple.
+[40:19 -> 40:23] Basically, the key idea is to assign a role to the LLM.
+[40:23 -> 40:25] So let's say normally when we have a question,
+[40:25 -> 40:28] and let's say a tax kind of question,
+[40:28 -> 40:31] We can ask it like, how can I and whatever our question is,
+[40:31 -> 40:33] and just pass it to the LLM.
+[40:33 -> 40:37] Now, roll a specific prompting just adds this sentence
+[40:37 -> 40:40] before that and assigns a roll to the LLM.
+[40:40 -> 40:43] And it says something like, you are an expert tax advisor.
+[40:43 -> 40:45] And then it includes the user's query.
+[40:45 -> 40:51] And just this simple change, make the LLM work a lot better.
+[40:51 -> 40:54] So that's it, that's roll a specific prompting.
+[40:54 -> 40:57] Now, we've discussed various types of prompting,
+[40:57 -> 41:01] like few shot, zero shot instructions,
+[41:01 -> 41:03] providing instructions as part of the zero shot.
+[41:03 -> 41:05] And then we saw a chain of thought and a roll
+[41:05 -> 41:06] a specific prompting.
+[41:06 -> 41:08] And there are other kinds of prompting.
+[41:08 -> 41:13] And then all of these basically make the prompt a lot of additions
+[41:13 -> 41:16] to it, the initial user query.
+[41:16 -> 41:19] And because of that, prompts are generally
+[41:19 -> 41:20] having two components, the final prompts
+[41:20 -> 41:22] that are going to the LLMs.
+[41:22 -> 41:26] One is the system prompt and one is user prompt.
+[41:26 -> 41:29] System prompt is hidden instructions provided to the LLM.
+[41:29 -> 41:31] And these are basically as a result
+[41:31 -> 41:34] of all these prompt engineering efforts.
+[41:34 -> 41:37] And then user prompt is basically visible query
+[41:37 -> 41:38] that the user types.
+[41:38 -> 41:42] So whatever the user types, it becomes the user prompt.
+[41:42 -> 41:44] And then all the prompt engineering works that we have,
+[41:44 -> 41:46] it becomes part of the system prompt.
+[41:47 -> 41:49] So it's going to look something like this.
+[41:49 -> 41:52] We have a system prompt and system prompt
+[41:52 -> 41:57] can do specify roles, give instructions,
+[41:57 -> 42:00] provide few shot examples, also ask for a chain of thought,
+[42:00 -> 42:02] thinking, and so on.
+[42:02 -> 42:06] And then whatever the user types is going to become the user query,
+[42:06 -> 42:10] and these two will get combined and then pass to the LLM.
+[42:10 -> 42:15] And if you go to chat GPT and also all other major chatbots,
+[42:15 -> 42:19] they have a place to specify your system prompt.
+[42:19 -> 42:22] Also here in hyperbolic, if we switch to a model,
+[42:22 -> 42:31] like LAMA 405 billion, there should be a place where you can specify a system prompt.
+[42:31 -> 42:33] I think here it's here.
+[42:33 -> 42:38] It says it describes your system prompt and then you can just include all your instructions
+[42:38 -> 42:44] and role-specific prompting and examples and anything that you have in mind here.
+[42:44 -> 42:48] Each time you would enter something here, your question would get combined with system prompt
+[42:48 -> 42:51] and then pass through the LLM under the hood.
+[42:51 -> 42:57] LLM would know about all these instructions every time you ask a question.
+[42:57 -> 43:02] So that's System Prompt, just to make things more organized and you don't have to each time
+[43:02 -> 43:06] include all those prompts as the user's query.
+[43:06 -> 43:13] And then we can just have it fixed, have it once in a System Prompt and then start the conversation
+[43:13 -> 43:20] by just asking the question without any additional handling.
+[43:20 -> 43:21] That's about the prompts.
+[43:21 -> 43:23] And the next thing I want to talk about is,
+[43:23 -> 43:25] we talked about all these prompting techniques,
+[43:25 -> 43:30] but let's now get back to our original problem.
+[43:30 -> 43:33] Our original problem was that we wanted to use prompt engineering
+[43:33 -> 43:37] to adapt a general purpose element to our very specific use
+[43:37 -> 43:41] case, which was a retail store.
+[43:41 -> 43:42] Let's see how we can do that.
+[43:42 -> 43:43] It's very simple.
+[43:43 -> 43:47] We can have some software here, a logic here,
+[43:47 -> 43:50] which is mostly focused around prompt engineering.
+[43:50 -> 43:52] And then we have a system prompt.
+[43:52 -> 43:55] And then basically prompt engineering is going to just take
+[43:55 -> 43:58] this question, combine it with the system prompt in a very
+[43:58 -> 44:02] particular format, and then pass it to the LLLM.
+[44:02 -> 44:04] And then how is it going to do that?
+[44:04 -> 44:06] What we are going to do, how we are going to write this,
+[44:06 -> 44:10] is basically we are going to say, OK, whenever the user's query
+[44:10 -> 44:16] comes, concatenate or combine it with this system
+[44:16 -> 44:18] instruction and what is this system instruction?
+[44:19 -> 44:22] Basically, we manually create this and we say something like read the following
+[44:22 -> 44:25] documents and respond to the question.
+[44:25 -> 44:27] And what are these following documents?
+[44:27 -> 44:32] These are all the PDFs and, you know, knowledge base that we have internally for
+[44:32 -> 44:34] our company or for our retail store.
+[44:36 -> 44:40] So basically in prompt engineering, we manually go over all our documents or
+[44:40 -> 44:41] knowledge base.
+[44:42 -> 44:46] We include all those information and policies and whatever is basically
+[44:46 -> 44:49] listed there as part of the system prompt here.
+[44:49 -> 44:52] Or it could be also as part of the actual user's prompt.
+[44:52 -> 44:57] We can manually have a software to append it to the user's prompt.
+[44:57 -> 44:59] But regardless of that,
+[44:59 -> 45:02] whether it's going to be in the system prompt or user prompt,
+[45:02 -> 45:05] basically by using prompt engineering,
+[45:05 -> 45:06] we can include everything,
+[45:06 -> 45:10] every important information we have in our documents,
+[45:10 -> 45:13] and then include it in the context.
+[45:13 -> 45:15] So when the question comes,
+[45:15 -> 45:16] What is the refund policy?
+[45:16 -> 45:21] Now the LLM does not need to, does not have to hallucinate.
+[45:21 -> 45:25] Or it's not ambiguous anymore, because it's very likely
+[45:25 -> 45:27] that whatever this question is, it can be found somewhere
+[45:27 -> 45:31] in these documents that are, that is basically
+[45:31 -> 45:34] the knowledge base of the company.
+[45:34 -> 45:37] So this is simply how prompt engineering works
+[45:37 -> 45:39] and how we can use prompt engineering
+[45:39 -> 45:44] to make an LLM rely on our internal documents and data
+[45:44 -> 45:46] and answer questions.
+[45:46 -> 45:50] But there is one major problem with prompt engineering.
+[45:50 -> 45:52] The major problem is that in many use cases,
+[45:52 -> 45:54] for example, if a big company wants
+[45:54 -> 46:00] to build an LLM adapted for answering employee's questions,
+[46:00 -> 46:03] big companies may have millions of documents
+[46:03 -> 46:05] or millions of pages.
+[46:05 -> 46:08] So including or even thousands of pages,
+[46:08 -> 46:13] including all those information inside the prompt
+[46:13 -> 46:14] is very costly.
+[46:14 -> 46:17] And a lot of times it's not even possible.
+[46:17 -> 46:19] Because LLMs, when they are trained,
+[46:19 -> 46:24] they are expecting a maximum length of number of tokens
+[46:24 -> 46:25] in their input.
+[46:25 -> 46:29] So if we go beyond that, it's computationally not possible
+[46:29 -> 46:32] for the LLM to process that and output it.
+[46:32 -> 46:33] It's not going to really,
+[46:33 -> 46:36] it's going to be computationally very, very expensive.
+[46:36 -> 46:39] So all these LLMs have some maximum length.
+[46:39 -> 46:43] It's often referred to as context length or context window.
+[46:43 -> 46:48] And then what context window means is that what is the maximum number of tokens
+[46:48 -> 46:51] that we can pass as input to the LLM.
+[46:51 -> 46:54] If we go beyond that, the LLM can no longer process it.
+[46:55 -> 46:56] So that's the main issue.
+[46:56 -> 46:59] If our use case has just a few PDFs, it's fine.
+[46:59 -> 47:02] Prompt engineering can work perfectly fine.
+[47:02 -> 47:07] But if we are having a use case with thousands of PDFs and pages and documents,
+[47:07 -> 47:12] This approach may no longer work because this constructed prompt
+[47:12 -> 47:16] would be very, very long and maybe beyond the maximum context
+[47:16 -> 47:16] window.
+[47:20 -> 47:23] And because of that, we're going to switch
+[47:23 -> 47:25] to the RAGs, retrieval augmented generation,
+[47:25 -> 47:26] in the next lecture.
+[47:26 -> 47:33] And we'll see how RAG can mitigate this issue.
+[47:33 -> 47:35] Hey, everyone.
+[47:35 -> 47:37] In this lecture, we'll focus on the third technique
+[47:37 -> 47:40] to adapt an LLM or a general purpose LLM
+[47:40 -> 47:42] into a domain-specific LLM.
+[47:42 -> 47:46] And that's retrieval augmented generation or RAG for short.
+[47:46 -> 47:49] In the previous lecture, we talked about prompt engineering.
+[47:49 -> 47:52] And we also saw that how we can use prompt engineering
+[47:52 -> 47:54] and put together all the internal documents
+[47:54 -> 47:58] that we have in our company, let's say, inside the prompt
+[47:58 -> 48:01] and then pass this new prompt to the LLM.
+[48:01 -> 48:04] So this way, the LLM has access not only
+[48:04 -> 48:08] to the user's query, but also all the available internal documents
+[48:08 -> 48:10] and knowledge base in our company.
+[48:10 -> 48:15] So this way, the purpose is that or the assumption
+[48:15 -> 48:19] is that the LLM should be now able to answer user's query
+[48:19 -> 48:22] correctly based on the information given.
+[48:22 -> 48:25] However, the key limitation of this approach
+[48:25 -> 48:29] is that LLMs have maximum context window,
+[48:29 -> 48:32] meaning that the input prompt cannot exceed
+[48:32 -> 48:34] beyond a certain length.
+[48:34 -> 48:38] And most companies, most use cases, we have a lot of PDF files,
+[48:38 -> 48:41] and knowledge base is very, very big.
+[48:41 -> 48:44] So by putting together all the documents,
+[48:44 -> 48:47] it simply exceeds the maximum context length
+[48:47 -> 48:50] that is practical.
+[48:51 -> 48:54] So because of this, prompt engineering is not going
+[48:54 -> 48:57] to really work, especially in cases where there are thousands
+[48:57 -> 48:59] or even millions of PDFs available.
+[48:59 -> 49:04] So, RAG is solving that issue.
+[49:04 -> 49:07] And our entire focus of this lecture is on RAG,
+[49:07 -> 49:11] its components, and how it solves that limitation.
+[49:13 -> 49:17] So, what RAG does is, again,
+[49:17 -> 49:20] remember previously we had LLM and we had this,
+[49:20 -> 49:24] what is Refund Policy and prompt engineering was just putting together
+[49:24 -> 49:29] all these document database and included as part of the input prompt.
+[49:29 -> 49:33] In other words, it was just concatenating all these text
+[49:33 -> 49:37] with this user's query and pass it to the LLM.
+[49:37 -> 49:42] But the problem is there are thousands of PDFs and files here,
+[49:42 -> 49:44] so it becomes not practical.
+[49:44 -> 49:48] Now, what RAG does is RAG adds a new component here called
+[49:48 -> 49:50] Retrieval.
+[49:50 -> 49:54] And the purpose of Retrieval is that pass only the relevant
+[49:54 -> 49:59] documents to the generation or to the LLM.
+[49:59 -> 50:04] Basically, what it does is that Retrieval looks at all these documents here.
+[50:04 -> 50:10] It also looks at the question and it figures out which documents or which parts of each document
+[50:10 -> 50:14] can be helpful or can be used to answer this question.
+[50:14 -> 50:19] Retrieval just outputs those pieces of text here.
+[50:19 -> 50:25] So Retrieval basically narrows down from this huge document database to pieces of text
+[50:25 -> 50:28] called Retrieve 1, Retrieve 2, and Retrieve K,
+[50:28 -> 50:32] that are potentially useful for answering this question.
+[50:32 -> 50:35] Now, this, along with the user's query,
+[50:35 -> 50:37] is passed to the generation or the LLM,
+[50:37 -> 50:40] and the LLM outputs.
+[50:40 -> 50:43] This way, we just narrow down the entire document database
+[50:43 -> 50:47] to a smaller set, and then we are no longer gonna exceed
+[50:47 -> 50:50] the maximum window size of LLMs.
+[50:50 -> 50:52] So this is the high-level idea.
+[50:52 -> 50:54] There are a lot of details in the Retrieve Wall,
+[50:54 -> 50:55] and also in the generation.
+[50:55 -> 50:58] And we'll talk about each of these in more detail.
+[50:58 -> 51:00] And we also talk about how to optimize
+[51:00 -> 51:05] and what are the efficiency optimizations that we can add.
+[51:06 -> 51:09] But this is the high level picture of RACS.
+[51:09 -> 51:12] It has two main components, retrieval generation.
+[51:12 -> 51:14] Generation is nothing but the LLM,
+[51:14 -> 51:16] maybe with some additions which we'll talk about,
+[51:16 -> 51:18] but at its core it's the LLM.
+[51:18 -> 51:21] Retrieval just searches over the document database
+[51:21 -> 51:24] and just narrows it down into relevant pieces.
+[51:24 -> 51:27] And the relevant pieces now are used along with the user
+[51:27 -> 51:30] query by the LLM2 answer.
+[51:30 -> 51:37] So let's start by focusing on the retrieval.
+[51:37 -> 51:40] Again, retrieval is just equivalent of a search problem.
+[51:40 -> 51:42] It's what we want.
+[51:42 -> 51:45] We want to search from our document database
+[51:45 -> 51:49] and find all the relevant pieces of text
+[51:49 -> 51:52] that can be potentially helpful to answer your question.
+[51:53 -> 51:56] And in order to build this retrieval, there are two steps.
+[51:56 -> 51:59] One is we built a searchable index from documents.
+[51:59 -> 52:01] That is more a pre-processing step.
+[52:01 -> 52:03] We have documents where we first we pre-process,
+[52:03 -> 52:07] we have some data structures in place,
+[52:07 -> 52:09] we go over those, pre-process those
+[52:09 -> 52:12] and make sure we have a good index.
+[52:12 -> 52:14] And then the second part is when we actually want
+[52:14 -> 52:16] to use the retrieval.
+[52:16 -> 52:19] And in that step, the problem is a search,
+[52:19 -> 52:21] because now we have a user's query,
+[52:21 -> 52:23] and we want to go to this index that we built
+[52:23 -> 52:28] and just retrieve all the relevant pieces or chunks of text.
+[52:29 -> 52:32] So we'll talk about both of these.
+[52:32 -> 52:34] I have more some visuals here.
+[52:34 -> 52:35] This is the first step.
+[52:35 -> 52:38] We want to build a searchable index from documents.
+[52:38 -> 52:42] So we have some code or logic or data structure here.
+[52:42 -> 52:44] It takes all these document database
+[52:44 -> 52:47] and it builds an index.
+[52:47 -> 52:49] And this index is searchable, meaning
+[52:49 -> 52:51] that it is following some data structures that
+[52:51 -> 52:56] are very efficient and effective to search from.
+[52:56 -> 52:59] And then the second part is searching from the index
+[52:59 -> 53:00] at runtime.
+[53:00 -> 53:04] So when the user has a query, like what is the refund policy,
+[53:04 -> 53:09] it goes to this second part of the retrieval, which is search.
+[53:09 -> 53:13] And then this search component interacts with the index
+[53:13 -> 53:16] that we've built in previous step,
+[53:16 -> 53:18] and then it outputs all the relevant chunks
+[53:18 -> 53:22] or relevant pieces of text from the index.
+[53:24 -> 53:26] So these are the key two steps.
+[53:26 -> 53:27] And what we are gonna do now,
+[53:27 -> 53:30] we are going to focus on this build index.
+[53:30 -> 53:34] We'll see how can we really go from this huge document database
+[53:34 -> 53:36] of PDFs and possibly, you know,
+[53:36 -> 53:40] diagrams, tables, images, HTMLs into an index.
+[53:40 -> 53:45] So this is typically done in three steps
+[53:45 -> 53:50] to go from document to go from basically
+[53:50 -> 53:52] this document database to the index.
+[53:52 -> 53:55] The first step is document parsing.
+[53:56 -> 53:58] Then we have document chunking,
+[53:58 -> 54:00] and finally we have indexing.
+[54:00 -> 54:02] So all these three, if we follow them sequentially,
+[54:02 -> 54:05] we would be able to build our index.
+[54:05 -> 54:07] So let's see what is document parsing.
+[54:10 -> 54:14] So document parsing is simply to go from documents,
+[54:14 -> 54:17] which again can be PDFs, HTMLs, or things like that,
+[54:17 -> 54:21] into the extracted.text file content.
+[54:22 -> 54:26] So that's the whole purpose of parsing, the document parsing.
+[54:26 -> 54:29] We have documents, we have PDFs,
+[54:29 -> 54:33] and PDFs are not, we cannot really provide a PDF to an LLM.
+[54:33 -> 54:37] At the end, we signed the previous week that LLMs expect
+[54:37 -> 54:44] numerical inputs and numerical inputs can be obtained by having some sequence of text, not a PDF.
+[54:44 -> 54:51] So the purpose of this document parsing is to go from all these PDFs to actual sequence of text.
+[54:51 -> 54:57] And we'll also talk about other modalities, like what if they're image in the PDFs,
+[54:57 -> 55:01] but just for simplification, let's assume PDFs are text only.
+[55:01 -> 55:05] We'll talk about how to extend it to images.
+[55:05 -> 55:09] There are two main methods for document parsing.
+[55:09 -> 55:11] One is rule-based, which is...
+[55:10 -> 55:14] less commonly, it's less common and to the best of my knowledge,
+[55:14 -> 55:18] it's not really popular these days.
+[55:18 -> 55:20] Then we have AI based models.
+[55:20 -> 55:25] So both are doing something that's very similar and their aim is the same.
+[55:25 -> 55:27] Basically, they want to go from this PDF.
+[55:27 -> 55:30] First, they identify all the layout,
+[55:30 -> 55:33] all the different components.
+[55:33 -> 55:38] So this is the first thing that this document parsing,
+[55:38 -> 55:40] whatever the algorithm is does.
+[55:40 -> 55:43] So first layout detection, for example,
+[55:43 -> 55:44] here we have the layout.
+[55:44 -> 55:47] So we know that here is the title, here is title,
+[55:47 -> 55:48] here is text, here is text,
+[55:48 -> 55:51] this is a figure title,
+[55:51 -> 55:55] text, figure is image and the rest of it is text.
+[55:55 -> 55:59] Then the second step is text extraction.
+[55:59 -> 56:01] So once we know the layout,
+[56:01 -> 56:03] there is some algorithm to apply
+[56:03 -> 56:06] like AI based, OCR methods and so on.
+[56:06 -> 56:12] And then those are used to extract the actual text
+[56:12 -> 56:15] from these layouts, from these rectangles.
+[56:15 -> 56:18] And it just put them together in a structured output,
+[56:18 -> 56:22] like text block and it's like the actual text.
+[56:22 -> 56:26] And then it just keeps doing something similar
+[56:26 -> 56:31] to all these different detected layouts, extracted text,
+[56:31 -> 56:32] and just create this structured output.
+[56:32 -> 56:34] So if you look at this as structured output,
+[56:34 -> 56:36] it's just a bunch of text that were extracted
+[56:36 -> 56:38] from this document.
+[56:38 -> 56:41] And also for images, we can just include the coordinates
+[56:41 -> 56:45] so that later we can somehow index those images as well.
+[56:45 -> 56:48] We'll learn how we would index images.
+[56:48 -> 56:50] But for now, this is how we are going to convert
+[56:50 -> 56:53] all our documents, all our PDFs into a structured output.
+[56:55 -> 56:58] And there are different libraries and different algorithms
+[56:58 -> 57:00] for document parsing.
+[57:00 -> 57:03] One popular example is this D-Doc.
+[57:03 -> 57:07] It's basically a library for automated documents parsing
+[57:07 -> 57:10] and bringing it to a uniform format.
+[57:10 -> 57:12] Again, it basically does the same thing.
+[57:12 -> 57:13] It's just a library.
+[57:13 -> 57:17] It goes from your documents, it converts them,
+[57:17 -> 57:19] and then it reads them and creates
+[57:19 -> 57:21] this structured output here.
+[57:22 -> 57:25] And then another very popular library,
+[57:25 -> 57:28] which is commonly used is layout parser.
+[57:28 -> 57:29] It's also a unified toolkit
+[57:29 -> 57:33] for deep learning based document image analysis.
+[57:33 -> 57:36] And it's an interesting repo.
+[57:36 -> 57:39] And I think there should be some demo videos here and full talk.
+[57:39 -> 57:43] Those are interesting to take a look and also their paper.
+[57:43 -> 57:48] Let me click here to zoom in a little bit.
+[57:48 -> 57:53] So for example, if this is one arbitrary page of a PDF,
+[57:53 -> 57:54] this is the code.
+[57:54 -> 57:57] We can just easily import it and then use some of its internal
+[57:57 -> 58:01] models to detect, for example, images and Dropbox
+[58:01 -> 58:04] for layout detection and all those things,
+[58:04 -> 58:08] and also extract text using OCR-based methods.
+[58:08 -> 58:10] And then you see the output can be something like this.
+[58:10 -> 58:12] We have these red rectangles,
+[58:12 -> 58:16] and then it identified the titles, text, figure, table,
+[58:16 -> 58:17] and so on.
+[58:17 -> 58:22] And it also works with other types of documents,
+[58:22 -> 58:27] not only PDFs, like magazines, magazine scans, websites.
+[58:28 -> 58:30] It can detect text regions, image regions,
+[58:30 -> 58:34] table region and extract those.
+[58:34 -> 58:35] And same for historical documents,
+[58:35 -> 58:38] so, and these are some sample codes.
+[58:38 -> 58:40] But again, my point is,
+[58:41 -> 58:43] there are some great document parsers out there,
+[58:43 -> 58:45] and they are commonly used,
+[58:45 -> 58:47] and we don't have to really implement all this logic.
+[58:47 -> 58:49] We can simply use it,
+[58:49 -> 58:51] it's going to be just a few lines of code
+[58:51 -> 58:55] to go from our documents into a structured output
+[58:55 -> 58:56] in a text format,
+[58:56 -> 59:00] and also if there are images also extracted images as well.
+[59:00 -> 59:04] So this is document parsing.
+[59:04 -> 59:07] And the next thing I want to talk about is the next step,
+[59:07 -> 59:10] which is document chunking.
+[59:10 -> 59:15] So what is document chunking?
+[59:15 -> 59:19] Document chunking is basically going from the documents,
+[59:19 -> 59:21] the extracted contents,
+[59:21 -> 59:24] a structured output that we
+[59:24 -> 59:28] obtained from document parsing in the previous step,
+[59:28 -> 59:30] and then it just chunked them.
+[59:30 -> 59:35] So the reason for that is because a lot of these documents,
+[59:35 -> 59:39] it might be coming from an entire book or report.
+[59:39 -> 59:43] So they are too broad and it may also exceed
+[59:43 -> 59:46] the context window if you retrieve the entire document.
+[59:46 -> 59:49] For example, if one document is a book
+[59:49 -> 59:53] and we apply document parsing and we get all the text content
+[59:53 -> 59:57] from the book, it's going to be a huge document.
+[59:57 -> 59:59] And we usually don't want to return that
+[59:59 -> 60:03] as a retrieved relevant item to the user's query
+[60:03 -> 60:05] because it's just too broad and also it's too long.
+[60:05 -> 60:08] So these are the two main problems of
+[60:09 -> 60:12] if we do not chunk documents.
+[60:13 -> 60:15] And because of that, it's very common to chunk them.
+[60:15 -> 60:17] And chunking means breaking documents
+[60:17 -> 60:19] into a smaller and more manageable pieces.
+[60:19 -> 60:21] And we call each piece chunk.
+[60:21 -> 60:23] There are different terminologies there.
+[60:23 -> 60:26] But basically we go from this into a smaller chunks.
+[60:26 -> 60:32] And the advantages of doing this is there are a couple of advantages listed here.
+[60:32 -> 60:35] First, we can handle non-uniform document length.
+[60:35 -> 60:38] So we have different documents and these documents may have different length.
+[60:38 -> 60:45] And it's not usually good if we have some very small or very, very long documents in our retrieve.
+[60:45 -> 60:49] Ideally, we want our retrieved content to have somewhat equal length.
+[60:49 -> 60:55] It also improves precision because now we can really find the actual
+[60:55 -> 61:03] text content or smaller piece within a document that is relevant to the user's query.
+[61:03 -> 61:07] The third advantage is it overcoming LLM limitations.
+[61:07 -> 61:12] Again, that's because LLMs require a certain maximum context window,
+[61:12 -> 61:15] and by just chunking them, it's going to be more efficient,
+[61:15 -> 61:19] and we don't have to include parts of the document that is really not
+[61:19 -> 61:22] too relevant or too helpful to answer user's query.
+[61:22 -> 61:27] And it's also optimizing computational resources because again, at the end it's very effective.
+[61:27 -> 61:30] We don't have to include parts of the document that are irrelevant.
+[61:30 -> 61:38] So, this is document chunking and there are some different algorithms for document chunking.
+[61:38 -> 61:45] We have length-based algorithm and it's simply a split-text into chunks based on the specific,
+[61:45 -> 61:46] specified length.
+[61:46 -> 61:52] So we specify a particular length, and then it just scans over the text in one document,
+[61:52 -> 61:55] and as soon as it reaches a length, it would just split it.
+[61:56 -> 62:02] And this is very heuristic based, and the problem with this is it may split in the middle of sentences
+[62:02 -> 62:09] because it's just purely based on the length. So a lot of these chunks, or yeah, a lot of these
+[62:09 -> 62:13] chunks may end up somewhere that is not really meaningful, or it's in the middle of sentence.
+[62:13 -> 62:21] The other algorithm is regular expression based splits, and they use reg X to split the
+[62:21 -> 62:27] text based on some specific punctuations, for instance, like dots or question marks, things
+[62:27 -> 62:33] like that. This might be slightly better than length based because we no longer split something
+[62:33 -> 62:39] in some middle of sentences. But now the problem is it lacks the deeper semantic understanding
+[62:39 -> 62:44] of text. And that's because a lot of times some pieces of text might be about the same
+[62:44 -> 62:53] topic. Sometimes when we reach a dot, the topic might become different. And just by splitting
+[62:53 -> 62:59] the text based on let's say punctuation, it's not really handling the meanings of different
+[62:59 -> 63:06] chunks of the text. So it lacks that semantic understanding. And then the third algorithm
+[63:06 -> 63:10] or method which is more useful than commonly used is,
+[63:10 -> 63:13] basically we use a specialized espliters,
+[63:13 -> 63:15] like HTML or Markdown espliters.
+[63:15 -> 63:19] So these are a specialized espliters that they split the text
+[63:19 -> 63:22] at element boundaries, such as headers, items, code blocks.
+[63:22 -> 63:25] So they're already built with having
+[63:25 -> 63:29] those particular documents in mind,
+[63:29 -> 63:32] and they're built knowing that those documents can have
+[63:32 -> 63:39] very complex structure and they work well just because of how they're implemented.
+[63:39 -> 63:43] So, this method is usually more useful for documents in a structured format,
+[63:43 -> 63:46] again, like PDFs, HTMLs and so on.
+[63:46 -> 63:50] Again, we don't have to implement any of these in general.
+[63:50 -> 63:52] There are lots of good splitters out there.
+[63:52 -> 63:59] One popular example is Text Espliters by Langchain.
+[63:59 -> 64:03] And this is the documentation and some overview.
+[64:03 -> 64:05] And it can be an interesting grid.
+[64:05 -> 64:08] There's some guides and so on.
+[64:08 -> 64:11] But again, at a high level, what they do
+[64:11 -> 64:14] is they go from this document into a split.
+[64:14 -> 64:15] And there are also other libraries.
+[64:15 -> 64:18] This is just one example.
+[64:18 -> 64:20] So back to our lecture.
+[64:20 -> 64:21] And then the other thing I want to share
+[64:21 -> 64:26] is that now there are some hyperparameters that we can tune.
+[64:26 -> 64:29] For example, Langchain has this chunk size,
+[64:29 -> 64:32] chunk overlap, separator, and so on.
+[64:32 -> 64:37] And these are specifying how to split the text.
+[64:37 -> 64:40] For example, when chunk size is 35,
+[64:40 -> 64:43] what it means is that ideally we want to chunk it such
+[64:43 -> 64:49] that it's chunk has 35 characters, for instance.
+[64:49 -> 64:52] And then the other is overlap.
+[64:52 -> 64:53] And this is because a lot of times we
+[64:53 -> 65:03] may want to overlap these chunks a little bit so that basically we do not again cut somewhere
+[65:03 -> 65:08] in the middle that is not too optimal. So for example, this is a real example of
+[65:08 -> 65:14] land chain going from this text with these hyper parameters and then you can see the output
+[65:14 -> 65:20] becomes these smaller chunks. And it also overlaps, for example, here it ends with formov and then
+[65:20 -> 65:22] the second chunk starts from Formov.
+[65:22 -> 65:25] So Formov is the overlap between these.
+[65:26 -> 65:29] So that's it.
+[65:29 -> 65:33] That's all about document chunking.
+[65:36 -> 65:39] The next step is indexing,
+[65:39 -> 65:41] and that's what we are going to talk next.
+[65:45 -> 65:46] So I have indexing here,
+[65:46 -> 65:48] and basically up to this point,
+[65:48 -> 65:51] We went from all our documents in different structures,
+[65:51 -> 65:57] like HTMLs and PDFs, whatever, into smaller chunks.
+[65:57 -> 66:03] And each chunk is either some sequence of characters or text,
+[66:03 -> 66:06] or they can be images, like coming from figures or tables
+[66:06 -> 66:08] and things like that.
+[66:08 -> 66:11] So for now, again, for simplification, let's focus on text.
+[66:11 -> 66:14] We will cover how to handle images shortly.
+[66:14 -> 66:18] So the purpose of indexing is to store each of these chunks.
+[66:18 -> 66:21] In a data structure that is easy to search.
+[66:21 -> 66:24] And it's just simply a data structure, it's nothing more.
+[66:25 -> 66:28] And there are different ways we can do indexing.
+[66:28 -> 66:30] There are different methods,
+[66:30 -> 66:33] and then as a result, there are different search mechanisms,
+[66:33 -> 66:35] depending on how we index.
+[66:35 -> 66:38] For example, we have keyboard based indexing,
+[66:38 -> 66:40] we have full text indexing,
+[66:40 -> 66:43] we have knowledge based, knowledge graph based,
+[66:43 -> 66:44] and vector based.
+[66:44 -> 66:49] Let's briefly see keyboard based and full text,
+[66:49 -> 66:52] and then we'll focus on vector based,
+[66:52 -> 66:56] because vector based is what commonly used nowadays in practice,
+[66:56 -> 66:57] and it's very important.
+[66:57 -> 67:00] So we'll just briefly discuss about this,
+[67:00 -> 67:01] which are a little bit more traditional.
+[67:01 -> 67:03] And then knowledge graph based,
+[67:03 -> 67:06] there are some interesting reads out there,
+[67:06 -> 67:07] I will include those.
+[67:07 -> 67:10] We are going to skip it because it's too specific,
+[67:10 -> 67:12] and there's only certain use cases
+[67:12 -> 67:16] that rely on knowledge-based, knowledge-graph-based indexing.
+[67:16 -> 67:20] And almost like 90, 95% of use cases that I'm aware of
+[67:20 -> 67:25] are all are relying on vector-based indexing.
+[67:25 -> 67:28] So let's start.
+[67:28 -> 67:30] Text-based, including keyword or food,
+[67:30 -> 67:33] is basically matching partial or exact query terms
+[67:33 -> 67:36] with the content of documents.
+[67:36 -> 67:38] So basically during this indexing process,
+[67:38 -> 67:41] we index like this.
+[67:41 -> 67:45] For example, if these are the text, again, we follow some data structure,
+[67:45 -> 67:48] and one very good example is Elasticsearch, for instance,
+[67:48 -> 67:51] which takes care of all these functionalities.
+[67:51 -> 67:52] And then it builds an index.
+[67:52 -> 67:57] So then you want to search from it, and for example, you have a query.
+[67:57 -> 68:04] It can easily refer to this index and say, hey, these chunks are including your query.
+[68:04 -> 68:08] Either it could be partial match or it could be exact query match.
+[68:08 -> 68:11] And this is something, again, that the user can specify.
+[68:11 -> 68:14] For example, you can say, hey, give me all the chunks that
+[68:14 -> 68:17] has this particular keyboard or has this particular sentence
+[68:17 -> 68:18] in it.
+[68:18 -> 68:22] And text-based indexing methods would just
+[68:22 -> 68:25] enable you to do that.
+[68:25 -> 68:27] Again, these are good, and these are what
+[68:27 -> 68:28] traditionally being used.
+[68:28 -> 68:32] But the problem is that it's not really capturing the semantic
+[68:32 -> 68:33] meaning of documents.
+[68:33 -> 68:35] For example, if you are using a synonyms,
+[68:35 -> 68:38] then you no longer would be able to do any partial
+[68:38 -> 68:42] or even exact match, even if there are some documents
+[68:42 -> 68:45] that having synonyms of your query.
+[68:46 -> 68:48] So these text-based methods are again good
+[68:48 -> 68:52] for certain use cases, but they lack the semantic understanding
+[68:52 -> 68:53] of documents.
+[68:55 -> 68:57] And because of that, vector-based methods
+[68:57 -> 68:59] are used commonly.
+[68:59 -> 69:02] So let's see what is vector-based method.
+[69:02 -> 69:05] Basically the idea behind vector-based methods
+[69:05 -> 69:10] is that instead of indexing the text inside each chunk,
+[69:10 -> 69:12] we use some pre-trained models
+[69:12 -> 69:14] to encode text into some vectors.
+[69:15 -> 69:17] And these models are called embedding models.
+[69:18 -> 69:20] So let me step back a little bit,
+[69:20 -> 69:22] and first we understand what is an embedding model,
+[69:22 -> 69:23] how it works,
+[69:23 -> 69:27] and then we'll get back to this vector-based kind of indexing soon.
+[69:28 -> 69:29] So what is an embedding model?
+[69:29 -> 69:30] An embedding model,
+[69:30 -> 69:33] it's also very common term in machine learning,
+[69:33 -> 69:36] It's basically an ML model that maps some input,
+[69:36 -> 69:40] for example, text, for their models that also map other modalities,
+[69:40 -> 69:42] like images or even videos.
+[69:42 -> 69:47] So they basically map their input text into a vector
+[69:47 -> 69:49] in high dimensional space.
+[69:49 -> 69:53] It's also called embedding a space.
+[69:53 -> 69:55] And the way that these models are trained
+[69:55 -> 69:58] is that when they map text to their embedding a space,
+[69:58 -> 70:00] it's a very semantically meaningful space,
+[70:00 -> 70:03] meaning that if two texts have similar meanings,
+[70:03 -> 70:06] semantically, they would end up nearby in this
+[70:06 -> 70:07] and the embedding space.
+[70:07 -> 70:11] Their embeddings, their vectors in high dimensional space
+[70:11 -> 70:14] would be nearby.
+[70:14 -> 70:16] So the embeddings can capture the semantic meaning
+[70:16 -> 70:18] of relationships.
+[70:18 -> 70:21] And the idea of this first came, there was this paper,
+[70:21 -> 70:24] Word2Bec, and this is the first time, again, as far as I know,
+[70:24 -> 70:30] that this was visually shown that, hey, we can train some word
+[70:30 -> 70:35] models or embedding models, that after we map each word,
+[70:35 -> 70:40] after training, we map each word, and we look at its position
+[70:40 -> 70:43] in this embedding space, similar words
+[70:43 -> 70:45] would have certain relationships.
+[70:45 -> 70:48] For example, synonyms would be end up nearby,
+[70:48 -> 70:49] and there is some relationship.
+[70:49 -> 70:52] For example, going from woman to man
+[70:52 -> 70:57] would be having the same direction of going from queen to king.
+[70:57 -> 70:59] So this paper is here.
+[70:59 -> 71:02] Again, in case you are interested to read, it's quite old now,
+[71:02 -> 71:05] but it was the sort of something very important,
+[71:05 -> 71:07] which later turned out to be embedding models.
+[71:09 -> 71:12] And they have all these diagrams that I just showed you,
+[71:12 -> 71:15] and also they explain how they train,
+[71:15 -> 71:19] and why after training they get this meaningful embedding space.
+[71:19 -> 71:23] That similar words are end up being nearby and so on.
+[71:23 -> 71:25] So yeah, you can just take a look at this paper.
+[71:25 -> 71:30] And after this, basically, this is what we can do.
+[71:31 -> 71:33] We can just rely on some embedding models,
+[71:33 -> 71:36] not Word2Vec, some advanced models,
+[71:36 -> 71:38] there are lots of models available these days.
+[71:38 -> 71:41] We can use one embedding model,
+[71:41 -> 71:44] and then we can go from all the chunks that we had,
+[71:44 -> 71:46] text chunks, and we encode them.
+[71:46 -> 71:50] So what that means is that we would have a table like this.
+[71:50 -> 71:52] We have the one column is the text,
+[71:52 -> 71:54] for example, to learn more about our products,
+[71:54 -> 71:59] contact this number, and then it just gets mapped to this embedding space.
+[71:59 -> 72:03] And there is a point in this high-dimensional space, and this is the point.
+[72:03 -> 72:09] So in other words, we are mapping each text, each chunk to a vector, a numerical vector.
+[72:10 -> 72:17] And again, remember, these numerical vectors are semantically,
+[72:17 -> 72:23] like the relation is semantically meaningful in the embedding space.
+[72:23 -> 72:28] So if two vectors are nearby, it means that their meanings are close or they're talking
+[72:28 -> 72:31] about something similar.
+[72:31 -> 72:36] So that's the part to go from the chunks to an index table.
+[72:36 -> 72:39] Now again, I mentioned there are lots of embedding models these days.
+[72:39 -> 72:44] For example, OpenAI has an embedding model, which is quite good and often used.
+[72:44 -> 72:46] It's called text embedding three.
+[72:46 -> 72:50] And you can just pass something and get the embedding.
+[72:50 -> 72:56] And those embeddings can be stored and those can be used to form our index table.
+[72:56 -> 73:00] And again, there are a bunch of other embedding models.
+[73:00 -> 73:01] I just searched Google.
+[73:01 -> 73:05] I don't know if they're really the best ones or they're better ones now, but just wanted
+[73:05 -> 73:07] to show some examples.
+[73:07 -> 73:11] So we have OpenAI Text Embedding 3 Large and then also Gemini.
+[73:11 -> 73:17] So Google has its own embedding model and there are all these different models available.
+[73:17 -> 73:22] And this is the output dimension, meaning that this is, so after we map the text, this
+[73:22 -> 73:28] is going to be the length of the embedding.
+[73:28 -> 73:40] So for example, Opener large has 3072 numbers in their embedding vector.
+[73:34 -> 73:37] So back to the lecture,
+[73:37 -> 73:40] this is the idea behind embedding model,
+[73:40 -> 73:45] and also how we use an embedding model
+[73:45 -> 73:49] to convert these chunks and build an index.
+[73:49 -> 73:52] Again, in the next video,
+[73:52 -> 73:57] we will talk about how this enabled us to search from at runtime,
+[73:57 -> 74:00] but for now, our focus is on only building the index.
+[74:00 -> 74:03] This is how we are going to build the index.
+[74:03 -> 74:07] we are going to use some text embedding and just build this table.
+[74:07 -> 74:10] All right. So we talked about text,
+[74:10 -> 74:12] and now the question is what if some parts of
+[74:12 -> 74:15] our extracted content or some of the chunks are not text,
+[74:15 -> 74:16] they're images.
+[74:16 -> 74:21] And it's very common because a lot of PDFs or these days or even HTMLs
+[74:21 -> 74:26] might have diagrams or some figures or some images.
+[74:26 -> 74:30] And it's very important to somehow encode those images as well,
+[74:30 -> 74:32] so that when a user asks a question,
+[74:32 -> 74:37] we can also rely on those images as well to answer their question.
+[74:37 -> 74:39] How do we do that?
+[74:39 -> 74:42] There are two ways.
+[74:42 -> 74:43] There are two options.
+[74:43 -> 74:48] First option is we use an image embedding model.
+[74:48 -> 74:50] Very similar to text embedding models,
+[74:50 -> 74:51] we have some image embedding models.
+[74:51 -> 74:54] And what they do is they train this model,
+[74:54 -> 74:57] such that the input is now image, and then the output
+[74:57 -> 74:58] is the same embedding.
+[74:58 -> 75:01] So they are mapping each image into a high-dimensional embedding
+[75:01 -> 75:04] space such that similar images end up nearby.
+[75:04 -> 75:07] For example, here you can see auto.
+[75:07 -> 75:11] We have cars here, so they're nearby and truck here.
+[75:11 -> 75:15] Then animals seems to be here like dog, cat, and so on.
+[75:15 -> 75:18] So these are image embedding models.
+[75:18 -> 75:26] It also started the first model that was widely used in
+[75:26 -> 75:28] industry was the open-ass clip model.
+[75:28 -> 75:33] And what they did was they trained a model using some
+[75:33 -> 75:34] contrastive pre-training method.
+[75:34 -> 75:36] And again, their paper is available.
+[75:36 -> 75:37] This is their repo.
+[75:37 -> 75:40] They explain exactly how they train.
+[75:40 -> 75:42] But at the very high level, the model has two encoders,
+[75:42 -> 75:44] texting coder and imaging coder.
+[75:44 -> 75:49] And they train both these texting coder and imaging coder
+[75:49 -> 75:50] together.
+[75:50 -> 75:53] And their data is basically pairs of images and their
+[75:53 -> 75:58] corresponding caption or corresponding title.
+[75:58 -> 76:01] And then this is strange such that the learned embedding
+[76:01 -> 76:04] airspace is also meaningful, it's basically shared embedding
+[76:04 -> 76:08] airspace, meaning that now when you map a text to this embedding
+[76:08 -> 76:12] airspace and also an image which is relevant or similar to the
+[76:12 -> 76:15] text to this embedding airspace, their embeddings are going to
+[76:15 -> 76:15] be nearby.
+[76:17 -> 76:21] So this is another example of using an image embedding model.
+[76:21 -> 76:25] And one thing to note is that it's very important if we want
+[76:25 -> 76:32] to map images into some embedding space, it's very important to use a model such as
+[76:32 -> 76:41] clip that has a shared embedding space and use the exact text encoder for indexing our
+[76:41 -> 76:43] text textual chunks.
+[76:43 -> 76:48] Because otherwise, there is no relation between image embeddings and text embeddings.
+[76:48 -> 76:54] So if we want to also map images, we use for instance clip, text encoder is being used to
+[76:54 -> 76:59] map our build our text index, and then its imaging code
+[76:59 -> 77:06] part is used to map to build our image embedding index.
+[77:06 -> 77:09] So that's about clip, and that's about how
+[77:09 -> 77:11] to handle images.
+[77:11 -> 77:12] But this is option one.
+[77:12 -> 77:15] There is also another option we can use instead of relying
+[77:15 -> 77:18] on image embedding models.
+[77:18 -> 77:21] The second option we have is we use some captioning model.
+[77:21 -> 77:24] And captioning model are the ones that you pass some image
+[77:24 -> 77:29] to them and then they describe the image and they generate a caption for it in a textual format.
+[77:30 -> 77:36] And this way we can basically first go from image to caption using this captioning model.
+[77:36 -> 77:42] You can see in this example we have the image shows a cat sitting on a whatever and the rest of it.
+[77:42 -> 77:47] And now we use this chunk instead of this image to index.
+[77:47 -> 77:51] And now we can use our original text encoder to encode this image.
+[77:51 -> 77:56] because now we only encode its corresponding caption.
+[77:56 -> 78:01] So both options are available to build our index tables.
+[78:02 -> 78:03] We discussed both option one,
+[78:03 -> 78:07] which was using a model with shared embedding space.
+[78:07 -> 78:10] We use the imaging code there to map images
+[78:10 -> 78:11] and build their index,
+[78:11 -> 78:14] and we use text encoder for textural chunks.
+[78:14 -> 78:16] We can also use option two,
+[78:16 -> 78:19] which means that we can use any text embedding model
+[78:19 -> 78:20] that we want.
+[78:20 -> 78:23] And for images, we can use image captioning to go from image
+[78:23 -> 78:25] to text, and then from text we can just encode it
+[78:25 -> 78:30] to build the index.
+[78:30 -> 78:33] But regardless of which option we use, at the end,
+[78:33 -> 78:35] we would end up with something like this.
+[78:35 -> 78:39] We have converted all our images and chunks
+[78:39 -> 78:44] that were extracted from the documents into two indexes.
+[78:44 -> 78:47] One is image index, and another is text index.
+[78:47 -> 78:49] And these are under the hood just tables.
+[78:49 -> 78:52] They're table like this, for example, chunk one,
+[78:52 -> 78:56] this vector, chunk two, this vector, this vector,
+[78:56 -> 78:58] and so on, and these are for images.
+[78:58 -> 79:01] And then for text, very similar chunk one,
+[79:01 -> 79:04] this vector chunk two, this vector, and so on.
+[79:04 -> 79:08] So this is how we preprocess the entire documents,
+[79:08 -> 79:10] and we go from the raw documents,
+[79:10 -> 79:15] such as HTMLs or PDFs, into an actual indices,
+[79:15 -> 79:18] image index and text index.
+[79:18 -> 79:22] So we've covered all the steps of,
+[79:23 -> 79:24] let me go back here.
+[79:27 -> 79:28] Okay, we talked about this building
+[79:28 -> 79:30] a searchable index from documents.
+[79:30 -> 79:33] Now, next what we are going to talk about
+[79:33 -> 79:38] is now how can this index help us to search from at runtime?
+[79:40 -> 79:44] All right, so far we talked about retrieval
+[79:44 -> 79:46] and we also saw that retrieval is a search problem
+[79:46 -> 79:51] and we saw how can we build a scalable index from our documents.
+[79:51 -> 79:54] Once we have this scalable index from the documents,
+[79:54 -> 79:57] now the retrieval is ready to be used,
+[79:57 -> 80:01] meaning that we can now use some algorithm to search
+[80:01 -> 80:04] from this index at runtime whenever there is a query.
+[80:05 -> 80:09] So let's zoom into that and better understand the detail.
+[80:09 -> 80:12] Again, in the first step, we built our index.
+[80:12 -> 80:14] Now the focus is going to be on the search
+[80:14 -> 80:16] and understand how search works,
+[80:16 -> 80:18] meaning that when there is a prompt,
+[80:18 -> 80:21] like what is the refund policy and this algorithm,
+[80:21 -> 80:24] this component has access to the index.
+[80:24 -> 80:29] How can it efficiently find most relevant chunks
+[80:30 -> 80:33] from this index relevant to this and output it?
+[80:33 -> 80:35] So that's the focus of this lecture.
+[80:37 -> 80:42] So how do we really search for a given input text?
+[80:42 -> 80:44] What we want is we want to again,
+[80:44 -> 80:47] retrieve relevant chunks of documents efficiently.
+[80:47 -> 80:50] To do that, we can use the same text encoder
+[80:50 -> 80:52] that we used to encode the text.
+[80:52 -> 80:55] And first, we encode the user's query,
+[80:55 -> 80:58] which is what is your refund policy.
+[80:58 -> 81:01] And the output of this is just a vector and embedding.
+[81:01 -> 81:06] Now, remember, we used a text encoder model
+[81:06 -> 81:09] that is trained such that similar sentences
+[81:09 -> 81:12] are going to be nearby, meaning that their embedding
+[81:12 -> 81:16] vector is going to be nearby at embedding a space.
+[81:16 -> 81:20] Now that we have this embedding of the user's query,
+[81:20 -> 81:23] it's time to find which other embeddings
+[81:23 -> 81:26] are very similar to this.
+[81:26 -> 81:28] So that's why it's called a search problem.
+[81:28 -> 81:30] And it's basically a nearest neighbor search,
+[81:30 -> 81:34] meaning that given a query input or a query point,
+[81:34 -> 81:37] we want to look at all other points which
+[81:37 -> 81:42] are associated with text chunks or even image chunks,
+[81:43 -> 81:47] and find the ones that are closest to this point.
+[81:47 -> 81:50] And we defined some distance measure
+[81:50 -> 81:52] or some similarity measure.
+[81:52 -> 81:54] And a lot of times we can use things
+[81:54 -> 81:57] like Euclidean distance, cosine distance,
+[81:57 -> 82:00] and those formulations to find the distance
+[82:00 -> 82:03] between two points in this embedding space.
+[82:03 -> 82:05] And cosine distance is a common metric to use
+[82:05 -> 82:08] to measure the distance of two points.
+[82:08 -> 82:11] So we use something like cosine distance,
+[82:11 -> 82:15] and then we just compare every single embedding
+[82:15 -> 82:18] from the index with this query embedding,
+[82:18 -> 82:20] and we find the closest one.
+[82:20 -> 82:22] And once we have the closest ones,
+[82:22 -> 82:24] we can now go back to the original chunk of text
+[82:24 -> 82:28] and include those as the output of this process.
+[82:28 -> 82:31] For example, these could be some different chunks
+[82:31 -> 82:35] that are extracted from the original documents.
+[82:35 -> 82:40] something like our refund policy to return or replace an item and blah, blah, blah.
+[82:40 -> 82:43] After 30 days, you may get a store credit and the rest.
+[82:44 -> 82:46] And it is important to note that items should.
+[82:47 -> 82:53] So these are basically chunks of text obtained from documents that they're embedding
+[82:53 -> 82:57] are very similar to the embedding of this question, which is what is your refund policy.
+[82:58 -> 83:02] So this is how we run search.
+[83:02 -> 83:08] And this is ideal because now we can simply pass this along with the user's query to the generation,
+[83:08 -> 83:10] which we'll talk in future videos.
+[83:11 -> 83:15] But now let's inspect this nearest neighbor search.
+[83:15 -> 83:21] We understand how it can be really find the most similar embeddings to a query embedding.
+[83:23 -> 83:28] So this is a very traditional and common problem in computer science.
+[83:28 -> 83:32] Basically, the problem is given a bunch of points in high-dimensional space.
+[83:32 -> 83:35] This example is just two-dimension for simplicity.
+[83:35 -> 83:38] We are also given an E of Q,
+[83:38 -> 83:44] which is the query embedding or the point representing the query vector.
+[83:44 -> 83:51] What we want is that we want to find the top k most like nearest points.
+[83:51 -> 83:53] In this example, if k is three,
+[83:53 -> 83:57] we want to return these three points.
+[83:57 -> 84:02] Now, there are two different categories of algorithms for nearest neighbor search.
+[84:02 -> 84:08] One is exact nearest neighbor and then another is approximate nearest neighbor or ANN.
+[84:08 -> 84:12] And there are also other categories within ANN.
+[84:12 -> 84:18] Let's start with exact nearest neighbor and then we'll talk about ANN.
+[84:18 -> 84:22] So exact nearest neighbor is basically, I think I don't have any visual for that.
+[84:22 -> 84:23] It's very obvious.
+[84:23 -> 84:26] Basically, this is the exact nearest neighbor.
+[84:26 -> 84:33] here, the goal is to find, look at all other points in this space and find the top three
+[84:33 -> 84:42] closest points. This is basically guaranteeing that the return points are exactly the top three
+[84:42 -> 84:48] closest points to the square point. Now, the problem with exact nearest neighbor is that it's
+[84:48 -> 84:53] computationally expensive, especially if there are lots of points. So lots of points means that we
+[84:53 -> 84:55] We have lots of chunks.
+[84:55 -> 84:59] And as a result, there are like a very large number of points
+[84:59 -> 85:01] in our embedding space.
+[85:01 -> 85:03] And that's usually the case in RAGS,
+[85:03 -> 85:06] because, again, the knowledge base or the internal documents
+[85:06 -> 85:08] that we have after we do chunking,
+[85:08 -> 85:10] and they map the chunks to embeddings.
+[85:10 -> 85:14] There might be millions or even billions of data points.
+[85:14 -> 85:16] And comparing query with billions of data points
+[85:16 -> 85:19] each time is going to be very expensive.
+[85:20 -> 85:23] And that's why we have a proximate nearest neighbor algorithm.
+[85:23 -> 85:33] And basically the idea behind approximate nearest neighbor is that we don't need to necessarily return the absolute closest points.
+[85:33 -> 85:42] But if you return something reasonable and reasonably close to EQ, even if they are not the top three, it should be still fine.
+[85:42 -> 85:48] So basically it's an approximate version of the exact nearest neighbor.
+[85:48 -> 85:55] So let's see how some of these big category of algorithm works.
+[85:55 -> 86:00] We have lots of different algorithms and all of those can be
+[86:00 -> 86:02] categorized into one of these four buckets.
+[86:02 -> 86:05] One is clustering based,
+[86:05 -> 86:08] another is tree based.
+[86:08 -> 86:11] We have also locality sensitive hashing,
+[86:11 -> 86:14] and there are also other methods like graph based and so on,
+[86:14 -> 86:16] which we are not covering because of
+[86:16 -> 86:19] their various specific use cases.
+[86:19 -> 86:25] But let's understand how basically these categories
+[86:25 -> 86:30] of approximate nearest neighbor algorithm works.
+[86:30 -> 86:33] Clustering based, and then basically cluster
+[86:33 -> 86:35] the point once.
+[86:35 -> 86:37] So we have all these clusters.
+[86:37 -> 86:40] For example, we have cluster here, disk cluster, disk cluster.
+[86:40 -> 86:43] And we have all these five clusters.
+[86:43 -> 86:45] And then we also have a representative point
+[86:45 -> 86:46] from each cluster.
+[86:46 -> 86:49] It can be usually the centroid.
+[86:49 -> 86:52] So let's say we have a representative
+[86:52 -> 86:53] of each of these clusters.
+[86:53 -> 86:57] Now, when a new query comes, and we want to find the top closest
+[86:57 -> 87:02] top k points to it, first we find which cluster it belongs to.
+[87:03 -> 87:06] And then we only search within those clusters.
+[87:06 -> 87:10] So this way we sacrifice accuracy a little bit,
+[87:10 -> 87:13] but instead we don't have to go over all data points
+[87:13 -> 87:14] or billions of data points.
+[87:14 -> 87:18] we can only go over the data points within that cluster.
+[87:18 -> 87:21] For example, if a query comes, let's say here,
+[87:21 -> 87:26] which I have my, I'm just, my cursor here.
+[87:27 -> 87:32] So, it first, we would discover that this query point
+[87:34 -> 87:37] belongs to R1 or region one or cluster one.
+[87:37 -> 87:40] And then we would search for the top three points,
+[87:40 -> 87:43] which is going to be this, this and this.
+[87:44 -> 87:47] However, this point in R2 might be even closer,
+[87:47 -> 87:52] but again, we are sacrificing a little bit of accuracy for efficiency.
+[87:52 -> 87:55] In practice, it works usually fine,
+[87:55 -> 87:57] and in most use cases,
+[87:57 -> 88:01] it's fine to sacrifice that little bit of accuracy.
+[88:01 -> 88:03] So this is clustering based,
+[88:03 -> 88:09] and the other category is tree-based approximate nearest neighbors.
+[88:09 -> 88:13] These algorithms at a high level basically partition the data and form a tree.
+[88:13 -> 88:18] So basically they go from the entire data space into sub-spaces.
+[88:18 -> 88:19] And then this way,
+[88:19 -> 88:22] then they have these leaf nodes,
+[88:22 -> 88:23] which corresponds to regions.
+[88:23 -> 88:25] Now, when a query comes,
+[88:25 -> 88:28] they can just traverse this tree,
+[88:28 -> 88:32] and they see which region it ends up with.
+[88:32 -> 88:37] And then that region is basically the region where we can just look over all the points.
+[88:37 -> 88:41] And you know, these two can be related somehow because when we are forming a tree,
+[88:41 -> 88:43] in some sense, we are just dividing the space,
+[88:43 -> 88:47] the high dimensional space into regions.
+[88:47 -> 88:50] But there are different algorithms and some of them are
+[88:50 -> 88:53] more purely focused on tree-based structures.
+[88:53 -> 88:56] Then the other category is
+[88:56 -> 88:59] locality sensitive hashing and basically this method at
+[88:59 -> 89:02] a very high level if I want to just give an overview,
+[89:02 -> 89:04] it uses some hashing functions that
+[89:04 -> 89:08] are a little bit different from normal hash functions.
+[89:08 -> 89:12] The way that they're different is that if two inputs are similar,
+[89:12 -> 89:14] their hash function would be also,
+[89:14 -> 89:18] their outcome of the hash would be also similar.
+[89:18 -> 89:22] So these functions are designed,
+[89:22 -> 89:25] again, they are designed such that when two inputs are
+[89:25 -> 89:28] close or similar or relatively similar,
+[89:28 -> 89:32] their hash output would also be similar.
+[89:32 -> 89:35] And this way, if we have such functions, it's very easy,
+[89:35 -> 89:39] because now let's say the space of hash function is five buckets,
+[89:39 -> 89:43] let's say, one, two, three, four, five, six buckets.
+[89:43 -> 89:45] Then as a pre-processing step,
+[89:45 -> 89:50] we can just apply the hash function to each of our data points,
+[89:50 -> 89:51] billions of data points,
+[89:51 -> 89:57] and we find their bucket by applying the hash function to these points.
+[89:57 -> 89:59] Once we have this pre-processing,
+[89:59 -> 90:00] now when a query point comes,
+[90:00 -> 90:04] we can easily apply the same hashing function to see which bucket it belongs to,
+[90:04 -> 90:07] and then only search the points within that bucket.
+[90:07 -> 90:11] So again, all of these algorithms are following something very similar.
+[90:11 -> 90:17] They just try to find a way to organize the points such that at query time,
+[90:17 -> 90:23] we can only look for nearest neighbors within a certain cluster or bucket.
+[90:23 -> 90:31] So that's how we can efficiently run nearest neighbor to find the most
+[90:31 -> 90:35] closest, like most similar chunks to a query or text prompt.
+[90:35 -> 90:39] And this is the overall workflow.
+[90:39 -> 90:42] Basically, the text prompt comes here,
+[90:42 -> 90:44] it goes to the same text encoder.
+[90:44 -> 90:50] And then the embedding here goes into this search algorithm.
+[90:50 -> 90:54] And then again, there could be different complexities.
+[90:54 -> 90:57] It depends on how we design our searching system.
+[90:57 -> 90:59] So let's say we have inter cluster search,
+[90:59 -> 91:01] it's clustering based method.
+[91:01 -> 91:07] And then these methods first try to find the clusters that this embedding,
+[91:07 -> 91:10] basically this text prompt belongs to,
+[91:10 -> 91:13] and let's say it finds out that it's here.
+[91:13 -> 91:17] Now, the next step is this intro cluster search,
+[91:17 -> 91:23] which searches only this cluster and finds the most relevant or closest points.
+[91:23 -> 91:25] And then once it knows the closest points,
+[91:25 -> 91:30] it can return their corresponding data chunk.
+[91:30 -> 91:34] So here we see retrieve.1, retrieve.2, retrieve.k.
+[91:34 -> 91:37] And each of these are basically a chunk of that document.
+[91:37 -> 91:40] And all these are based on these points
+[91:40 -> 91:43] are coming from the index images and index text,
+[91:43 -> 91:47] which were the result of our data preparation process
+[91:47 -> 91:49] to go from our documents to index.
+[91:51 -> 91:56] So that's all I wanted to cover for search.
+[91:56 -> 91:58] And the main thing to...
+[91:58 -> 92:03] to review is basically just efficiency discussions,
+[92:03 -> 92:06] that exact nearest neighbor is not optimal.
+[92:06 -> 92:12] So we can use various algorithms of approximate nearest neighbor,
+[92:12 -> 92:14] and then we can efficiently find
+[92:14 -> 92:16] most relevant text pieces and image pieces,
+[92:16 -> 92:19] and then we can just return them as they retrieve item.
+[92:19 -> 92:23] Now, as always, we don't have to really implement
+[92:23 -> 92:24] these approximate nearest neighbors.
+[92:24 -> 92:25] There are lots of libraries,
+[92:25 -> 92:27] different companies have implemented those.
+[92:27 -> 92:32] I know Google has Scan and Facebook, which is very popular, has face.
+[92:32 -> 92:35] And basically, face is exactly that library.
+[92:35 -> 92:40] It's basically a library for efficient similarity search and clustering of dense vectors.
+[92:40 -> 92:46] And these dense vectors are those embeddings or representation of our data chunks.
+[92:46 -> 92:50] So basically, there are lots of algorithms and we can easily use them.
+[92:50 -> 92:54] And there is a documentation here on face.ai.
+[92:54 -> 92:57] So it explains, you know, similarity search.
+[92:57 -> 93:01] they talk about various distance metrics that we've discussed,
+[93:01 -> 93:04] such as Euclidean distance, cosine distance, and so on.
+[93:04 -> 93:09] Then here they mentioned how to install it and then
+[93:09 -> 93:13] how various documentations and diagrams.
+[93:13 -> 93:16] So that's it.
+[93:16 -> 93:20] That's all I wanted to cover for search.
+[93:20 -> 93:26] We also learned building our pipeline.
+[93:26 -> 93:30] So at this point, we are over with the retrieval component of RAC.
+[93:30 -> 93:33] So we're exactly back to the original RAC.
+[93:33 -> 93:38] We exactly know how this retrieval works and how we can build an index
+[93:38 -> 93:43] and also later efficiently use some search algorithms to retrieve relevant documents.
+[93:43 -> 93:49] Now, the next thing that we want to talk about in the next lecture is the generation component.
+[93:49 -> 93:53] And now we understand what are some details about it and how can we even improve it.
+[93:53 -> 93:58] Hey, we are getting closer to wrap up Bragg.
+[94:00 -> 94:03] And in this video, we'll focus on the generation component.
+[94:03 -> 94:06] So we'll just ignore this part,
+[94:06 -> 94:07] which we already learned about the retrieval.
+[94:07 -> 94:10] And we assume that the retrieval can retrieve
+[94:10 -> 94:12] some relevant chunks.
+[94:12 -> 94:14] And now we'll focus on this generation piece.
+[94:14 -> 94:15] And it's very simple.
+[94:15 -> 94:18] So it's going to be short.
+[94:19 -> 94:23] So at its core, again, the generation is
+[94:23 -> 94:28] an LLM, just a pre-trained LLM, a general purpose LLM.
+[94:28 -> 94:30] And what we do is that once we have the retrieved content
+[94:30 -> 94:34] from the retrieval, it gets added and combined
+[94:34 -> 94:38] with the user's query, which is what is the refund policy.
+[94:38 -> 94:42] And this way we form our prompt.
+[94:42 -> 94:44] And the prompt simply goes into the LLM
+[94:44 -> 94:48] and the LLM generates some output.
+[94:48 -> 94:51] However, in practice, we can make this generation
+[94:51 -> 94:53] a little bit more advanced,
+[94:53 -> 94:56] and that's going to be this workflow.
+[94:56 -> 94:59] So we can just combine it with a prompt engineering,
+[94:59 -> 95:02] which we learned as the second technique for adaptation.
+[95:02 -> 95:05] Basically, the main difference here is that now,
+[95:05 -> 95:07] this generation has this both components,
+[95:07 -> 95:09] prompt engineering and LLM.
+[95:09 -> 95:12] First, the retrieve content as well as the user query,
+[95:12 -> 95:14] goes into the prompt engineering,
+[95:14 -> 95:17] and then we apply whatever is necessary and helpful.
+[95:17 -> 95:21] For example, we can add role-specific prompting,
+[95:21 -> 95:24] we can add chain of the prompting
+[95:24 -> 95:27] and other things depending on the use case.
+[95:27 -> 95:28] And then prompt engineering, again,
+[95:28 -> 95:32] the output would be a new prompt as we learned last time.
+[95:32 -> 95:36] Now that enhanced prompt or the engineer prompt
+[95:36 -> 95:37] would go into the LLM.
+[95:37 -> 95:39] And LLM would just normally process that
+[95:39 -> 95:42] and output your response.
+[95:42 -> 95:44] And again, prompt engineering, we can combine
+[95:44 -> 95:46] all different techniques that we learned.
+[95:46 -> 95:50] This can be one example, but this is just an example.
+[95:50 -> 95:54] For example, the prompt engineering can just convert all those
+[95:54 -> 95:59] return contents as well as the user query to something like this.
+[95:59 -> 96:00] This is an example.
+[96:00 -> 96:04] This is not necessarily related to retrieval or RAGs.
+[96:04 -> 96:06] But basically, we can have users initial query here.
+[96:06 -> 96:11] We can have context from search if we are doing some searches.
+[96:11 -> 96:15] In this case, it's basically probably the retrieved items.
+[96:15 -> 96:17] And then here, we do role-specific prompting
+[96:17 -> 96:20] like you are a helpful assistant who answers company
+[96:20 -> 96:22] name, internal questions.
+[96:22 -> 96:23] And then here are some instructions,
+[96:23 -> 96:26] your task is to deliver a concise and accurate response,
+[96:26 -> 96:27] and so on.
+[96:27 -> 96:29] We can also do few shot prompting,
+[96:29 -> 96:32] show some examples that this is how you cite,
+[96:32 -> 96:33] or things like that.
+[96:33 -> 96:38] We can do a chain of dot, zero shot chain of dot,
+[96:38 -> 96:40] prompting, and by saying if there is a reasoning process
+[96:40 -> 96:42] to generate the response, think a step by step,
+[96:42 -> 96:45] and put your steps in bullet points.
+[96:45 -> 96:48] And then finally, we can have user context prompting,
+[96:48 -> 96:49] something like this.
+[96:49 -> 96:52] This is basically just to show that after we apply
+[96:52 -> 96:54] prompt engineering, we convert those raw,
+[96:54 -> 96:56] retrieved content as well as user query
+[96:56 -> 96:59] into something more structured and more specific
+[96:59 -> 97:02] and helpful for the LLM to generate response.
+[97:04 -> 97:07] So that's it, that's the generation.
+[97:07 -> 97:09] It's simply an LLM and we can combine it
+[97:09 -> 97:12] with prompt engineering to improve it.
+[97:12 -> 97:14] Now, one important thing that I want to note here
+[97:14 -> 97:18] is that, remember, this is the general purpose LLM.
+[97:19 -> 97:26] So if our retrieved items are not really accurate or is not too helpful,
+[97:26 -> 97:32] this LLM may fail. So for example, let's say we have a retrieval and our retrieval or embedding
+[97:32 -> 97:38] models that we are using are not too accurate. So that means that some of these retrieved items
+[97:38 -> 97:47] are not necessarily too helpful to answer this question or maybe irrelevant. Now LLM has no idea,
+[97:47 -> 97:53] It basically has all this information and it thinks that all these are helpful or can be helpful to answer this.
+[97:53 -> 98:01] So it may just produce some answers that are not necessarily accurate.
+[98:01 -> 98:08] So one step, we can go one step further and also fine-tune this LLL.
+[98:08 -> 98:12] So basically this way we are combining all these methods that we learned,
+[98:12 -> 98:17] fine-tuning and prompt engineering and RAG to improve our generation process.
+[98:17 -> 98:21] And this is a very tricky training,
+[98:21 -> 98:24] and there is a very good paper called Raft,
+[98:24 -> 98:28] and I think it stands for Retrieval Augmented Fine Tuning.
+[98:28 -> 98:31] So the idea is, basically again,
+[98:31 -> 98:34] the motivation is if retrieval quality is not good,
+[98:34 -> 98:37] LLM will generate sub-optimal outputs.
+[98:37 -> 98:43] So we want to fine-tune LLM to distinguish between relevant and irrelevant documents.
+[98:43 -> 98:44] So that's the key idea.
+[98:44 -> 98:50] Basically, the idea is that we label some relevant and irrelevant
+[98:50 -> 98:55] retrieve contents, and then we continue training the LLM that we have.
+[98:55 -> 99:02] And during this fine-tuning, the LLM is basically trained to generate responses based on relevant documents,
+[99:02 -> 99:05] while minimizing the influence of irrelevant documents.
+[99:05 -> 99:08] And you can see the workflow here.
+[99:08 -> 99:11] Again, I described at a very high level what it tries to do.
+[99:11 -> 99:14] It tries to learn which retrieve documents are relevant,
+[99:14 -> 99:16] which ones are irrelevant.
+[99:16 -> 99:20] So during the generation, it would rely more on relevant documents
+[99:20 -> 99:22] and ignore irrelevant documents.
+[99:22 -> 99:24] And if you are interested to learn more about it,
+[99:24 -> 99:28] this is the paper it was published in 24.
+[99:28 -> 99:30] And it explains all the details,
+[99:30 -> 99:32] how they are training the model,
+[99:32 -> 99:34] and it's an interesting grid.
+[99:34 -> 99:36] And it also discusses training time
+[99:36 -> 99:39] and how they prepare their data and, you know,
+[99:39 -> 99:43] ragtop play and how it improves the performance of rag.
+[99:45 -> 99:47] So that's it.
+[99:47 -> 99:50] That's all we can do, and we can push the generation
+[99:50 -> 99:55] to get the best possible response that we are hoping for.
+[99:55 -> 99:56] We can combine it with prompt engineering,
+[99:56 -> 99:59] and we can also fine-tune so that it knows
+[99:59 -> 100:01] which retrieve documents are relevant,
+[100:01 -> 100:03] and which ones are irrelevant.
+[100:04 -> 100:07] So that's generation, and we are done
+[100:07 -> 100:11] with the architecture and design of RAGs.
+[100:11 -> 100:16] In the next lecture, we'll learn about evaluation of RAGs
+[100:16 -> 100:18] and how should we evaluate and what are some of the important
+[100:18 -> 100:19] metrics.
+[100:22 -> 100:25] All right, we are getting closer to wrap up RAG.
+[100:25 -> 100:29] And in this lecture, we'll focus on the evaluation.
+[100:29 -> 100:32] As you can imagine, there are different components involved
+[100:32 -> 100:36] in RAGs, and therefore, the evaluation is more complicated.
+[100:36 -> 100:39] So there is not a single or multiple metrics
+[100:39 -> 100:41] that we can easily use to evaluate RAGs.
+[100:41 -> 100:43] There is this retrieval component
+[100:43 -> 100:46] and how accurate the retrieve items are.
+[100:46 -> 100:48] And then when the LLM generates something,
+[100:48 -> 100:49] there are different aspects,
+[100:49 -> 100:51] like how accurate the generation is.
+[100:51 -> 100:53] Is it hallucinating?
+[100:53 -> 100:55] Is it factually correct?
+[100:55 -> 100:58] Or is the generation aligned with what was given
+[100:58 -> 101:00] in the context or it's different?
+[101:00 -> 101:02] So all these different aspects basically makes
+[101:02 -> 101:05] the evaluation more complicated.
+[101:05 -> 101:10] But the evaluation can be described in this figure.
+[101:10 -> 101:15] We have query, we have the result or the generation,
+[101:15 -> 101:19] and then we have the given context to the LLM.
+[101:19 -> 101:21] And then we can evaluate this rack system
+[101:21 -> 101:23] from different perspectives.
+[101:23 -> 101:28] And each perspective is involving some of these components.
+[101:28 -> 101:30] So these are some of the key aspects
+[101:30 -> 101:32] that we generally evaluate racks.
+[101:32 -> 101:34] One is context relevance.
+[101:34 -> 101:37] One is faithfulness, one is answer relevance and answer
+[101:37 -> 101:40] correctness, which is relating between the result and query.
+[101:40 -> 101:43] And again, by just looking at this figure,
+[101:43 -> 101:48] it should have some idea about why each of these aspects
+[101:48 -> 101:50] are important.
+[101:50 -> 101:54] So let's just quickly go over them.
+[101:54 -> 101:56] First, we have context relevance.
+[101:56 -> 101:58] And again, here we have context relevance
+[101:58 -> 102:01] between query and context.
+[102:01 -> 102:03] So basically, here, what we are trying to measure
+[102:03 -> 102:08] is that how accurately the retrieval component selects relevant documents based on the query.
+[102:11 -> 102:18] So this is basically tries to evaluate in a ranking like system. Basically, what we want to know is that if
+[102:21 -> 102:28] basically given the query or the retrieve components relevant or not, and this is actually measuring the
+[102:28 -> 102:31] the quality of the retrieval component.
+[102:31 -> 102:34] And for that, we have this evaluation metrics,
+[102:34 -> 102:36] which are mostly used in ranking systems.
+[102:36 -> 102:39] And again, because context relevance is ranking,
+[102:39 -> 102:42] we want to know that, given the correct answer,
+[102:42 -> 102:46] where we are able to retrieve those in the context or not.
+[102:46 -> 102:48] These metrics are also ranking metrics,
+[102:48 -> 102:51] heat rate, MRO, NDCG, and precision at K.
+[102:51 -> 102:53] Again, if you are interested to learn more
+[102:53 -> 102:55] about the details of these metrics,
+[102:55 -> 102:58] Each of them have really great, you know,
+[102:58 -> 103:00] V keys and there are some papers for some of these.
+[103:00 -> 103:02] And feel free to take a look to understand
+[103:02 -> 103:05] how they're designed, what is the formula and so on.
+[103:05 -> 103:08] But at a high level, these are ranking metrics.
+[103:08 -> 103:13] So they try to measure how good our retrieved items are
+[103:13 -> 103:14] given the correct answer.
+[103:15 -> 103:20] Or given the query, basically it depends on how we define it.
+[103:21 -> 103:23] So this is context relevance.
+[103:23 -> 103:25] And then we have faithfulness.
+[103:26 -> 103:28] Let's go back to here.
+[103:28 -> 103:33] Faithfulness is to measure if the results
+[103:33 -> 103:35] are faithful to the context,
+[103:35 -> 103:38] meaning that if the generated response
+[103:38 -> 103:41] is actually coming from the provided context
+[103:41 -> 103:44] or it's just something different or hallucination.
+[103:46 -> 103:50] And this is a difficult type of evaluation,
+[103:50 -> 103:51] so it's very subjective,
+[103:51 -> 103:55] so humans are usually needed as part of the evaluation,
+[103:55 -> 103:58] or we can rely on fact checking tools and consistency checks.
+[103:58 -> 104:00] Again, I have some example here,
+[104:00 -> 104:03] but the main goal here is that whether the generated response is
+[104:03 -> 104:06] factually aligned with the retrieved context.
+[104:06 -> 104:10] We want to know that if the generation is
+[104:10 -> 104:16] aligned with this context that we're given to the LNN.
+[104:16 -> 104:19] Then finally, we have answer correctness.
+[104:19 -> 104:22] Again, let's go back to here.
+[104:22 -> 104:29] Answer correctness is trying to measure if the result is correct given the query.
+[104:29 -> 104:33] If the generation is relevant to this query.
+[104:34 -> 104:40] So here basically, the metrics we use are basically the ones that are used to
+[104:40 -> 104:44] measure the quality of generative systems like caption generation,
+[104:44 -> 104:46] like those kind of systems.
+[104:46 -> 104:49] And these metrics are mostly used for those purposes.
+[104:49 -> 104:52] So here again, we have the prompt.
+[104:52 -> 104:54] And then the goal is that we compare
+[104:54 -> 104:58] the generated response with the correct response,
+[104:58 -> 105:02] and we see how aligned they are, how close they are.
+[105:02 -> 105:04] And then these are some of the metrics to compare
+[105:04 -> 105:08] two different sentences or paragraphs and measure how similar they are.
+[105:08 -> 105:13] So this is all about evaluation of RAGS and different aspects of it.
+[105:13 -> 105:17] And for each aspect, we also saw various metrics.
+[105:17 -> 105:19] Again, if you're interested for most of those metrics,
+[105:19 -> 105:24] they're dedicated papers and lots of tutorials online.
+[105:24 -> 105:27] If you're not familiar with, you can just review those.
+[105:27 -> 105:30] But this is how we evaluate RAC systems at a very high level.
+[105:33 -> 105:34] Hello everyone.
+[105:34 -> 105:37] This is the last lecture of week two.
+[105:37 -> 105:40] And in this lecture, we'll just put everything together
+[105:40 -> 105:44] and review the overall system design of a RAC system.
+[105:44 -> 105:48] And it's basically just, we are basically just putting together
+[105:48 -> 105:50] everything that we've learned.
+[105:50 -> 105:54] So we saw the indexing process.
+[105:54 -> 105:57] During the indexing process, we go from our document database,
+[105:57 -> 106:02] and these are the internal knowledge base for our retailers
+[106:02 -> 106:05] or let's say, it's a bunch of PDFs,
+[106:05 -> 106:07] and it could be in different structures,
+[106:07 -> 106:10] or HTML, markdowns, anything like that.
+[106:10 -> 106:13] We have document parsing and chunking,
+[106:13 -> 106:17] and then we apply a text encoder or text encoder
+[106:17 -> 106:18] and image encoder.
+[106:18 -> 106:36] These are coming from a model like Open
+[106:36 -> 106:39] it's just a table with ID of the chunk
+[106:39 -> 106:42] and the actual embedding of that chunk.
+[106:43 -> 106:45] So that is the indexing process.
+[106:45 -> 106:48] We do it once offline on our data and we build this.
+[106:48 -> 106:52] Now, every time there is a query by user,
+[106:52 -> 106:54] first we have some guardrails again here,
+[106:54 -> 106:56] or we can call it safety filtering,
+[106:56 -> 106:58] there are different terminologies.
+[106:58 -> 107:01] These days it's mostly referred to as input guardrails,
+[107:01 -> 107:04] and we have also another output guardrails.
+[107:04 -> 107:09] But again, the purpose of these two is to just ensure that the system is going to be safe,
+[107:09 -> 107:14] meaning that if there is a request that is not going to be safe to process, the system
+[107:14 -> 107:17] do not assist with that.
+[107:17 -> 107:22] And similarly, if the request is safe but somehow the output is not safe or it's not
+[107:22 -> 107:28] biased, for instance, it would, the output guard list or safety filtering would discard
+[107:28 -> 107:34] the request and not show the final response to the user.
+[107:34 -> 107:37] So these are these two companies, these two components.
+[107:37 -> 107:41] Then we have query rewrite or also query expansion.
+[107:41 -> 107:46] The purpose of this is to improve and enhance the provided
+[107:46 -> 107:49] query by the user, because a lot of times the initial query
+[107:49 -> 107:51] may have some problems.
+[107:51 -> 107:52] It may be ambiguous.
+[107:52 -> 107:54] There might be missing punctuations.
+[107:54 -> 107:57] There might be some grammatical problems.
+[107:57 -> 108:01] So this is what this component does.
+[108:01 -> 108:05] And then after we have this final enhanced user query here,
+[108:05 -> 108:08] first it goes to the text encoder to get the embedding.
+[108:08 -> 108:10] Then this nearest neighbor search, which is typically
+[108:10 -> 108:16] an approximate nearest neighbor, finds all most closest embeddings
+[108:16 -> 108:20] to this user query, like enhanced user query coming from here
+[108:20 -> 108:23] and find all those relevant chunks.
+[108:23 -> 108:26] And those can be text chunk or image chunk.
+[108:26 -> 108:30] And then all of them are passed as the retrieved content
+[108:30 -> 108:33] to the generation along with the enhanced prompt.
+[108:33 -> 108:36] So first prompt engineering,
+[108:36 -> 108:38] add whatever like role-specific prompting,
+[108:38 -> 108:40] few shot prompting, chain of thought,
+[108:40 -> 108:44] and make it a very nice comprehensive prompt.
+[108:44 -> 108:47] And it would also include all the retrieved content.
+[108:47 -> 108:50] And then the retrieved content would go into the LLM.
+[108:50 -> 108:52] Now this LLM could be a general purpose LLM,
+[108:52 -> 108:55] or we can fine tune that using Raft method
+[108:55 -> 108:59] to have a more accurate LLM.
+[108:59 -> 109:01] But regardless of that, we'll just use our LLM here,
+[109:01 -> 109:05] either the general purpose one or the fine-tuned one.
+[109:05 -> 109:08] And then the LLM would just process the given prompt
+[109:08 -> 109:12] and output and the final response is shown to the user.
+[109:12 -> 109:15] So this way, we have control over this LLM,
+[109:15 -> 109:17] meaning that we can just, whenever we have more PDFs
+[109:17 -> 109:21] or more new knowledge in our knowledge base,
+[109:21 -> 109:24] we can just add everything here, we can index it.
+[109:24 -> 109:26] And then from that point on,
+[109:26 -> 109:28] anytime there is a user query,
+[109:28 -> 109:31] this whole system would take into account those newly added documents as well.
+[109:31 -> 109:36] So it's very easy to just add or remove some documents from this system.
+[109:36 -> 109:42] And similarly, RAGs are also useful to get live data.
+[109:42 -> 109:48] And we'll learn more about that in the next week when we talk about tool calling and search.
+[109:48 -> 109:53] But basically, still, RAG can be very useful because when a request comes here,
+[109:53 -> 109:57] if we have another component which searches the web and gets some live data,
+[109:57 -> 110:01] In a very similar way that live data can also come,
+[110:01 -> 110:05] get to this retrieval component and relevant parts can come here.
+[110:05 -> 110:09] This way, the LLM would always have access to live data.
+[110:09 -> 110:14] But again, we'll learn about search and tool calling in the next week.
+[110:14 -> 110:19] This week, we can just wrap up our rag topic.
+[110:19 -> 110:22] So, yeah, that's it.
