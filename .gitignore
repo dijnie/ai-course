@@ -1,0 +1,20 @@
+# Large media (exceeds GitHub limits / regenerable)
+*.mp4
+*.wav
+*.mp3
+/frames_sampled/
+/test_frames/
+/slides/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local secrets / settings
+.env
+.env.*
+.claude/settings.local.json
+
+# Runtime logs
+.claude/hooks/.logs/
