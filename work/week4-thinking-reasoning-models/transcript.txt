@@ -1,0 +1,2080 @@
+[00:00 -> 00:02] Hey everyone, welcome to week four.
+[00:02 -> 00:06] This week, our focus would be on thinking and resending models.
+[00:06 -> 00:10] A lot of the amazing stuff that we see or hear these days are
+[00:10 -> 00:13] all mostly powered by reasoning models because they are
+[00:13 -> 00:18] basically the most capable LLMs that are available today.
+[00:18 -> 00:21] Our entire focus would be on learning about these models and
+[00:21 -> 00:23] we understand how they work.
+[00:23 -> 00:26] So we'll start the week with an overview of resending models and
+[00:26 -> 00:30] we'll see different examples like OpenAI's O-Family
+[00:30 -> 00:33] and some other examples like DeepSeqR1.
+[00:33 -> 00:36] And then we'll talk about two main strategies
+[00:36 -> 00:40] to build reasoning models.
+[00:40 -> 00:42] One is inference-time scaling,
+[00:42 -> 00:47] and another is training models with reasoning capability.
+[00:47 -> 00:50] So for inference-time scaling, there are various methods.
+[00:50 -> 00:52] For instance, we go over chain of thought,
+[00:52 -> 00:55] self-consistency, sequential sampling,
+[00:55 -> 00:58] and different search strategies and verifiers.
+[00:58 -> 01:01] And after that, we'll switch to training reasoning models
+[01:01 -> 01:04] and different strategies like chain-of-taught training
+[01:04 -> 01:06] and methods like a star.
+[01:07 -> 01:11] And we'll also talk about outcome reward modeling
+[01:11 -> 01:16] and process reward modeling plus reinforcement learning.
+[01:16 -> 01:19] And after that, we'll go over approaches
+[01:19 -> 01:22] to an internalized search into the model.
+[01:22 -> 01:25] and methods like meta, chain of dot.
+[01:25 -> 01:31] Finally, we'll explore deep research as an example of
+[01:31 -> 01:34] reasoning model and tool use.
+[01:34 -> 01:37] Finally, we have project four,
+[01:37 -> 01:40] which is building a deep research like system.
+[01:40 -> 01:42] So let's start the week.
+[01:43 -> 01:46] What is a reasoning model?
+[01:46 -> 01:50] The intuition is for complex prompts.
+[01:50 -> 01:53] a traditional LLM may not work too well.
+[01:53 -> 01:54] Those complex prompts,
+[01:54 -> 01:56] a lot of times are better handled
+[01:56 -> 01:58] with multi-step logical answers.
+[01:58 -> 02:01] So then for example,
+[02:01 -> 02:04] somebody asked about a difficult mathematical question.
+[02:04 -> 02:07] It's easier if we start a step by step
+[02:07 -> 02:09] answering and figuring out different parts
+[02:09 -> 02:12] until we reach the final solution,
+[02:12 -> 02:14] compared to just generating
+[02:14 -> 02:17] the final solution in the first one.
+[02:17 -> 02:19] That's the intuition.
+[02:19 -> 02:23] So reasoning models are basically still an LLM,
+[02:23 -> 02:27] but they are capable of doing reasoning before they respond.
+[02:27 -> 02:31] So still, there is an LLM and there is we have this prompt here.
+[02:31 -> 02:35] But instead of having a quick single pass to generate the response,
+[02:35 -> 02:38] first we have this reasoning step,
+[02:38 -> 02:42] which there are reasoning traces produced by the LLM.
+[02:42 -> 02:46] And it's typically multi-step reasoning,
+[02:46 -> 02:49] and it can be also multi-path exploration.
+[02:49 -> 02:54] So the model might explore different kinds of reasoning.
+[02:54 -> 02:56] And then once the reasoning is over,
+[02:56 -> 02:59] and once this kind of thinking is over,
+[02:59 -> 03:01] the model would start responding.
+[03:03 -> 03:06] So that's reasoning model, and we'll talk more about that.
+[03:06 -> 03:08] But let's see some examples.
+[03:09 -> 03:13] Most of the popular companies that are training LLMs
+[03:13 -> 03:15] and providing chatbot services,
+[03:15 -> 03:18] they are having their own reasoning models.
+[03:18 -> 03:21] For example, OpenAI has this O family,
+[03:21 -> 03:24] and there are a bunch of models that are reasoning models
+[03:24 -> 03:28] or advertised as reasoning or thinking models.
+[03:28 -> 03:31] Googles, Gemini Pro, Gemini Pro,
+[03:31 -> 03:34] Grok for DeepSick, and there are many other examples nowadays,
+[03:34 -> 03:36] which are performing reasoning.
+[03:37 -> 03:39] So let's go and see some of these examples.
+[03:41 -> 03:44] This is the chat GPT, and by default,
+[03:44 -> 03:47] they are having this 4.0 model,
+[03:47 -> 03:49] which is not a reasoning model.
+[03:49 -> 03:52] And if we click here, there are a bunch of different models
+[03:52 -> 03:54] that we can choose from.
+[03:54 -> 03:57] And as you, if you notice, some of these models
+[03:57 -> 04:02] are starting with O, for example, O3, O3 Pro, O4 Mini.
+[04:02 -> 04:07] These namings are a little bit not easy to understand for me.
+[04:07 -> 04:10] I don't know why they're naming it like this.
+[04:10 -> 04:12] But basically, anything that starts with O
+[04:12 -> 04:15] seems to be a reasoning model.
+[04:15 -> 04:18] And the ones that start with numbers like GPT-40,
+[04:18 -> 04:22] and there are more models here, GPT-4.5, 4.1,
+[04:22 -> 04:24] these are not reasoning models.
+[04:24 -> 04:27] They may be able to show some reasoning ability
+[04:27 -> 04:31] as they respond, but they're not really specialized
+[04:31 -> 04:33] or trained for reasoning.
+[04:34 -> 04:36] However, this model like O3,
+[04:36 -> 04:41] it also describes it as uses advanced reasoning.
+[04:41 -> 04:45] And this O3 Pro is best at reasoning.
+[04:45 -> 04:47] and this is more efficient version for reasoning,
+[04:47 -> 04:50] so it's fastest at advanced reasoning.
+[04:50 -> 04:53] And then they have all four mini high grade at coding.
+[04:53 -> 04:55] Again, there are some complexities here,
+[04:55 -> 04:58] but at the very high level,
+[04:58 -> 05:01] the ones that start with all are reasoning models.
+[05:01 -> 05:05] But now let's see what that means to reason or to think.
+[05:05 -> 05:09] Let me ask a question like count from one to 10
+[05:09 -> 05:14] and then tell me how long it took.
+[05:14 -> 05:16] It's just made up prompt.
+[05:16 -> 05:17] Let's see how it responds.
+[05:22 -> 05:24] All right, counting from one to 10, one, two, three, four,
+[05:24 -> 05:28] five, six, that took about 10 seconds in real time.
+[05:29 -> 05:34] So as you saw, it directly started to answer my prompt.
+[05:34 -> 05:37] There was no thinking or no reasoning behind it.
+[05:38 -> 05:40] And it's also outputting 10 seconds.
+[05:40 -> 05:43] It's, we cannot say it's true
+[05:43 -> 05:44] because it was much faster.
+[05:44 -> 05:48] The model printed all these in probably less than a second.
+[05:48 -> 05:50] But still it's saying that 10 seconds,
+[05:50 -> 05:52] which is not correct.
+[05:52 -> 05:55] But part of it is because also there is some ambiguity
+[05:55 -> 05:56] in my prompt.
+[05:57 -> 06:01] It's not really clear if we want the model to output
+[06:01 -> 06:03] the time it took to print those,
+[06:03 -> 06:06] or basically we want the model to print the time
+[06:06 -> 06:10] that generally if somebody counts, it would take them.
+[06:11 -> 06:12] But regardless, this is what it outputted,
+[06:12 -> 06:15] Now let's switch to a resigning model.
+[06:16 -> 06:20] I'm going to choose O4 Mini just because it's faster.
+[06:20 -> 06:23] For a lot of like day to day tasks
+[06:23 -> 06:25] and questions that are more complex,
+[06:25 -> 06:28] I typically default to O3.
+[06:28 -> 06:30] And that's usually enough.
+[06:30 -> 06:32] But if the task is very complex
+[06:32 -> 06:34] and I require more reliable response,
+[06:34 -> 06:37] O3 Pro is usually better,
+[06:37 -> 06:38] but it takes very long for now.
+[06:38 -> 06:41] So I don't like to wait that long.
+[06:41 -> 06:43] And O4 Mini, I don't use it often,
+[06:43 -> 06:47] but again, if there are tasks that we really don't want to wait,
+[06:47 -> 06:48] we can just use it.
+[06:48 -> 06:50] Now, I want to use the exact same prompt
+[06:50 -> 06:53] and switch to O4 Mini so we can compare.
+[06:53 -> 06:55] Let me create a new chat.
+[06:59 -> 07:01] So you see it's thinking.
+[07:01 -> 07:04] And then here are some reasonings that are happening.
+[07:04 -> 07:07] Basically, it says, okay, so the user wants me to do this.
+[07:07 -> 07:10] Okay, the user wants me, and then it's counting.
+[07:10 -> 07:13] So there was a thought for nine seconds.
+[07:13 -> 07:15] And this is what reasoning models are.
+[07:15 -> 07:17] They think and then they reason
+[07:17 -> 07:20] based on my ask or request.
+[07:20 -> 07:23] And once they're over, once this nine second is over,
+[07:23 -> 07:26] they may start generating the final response.
+[07:26 -> 07:29] And in this case, it's counting for me from one to 10.
+[07:29 -> 07:31] And what is interesting is that it says
+[07:31 -> 07:33] I ran a quick loop to count from one to 10.
+[07:33 -> 07:38] And it took about 0.0012 seconds.
+[07:38 -> 07:40] Now, this seems to be more convincing to me
+[07:40 -> 07:43] because this is how long it took for the model
+[07:43 -> 07:45] to really print these.
+[07:45 -> 07:49] So it seems to be working better than a single pass
+[07:49 -> 07:51] for a model.
+[07:51 -> 07:56] Now, if I click here, we would see the thought process.
+[07:56 -> 07:58] Basically, this starts by saying, OK, so the user wants me
+[07:58 -> 08:01] to count from 1 to 10 and tell me how long it took.
+[08:01 -> 08:03] The challenge is here is that I'm chat GPT.
+[08:03 -> 08:06] I cannot track real time.
+[08:06 -> 08:10] So then it decides to write a code and then capture the time.
+[08:10 -> 08:12] And then from here, it finds the time.
+[08:12 -> 08:14] And then finally, once everything is over,
+[08:14 -> 08:17] it's ready to answer my question, which is counting,
+[08:17 -> 08:21] and then printing the time it took.
+[08:21 -> 08:25] Now, one thing to note is that OpenAir
+[08:25 -> 08:27] is not showing the actual reasoning traces.
+[08:27 -> 08:31] So it's not exactly what the model probably
+[08:31 -> 08:31] have been thinking.
+[08:31 -> 08:34] It's a little bit different or rewarded.
+[08:34 -> 08:38] I don't know how they are rewarding or coming up
+[08:38 -> 08:40] with this explanation or thoughts,
+[08:40 -> 08:43] but it seems that they are not really showing
+[08:43 -> 08:45] the actual reasoning traces, actual tokens
+[08:45 -> 08:48] that the model is generating as part of its thought process
+[08:48 -> 08:49] or reasoning.
+[08:50 -> 08:54] So before I switch to the other example,
+[08:54 -> 08:56] let me also use the exact same prompt,
+[08:56 -> 08:59] but use a more advanced model like O3
+[08:59 -> 09:02] and see if there is any difference.
+[09:02 -> 09:05] Now, my expectation is that it would take longer
+[09:05 -> 09:07] because it's more capable model,
+[09:07 -> 09:08] and it may decide to think more
+[09:08 -> 09:11] and try different strategies.
+[09:11 -> 09:13] So let's see if that's really the case.
+[09:22 -> 09:25] All right, it seems it's taking longer,
+[09:25 -> 09:28] and there was a little bit of more thinking,
+[09:28 -> 09:30] but let's see what it outputs.
+[09:32 -> 09:44] Again, it's just thinking more and reasoning more over how to properly answer my prompt.
+[09:44 -> 09:51] And again, that's why there are more efficient models out there like 04 in case you don't
+[09:51 -> 09:53] want to wait too long.
+[09:53 -> 09:59] For example, here you may, I may run out of patience for, especially for simpler questions.
+[09:59 -> 10:05] If it doesn't really require reasoning, it's an overkill to switch to more capable reasoning
+[10:05 -> 10:06] models.
+[10:06 -> 10:11] So see, it's still thinking and then it now it's wrote the code and probably it's going
+[10:11 -> 10:13] to answer now.
+[10:13 -> 10:17] All right.
+[10:17 -> 10:23] So it started to answer and then it says the time is this, which is very similar to what
+[10:23 -> 10:28] 04 outputted, but now the difference is that it took one minute for this model to think
+[10:28 -> 10:34] and reason. And that means that the model generated more tokens and therefore it was
+[10:34 -> 10:39] more expensive for the model to handle this prompt just because it took more time for the
+[10:39 -> 10:46] model to think and generate tokens. So that's reasoning models. Again, different companies
+[10:46 -> 10:51] are having their own reasoning models. This is Gemini from Google. By default, they have
+[10:51 -> 10:55] of this 2.5 flash and then there is this resending
+[10:55 -> 10:57] math and code 2.5 Pro.
+[10:57 -> 11:00] So this is basically the resending model.
+[11:00 -> 11:06] And then again, similar for Cloud by Anthropic.
+[11:06 -> 11:09] So here they have Cloud Office 4,
+[11:09 -> 11:14] and then that's a hybrid kind of resending model too.
+[11:14 -> 11:16] So now there are lots of different resending models.
+[11:16 -> 11:20] If we come to this leaderboard that we saw in week one,
+[11:20 -> 11:23] which has this ranking of all different models,
+[11:23 -> 11:27] you would see the best models out there are reasoning models.
+[11:27 -> 11:29] And that's because they are more capable.
+[11:29 -> 11:33] If we put this reasoning a step before the final response,
+[11:33 -> 11:36] and we basically let the model to think or generate more tokens
+[11:36 -> 11:39] and reason and try different solutions,
+[11:39 -> 11:43] they typically work better, and they are more powerful.
+[11:43 -> 11:48] For example, this first rank, which is Gemini 2.5 Pro,
+[11:48 -> 11:53] That's the highly ranked the best model overall.
+[11:53 -> 11:55] And it's a reasoning model.
+[11:55 -> 11:59] Also, the next one is O3, which is also a reasoning model.
+[11:59 -> 12:03] Now, this one, JADGPT4O is ranked third.
+[12:03 -> 12:05] And it's not a reasoning model.
+[12:05 -> 12:09] So it's very impressive that it's competing
+[12:09 -> 12:14] with many other reasoning models here, and it's doing better.
+[12:14 -> 12:15] Then we have GROG4.
+[12:15 -> 12:20] and Grub4 by XAI, it's also a tie, it's ranked third.
+[12:21 -> 12:23] And then this model is also a reasoning model.
+[12:23 -> 12:26] I went to their documentation here.
+[12:26 -> 12:28] And then as they are talking about the context window
+[12:28 -> 12:32] and the details of it and features,
+[12:32 -> 12:35] they say that it does function calling,
+[12:35 -> 12:37] it supports a structure outputs,
+[12:37 -> 12:40] and also it has reasoning feature.
+[12:40 -> 12:42] So it's a reasoning model.
+[12:42 -> 12:49] Now, the next thing I want to show here, let's go to the leaderboard.
+[12:49 -> 12:53] So that's GROC, GPT 4.5, that's not a reasoning model.
+[12:53 -> 12:57] So it's still impressive and it's tied again, it's rank 3.
+[12:57 -> 13:06] So 4.5, 4.0 and GROC 4 all are tied and GROC 4 is reasoning, but these two are not.
+[13:06 -> 13:07] Now this one is interesting.
+[13:07 -> 13:10] This is Kimi K2.
+[13:10 -> 13:15] And this is a company called Moonshot, released it recently.
+[13:15 -> 13:22] And what is interesting about this model is that while the company behind it is not as
+[13:22 -> 13:29] big as companies like Google or OpenAI, probably, but this model ranked five in such a short time.
+[13:29 -> 13:31] So it's very impressive.
+[13:31 -> 13:32] It's doing very good.
+[13:32 -> 13:34] And also it's not a reasoning model.
+[13:34 -> 13:37] So this is their website,
+[13:37 -> 13:41] kimike to open agentic intelligence.
+[13:41 -> 13:45] And they're saying that non-thinking models.
+[13:46 -> 13:50] So this model is also super impressive.
+[13:50 -> 13:54] And if you look at the benchmarks and comparisons
+[13:54 -> 13:57] at different tasks like agentic and coding,
+[13:57 -> 14:01] the model is doing very good compared to some other
+[14:01 -> 14:04] like open AI and anthropic models.
+[14:04 -> 14:08] And similarly for tool use, it's doing quite good on different benchmarks and math.
+[14:08 -> 14:09] It's doing reasonably good.
+[14:12 -> 14:15] And also they published a technical report recently.
+[14:15 -> 14:18] So it should be very interesting read with a lot of details.
+[14:20 -> 14:25] Now, again, one more thing I wanted to share is that another interesting thing with
+[14:25 -> 14:28] this Kimi2 is its license, its modified MIT.
+[14:29 -> 14:32] I haven't read the details of modified MIT, but in general,
+[14:32 -> 14:37] it is giving permission to use to some extent, I assume.
+[14:38 -> 14:41] So, basically it's an open source model,
+[14:41 -> 14:45] which we can use to build some applications on top of it.
+[14:46 -> 14:49] Then we have Cloud Office 4,
+[14:49 -> 14:51] and after that is DeepSick.
+[14:51 -> 14:54] DeepSick is also a Chinese company.
+[14:54 -> 14:58] And when this model was released,
+[14:58 -> 15:00] it was the first model that was open source,
+[15:00 -> 15:03] and it was showing the actual reasoning traces.
+[15:03 -> 15:06] And also the technical report was very detailed.
+[15:06 -> 15:11] So this was a big deal because also the license was MIT,
+[15:11 -> 15:16] meaning that basically MIT license says that users can use,
+[15:16 -> 15:20] copy, modify, merge, publish, distribute, sub license.
+[15:20 -> 15:23] Basically, they can do whatever they want with the model
+[15:23 -> 15:27] and the code, which is amazing because it allows people
+[15:27 -> 15:30] the startups to start from this very powerful model,
+[15:30 -> 15:31] which is very competitive.
+[15:31 -> 15:35] It's ranked six among all the best labs and companies
+[15:35 -> 15:37] in the world.
+[15:37 -> 15:39] And the startups can just start from this model
+[15:39 -> 15:44] and build applications on top of it and commercialize it.
+[15:44 -> 15:47] So and DeepSick R1, basically, again,
+[15:47 -> 15:48] they publish their paper.
+[15:48 -> 15:50] We go to some details of it this week,
+[15:50 -> 15:53] but they have this paper and they're saying exactly,
+[15:53 -> 15:56] it's many pages.
+[15:56 -> 15:58] they're saying how they are building and training
+[15:58 -> 15:59] this reasoning model.
+[15:59 -> 16:03] So it's good to read this.
+[16:03 -> 16:05] And finally, I want to show the same example,
+[16:05 -> 16:10] but here in hyperbolic, I selected DeepSick R1.
+[16:10 -> 16:13] And I want to use the same prompt that we saw here
+[16:13 -> 16:18] and see how hyperbolic would respond.
+[16:19 -> 16:22] So let me paste this here.
+[16:22 -> 16:29] And also I'm going to increase this max tokens because now the model is thinking and reasoning.
+[16:29 -> 16:34] So there is a lot of tokens involved and the model needs to generate before it reaches the
+[16:34 -> 16:36] final answer.
+[16:36 -> 16:42] So let me just change it to 10,000.
+[16:42 -> 16:46] So we let the model basically think quite a bit and reason quite a bit.
+[16:46 -> 16:50] And now let me send this.
+[16:50 -> 17:15] Maybe I have to refresh.
+[17:15 -> 17:17] So now it says it's reasoning.
+[17:17 -> 17:25] And if I click here, basically it's showing the actual reasoning trace, which is awesome.
+[17:25 -> 17:31] These are the exact tokens that the model is generating during its reasoning process.
+[17:31 -> 17:35] It says we'll generate the numbers from one to ten without delay and then calculate the
+[17:35 -> 17:37] time taken.
+[17:37 -> 17:41] Alternatively, basically now it's considering a different solution.
+[17:41 -> 17:42] We can use a simulated time.
+[17:42 -> 17:47] For example, we can say we counted at a rate of one number per second.
+[17:47 -> 17:49] Let me reread.
+[17:49 -> 17:54] And then again, it says, I think the user expects the time taken to count, counting from this.
+[17:55 -> 17:57] Because I'm a fast computer.
+[17:57 -> 18:02] Basically, at this point, it's getting into the ambiguity that is in my prompt.
+[18:02 -> 18:07] Because as I mentioned, there is some ambiguity in the prompt in a sense that,
+[18:07 -> 18:11] what does it mean, how long is it for somebody if they want to be a real human,
+[18:11 -> 18:13] if they want to count or for computer.
+[18:13 -> 18:15] So it's getting into that part.
+[18:15 -> 18:18] And then it says alternatively, we can measure the time text
+[18:18 -> 18:22] to generate the response string, however the time.
+[18:22 -> 18:24] So it's very interesting and it seems it's in the right
+[18:24 -> 18:26] direction, it's thinking about the right things
+[18:26 -> 18:29] and try to disambiguate certain ambiguities.
+[18:31 -> 18:33] Then finally here it says, let's do a start time,
+[18:33 -> 18:36] let's go here and do this.
+[18:38 -> 18:40] And finally it decides to build a string.
+[18:40 -> 18:42] So there is some code here,
+[18:42 -> 18:45] but note that C-stand is running in a sandbox.
+[18:45 -> 18:48] I don't know, it may actually run out of the 9,000 tokens,
+[18:48 -> 18:49] but let's see.
+[18:49 -> 18:51] Let's decide.
+[18:51 -> 18:53] Again, as you can see, there are lots of tokens involved,
+[18:53 -> 18:57] and it's very expensive,
+[18:57 -> 18:59] because in order to generate these tokens,
+[18:59 -> 19:01] there needs to be some infrastructure and GPUs.
+[19:01 -> 19:03] So it's costly.
+[19:03 -> 19:06] The longer these reasoning traces,
+[19:06 -> 19:09] the more expensive it would be to serve users' request.
+[19:10 -> 19:12] So there should be some balance.
+[19:12 -> 19:14] But again, this is just a demo.
+[19:14 -> 19:18] An example here, it's deciding to use date type,
+[19:18 -> 19:20] the time module,
+[19:20 -> 19:23] Python's time module and date time.
+[19:23 -> 19:25] So, okay. And finally,
+[19:25 -> 19:28] it's over and says counting from one to 10,
+[19:28 -> 19:32] it's actually counting and then it says the time taken approximately this.
+[19:33 -> 19:35] And finally, it says as an AI,
+[19:35 -> 19:38] I process tasks nearly instantly,
+[19:38 -> 19:39] no physical counting required.
+[19:39 -> 19:44] So I think I would rate it the best probably compared to open AI once because it's exactly
+[19:46 -> 19:52] thinking about the right things. It disambiguate my prompt, it counts, then it shows some
+[19:52 -> 19:58] reasonable number. And also it mentions something here that I can just print this instantly.
+[19:59 -> 20:04] So, and what is even more interesting is that we are seeing the actual reasoning traces. We are
+[20:04 -> 20:11] not seeing a part of a refraced or a rewarded version of them. So DeepSick is also very
+[20:12 -> 20:20] capable and a lot of companies have or might have decided.
+[20:16 -> 20:20] to use it or fine tune on top of it,
+[20:20 -> 20:22] a model that is less biased,
+[20:22 -> 20:24] let's say in certain aspects.
+[20:24 -> 20:26] But it's a very good starting point,
+[20:26 -> 20:27] at least at the time,
+[20:27 -> 20:29] it was a very good starting point.
+[20:29 -> 20:31] Then the rest of the models,
+[20:31 -> 20:33] I basically can just go through this list.
+[20:33 -> 20:35] I wanted to just get into
+[20:35 -> 20:40] these deep-seak kimike too and closed models here.
+[20:40 -> 20:42] So this is reasoning models.
+[20:42 -> 20:45] We saw various examples and we saw how it works,
+[20:45 -> 20:49] and we learned about the high-level intuition of what is a reasoning model,
+[20:49 -> 20:51] why it is needed.
+[20:51 -> 20:56] But let's get into the actual approaches that we can build reasoning models.
+[20:57 -> 21:04] Hey, we'll continue our discussion and we'll now learn how can we really
+[21:04 -> 21:06] build these reasoning models.
+[21:06 -> 21:09] There are different approaches and different techniques,
+[21:09 -> 21:13] but they can be categorized into big buckets.
+[21:13 -> 21:16] One bucket is through inference time scaling,
+[21:16 -> 21:21] and basically the idea of all these approaches are that we
+[21:21 -> 21:26] allow the model to reason by giving it more compute at inference time.
+[21:26 -> 21:28] So basically during the text generation,
+[21:28 -> 21:33] we just allow it to generate more text and more tokens with
+[21:33 -> 21:35] some mechanism or some algorithm.
+[21:35 -> 21:41] So this way, we are not really touching the LLM's parameters or we are not training it.
+[21:41 -> 21:44] Everything is going to be frozen, the same LLM,
+[21:44 -> 21:47] we are going to use it and we are going to just apply
+[21:47 -> 21:50] some algorithm or some additions at inference time.
+[21:50 -> 21:53] So the model becomes capable of reasoning.
+[21:53 -> 21:57] The other bucket is training with reasoning.
+[21:57 -> 21:59] All these different ideas,
+[21:59 -> 22:00] which are also very powerful,
+[22:00 -> 22:03] are taking a different approach.
+[22:03 -> 22:07] They are scaling the training compute.
+[22:07 -> 22:10] They are spending more time to continue training the LLM,
+[22:10 -> 22:14] so that the LLM becomes capable of reasoning.
+[22:14 -> 22:19] We'll go over all these different approaches in the future lectures.
+[22:19 -> 22:24] So for now, let's focus on inference-time scaling.
+[22:24 -> 22:27] Again, as I mentioned,
+[22:27 -> 22:32] the idea of inference-time scaling is to teach the model or allow the model to
+[22:32 -> 22:36] reason through giving it more inference-time compute.
+[22:36 -> 22:40] And the first approach that we,
+[22:40 -> 22:44] it's also the simplest approach is relying
+[22:44 -> 22:48] on the prompt engineering technique that we covered previously.
+[22:48 -> 22:53] And in particular, chain of thought prompting is very powerful for this use case.
+[22:53 -> 22:58] For example, let's say without any chain of thought prompting,
+[22:58 -> 23:01] if we ask a model a question like a math question,
+[23:01 -> 23:06] like there are three red bags with five apples each and two blue bags with seven apples each,
+[23:06 -> 23:09] how many apples are there in total.
+[23:09 -> 23:10] For something like this,
+[23:10 -> 23:13] if there is no chain of tart prompting,
+[23:13 -> 23:16] the LLM at least the LLM in early days,
+[23:16 -> 23:20] there might produce something like the final answer, 20.
+[23:20 -> 23:25] There is no, basically the LLM is not expected to produce
+[23:25 -> 23:30] a multi-step reasoning and how it reaches to 20.
+[23:30 -> 23:35] It might directly output 20 or something like the answer is 20.
+[23:35 -> 23:39] Now with few-shot chain of dot prompt technique,
+[23:39 -> 23:44] we can add an example to the context,
+[23:44 -> 23:48] in the context of the model or in its prompt.
+[23:48 -> 23:52] We can show how to answer for similar questions.
+[23:52 -> 23:54] For example, we have a question here which has
+[23:54 -> 23:58] a similar type and a style to our actual question.
+[23:58 -> 24:01] So we have here, there are two boxes with three balls each,
+[24:01 -> 24:03] how many balls are there?
+[24:03 -> 24:07] 2 times 3 equals 6, so comma 6 dot.
+[24:07 -> 24:10] So this is the example that we are showing it.
+[24:10 -> 24:12] Now we say now solve this,
+[24:12 -> 24:14] and then here is the real question that we have.
+[24:14 -> 24:16] Basically, it's just a prompting technique.
+[24:16 -> 24:20] We are showing it one example with the reasoning traces.
+[24:20 -> 24:23] In this case, the reasoning is very simple,
+[24:23 -> 24:25] but it can be multiple examples with
+[24:25 -> 24:32] more multi-step resentings and also textual description
+[24:32 -> 24:37] in each reasoning trace, but this is just a simple example.
+[24:38 -> 24:40] Now, in this case, the LLM is very likely
+[24:40 -> 24:43] to produce the final output,
+[24:43 -> 24:46] including the steps like intermediate steps,
+[24:46 -> 24:49] as its reasons, because it wants to follow
+[24:49 -> 24:50] the provided example.
+[24:51 -> 24:53] For example, in this case, it may output something
+[24:53 -> 24:55] like three times five equal 15,
+[24:55 -> 24:59] two times seven equal to 14, 15 plus 14 equal to 29.
+[24:59 -> 25:02] And then next, for the final answer,
+[25:02 -> 25:05] it would exactly follow what we were showing it.
+[25:05 -> 25:07] So comma, final answer dot,
+[25:07 -> 25:11] and here it says so comma to any nine dot.
+[25:11 -> 25:14] And this can be very powerful and important because this way,
+[25:14 -> 25:18] we can easily parse the output if it's following a certain format.
+[25:18 -> 25:23] We can easily parse the output and then only extract the final answer.
+[25:23 -> 25:28] So we don't necessarily or we don't always need all these intermediate steps.
+[25:28 -> 25:31] In many cases, all we want is the final answer.
+[25:31 -> 25:35] Also, when we want to evaluate LLMs on, let's say, math problems,
+[25:35 -> 25:38] we typically want to somehow extract the final answer.
+[25:38 -> 25:42] So knowing that the model would follow a certain format,
+[25:42 -> 25:46] like always once the reasoning ends, it has dot,
+[25:46 -> 25:48] so comma, final answer dot.
+[25:48 -> 25:53] It would become very easy to extract the final answer and compare it with the correct answer,
+[25:53 -> 25:55] let's say, to evaluate the LLM.
+[25:55 -> 26:02] Now, just to see this, let's try this llama 3.23 billion,
+[26:02 -> 26:05] and then I have the same question here that we had.
+[26:05 -> 26:09] Let's see if it would output the final answer,
+[26:09 -> 26:11] or it would also do some reasoning.
+[26:11 -> 26:13] What I expect before I press this,
+[26:13 -> 26:16] what I expect is that there might be some reasonings involved,
+[26:16 -> 26:21] because these models are more advanced and trained later in different datasets.
+[26:21 -> 26:25] And many of the data examples in its data set might have
+[26:25 -> 26:29] resending traces and multi-step logics.
+[26:29 -> 26:33] So these models might still generate
+[26:33 -> 26:38] some intermediate steps to solve these problems.
+[26:38 -> 26:40] But let's see.
+[26:46 -> 26:49] Okay. So it's obviously failing.
+[26:49 -> 26:54] and it says there are three red bags with five apples, which is not what I really wanted.
+[26:55 -> 27:02] Now let's now copy paste this and see if it makes any difference. Again, I intentionally selected this
+[27:02 -> 27:08] three billion model, so it's a smaller model, it's less capable, so that we can show the difference
+[27:08 -> 27:15] when we show examples, because if we choose more powerful models like 8 billion or 70 billion models,
+[27:15 -> 27:20] they are already very capable and they know how to reason without even asking it to reason
+[27:20 -> 27:24] or showing it some examples. But in this case, this model failed.
+[27:26 -> 27:31] Now let me print this. This is the exact same question that we had, but now we are showing it one
+[27:31 -> 27:41] example. Let's see if it works or not. I don't know what's happening. Let me
+[27:41 -> 27:54] me refresh this and paste again.
+[27:54 -> 27:55] I don't know.
+[27:55 -> 28:07] It even got worse.
+[28:07 -> 28:09] Maybe it's because of this.
+[28:24 -> 28:26] All right.
+[28:26 -> 28:27] Okay, great.
+[28:27 -> 28:30] So now it's doing better.
+[28:30 -> 28:33] It's not exactly following the example that I showed it.
+[28:33 -> 28:37] But at least now it's doing some calculations.
+[28:37 -> 28:41] And then it's getting into the final answer and says, therefore, there are 29 apples in
+[28:41 -> 28:43] total.
+[28:43 -> 28:49] So basically this way we can force or push the model to reason, especially less capable
+[28:49 -> 28:52] models.
+[28:52 -> 28:58] Now back here, we saw few-shot COT prompting by showing some examples.
+[28:58 -> 29:03] But there is also zero-shot COT prompting, which we don't have to show any examples and
+[29:03 -> 29:07] and still ask the model or push the model to reason and think.
+[29:09 -> 29:12] And basically the idea is coming from this paper,
+[29:12 -> 29:17] language, large language models are zero-shot reasoners.
+[29:17 -> 29:18] And what they are showing,
+[29:18 -> 29:22] they have a very comprehensive and detailed evaluation
+[29:22 -> 29:24] of different techniques.
+[29:24 -> 29:26] And what they're saying is that all we need to do
+[29:26 -> 29:28] for zero-shot chain-of-dot prompting
+[29:28 -> 29:32] is to add, let's think step by step to our prompt.
+[29:32 -> 29:36] So this way, we are not showing the model examples on how to
+[29:36 -> 29:41] reason or how to think, but we are just asking it to do so.
+[29:41 -> 29:45] It can work in practice because these models have learned from
+[29:45 -> 29:48] Internet data that a lot of times when there are things like,
+[29:48 -> 29:51] let's think a step-by-step or here is a step-by-step explanation.
+[29:51 -> 29:54] So there are a lot of similar things on Internet data,
+[29:54 -> 29:58] and the model already knows that when such things are there,
+[29:58 -> 30:03] Usually the response is more detailed with intermediate steps.
+[30:03 -> 30:05] And because of that, it would just work.
+[30:05 -> 30:08] The model would, for example, for this example,
+[30:08 -> 30:10] if we do zero-shot,
+[30:10 -> 30:13] basically we just show the answer.
+[30:13 -> 30:16] It would output eight, which is incorrect.
+[30:16 -> 30:18] If we do few-shot,
+[30:18 -> 30:21] meaning that we show one example and then we ask question,
+[30:21 -> 30:24] still it's going to fail.
+[30:24 -> 30:26] With few-shot-cot,
+[30:26 -> 30:28] it's going to work, meaning that it's
+[30:28 -> 30:31] not only a few shots, but we also showing how to reason
+[30:31 -> 30:36] by including the details in the answer and intermediate steps.
+[30:36 -> 30:40] But there's also here showing that we don't have to show examples here.
+[30:40 -> 30:42] We can apply zero shots, COT.
+[30:42 -> 30:45] And that's only appending let's link a step by step.
+[30:45 -> 30:51] And in this case, the model would still get it right and answer it correctly.
+[30:51 -> 30:57] So again, there is a lot of details and evaluations,
+[30:57 -> 30:59] which is very nice to read.
+[30:59 -> 31:03] But the idea is very simple of zero-shot COT prompting.
+[31:03 -> 31:07] We just append, let's think a step-by-step to the prompts,
+[31:07 -> 31:09] and this way we push the model to reason.
+[31:11 -> 31:16] So this is prompting and chain-of-taught prompting.
+[31:16 -> 31:19] There is a different way we can visualize this
+[31:19 -> 31:21] and think of this COT prompting.
+[31:22 -> 31:24] Basically, when we don't have a COT,
+[31:24 -> 31:27] we are going from the input to output directly.
+[31:27 -> 31:29] So this is the user's prompt
+[31:29 -> 31:31] and this is the model's final answer.
+[31:33 -> 31:36] When we add COT, let's say through prompting,
+[31:38 -> 31:40] this is going to change it like this.
+[31:40 -> 31:42] Now the input is going to produce some tots
+[31:42 -> 31:44] and these are intermediate tots,
+[31:44 -> 31:47] tot1, tot2, totn.
+[31:47 -> 31:49] And then finally after totn,
+[31:49 -> 31:51] the model would just wrap it up
+[31:51 -> 31:53] and generate its final answer.
+[31:53 -> 31:58] So these are all the intermediate reasons or steps.
+[31:59 -> 32:00] For example, in this example,
+[32:00 -> 32:03] three times five equals 15 can be taught one,
+[32:03 -> 32:08] two times seven equals 14 is taught two and so on.
+[32:08 -> 32:10] And then the final answer is so comma 29.
+[32:12 -> 32:14] Again, this example is simple.
+[32:14 -> 32:17] In practice, each taught might have a textual description
+[32:17 -> 32:18] as well.
+[32:18 -> 32:20] For example, it can start with something like,
+[32:20 -> 32:24] to calculate this, we have to add this plus that,
+[32:24 -> 32:26] and then some numbers.
+[32:26 -> 32:29] So the reason that I'm showing this visualization,
+[32:29 -> 32:32] because as we switch to other inference-time scaling
+[32:32 -> 32:35] techniques, it's easier this way to compare them
+[32:35 -> 32:41] and understand how they are improving upon each other.
+[32:41 -> 32:42] So that's COT prompting.
+[32:42 -> 32:46] Next, we are going to switch to a different technique.
+[32:46 -> 32:50] So the second approach is called self-consistency.
+[32:50 -> 32:55] And it's also a very powerful way of scaling
+[32:55 -> 32:57] in Ferenstam Compute.
+[32:57 -> 32:59] It has also different terminologies.
+[32:59 -> 33:00] I've seen different terms being used.
+[33:00 -> 33:04] For example, in some articles or blogs,
+[33:04 -> 33:06] it's called parallel sampling.
+[33:06 -> 33:11] It's also called best of end sampling a lot in evaluations.
+[33:11 -> 33:14] So all these are referring to the same thing.
+[33:14 -> 33:16] And the idea is very simple.
+[33:16 -> 33:26] The idea is instead of spending our compute budget on reasoning traces or generating more
+[33:26 -> 33:34] intermediate steps, instead let's sample n times from the LLM and then we pick the best one.
+[33:34 -> 33:39] So basically the idea is when the prompt comes to the LLM, we simultaneously start let's say
+[33:39 -> 33:43] four different generations.
+[33:43 -> 33:50] And we apply our sampling method, generate for full responses, and then pick the best one.
+[33:50 -> 33:58] And basically we have full control over our spending budget, compute budget, because depending
+[33:58 -> 34:05] on how much we want to spend to scale our inference, we can adjust this n, like n refers to the
+[34:05 -> 34:08] number of generations here it's for.
+[34:08 -> 34:13] the more we increase the end, we are spending more tokens
+[34:13 -> 34:16] at generation at inference time.
+[34:16 -> 34:19] But instead, we may get better responses,
+[34:19 -> 34:20] better overall response.
+[34:22 -> 34:24] And the other way we can think of or visualize this
+[34:24 -> 34:28] is now instead of going from input to output directly,
+[34:28 -> 34:32] we can generate three responses in parallel,
+[34:32 -> 34:34] and then identify the best one,
+[34:34 -> 34:37] and then pass this one as the final output.
+[34:38 -> 34:43] We'll talk about how we can really pick the best one,
+[34:43 -> 34:45] how can we measure what is the best response.
+[34:45 -> 34:47] We'll talk more about that.
+[34:47 -> 34:51] But again, for now, let's assume that we have some way to pick the best response.
+[34:51 -> 34:57] So this is self-consistency or parallel sampling because we are sampling in parallel.
+[34:57 -> 35:00] It's also called best of end because at the end,
+[35:00 -> 35:04] we just pick the best answer out of the end generations.
+[35:04 -> 35:09] Now, there was this paper called self-consistency
+[35:09 -> 35:14] improved chain of thought reasoning in language models published by Google.
+[35:14 -> 35:17] The idea is very simple.
+[35:17 -> 35:18] What they are suggesting is that again,
+[35:18 -> 35:21] the paper is very detailed and nice to read.
+[35:21 -> 35:25] But the idea that they are proposing is that let's combine
+[35:25 -> 35:29] self-consistency with chain of thought.
+[35:29 -> 35:40] So now instead of having one branch of chain of thought or having just self-consistency without chain of thought, which is like this,
+[35:40 -> 35:44] we basically combine these two to get something like this.
+[35:44 -> 35:51] Basically now each branch by its own has a chain of thought, integrated into it,
+[35:51 -> 35:56] and in total we have n parallel generations.
+[35:56 -> 36:02] So after each branch is over with its reasoning and generate the final response,
+[36:02 -> 36:08] then we can apply our algorithm to pick the best response and then show it as the final output.
+[36:08 -> 36:10] Again, you can't read the paper.
+[36:10 -> 36:14] It has a lot of evaluations, but basically it's saying that this way,
+[36:14 -> 36:16] it just keeps doing better and better,
+[36:16 -> 36:22] especially as they increase the number of samples or sampled reasoning path.
+[36:22 -> 36:27] You can see in certain domains and certain models,
+[36:27 -> 36:30] it's just keep doing better and better as they scale.
+[36:30 -> 36:31] Here is the accuracy.
+[36:31 -> 36:35] So the accuracy, for example, here keeps going up.
+[36:35 -> 36:37] Here, you can see the colors,
+[36:37 -> 36:38] basically it's greedy decode.
+[36:38 -> 36:42] It's just one generation,
+[36:42 -> 36:44] which is always fixed,
+[36:44 -> 36:48] regardless no matter what is the reasoning path.
+[36:48 -> 36:51] Then they have self-consistency, which is blue.
+[36:51 -> 36:53] So you can see in all these different domains,
+[36:53 -> 36:56] in different benchmarks, this blue is just
+[36:56 -> 36:57] keep getting better and better.
+[36:57 -> 36:59] The accuracy keeps going up.
+[36:59 -> 37:03] And that's because they're just sampling more generations
+[37:03 -> 37:05] and then pick the best one out of them.
+[37:05 -> 37:07] So again, there are lots of evaluations
+[37:07 -> 37:10] and interesting details about it.
+[37:11 -> 37:13] But the idea is simple.
+[37:13 -> 37:16] They combine self consistency with COT.
+[37:16 -> 37:19] Now, the main question we need to still answer
+[37:19 -> 37:22] is how we really pick the best response.
+[37:23 -> 37:25] So let's talk more about that.
+[37:26 -> 37:28] There are two main ways to pick the best response.
+[37:28 -> 37:32] One is majority voting, and the other is using a reward model.
+[37:33 -> 37:36] And the names are obvious, so probably you can guess
+[37:36 -> 37:38] what each of these approaches are doing.
+[37:38 -> 37:40] So we'll go briefly over them.
+[37:41 -> 37:43] Basically the idea behind majority voting
+[37:43 -> 37:48] is that once we have these n generations from the model,
+[37:48 -> 37:50] If they are following a certain format,
+[37:50 -> 37:53] and it has a certain, basically the prompt
+[37:53 -> 37:57] is in a certain domain, like mathematical questions,
+[37:59 -> 38:02] we can simply compare them and pick one of them
+[38:02 -> 38:06] that the majority agree about their final response.
+[38:06 -> 38:10] For example, here we have four generations.
+[38:10 -> 38:12] The first generation has some chain of thought
+[38:12 -> 38:15] intermediate steps, and then it says so 29.
+[38:15 -> 38:17] So the first response, it believes
+[38:17 -> 38:20] that the final answer is 29.
+[38:20 -> 38:23] Then we have the second answer, which do some, again, reasoning.
+[38:23 -> 38:27] And then it believes that the final answer is 28.
+[38:27 -> 38:29] Now, the advantage of having multiple steps
+[38:29 -> 38:31] is that at this point, basically, we
+[38:31 -> 38:33] are confused because one generation is saying 29,
+[38:33 -> 38:36] another is saying 28.
+[38:36 -> 38:40] So we just see what other generations are saying.
+[38:40 -> 38:43] Now, the third generation is saying 29.
+[38:43 -> 38:45] The fourth generation is also saying 29.
+[38:45 -> 38:47] regardless of how they are reasoning
+[38:47 -> 38:49] or what are the intermediate steps.
+[38:49 -> 38:52] So by just looking at their final answer,
+[38:52 -> 38:54] we are seeing that three out of four responses
+[38:54 -> 38:59] are believing that this prompt has a final answer of 29
+[39:00 -> 39:02] and one of them is saying 28.
+[39:02 -> 39:05] So we just run some voting mechanism
+[39:05 -> 39:08] and we use the majority of the votes
+[39:08 -> 39:10] to use them as the final answer.
+[39:10 -> 39:13] And here it's 29, so we can randomly pick one of them
+[39:13 -> 39:17] answers that believe the final answer is 29 and then show it to the user.
+[39:17 -> 39:21] So that's majority voting and it's very simple.
+[39:21 -> 39:25] But the problem is it only works in certain domains.
+[39:25 -> 39:27] For example, in mathematics,
+[39:27 -> 39:31] it works well because it can easily parse the output.
+[39:31 -> 39:32] If it's following a certain format,
+[39:32 -> 39:34] we parse the final output,
+[39:34 -> 39:41] figure out what is the final response or final number that the model is predicting.
+[39:41 -> 39:44] And then we do majority voting.
+[39:44 -> 39:46] But imagine a different domain.
+[39:46 -> 39:49] For example, if it's writing,
+[39:49 -> 39:50] it's a writing task.
+[39:50 -> 39:51] Basically, the prompt says,
+[39:51 -> 39:57] hey, write an article or write a blog regarding this topic.
+[39:57 -> 40:02] In those cases, there is not really a correct or incorrect answer.
+[40:02 -> 40:05] Comparing them is more subjective,
+[40:05 -> 40:09] and it requires real humans to say which answer is better,
+[40:09 -> 40:11] and which answer is worse.
+[40:11 -> 40:15] we cannot have really some automatic voting mechanism to compare them.
+[40:15 -> 40:21] Because all of those generations, for instance, for writing tasks,
+[40:21 -> 40:23] they are probably correct and relevant.
+[40:23 -> 40:28] It's just certain details that one of them might be doing better than the other.
+[40:28 -> 40:32] So for those domains,
+[40:32 -> 40:34] the method
+[40:33 -> 40:37] that we can use to pick the best response is to use a reward model.
+[40:38 -> 40:40] And that's what we have here.
+[40:41 -> 40:45] We saw reward modeling in previous lectures, in previous weeks.
+[40:45 -> 40:50] And then we saw that how these models are trained and used to post-train LLM.
+[40:50 -> 40:52] Let's just briefly review them.
+[40:52 -> 40:58] A reward model is basically trained on pairs of prompt and responses.
+[40:59 -> 41:01] And it's capable of producing the score,
+[41:01 -> 41:05] that how this response is
+[41:05 -> 41:07] scored for that particular prompt.
+[41:07 -> 41:11] The way that these reward models are being trained is generally,
+[41:11 -> 41:15] we manually collect data and real humans annotate them,
+[41:15 -> 41:16] they scored them.
+[41:16 -> 41:20] So let's say we have thousands of prompts,
+[41:20 -> 41:23] and for each prompt we have lots of different answers.
+[41:23 -> 41:27] So some humans sit and look at these answers and score them.
+[41:27 -> 41:31] So basically we have now this annotated data set of pairs
+[41:31 -> 41:36] of prompt and response,
+[41:36 -> 41:37] and their corresponding score,
+[41:37 -> 41:40] which reflects a human's preference for that pair.
+[41:41 -> 41:43] And this reward model architecture
+[41:43 -> 41:45] is can be very similar to LLM.
+[41:45 -> 41:47] It can be just a decoder only transformer,
+[41:47 -> 41:49] and then it produces, it looks at the input,
+[41:49 -> 41:51] which is a pair of prompt and response,
+[41:51 -> 41:54] and then it produce some number or some score.
+[41:55 -> 41:57] So after this reward model is trained,
+[41:57 -> 41:59] we can just use it to pick the best response
+[41:59 -> 42:02] in our setup at inference time scaling.
+[42:02 -> 42:05] So whatever the question is, we just generate,
+[42:05 -> 42:07] let's say here, five responses.
+[42:07 -> 42:10] And each response is passed to this reward model
+[42:10 -> 42:12] along with the original prompt.
+[42:12 -> 42:14] And then the reward model score each pair.
+[42:14 -> 42:19] So we would have four scores here, sorry, five scores here.
+[42:19 -> 42:21] And then we look at the scores, we pick the highest score.
+[42:21 -> 42:24] And then we showed that answer as the final answer
+[42:24 -> 42:26] to the user.
+[42:26 -> 42:31] So basically this setup allows us to expand to different domains.
+[42:33 -> 42:36] So it could be writing, it could be any other tasks.
+[42:36 -> 42:38] As long as we have a reward model that is trained
+[42:38 -> 42:41] on similar data, we can just use it
+[42:41 -> 42:43] to pick the best response.
+[42:43 -> 42:47] All right, we talked about two very popular approaches
+[42:47 -> 42:49] for inference-time scaling.
+[42:49 -> 42:52] One is COT and one is self-consciousness C,
+[42:52 -> 42:54] and these two are often combined.
+[42:54 -> 42:58] And a lot of early LLMs capable of resigning,
+[42:58 -> 43:00] we're just using these two approaches
+[43:00 -> 43:03] to basically generate better responses.
+[43:05 -> 43:08] Now, the next method I want to talk about is three of TOTS.
+[43:09 -> 43:12] Basically, if you look at no COT, COT,
+[43:12 -> 43:15] and COT plus self consistency,
+[43:15 -> 43:18] you can think of this decoding,
+[43:18 -> 43:20] basically the text generation,
+[43:20 -> 43:23] it's becoming more like a search problem.
+[43:23 -> 43:26] Basically, we have this input and output,
+[43:26 -> 43:31] and we can easily control the number of intermediate steps,
+[43:31 -> 43:34] and also we can add more branches here.
+[43:34 -> 43:37] And for each of these thoughts, we can also add more branches.
+[43:37 -> 43:40] We don't have to necessarily just sample once.
+[43:40 -> 43:44] Again, we are not doing it here, but it's just the look of it
+[43:44 -> 43:47] is becoming more like a search problem.
+[43:47 -> 43:50] And basically, tree of thoughts is built based on that.
+[43:50 -> 43:52] And then after tree of thoughts, there
+[43:52 -> 43:56] lots of other different methods that are treating this decoding problem as a search problem.
+[43:58 -> 44:04] So the idea behind tree of thoughts is why not we form a tree instead of having this fixed set of
+[44:05 -> 44:12] workflows. We can start from the input, we can generate some intermediate thoughts,
+[44:13 -> 44:18] then we can, let's say somehow, score them, we pick the best ones, and we continue this generation
+[44:18 -> 44:23] process. Basically now from this thought we can continue the generation and add one more
+[44:23 -> 44:29] thought. From this thought we can generate four more thoughts because it's dark green meaning
+[44:29 -> 44:37] that it's it seems it's a high it has a high potential to reach to the good answer. And again
+[44:37 -> 44:43] from here we can generate four more thoughts in parallel and these two are very off so and also
+[44:43 -> 44:44] So this is not too good.
+[44:44 -> 44:46] So we would discard this.
+[44:46 -> 44:48] And this is, again, dark green.
+[44:48 -> 44:53] So it's a real good continuation or intermediate step.
+[44:53 -> 44:55] So we would just expand on that.
+[44:55 -> 45:01] So basically, the idea is just to apply some more complex
+[45:01 -> 45:06] search algorithm and expand this tree as we move forward
+[45:06 -> 45:07] dynamically.
+[45:07 -> 45:11] And then finally, the best path with the highest score,
+[45:11 -> 45:16] let's say it would form the final output.
+[45:16 -> 45:18] So basically, it's not too different,
+[45:18 -> 45:24] at least these three of thoughts from just CO2 with self-consistency.
+[45:24 -> 45:29] It's more focused on efficiency, because basically what we can do
+[45:29 -> 45:32] is we can just generate, depending on what is our compute budget,
+[45:32 -> 45:36] we can generate more samples in CO2 and self-consistency.
+[45:36 -> 45:39] We can have 10 branches.
+[45:39 -> 45:45] And from their paper, it can be shown that there are lots of papers that are proving that if we spend enough
+[45:47 -> 45:52] compute budget with this approach, we would get really good outputs.
+[45:53 -> 45:56] The main advantage of Tree of Tots is the pruning that is happening.
+[45:56 -> 45:58] So it's more efficient than this.
+[45:58 -> 46:05] Basically, we are not, as soon as we believe that a path does not have a potential to reach a good response, we would discard it.
+[46:05 -> 46:10] For example, here, let's say the first thought that we have in this third branch,
+[46:10 -> 46:13] at this point we evaluate and we see it's not a good idea,
+[46:13 -> 46:16] so we are not really continuing this branch.
+[46:16 -> 46:20] Whereas in COT self-consistency, if we look at the third branch,
+[46:20 -> 46:22] we are not really terminating it.
+[46:22 -> 46:24] We are just going all the way through,
+[46:24 -> 46:27] let it generate intermediate steps,
+[46:27 -> 46:31] and then finally we look at it and see it's not good.
+[46:31 -> 46:34] So, triathlots, it's more focused on efficiency,
+[46:34 -> 46:39] And I don't have the paper open, but it's just three of tuts.
+[46:39 -> 46:43] I think if it searched the Google, it would just show up.
+[46:43 -> 46:48] So, and again, there are a lot more approaches after three of tuts,
+[46:48 -> 46:52] and they are treating this problem as a search problem.
+[46:52 -> 46:55] And then there was this paper called a scaling LLM test
+[46:55 -> 47:00] time compute optimally, and it's published by DeepMind in 24.
+[47:00 -> 47:01] And it's a great paper.
+[47:01 -> 47:05] I strongly encourage everyone to take a look at this paper.
+[47:05 -> 47:08] It just talks, goes over how a scaling,
+[47:08 -> 47:11] inference time scaling helps and what are different methods
+[47:11 -> 47:14] and a lot of evaluations and how increasing
+[47:14 -> 47:18] the generation budget can improve the accuracy
+[47:18 -> 47:20] of in certain domains like math.
+[47:21 -> 47:25] For example, this red is basically showing parallel sampling.
+[47:27 -> 47:29] And then applying different methods like majority voting
+[47:29 -> 47:31] or best of and waited and so on.
+[47:31 -> 47:33] Again, you can read the details.
+[47:34 -> 47:36] But what I want to show here is that
+[47:36 -> 47:40] they are also comparing different algorithms.
+[47:40 -> 47:43] So best of end, we already saw, we just sampled N answers.
+[47:43 -> 47:45] We picked the best one.
+[47:45 -> 47:47] But if you treat this problem as a search problem,
+[47:47 -> 47:49] there are more innovative, more efficient
+[47:49 -> 47:53] and more smarter way to expand this tree.
+[47:53 -> 47:56] For example, we can apply something like meme search
+[47:56 -> 47:59] and that each step we generate a fixed number of paths
+[47:59 -> 48:04] and then we keep top k in this case, I think they're keeping top two best path.
+[48:05 -> 48:11] And they just keep doing this and finally once we have the final answer, they would just show the highest,
+[48:11 -> 48:18] the best, basically the highest, the best path with the highest score.
+[48:19 -> 48:23] And then they're also having this look ahead search. I don't know if this paper was,
+[48:23 -> 48:28] basically this look ahead search, it was proposed in some paper, I don't know if it's this paper or
+[48:28 -> 48:30] It was another paper.
+[48:30 -> 48:33] But basically the idea of this is, again, a search problem.
+[48:33 -> 48:37] They roll out, so basically from each thought,
+[48:37 -> 48:41] they continue it for a few more steps.
+[48:41 -> 48:45] Then they look at if it gets somewhere reasonable, if not,
+[48:45 -> 48:48] they would just get back to this part.
+[48:48 -> 48:49] Again, there are more details to it,
+[48:49 -> 48:53] but all these are different ways of
+[48:53 -> 48:58] handling this text generation or text decoding as a search problem.
+[48:58 -> 49:04] So, yeah, I think this is an amazing paper.
+[49:04 -> 49:07] I really suggest you take a look if you haven't.
+[49:07 -> 49:14] So, these are, we went over a couple of different approaches,
+[49:14 -> 49:18] like parallel sampling, different ways of searching and tree of
+[49:18 -> 49:21] thoughts and we saw more advanced searchings.
+[49:21 -> 49:24] But all these are basically
+[49:24 -> 49:26] spending our compute budget in parallel.
+[49:26 -> 49:31] For example, here we have like three parallel path.
+[49:31 -> 49:36] The other approach that we have is called sequential sampling.
+[49:36 -> 49:42] And the idea here is that we sequentially try to spend our compute budget.
+[49:42 -> 49:46] And what that means is that whatever the prompt is, it comes to the LLM.
+[49:46 -> 49:51] We can also include chain of dot prompting, so it includes reasoning.
+[49:51 -> 49:54] And then we get the response.
+[49:54 -> 49:58] And now we can pass the response and the prompt to the same LLM,
+[49:58 -> 50:02] or it could be a different LLM, but let's say it's the same LLM.
+[50:02 -> 50:07] And we ask it to revise or improve the response.
+[50:07 -> 50:10] And we have a fixed number of generations.
+[50:10 -> 50:12] In this example, K is equal to 2.
+[50:12 -> 50:17] So we are sequentially sampling and keep revising
+[50:17 -> 50:19] and improving the answer.
+[50:19 -> 50:22] And then the final output of the LLM
+[50:22 -> 50:25] would be the final answer.
+[50:25 -> 50:30] So basically, we have a very simple pseudocode here.
+[50:30 -> 50:33] Basically, for this fixed k, k times,
+[50:33 -> 50:36] we would sequentially sample from these LMs.
+[50:36 -> 50:38] And then the output of each step would go as the input
+[50:38 -> 50:39] to the next step.
+[50:42 -> 50:48] This is also another way that we can scale our inference time,
+[50:48 -> 50:49] at inference time, and generate more tokens,
+[50:49 -> 50:53] and basically let the LLM to think more or reason more
+[50:53 -> 50:55] and then come up with the final answer.
+[50:56 -> 51:00] Before I wrap up the inference time scaling,
+[51:00 -> 51:02] one thing I want to point out is that
+[51:02 -> 51:05] many of these approaches can be combined.
+[51:05 -> 51:07] And I believe there were certain studies
+[51:07 -> 51:11] that were suggesting that earlier reasoning models
+[51:11 -> 51:14] by OpenAI were doing something similar.
+[51:14 -> 51:17] They were using sequential sampling.
+[51:17 -> 51:21] And at the same time, they were also doing a parallel sampling.
+[51:22 -> 51:24] So again, a lot of these can be combined.
+[51:24 -> 51:26] We can have sequential sampling,
+[51:26 -> 51:27] and for each sequential sampling,
+[51:27 -> 51:31] we can have a parallel sampling going on.
+[51:31 -> 51:33] So instead of just directly generating this response,
+[51:33 -> 51:36] we can have multiple responses.
+[51:36 -> 51:39] Then we can use our reward model to pick the best response,
+[51:39 -> 51:42] and then pass that best response along with the prompt,
+[51:42 -> 51:44] and continue this sequential sampling process.
+[51:44 -> 51:51] Also, there are some other papers that are suggesting that sequential sampling is better
+[51:51 -> 51:59] for easier or medium questions, like basically questions with easy or medium difficulty.
+[51:59 -> 52:06] And parallel sampling must be better for complex questions with more difficulty.
+[52:06 -> 52:12] And the reason for that is intuitively is because, you know, for simple, like easy and
+[52:12 -> 52:17] medium difficulty questions. Usually the LLM can get it right or can be in the right direction
+[52:17 -> 52:23] in the first pass. So just, it's, so the first response is reliable enough and we just need
+[52:23 -> 52:33] to continue refining it. Whereas in complex problems or problems with very high difficulty,
+[52:33 -> 52:39] it's very likely that the LLM won't be in the right direction in the first, in its first try.
+[52:39 -> 52:47] So it was observed that if we have multiple parallel branches and the model think in parallel,
+[52:47 -> 52:48] so it may try different ideas.
+[52:48 -> 52:54] And a few of them may be in the right direction.
+[52:54 -> 52:59] So again, there are lots of different papers and they are evaluating these different methods
+[52:59 -> 53:00] in different way.
+[53:00 -> 53:03] They can be combined and in practice they are combined.
+[53:03 -> 53:11] But the core idea behind inference time scaling is just to spend more time generating tokens.
+[53:11 -> 53:15] Let me see here.
+[53:15 -> 53:20] It's basically spending more time generating more tokens at inference time and not touching
+[53:20 -> 53:26] the original LLM and not touching its weights.
+[53:26 -> 53:29] I didn't cover Monte Carlo search.
+[53:29 -> 53:35] It's one of a different way to run some search algorithm on that tree.
+[53:35 -> 53:39] Basically, we saw different examples, but one card was searched is also another example
+[53:39 -> 53:44] to run search on the tree when we are decoding.
+[53:44 -> 53:49] But again, this list is not comprehensive, it's just some very popular methods that were
+[53:49 -> 53:52] used in earlier days or are very powerful.
+[53:52 -> 53:57] But there are a lot of other examples for inference-time scaling.
+[53:57 -> 54:00] Now with that, we are going to switch to the training
+[54:00 -> 54:02] with resending capability.
+[54:02 -> 54:04] And that's what we are going to focus on next.
+[54:07 -> 54:10] Hey, let's continue learning about different ways
+[54:10 -> 54:11] to build resending models.
+[54:11 -> 54:14] In the last video, we saw various techniques
+[54:14 -> 54:16] at inference time where we can use to improve
+[54:16 -> 54:19] the quality of the results.
+[54:19 -> 54:21] We saw, for instance, COT prompting,
+[54:21 -> 54:25] which pushes the model to reason before generating
+[54:25 -> 54:26] the final answer.
+[54:26 -> 54:29] and therefore the model generates intermediate steps,
+[54:29 -> 54:32] and after those, it would show the final answer.
+[54:32 -> 54:35] We also saw various techniques to let the model
+[54:35 -> 54:39] to explore different ideas and think in different directions.
+[54:39 -> 54:41] For example, we saw in self-consistency,
+[54:41 -> 54:46] we can force the model to simultaneously explore
+[54:46 -> 54:48] in different generations, or in other words,
+[54:48 -> 54:52] in different thinking or directions,
+[54:52 -> 54:54] and then we pick the best one.
+[54:54 -> 55:01] We then switch to more complex ways of building a tree and searching over it.
+[55:01 -> 55:06] And basically all of these ideas basically allowing the model to think in different directions and
+[55:06 -> 55:15] prune directions as soon as they seem to be not leading to the right result or is not optimal
+[55:15 -> 55:19] and continue branches that look promising.
+[55:19 -> 55:21] And there are lots of different search algorithms.
+[55:21 -> 55:23] But at the end of the day, it's a search problem.
+[55:23 -> 55:25] It's basically the form a tree.
+[55:25 -> 55:29] We let the model to think in different ways, different directions, generate different thoughts
+[55:29 -> 55:31] simultaneously.
+[55:31 -> 55:36] And then as we are forming this tree, we keep continuing some branches, pruning some branches
+[55:36 -> 55:41] until we reach to some leaf nodes and eventually we pick the best leaf node, which basically
+[55:41 -> 55:47] shows a certain reasoning trajectory of the model.
+[55:47 -> 55:52] But all of these methods are basically techniques at inference time.
+[55:52 -> 55:56] We are just trading off compute at inference time.
+[55:56 -> 56:00] So we get better quality or better responses.
+[56:00 -> 56:04] And we are not really touching the parameters of the model.
+[56:04 -> 56:08] The LLM itself is just the original LLM that we're trained.
+[56:08 -> 56:10] So it's not really capable of generating
+[56:10 -> 56:13] thoughts or reasons or think in parallel or anything
+[56:13 -> 56:14] like that.
+[56:14 -> 56:18] For all of those, we are using some manual techniques
+[56:18 -> 56:22] or algorithms at runtime, at inference time.
+[56:22 -> 56:27] Now the other way, the other category which we are going to focus on in this video is training
+[56:27 -> 56:29] with reasoning models.
+[56:29 -> 56:34] Many of these techniques have an equivalent on the training site.
+[56:34 -> 56:40] Basically instead of, for instance, pushing the model to generate reasons, intermediate
+[56:40 -> 56:47] steps, for instance, COT prompting, we can train a model to, so it learns how to generate
+[56:47 -> 56:49] chain of dots.
+[56:49 -> 56:52] And these approaches generally seem to be more effective.
+[56:52 -> 56:53] And again, there is a trade-off.
+[56:53 -> 56:55] Both of these can be also combined.
+[56:55 -> 56:58] For instance, we can combine Steel Search or Sequential
+[56:58 -> 57:01] Sampling with some of these training methods.
+[57:01 -> 57:02] And it works quite well.
+[57:02 -> 57:05] And in practice, many of the best reasoning models out there,
+[57:05 -> 57:08] in fact, are combining some of these methods.
+[57:08 -> 57:11] But let's just start focusing on different techniques
+[57:11 -> 57:16] to actually train the LLM to gain that sort of capability.
+[57:17 -> 57:23] So the first thing that we want to discuss is training with COT data.
+[57:23 -> 57:29] We saw how we can use COT prompting previously for the model to generate intermediate steps.
+[57:29 -> 57:33] But the model itself again is not capable of doing that.
+[57:33 -> 57:41] So here the idea is what if we continue training the LLM and providing it with COT data.
+[57:41 -> 57:47] Basically we provided with data which has prompt and then instead of the final answer,
+[57:47 -> 57:51] it has the intermediate steps followed by the final answer.
+[57:51 -> 57:54] So this way, the hope is that after training on this data,
+[57:54 -> 57:58] we would get a new LLM which has this tuned weights compared to this.
+[57:58 -> 58:01] It has the same architecture but just different weights.
+[58:01 -> 58:06] But now this model is inherently capable of producing
+[58:06 -> 58:08] thoughts or producing intermediate steps.
+[58:08 -> 58:11] For example, when we ask a math questions,
+[58:11 -> 58:13] this is expected to not start,
+[58:13 -> 58:17] not directly answer the final answer,
+[58:17 -> 58:21] but it produce the intermediate steps and then final answer.
+[58:21 -> 58:24] This way, basically, the model is going to be more accurate,
+[58:24 -> 58:27] because in some sense, the idea is the same.
+[58:27 -> 58:30] It's going to break the task into a smaller steps,
+[58:30 -> 58:33] so it becomes more easy for the model to solve it.
+[58:33 -> 58:36] Again, we are trading off compute here,
+[58:36 -> 58:37] because no matter we are using
+[58:37 -> 58:39] COT at inference time,
+[58:39 -> 58:42] using prompting or COT and we train a model,
+[58:42 -> 58:48] this new LLM would still be a model that generate more tokens compared to this LLM,
+[58:48 -> 58:54] because now this model is generating intermediate steps. So what that means is that we are spending
+[58:54 -> 59:01] more tokens in order to get the final answer. And so we are trading off compute for better or higher
+[59:01 -> 59:09] accuracy. Now, training with COT data, there was this paper self dot reasoner or a star that was
+[59:09 -> 59:13] published in 22 and it's a very powerful technique.
+[59:13 -> 59:19] Initially, this technique was used to train a model with COT data.
+[59:19 -> 59:24] But then later, the whole idea were used for other advancements
+[59:24 -> 59:27] and different ways of improving LLMs.
+[59:27 -> 59:33] It's more like a mechanism to generate some data.
+[59:33 -> 59:35] So let's see what the idea is.
+[59:35 -> 59:37] Basically, I'm not going through the paper,
+[59:37 -> 59:42] but basically this is the overview of their method.
+[59:42 -> 59:46] So what they're saying is that we have this language model
+[59:46 -> 59:48] or LLM and it's not initially capable
+[59:48 -> 59:51] of generating intermediate steps.
+[59:51 -> 59:54] So what we can do is first we can try
+[59:54 -> 59:56] prompting technique, COT prompting,
+[59:56 -> 59:58] which we saw previously.
+[59:58 -> 60:01] And we pass certain questions and we ask the model
+[60:01 -> 60:02] and we show some examples to it,
+[60:02 -> 60:05] let's say since it's COT prompting,
+[60:05 -> 60:09] Hoping that this LLM would generate rational and the answer
+[60:09 -> 60:12] for this particular question.
+[60:12 -> 60:18] So once we see this, we can easily identify whether the answer
+[60:18 -> 60:19] is correct or not.
+[60:19 -> 60:24] Because let's say if we are generating this data
+[60:24 -> 60:28] in a certain domain like math, it's very easy to parse this output
+[60:28 -> 60:32] and see if it matches the grand truth or not.
+[60:32 -> 60:38] If the final answer is correct, now we have some rational or intermediate steps.
+[60:38 -> 60:46] Now, this, along with the original question, would form one example of our training data.
+[60:47 -> 60:50] And once we have a bunch of examples...
+[60:50 -> 60:53] of like in this format for our training data.
+[60:53 -> 60:57] Now we can start fine-tuning this LLM on this data.
+[60:58 -> 61:03] So let me go back to our lecture.
+[61:03 -> 61:06] Basically the main question of, and the main thing
+[61:06 -> 61:10] that a store method is solving is how to collect COT data.
+[61:10 -> 61:13] Because once we have the COT data, it becomes easy
+[61:13 -> 61:16] to just continue training the LLM on it.
+[61:16 -> 61:19] And the idea is iterative.
+[61:19 -> 61:24] As we saw, we first use fuchsia prompting to get a model that can generate rationals.
+[61:24 -> 61:27] We use those rationals to get a data set.
+[61:27 -> 61:30] We use this data set now to fine tune this LLM.
+[61:30 -> 61:33] And then after we get this LLM,
+[61:33 -> 61:36] we use more questions to generate more rationals.
+[61:36 -> 61:44] And again, we would use the new rational answer pairs to iteratively fine tune this again.
+[61:44 -> 61:47] So basically, we just boot a strapping the model.
+[61:47 -> 61:50] It keeps, the LLM keeps getting better and better
+[61:50 -> 61:52] at generating intermediate steps.
+[61:54 -> 61:55] And there are more details into the paper.
+[61:55 -> 61:57] You can read it if you are interested.
+[61:57 -> 61:59] For example, they say that if at some point,
+[61:59 -> 62:02] some of the outputs are as the wrong answer,
+[62:02 -> 62:05] we can determine that, and we can give a hint to the model,
+[62:05 -> 62:07] hoping that with this hint, the model
+[62:07 -> 62:10] would now be able to generate the answer correctly.
+[62:10 -> 62:12] And if the answer is correctly, we would also include those
+[62:12 -> 62:17] in our training data for the next round of training.
+[62:17 -> 62:22] So that's the key idea to collect COT data.
+[62:22 -> 62:24] And once we have the COT data,
+[62:24 -> 62:30] basically the next step is to introduce a special tokens,
+[62:30 -> 62:31] and then train the LLL.
+[62:31 -> 62:33] And what do we mean by a special token?
+[62:33 -> 62:37] What we mean is that now we have two components in the output.
+[62:37 -> 62:39] One is the rational or the intermediate steps,
+[62:39 -> 62:42] and one is the final answer.
+[62:42 -> 62:45] In order to distinguish between these two,
+[62:45 -> 62:49] we can define a particular tag or a special token,
+[62:49 -> 62:55] so that we can specify when these rationals are being started and ended.
+[62:55 -> 63:01] For example, people use things like this Think tag or Scratchpad tag and so on.
+[63:01 -> 63:05] I think a Starpaper is probably using a Scratchpad.
+[63:05 -> 63:08] Yes, they're using a Scratchpad.
+[63:08 -> 63:10] So basically for a question like this,
+[63:10 -> 63:15] First, the output generates this scratch, meaning that it's in the thinking process.
+[63:15 -> 63:20] It's in the process of reasoning and creating these intermediate steps.
+[63:20 -> 63:23] It just keeps generating and generating and generating and once it's
+[63:23 -> 63:25] confidence about the final answer,
+[63:25 -> 63:29] it would close this tag,
+[63:29 -> 63:33] is thinking process using this special token.
+[63:33 -> 63:38] Then after that, it's when it produces the final response.
+[63:38 -> 63:45] So basically, this is the format of the data that we create to train our LLM.
+[63:45 -> 63:51] And most reasoning models, they do have special tokens for thinking.
+[63:51 -> 63:53] They're just naming it differently.
+[63:53 -> 63:58] For example, here if we choose a reasoning model in TicTok and Izer,
+[63:58 -> 64:00] I don't know if they're having any,
+[64:00 -> 64:03] because most reasoning models are closed source except,
+[64:03 -> 64:07] alright, so they have DeepSick R1.
+[64:07 -> 64:10] And we saw that this is basically just showing how,
+[64:10 -> 64:13] for a sentence, it's being tokenized into a sequence of IDs.
+[64:13 -> 64:16] For example, how are you, becomes like this,
+[64:16 -> 64:20] how are you, and each of them gets replaced by their IDs
+[64:20 -> 64:21] in the vocabulary.
+[64:22 -> 64:25] Now, if we put something inside this,
+[64:25 -> 64:29] like I am start or high,
+[64:31 -> 64:35] we would see that this becomes one token high
+[64:35 -> 64:38] since it's a meaningful term, it becomes its own token.
+[64:38 -> 64:40] And then this becomes its own token.
+[64:40 -> 64:43] So we have three tokens here.
+[64:43 -> 64:44] And then these are the IDs.
+[64:44 -> 64:48] For this opening, it has 30.
+[64:48 -> 64:52] And then when we are closing it, it has a different ID, 32.
+[64:52 -> 64:56] Now, let's see if they are using a scratchpad.
+[64:56 -> 64:58] No.
+[64:58 -> 65:01] What they're using is this thing.
+[65:01 -> 65:06] Basically, if we have this thing, it's just one token.
+[65:06 -> 65:08] And this is the token ID.
+[65:08 -> 65:13] And I think this would be also another token with this ID.
+[65:13 -> 65:18] So it is 128, 798.
+[65:18 -> 65:20] And when I add this, it becomes 799.
+[65:20 -> 65:23] So these two tokens become those special tokens
+[65:23 -> 65:28] that they're using to basically build their data
+[65:28 -> 65:32] and train this model using those special tokens.
+[65:32 -> 65:34] So when the model wants to generate the rationals,
+[65:34 -> 65:37] they can just generate all those intermediate steps
+[65:37 -> 65:39] within these special tokens.
+[65:41 -> 65:43] So, and once we define this,
+[65:43 -> 65:46] we just add this to our tokenizer and our vocabulary,
+[65:46 -> 65:48] and we make sure that our collected data set
+[65:48 -> 65:50] is following this format.
+[65:50 -> 65:52] We apply this template to it.
+[65:52 -> 65:55] So everything that is irrational goes inside these tags,
+[65:55 -> 65:57] and everything which is the final answer,
+[65:57 -> 66:00] they are outside of the stacks.
+[66:00 -> 66:02] And once we have this data, the rest is very simple.
+[66:02 -> 66:06] We just continue training the LLM on this new data,
+[66:06 -> 66:10] in a very similar way that we initially trained the LLM.
+[66:10 -> 66:14] Now, by doing this, the LLM would adjust its parameters,
+[66:14 -> 66:17] so it adapt to this new distribution of inputs,
+[66:17 -> 66:21] meaning that now the LLM would learn to generate this think
+[66:21 -> 66:23] or a scratch pad, a special tokens,
+[66:23 -> 66:26] think inside them and generate reasons
+[66:26 -> 66:27] and intermediate steps.
+[66:27 -> 66:30] And then once it's confident about the answer,
+[66:30 -> 66:34] it would close this tag and generate the final answer.
+[66:34 -> 66:36] So after training, if we ask a model a prompt,
+[66:36 -> 66:39] something like this, the output would sound something
+[66:39 -> 66:43] like this, or sometimes this answer tag might be skipped,
+[66:43 -> 66:45] because we can assume anything that is outside of the think
+[66:45 -> 66:48] tags or just the final answer.
+[66:48 -> 66:50] But we can also include them for clarity or having
+[66:50 -> 66:52] a structured output.
+[66:52 -> 66:56] But we would get something like this after the training.
+[66:56 -> 67:00] And this is perfect because now basically,
+[67:00 -> 67:02] by following this star to collect data,
+[67:02 -> 67:06] it's relatively fine-tuned this LLM to generate rationales,
+[67:06 -> 67:09] we would end up with a model capable of doing reasoning.
+[67:09 -> 67:12] So we no longer need to apply any prompting technique
+[67:12 -> 67:14] at inference time.
+[67:14 -> 67:17] The model is just capable of performing reasoning.
+[67:17 -> 67:20] Now, many of the current models, even
+[67:20 -> 67:25] if they are not reasoning models are typically trained on data
+[67:25 -> 67:26] with reasoning traces.
+[67:26 -> 67:29] For example, if we go to chat GPT,
+[67:29 -> 67:32] and we just keep there 4.0, which is not a reasoning model,
+[67:32 -> 67:33] really.
+[67:33 -> 67:38] But still, we ask a question like, you know,
+[67:38 -> 67:42] things like how long it takes to go to moon from San
+[67:42 -> 67:45] Francisco by walk?
+[67:45 -> 67:50] I believe it may use some sort of intermediate steps
+[67:50 -> 67:54] before concluding or before coming up with the final answer.
+[67:56 -> 67:57] Let me enter this.
+[67:58 -> 68:00] So this is exactly what is happening, right?
+[68:00 -> 68:02] So all these are those intermediate steps.
+[68:02 -> 68:04] Instead of just outputting the final answer,
+[68:04 -> 68:07] which says 27 years,
+[68:07 -> 68:09] it would come up with first clarification,
+[68:09 -> 68:11] some key assumptions, this tends to move.
+[68:11 -> 68:12] And these are necessary.
+[68:12 -> 68:16] without these, the model would have a more difficult time
+[68:16 -> 68:18] to generate the correct answer.
+[68:18 -> 68:20] Basically, these are necessary.
+[68:20 -> 68:22] This is just the model is cheating
+[68:22 -> 68:24] by generating these intermediate steps
+[68:24 -> 68:28] since they are a simpler task and the model already knows them
+[68:28 -> 68:31] so that at some point, then they can come up
+[68:31 -> 68:32] with the final answer.
+[68:32 -> 68:35] And even for the calculations, it's not directly calculating it.
+[68:35 -> 68:38] It's calculating it in three steps.
+[68:38 -> 68:42] So all I wanted to say is that even models that are not
+[68:42 -> 68:44] advertised as reasoning.
+[68:44 -> 68:49] They've been trained on lots of data sets, lots of examples
+[68:49 -> 68:50] in their data set.
+[68:50 -> 68:52] And those examples, a lot of them nowadays
+[68:52 -> 68:57] are having these chain of thought intermediate steps
+[68:57 -> 68:58] within them.
+[68:58 -> 69:02] So the model learns to generate these steps.
+[69:04 -> 69:07] So that's the first approach, training with COT.
+[69:07 -> 69:10] So we get a model that can really reason.
+[69:10 -> 69:13] So now let's move to the next technique.
+[69:15 -> 69:19] All right, the next technique is RL with reward model,
+[69:19 -> 69:22] but let's understand what that means.
+[69:23 -> 69:26] We saw that most of these methods for training a model
+[69:26 -> 69:28] with reasoning capability,
+[69:28 -> 69:31] they kind of have a similar equivalent
+[69:31 -> 69:32] in the inference time scaling.
+[69:33 -> 69:36] For example, we saw that a store basically tries
+[69:36 -> 69:38] to train a model with COT capability,
+[69:38 -> 69:42] and its equivalent inference time method is COT prompting,
+[69:42 -> 69:46] which we just prompt the model to generate chain of dots.
+[69:47 -> 69:52] Now this RL with OR and PRM is kind of equivalent
+[69:52 -> 69:56] to self consistency, which we saw at inference time.
+[69:56 -> 69:59] So let's just briefly go there and take a look.
+[69:59 -> 70:02] Basically the idea of self consistency
+[70:02 -> 70:04] was that we have this model
+[70:04 -> 70:08] and we just generate multiple outputs from this LLM
+[70:08 -> 70:11] for the same prompt, and then we pick the best one.
+[70:12 -> 70:14] Now it's equivalent in the training
+[70:14 -> 70:17] is that why not we continue fine-tuning this LLM
+[70:17 -> 70:20] with some methods, let's say we use reinforcement learning
+[70:20 -> 70:22] and we use a reward model.
+[70:23 -> 70:26] We continue training this so that it becomes more likely
+[70:26 -> 70:29] that the model generate this better response
+[70:29 -> 70:31] in the first try.
+[70:31 -> 70:35] So basically, we just continue training the LLM based on
+[70:35 -> 70:39] this data that we can generate before training.
+[70:39 -> 70:43] Then we update the parameters of this LLM so that it becomes
+[70:43 -> 70:49] more likely to generate better responses and also less likely to generate worse responses.
+[70:49 -> 70:52] So that's the idea of training.
+[70:52 -> 70:57] Basically, we are just trying to continue training this LLM.
+[70:57 -> 70:59] So instead of applying self-consistency,
+[70:59 -> 71:05] the model becomes more capable to just generate the best response in its first attempt.
+[71:05 -> 71:08] Still, we can combine it with self-consistency.
+[71:08 -> 71:09] It's not going to fully replace it.
+[71:09 -> 71:13] But basically, the intuition is that we want to make
+[71:13 -> 71:17] this self-consistency work at the training time and train the model so that
+[71:17 -> 71:22] we end up with a model that can generate the best response in the first attempt.
+[71:22 -> 71:24] So that's the idea.
+[71:24 -> 71:28] We saw how this process works in the previous lectures.
+[71:28 -> 71:34] Basically, this visualization is coming from the post-training part of LLM in week one,
+[71:34 -> 71:38] and still we can follow the same very similar idea to
+[71:38 -> 71:44] continue training our LLM with chain of thought intermediate steps.
+[71:44 -> 71:47] Basically, still we have the same model, how should I learn ML?
+[71:47 -> 71:49] We get this LLM.
+[71:49 -> 71:51] The LLM have multiple rollouts,
+[71:51 -> 71:55] meaning that it has multiple generations for this same prompt.
+[71:55 -> 71:59] and we have a reward model.
+[71:59 -> 72:01] We'll talk about how to build this reward model,
+[72:01 -> 72:05] but let's assume we have a reward model that can score these generations.
+[72:05 -> 72:06] So the reward model is score,
+[72:06 -> 72:10] each of them for instance the first generation is a score 0.26,
+[72:10 -> 72:13] then X1 is 0.13 and so on.
+[72:13 -> 72:17] And then we use some reinforcement learning algorithm like PPO,
+[72:17 -> 72:23] to update the parameters of the LLM based on these scores and the prompts.
+[72:23 -> 72:26] Such that for the same prompt,
+[72:26 -> 72:28] the LLM becomes more likely to,
+[72:28 -> 72:29] for instance, produce this response,
+[72:29 -> 72:31] the third response because it has a highest,
+[72:31 -> 72:34] or maybe force response,
+[72:34 -> 72:36] because it has the highest score, it's 0.095.
+[72:36 -> 72:40] And also it becomes less likely to generate this response,
+[72:40 -> 72:42] because it has a very low score.
+[72:42 -> 72:43] So there is this loop,
+[72:43 -> 72:46] we continue this loop with multiple iterations,
+[72:46 -> 72:49] and multiple update to the parameters happen.
+[72:49 -> 72:51] And then after it's over,
+[72:51 -> 72:54] Basically, we end up with a fine-tuned LLM,
+[72:54 -> 72:58] which can generate responses that are typically going
+[72:58 -> 73:00] to be scored higher by this reward model.
+[73:04 -> 73:06] Now, the main question to answer is this reward model.
+[73:06 -> 73:08] How are we going to really build this?
+[73:11 -> 73:13] Under two ways, we can build a reward model.
+[73:13 -> 73:15] So we can continue training our LLM
+[73:15 -> 73:17] with chain-off thought capability.
+[73:17 -> 73:22] One approach is ORM or Outcome Superwise Reward Model.
+[73:22 -> 73:28] And the second approach we'll talk about shortly is PRM or Process Superwise Reward Model.
+[73:28 -> 73:32] So let's start with ORM and focus on that.
+[73:32 -> 73:36] Basically, we want to train a reward model.
+[73:36 -> 73:41] And then the data that we have is in this format.
+[73:41 -> 73:46] We have prompt, we have some intermediate steps which are generated by the LLM,
+[73:46 -> 73:49] And also, we have the final answer,
+[73:49 -> 73:53] also generated by the LLM, after its intermediate steps.
+[73:53 -> 73:56] So these are already available to us.
+[73:56 -> 73:59] We can easily use our LLM to generate such outputs
+[73:59 -> 74:02] for different prompts.
+[74:02 -> 74:05] And then we need to also label this.
+[74:05 -> 74:11] The label is basically saying that how accurate or how good
+[74:11 -> 74:12] the final answer is.
+[74:12 -> 74:15] For example, in this case, if it's accurate,
+[74:15 -> 74:17] let's say in a mathematical question.
+[74:17 -> 74:20] We have the prompt, we have some ground truth
+[74:20 -> 74:21] from our data set.
+[74:21 -> 74:24] So we already know the correct answer.
+[74:24 -> 74:25] So when we pass this prompt to our LLM,
+[74:25 -> 74:29] we get this generation chain of dot and final answer.
+[74:29 -> 74:33] We can parse this output, look at its final answer,
+[74:33 -> 74:36] and then label it, meaning that if the final answer
+[74:36 -> 74:38] is equal to the correct answer,
+[74:38 -> 74:42] we label this kind of generation, we score it one,
+[74:42 -> 74:44] otherwise we score it zero.
+[74:44 -> 74:47] And by we, I'm talking about the real humans and annotators
+[74:47 -> 74:51] that are responsible for building our data set
+[74:51 -> 74:52] to train this model.
+[74:54 -> 74:56] And there are different ways we can collect this.
+[74:56 -> 74:59] Again, in certain domains like mathematical questions,
+[74:59 -> 75:02] we have access to data sets with prompt
+[75:02 -> 75:03] and their correct answer.
+[75:03 -> 75:07] Also, it's easy to prompt the LLM
+[75:07 -> 75:10] with a certain format so that we can easily parse
+[75:10 -> 75:13] the final answer and compare it with the ground truth.
+[75:13 -> 75:19] So in certain domains, we can automatically label our data.
+[75:19 -> 75:21] And those tasks are, we saw that they are called
+[75:21 -> 75:26] verifiable tasks, meaning that we can easily verify the output.
+[75:26 -> 75:30] So while we are creating the data, we can basically label it
+[75:30 -> 75:32] automatically.
+[75:32 -> 75:36] There are other ways also, especially in different domains,
+[75:36 -> 75:38] which are more difficult to automatically label them.
+[75:38 -> 75:42] For example, let's say in creative writing.
+[75:42 -> 75:45] In those cases, we can rely on user feedback in the UI,
+[75:45 -> 75:49] for instance, or we can hire experts and annotators
+[75:49 -> 75:51] to look at this, go over all of this,
+[75:51 -> 75:55] and then look at the final writing or whatever,
+[75:55 -> 75:58] and then score it.
+[75:58 -> 76:00] So that's all we need for data preparation.
+[76:00 -> 76:03] We can easily generate this using the LLM,
+[76:03 -> 76:07] and then we can label the final answer automatically
+[76:07 -> 76:12] if it's very viable task or using real humans.
+[76:12 -> 76:15] if it's not verifiable task.
+[76:15 -> 76:16] Now we have this data.
+[76:16 -> 76:19] Now it's time to train.
+[76:19 -> 76:22] And again, our input is basically the question or the prompt,
+[76:22 -> 76:26] a sequence of thoughts or these intermediate steps,
+[76:26 -> 76:28] and the final answer.
+[76:28 -> 76:29] And the label is basically the score
+[76:29 -> 76:34] that we assigned to each of these inputs.
+[76:34 -> 76:36] And the loss we can apply is, again,
+[76:36 -> 76:40] it's a standard crossing entropy loss on the final score.
+[76:40 -> 76:43] and it's very standard for classification task.
+[76:43 -> 76:45] So we'll have this reward model.
+[76:45 -> 76:48] This input as a whole goes into the reward model.
+[76:48 -> 76:51] The model predicts some score.
+[76:51 -> 76:53] And then we apply the loss, cross-entropy loss,
+[76:53 -> 76:55] between the predicted score and the label,
+[76:55 -> 76:58] or the true score, which we have here.
+[76:58 -> 77:00] And we just continue training this reward model
+[77:00 -> 77:01] on different inputs.
+[77:01 -> 77:03] So at some point, the reward model
+[77:03 -> 77:07] would be a good estimator of what humans would believe
+[77:07 -> 77:12] would perceive the final answer if it's un-verifiable task.
+[77:12 -> 77:13] If it's verifiable task,
+[77:13 -> 77:15] the reward model would be a good estimator
+[77:15 -> 77:19] of how accurate the final answer is.
+[77:19 -> 77:22] So that's how we can train the reward model.
+[77:22 -> 77:25] Again, this reward model can be just a copy,
+[77:25 -> 77:28] like its architecture is usually similar to,
+[77:28 -> 77:31] can be similar to LLM with minor modifications.
+[77:31 -> 77:35] So a lot of times we can just copy our LLM and use it as
+[77:35 -> 77:37] a reward model, make certain modifications to it.
+[77:37 -> 77:40] so that its final output is a score
+[77:40 -> 77:43] instead of the token probabilities.
+[77:44 -> 77:45] And then just training.
+[77:45 -> 77:47] So this is how really reward models
+[77:47 -> 77:50] can be built in terms of its architecture.
+[77:50 -> 77:54] And beside that, everything else is pretty similar,
+[77:54 -> 77:56] like in terms of training.
+[77:56 -> 77:58] We have this data, we pass it, we get the output,
+[77:58 -> 78:00] we apply the loss, compare it with the true label,
+[78:00 -> 78:03] and then the optimizer would update the parameters
+[78:03 -> 78:06] of the reward model so that next time for the same input,
+[78:06 -> 78:11] it can predict the score, which is closer to the true score or label.
+[78:14 -> 78:18] So this is ORM, but it has a major limitation.
+[78:18 -> 78:22] And its limitation is that it's only look at the final answer.
+[78:22 -> 78:25] Basically, this is how we are collecting our data.
+[78:25 -> 78:27] We are labeling our data.
+[78:27 -> 78:30] We are labeling only based on the final answer.
+[78:30 -> 78:33] So after training, we would end up with a reward model that
+[78:33 -> 78:37] would only predict a score that reflects the quality
+[78:37 -> 78:39] of the final answer.
+[78:39 -> 78:42] So it's not really looking at any of these intermediate steps
+[78:42 -> 78:43] or thoughts.
+[78:43 -> 78:47] So even if at some point here, there
+[78:47 -> 78:52] is some incorrect thought or vague thought,
+[78:52 -> 78:54] the reward model would just discard those.
+[78:54 -> 78:55] It has no idea about those.
+[78:55 -> 78:57] And again, that's simply because this
+[78:57 -> 78:59] is how we constructed our data.
+[78:59 -> 79:00] We are just labeling the final answer.
+[79:03 -> 79:09] The model may learn some correlations by just looking at them and learn that when
+[79:09 -> 79:15] this certain pattern or this certain correlation exists in the thoughts,
+[79:15 -> 79:21] the final answer is correct or incorrect. Very implicitly, it may have some idea about
+[79:22 -> 79:26] correct versus incorrect thoughts, but again, it's not explicit. The model really is not going to
+[79:26 -> 79:31] look at each of these and figuring out if this is the right reasoning or right next step or not.
+[79:33 -> 79:38] And so that's the main motivation for
+[79:38 -> 79:41] processed supervised reward models or PRMs.
+[79:41 -> 79:46] Basically, OpenAI published this paper in 23,
+[79:46 -> 79:49] and it's called let's verify step by step.
+[79:49 -> 79:53] And they're proposing to switch from ORM to PRM.
+[79:53 -> 79:58] And again, the paper is very detailed and interesting to take a look,
+[79:58 -> 80:02] and they're talking about how they're collecting their data to train this PRM
+[80:02 -> 80:09] model and so on. But again, the high-level idea is that instead of scoring or labeling the
+[80:09 -> 80:16] final answer, during the data collection process, we score each intermediate step as well. And
+[80:16 -> 80:20] then when we are training the reward model, we also train it such that it can predict these
+[80:20 -> 80:29] intermediate scores as well. So basically, the training data would, the input would be
+[80:29 -> 80:33] the same question, a sequence of thoughts.
+[80:33 -> 80:37] And then the label would be, and this answer is basically
+[80:37 -> 80:39] referring to the final answer.
+[80:39 -> 80:41] It's still part of the generation.
+[80:41 -> 80:44] And the label is basically the human scores
+[80:44 -> 80:49] for every single thought here, including the final answer.
+[80:49 -> 80:51] And then we'll use the same cross-entropy loss,
+[80:51 -> 80:52] same architecture.
+[80:52 -> 80:55] We can start from some decoder-only transformers
+[80:55 -> 80:57] and just make minor modifications to it,
+[80:57 -> 81:02] so that its final output is basically just numbers.
+[81:03 -> 81:04] But basically now this reward model
+[81:04 -> 81:07] would output a score for each state.
+[81:06 -> 81:11] For step one, it would output one score, a step two score, and a step N score.
+[81:11 -> 81:16] And then during the training process, we use the cross-intropylize to optimize these scores.
+[81:16 -> 81:20] And by comparing them with the true score or the label the scores.
+[81:20 -> 81:25] And this way, we'll just keep the optimizer keep updating the parameters of the reward model
+[81:25 -> 81:32] so that next time it predicts the scores for each step that are closer to the true scores.
+[81:32 -> 81:44] So this is great because now PRMs has better idea and can have a better overview of each step in the chain of thought process.
+[81:44 -> 81:47] So they are more capable and they can be more useful.
+[81:47 -> 81:56] But the main problem is that the generation of these scores cannot be automatic, even for verifiable tasks.
+[81:56 -> 81:59] So the paper is suggesting certain ways,
+[81:59 -> 82:07] but again, the TLDR is that it's not possible to
+[82:07 -> 82:10] scale in a reliable way to automatically
+[82:10 -> 82:16] score all the inter-media steps.
+[82:16 -> 82:20] Then there are some other papers published by DeepMind,
+[82:20 -> 82:24] I think should be this one.
+[82:24 -> 82:26] And it's an amazing paper.
+[82:26 -> 82:29] It goes over PRM and what they're trying to do
+[82:29 -> 82:32] is they're trying to propose a solution
+[82:32 -> 82:35] so that they can automatically scale
+[82:35 -> 82:39] and collect their data and label all those intermediate steps.
+[82:39 -> 82:42] And they're suggesting something like Monte Carlo
+[82:42 -> 82:43] tree search algorithm.
+[82:43 -> 82:45] And they are basically forming this tree.
+[82:45 -> 82:47] And then based on this tree, they're
+[82:47 -> 82:50] trying to score each intermediate steps.
+[82:50 -> 82:52] I'm not going to go into the details.
+[82:52 -> 82:53] It's very detailed.
+[82:53 -> 82:56] If you are interested, you can take a look at the paper.
+[82:56 -> 82:59] But just wanted to say that there are some efforts later
+[82:59 -> 83:02] after the open RSPAPR to automate this process
+[83:02 -> 83:05] so that they can in practice employ PRM.
+[83:07 -> 83:09] So that's about it.
+[83:09 -> 83:12] That's reward model training,
+[83:12 -> 83:13] how to train the reward model.
+[83:13 -> 83:16] And this is the screenshot from the open RSPAPR.
+[83:16 -> 83:17] Let's verify step by step.
+[83:17 -> 83:19] As you can see for this question,
+[83:19 -> 83:21] there are these intermediate steps.
+[83:21 -> 83:24] and then the annotators are asked to score them.
+[83:24 -> 83:28] And in their case, there are just three categories of scores.
+[83:28 -> 83:31] If the intermediate step is in the right direction
+[83:31 -> 83:34] and correct, it's this happy face.
+[83:34 -> 83:36] So they score it, they click on this.
+[83:39 -> 83:41] Again, if it's incorrect, they click on this.
+[83:41 -> 83:45] I think this was referring to if the intermediate step
+[83:45 -> 83:48] is not useful or it's a little bit vague,
+[83:48 -> 83:49] but I'm not sure.
+[83:49 -> 83:51] you can take a look at the paper.
+[83:51 -> 83:54] But again, they have three categories when they are collecting the scores.
+[83:54 -> 83:59] And in general, we can come up with something to convert them into numbers.
+[83:59 -> 84:02] For example, we can say this is numbered 1 or score 1.
+[84:02 -> 84:07] We can replace this with the score 0 and this can be a score 0.5.
+[84:07 -> 84:09] So when we are training our reward model,
+[84:09 -> 84:13] the reward model would try to predict those scores.
+[84:13 -> 84:16] All right. That's all I wanted to share for
+[84:16 -> 84:21] This second way of improving the LLM with reasoning capability.
+[84:21 -> 84:30] Basically, a quick recap is we start from an LLM which is trained for chain of thought.
+[84:30 -> 84:32] Again, that was here.
+[84:32 -> 84:35] We trained with COT data, we get a new LLM.
+[84:35 -> 84:40] Now, this LLM we can apply reinforcement learning with some reward model to improve it,
+[84:40 -> 84:46] so that it generally generates chain of thought answers that are more
+[84:46 -> 84:51] accurate and then we saw that we can use two different reward models ORM or PRM.
+[84:51 -> 84:59] Of course, PRM would lead to better overall LLM after applying this reinforcement learning algorithm.
+[84:59 -> 85:04] But the problem is that it's not scalable to label them or create data for it.
+[85:04 -> 85:09] Then we saw some other papers by DeepMind that try to automate this process.
+[85:09 -> 85:12] But before I wrap up this technique,
+[85:12 -> 85:16] One more thing I want to share is that this PRM,
+[85:16 -> 85:19] it's very powerful technique.
+[85:19 -> 85:22] So if we have a reward model based on PRM,
+[85:22 -> 85:24] it has two use cases.
+[85:24 -> 85:28] One use case we already saw, we can use it to continue training
+[85:28 -> 85:32] or fine-tuning our LLM to make it so that the LLM can practice
+[85:32 -> 85:37] and can generate responses that would be scored higher
+[85:37 -> 85:39] based on this reward model.
+[85:39 -> 85:41] But it has also a second use case,
+[85:41 -> 85:43] which is also very important.
+[85:43 -> 85:45] And it can be used at inference time.
+[85:45 -> 85:49] If we have a really great PRM model,
+[85:49 -> 85:53] we can use that model to run search.
+[85:53 -> 85:56] So we saw at, let me,
+[86:00 -> 86:02] so here, at inference time scaling,
+[86:02 -> 86:04] we saw that there are different methods
+[86:04 -> 86:06] for generation and decoding.
+[86:06 -> 86:07] And we saw that at some point,
+[86:07 -> 86:10] it's basically converging into a search problem.
+[86:10 -> 86:13] Basically, the idea is to search for a tree and search over it
+[86:13 -> 86:16] to find the best sequence of thoughts that
+[86:16 -> 86:18] lead to the best final answer.
+[86:18 -> 86:22] If we have a PRM model, basically, easily
+[86:22 -> 86:26] we can figure out which thoughts or which directions are good.
+[86:26 -> 86:29] And we can stop continuing the directions that are not good.
+[86:29 -> 86:32] For example, at any given point here,
+[86:32 -> 86:35] we can just pass this sequence of thoughts to our PRM.
+[86:35 -> 86:38] We see what is the score of this thought.
+[86:38 -> 86:43] And if it's not too good, we just stop exploring this direction.
+[86:43 -> 86:45] And also, similarly for good directions,
+[86:45 -> 86:47] we just pass it to the PRM.
+[86:47 -> 86:50] If the PRM predicts a very high score for this step,
+[86:50 -> 86:53] we continue exploring this direction.
+[86:53 -> 86:57] So again, PRMs, any general reward models,
+[86:57 -> 87:01] but PRMs in particular, that score each intermediate steps
+[87:01 -> 87:04] can be very powerful so that we can search against them
+[87:04 -> 87:07] at inference time.
+[87:07 -> 87:09] So that's another use case of PRMs
+[87:09 -> 87:11] and why they are very powerful in practice.
+[87:11 -> 87:13] And I believe most of the reasoning models,
+[87:13 -> 87:16] most of the advanced chatbots are using some version
+[87:16 -> 87:19] of internal reward models or verifiers
+[87:19 -> 87:22] so that they can perform search at infernously.
+[87:24 -> 87:26] All right, so let's just wrap this up
+[87:26 -> 87:28] and then switch to the next technique.
+[87:31 -> 87:33] So the next technique is self-correction.
+[87:33 -> 87:38] We also saw, again, something equivalent of it at inference time.
+[87:38 -> 87:39] We would talk about that.
+[87:39 -> 87:43] But let's first understand what is the current issue.
+[87:43 -> 87:46] So, again, a quick summary.
+[87:46 -> 87:50] When there is no reasoning related training and we use the LLM,
+[87:50 -> 87:51] we pass the prompt.
+[87:51 -> 87:55] The LLM would produce the final answer and it's not ideal because
+[87:55 -> 87:58] the final answer, the LLM,
+[87:58 -> 88:00] may have to internally think for
+[88:00 -> 88:05] certain tasks and break it into intermediate steps.
+[88:05 -> 88:07] So for many tasks, mathematical questions,
+[88:07 -> 88:10] this would fail and that's why in the first place,
+[88:10 -> 88:17] we started to train these models to have capability to do reasoning.
+[88:17 -> 88:21] Then we saw COT training with COT training,
+[88:21 -> 88:22] then we passed the prompt.
+[88:22 -> 88:24] The model would learn to generate
+[88:24 -> 88:28] this sequence of intermediate thoughts followed by the final answer.
+[88:28 -> 88:30] So this way, the model is more
+[88:30 -> 88:34] capable to answer more complex questions which require intermediate steps or reasoning.
+[88:34 -> 88:41] Then we saw reinforcement learning using reward model such as ORMPRM.
+[88:41 -> 88:46] And basically the idea there was that, okay, now we have this CLM trained with COT which
+[88:46 -> 88:52] is great but how can we make it improve it so that it generates the sequence of thoughts
+[88:52 -> 88:57] and final answer that is more likely to be correct in its first attempt.
+[88:57 -> 89:02] And then after that we come up with this LLM which is fine tuned with reinforcement learning,
+[89:02 -> 89:06] which we know that it's more likely to generate better sequence of thoughts.
+[89:06 -> 89:10] But now the problem is, still something may go wrong during this process.
+[89:10 -> 89:16] Still we have an LLM, but at some point if one of the intermediate thoughts is incorrect.
+[89:16 -> 89:20] It's very likely that the future thoughts would be also incorrect, and as a result, the final
+[89:20 -> 89:22] result would be incorrect.
+[89:22 -> 89:25] So how can we fix that?
+[89:25 -> 89:28] This is the problem that we want to fix it.
+[89:28 -> 89:33] And that's what is the purpose of self-reflection.
+[89:33 -> 89:41] Basically, we want a method or use some algorithm such that even when LLM makes some mistakes
+[89:41 -> 89:48] and generates some incorrect final answer, it can correct itself.
+[89:48 -> 89:51] And we saw something similar on chat GPT reasoning models.
+[89:51 -> 89:55] when we inter-apprompt, as it's thinking,
+[89:55 -> 89:57] it may explore different ideas, but at some point
+[89:57 -> 90:00] it may realize that those ideas are not correct
+[90:00 -> 90:02] and it's not a good direction.
+[90:02 -> 90:04] And then it may backtrack or start thinking
+[90:04 -> 90:08] in a different direction or self-correct itself.
+[90:11 -> 90:13] So more formally, basically in self-correction,
+[90:13 -> 90:17] the LLM detects and revises its own responses
+[90:17 -> 90:20] in order to eventually get to a better final response.
+[90:20 -> 90:24] And then we talk about self-correction.
+[90:24 -> 90:27] It's somewhat equivalent of sequential revision,
+[90:27 -> 90:30] because in order for a model to self-correct itself,
+[90:30 -> 90:32] it has to first produce something,
+[90:32 -> 90:35] so that if it's incorrect or not optimal,
+[90:35 -> 90:36] then it can't correct it.
+[90:36 -> 90:41] So in most of the cases and papers where they talk about self-correction,
+[90:41 -> 90:45] it's some sort of sequential revision is involved.
+[90:45 -> 90:48] And this is the visual.
+[90:48 -> 90:51] Without self-correction, the LLM prompt LLM,
+[90:51 -> 90:53] we have this one single COT output.
+[90:53 -> 90:55] Now with self-reflection,
+[90:55 -> 90:57] we want to have something like this.
+[90:57 -> 91:00] Basically the LLM generate one COT output,
+[91:00 -> 91:05] and then from there, it tries to improve it if it's incorrect.
+[91:05 -> 91:08] Then again, it tries to improve the output two,
+[91:08 -> 91:11] and then this becomes, let's say, the final answer.
+[91:11 -> 91:16] How can we really add self-correction to our model?
+[91:16 -> 91:18] There are two ways we can do this.
+[91:18 -> 91:21] One is at inference compute by spending
+[91:21 -> 91:25] more compute or tokens at inference time.
+[91:25 -> 91:28] The main approach for that is just
+[91:28 -> 91:30] prompt engineering, we saw that earlier,
+[91:30 -> 91:33] I will show you in a bit.
+[91:33 -> 91:37] Then the other way is to use training compute,
+[91:37 -> 91:41] and we basically train a model for better revisions.
+[91:41 -> 91:45] So we'll shortly review these two methods,
+[91:45 -> 91:48] But another aspect of self-correction is, which is very important,
+[91:48 -> 91:51] is whether the presence of external feedback,
+[91:51 -> 91:55] or in other words, is there a reward model or verifiable
+[91:55 -> 91:58] to us or not?
+[91:58 -> 92:02] And because of this question, there are two ways of self-correction.
+[92:02 -> 92:03] Usually you would see in papers.
+[92:03 -> 92:06] One is intrinsic self-correction.
+[92:06 -> 92:09] In intrinsic self-correction, basically the idea
+[92:09 -> 92:12] is to how can we train a model so that it can correct
+[92:12 -> 92:15] its initial response without any external feedback.
+[92:17 -> 92:21] The second self-correction approach
+[92:21 -> 92:24] is extrinsic self-correction.
+[92:24 -> 92:25] And basically these are the models
+[92:25 -> 92:27] that are capable of correcting their response
+[92:27 -> 92:29] using some external feedback.
+[92:30 -> 92:33] So we'll go over all different combinations.
+[92:33 -> 92:35] We'll go over inference time compute
+[92:35 -> 92:37] with intrinsic self-correction
+[92:37 -> 92:39] and also with extrinsic self-correction.
+[92:39 -> 92:41] And then we'll switch to the training.
+[92:42 -> 92:52] compute approach. So for the inference compute, in order to spend inference compute to make
+[92:52 -> 92:59] self-correction possible, the main approach is prompt engineering. For example, we pass the
+[92:59 -> 93:05] prompt to the LLM and then the output is, let's say, COT output 1. And then we pass this along
+[93:05 -> 93:11] with some additional prompts, let's say, evaluate and fix errors, if any, to the LLM, to the same LLM.
+[93:11 -> 93:15] Basically, we make another LLM call.
+[93:15 -> 93:18] And then the LLM basically outputs the COT output too.
+[93:18 -> 93:21] Again, we do exactly the same thing, evaluate and fix errors,
+[93:21 -> 93:22] if any.
+[93:22 -> 93:27] And then finally, we get the COT output three.
+[93:27 -> 93:33] So remember, again, this LLM is not trained for revision.
+[93:33 -> 93:36] It's just the original LLM, perhaps capable of doing
+[93:36 -> 93:38] chain of thought, or also having being trained
+[93:38 -> 93:42] with reinforcement learning to have better chain of touch,
+[93:42 -> 93:44] but it's not trained for revisions.
+[93:44 -> 93:47] Therefore, we are just using some inference time trick prompt
+[93:47 -> 93:52] engineering to make it revise its answers.
+[93:52 -> 93:55] And then for intrinsic, basically the assumption
+[93:55 -> 93:58] is that we have no access to external feedback
+[93:58 -> 93:59] or reward models.
+[93:59 -> 94:02] So we really don't know which of these responses,
+[94:02 -> 94:06] output one, output two, or output three is good.
+[94:06 -> 94:07] But since it's sequential, and we
+[94:07 -> 94:12] We believe that each step is basically fixing some errors if there are.
+[94:12 -> 94:18] This final output 3, basically this COT output 3 can be considered the final answer.
+[94:18 -> 94:23] Just because, let's say we want to have an intrinsic model to self-correct itself.
+[94:25 -> 94:30] Now, its extrinsic version is also very similar, we just minor difference.
+[94:30 -> 94:37] Again, same prompt goes into the same LLM, same set of prompt engineering we've performed.
+[94:37 -> 94:39] We just pass this to output one.
+[94:39 -> 94:42] Again, we generate output two and COT output three.
+[94:42 -> 94:44] But now, in order to pick the response,
+[94:44 -> 94:48] we are not by default going to pick the final output.
+[94:48 -> 94:51] We are going to now use our reward model
+[94:51 -> 94:52] because again, it's extrinsic.
+[94:52 -> 94:54] So we are assuming that we have access
+[94:54 -> 94:58] to some external feedback, such as a verifier reward model,
+[94:58 -> 94:59] or it can be some heuristics.
+[94:59 -> 95:03] For example, if it's a coding question,
+[95:03 -> 95:07] we can just run it and see if it leads to any error
+[95:07 -> 95:08] or not.
+[95:08 -> 95:11] But again, no matter how we want to do it,
+[95:11 -> 95:12] we get some external feedback,
+[95:12 -> 95:14] let's say using some reward model.
+[95:15 -> 95:19] Now we use this reward model to score each of these outputs.
+[95:19 -> 95:21] And then if this output has the highest score,
+[95:21 -> 95:24] we would pick it as the final answer to show to the user.
+[95:26 -> 95:29] So this is the self-correction mechanism,
+[95:29 -> 95:34] both extrinsic and intrinsic at inference time.
+[95:34 -> 95:38] or if you are using inference compute.
+[95:38 -> 95:41] And we already saw this again here in the previous videos
+[95:41 -> 95:43] with saw this sequential sampling,
+[95:43 -> 95:46] or sometimes it's called sequential revisions in paper.
+[95:46 -> 95:48] And we are just using a spending inference time.
+[95:48 -> 95:51] These models are not trained to do revision.
+[95:51 -> 95:52] We are spending inference time
+[95:52 -> 95:55] and use prompts to push it to do that.
+[95:57 -> 95:59] Now let's switch to the training compute,
+[95:59 -> 96:02] which is the main purpose of this video.
+[96:02 -> 96:08] How can we really train the LLM for better revisions?
+[96:08 -> 96:11] And the idea is very simple, like very similar to training
+[96:11 -> 96:15] with COT data or training with reward model.
+[96:15 -> 96:17] In order to train for better revisions,
+[96:17 -> 96:21] we just collect the data, we collect revision data,
+[96:21 -> 96:22] and just fine tune the LLM on it
+[96:22 -> 96:25] using the exact similar training process.
+[96:27 -> 96:30] So revision data is basically in the form of trajectories.
+[96:30 -> 96:33] It typically has a sequence of incorrect answers
+[96:33 -> 96:35] followed by a correct answer.
+[96:35 -> 96:37] So that's basically the data that we want to collect
+[96:37 -> 96:39] and name it revision data.
+[96:39 -> 96:41] And we show it to the model so it learns from it.
+[96:41 -> 96:44] It learns that, all right, after some sequence
+[96:44 -> 96:48] of incorrect answers, we have this correct answer.
+[96:48 -> 96:51] So the model would learn from it
+[96:51 -> 96:54] so that whenever it generates an incorrect answer,
+[96:54 -> 96:57] it can fix it or correct it with a correct answer.
+[96:57 -> 97:01] And there are two ways for doing that.
+[97:01 -> 97:06] There is this weekend just to SFT or supervised fine tuning for self correction.
+[97:06 -> 97:11] And basically, here the idea is just to pass the LLM with
+[97:11 -> 97:14] this revision data we collected and continue training it.
+[97:14 -> 97:18] So iteratively just learns to revise its answers.
+[97:18 -> 97:24] And this paper is basically discussing some details about following this approach.
+[97:24 -> 97:29] The other approach is we use reinforcement learning for self-correction.
+[97:29 -> 97:32] That's this paper here,
+[97:32 -> 97:35] training language models to self-correct via reinforcement learning,
+[97:35 -> 97:38] published by DeepMind again late 24.
+[97:38 -> 97:43] Basically, this method is saying that SFT is not good.
+[97:43 -> 97:51] SFT for self-reflection is not really better than just doing self-consistency.
+[97:51 -> 97:54] Basically, you can read the paper, go through the details.
+[97:54 -> 97:58] It's saying that other methods for
+[97:58 -> 98:00] interesting self-correction is not necessarily
+[98:00 -> 98:03] better than self-consistency or just sampling in
+[98:03 -> 98:05] parallel and picking the best response.
+[98:05 -> 98:09] Then they are proposing a solution to use reinforcement learning
+[98:09 -> 98:17] with very careful terms for penalizing the process to make self-correction works.
+[98:17 -> 98:20] Again, I'm not intending to go into the details,
+[98:20 -> 98:21] it can become very technical,
+[98:21 -> 98:23] you can read it if you are interested.
+[98:23 -> 98:27] but I've already shared at high level what they are trying to do.
+[98:27 -> 98:30] They are trying to use reinforcement learning
+[98:30 -> 98:34] so that the model can self-correct itself
+[98:34 -> 98:37] without any external feedback and the approach called the score.
+[98:37 -> 98:43] So again, this is just what I mentioned.
+[98:43 -> 98:46] They shared that previous approaches do not work,
+[98:46 -> 98:48] including SFT for self-correction,
+[98:48 -> 98:50] and then they are training the model in
+[98:50 -> 98:53] a very unique way using reinforcement learning,
+[98:53 -> 98:55] to make revision better.
+[98:56 -> 98:58] And basically after training,
+[98:58 -> 99:01] the model becomes very good at revising itself.
+[99:03 -> 99:05] So the question is now, after training,
+[99:05 -> 99:06] how are we going to use this model,
+[99:06 -> 99:08] this fine-tuned model with the score method?
+[99:09 -> 99:12] Basically, it's still very similar to what we saw
+[99:12 -> 99:15] at inference compute approach for self-revision.
+[99:16 -> 99:19] The workflow is exactly the same.
+[99:19 -> 99:22] The main difference is that now this LLM is more capable.
+[99:23 -> 99:25] So still we pass the prompt to the LLM,
+[99:25 -> 99:28] we get the output one, we use a certain prompt,
+[99:28 -> 99:30] which we also saw in this diagram here,
+[99:30 -> 99:32] optional external input.
+[99:33 -> 99:35] We can pass it to this LLM,
+[99:35 -> 99:38] we get output two and output three.
+[99:38 -> 99:40] But by default, we can assume that again,
+[99:40 -> 99:42] since it's intrinsic, we can assume that output three
+[99:42 -> 99:44] is the final answer.
+[99:44 -> 99:46] But now the main difference of this LLM
+[99:46 -> 99:50] versus the one that we saw at here,
+[99:50 -> 99:53] for inference only compute spending,
+[99:53 -> 99:56] is that this model is trained to revise itself.
+[99:56 -> 99:58] So it's usually doing better.
+[100:00 -> 100:04] So whenever we pass some output to it, that is incorrect,
+[100:04 -> 100:07] it's generally better at identifying that
+[100:07 -> 100:11] and fixing that because this is how it's trained.
+[100:13 -> 100:17] And that's it, that's about self correction.
+[100:17 -> 100:21] One more thing I want to share is that we can also provide
+[100:21 -> 100:24] these LLMs, not only with these fixed prompts,
+[100:24 -> 100:29] but also with some external feedback, if it's available.
+[100:31 -> 100:33] Again, in terms of intrinsic self-correction,
+[100:33 -> 100:36] it's not available, but in general, in practice,
+[100:36 -> 100:40] companies do have PRM or RMRD models,
+[100:40 -> 100:45] they can use them to score tarts or outputs.
+[100:45 -> 100:48] They have also access to certain tools because again,
+[100:48 -> 100:53] a lot of times these outputs may have tool calling ability.
+[100:53 -> 100:57] So they may ask for calling certain tools such as code interpreter.
+[100:57 -> 101:01] Then when we run it in the code interpreter or when we call some functions,
+[101:01 -> 101:04] we have some outputs by default from the function.
+[101:04 -> 101:09] It can be some logs or if there is a coding,
+[101:09 -> 101:12] it may just fail and there are some bugs.
+[101:12 -> 101:14] So there is some logs in the output and
+[101:14 -> 101:19] those can be also included in as the input for the next revision.
+[101:19 -> 101:23] Again, what I'm talking about is an extrinsic self-correction, not in three.
+[101:23 -> 101:28] but extrinsic is usually, it's reasonable to assume
+[101:30 -> 101:35] that we have that because companies have PRM or M models
+[101:35 -> 101:40] in general and it can be very valuable to include
+[101:40 -> 101:43] the feedback that we are getting to these LLMs as well,
+[101:43 -> 101:44] not only a fixed prompt.
+[101:45 -> 101:47] So that's it.
+[101:47 -> 101:52] That's all about self correction and yeah.
+[101:52 -> 101:55] The next technique that we are going to now switch to is
+[101:55 -> 102:00] how to internalize search in this reasoning process.
+[102:02 -> 102:06] What does it mean to internalize search?
+[102:06 -> 102:08] And that's, again, the fifth approach.
+[102:09 -> 102:12] The intuition is that there's simple problems
+[102:12 -> 102:17] and we can solve those problems with less effort.
+[102:17 -> 102:20] And we generally know the correct solution
+[102:20 -> 102:21] from the beginning.
+[102:21 -> 102:25] For example, if you ask a simple math questions from somebody,
+[102:25 -> 102:27] they can just, they know what is the solution.
+[102:27 -> 102:30] They just need to come up with those intermediate steps
+[102:30 -> 102:32] followed by the final answer.
+[102:33 -> 102:36] However, for complex problems, there is a different scenario.
+[102:36 -> 102:40] If you ask somebody a very complex mathematical question,
+[102:40 -> 102:43] we may not know the right direction from the beginning.
+[102:43 -> 102:44] We may want to try different methods
+[102:44 -> 102:48] and we may even end up with some incorrect directions
+[102:48 -> 102:49] and we learn from them.
+[102:49 -> 102:53] And some of them we realize that has better potential
+[102:53 -> 102:54] to lead to their correct solution.
+[102:54 -> 102:57] So we continue those thoughts.
+[102:57 -> 102:59] And basically we keep continuing different methods
+[102:59 -> 103:00] until we reach a solution.
+[103:02 -> 103:05] And basically the idea of internalizing search
+[103:05 -> 103:08] is to continue training the model capable of searching,
+[103:08 -> 103:11] very similar to how humans would think.
+[103:11 -> 103:14] They think they try different ideas.
+[103:14 -> 103:17] If they look wrong, they can backtrack,
+[103:17 -> 103:19] continue different ideas, and so on.
+[103:21 -> 103:24] So there was this very popular paper
+[103:24 -> 103:28] named Meta, COT, or Meta chain of thought.
+[103:28 -> 103:31] And basically the paper is discussing exactly similar thing.
+[103:31 -> 103:35] It's saying that system two reasoning
+[103:35 -> 103:36] is different from system one.
+[103:36 -> 103:40] System one, I think, is referring to the simple questions.
+[103:40 -> 103:43] And for system two, basically refers to complex questions,
+[103:43 -> 103:45] which require more attention
+[103:45 -> 103:48] and trying different methods.
+[103:48 -> 103:51] And it's saying that for simple questions,
+[103:51 -> 103:53] the answer can be just a sequence of thoughts
+[103:53 -> 103:55] followed by the final answer.
+[103:55 -> 103:58] But for the complex questions,
+[103:58 -> 104:02] the answer is not necessarily just a sequence
+[104:02 -> 104:04] of thoughts followed by the final answer.
+[104:04 -> 104:07] It might be starting with some solution.
+[104:07 -> 104:09] At some point, we may realize it's not correct,
+[104:09 -> 104:10] so it's to a different solution.
+[104:10 -> 104:13] And again, we realize this is not good.
+[104:13 -> 104:15] We backtrack, follow a different path,
+[104:15 -> 104:19] and at some point we realized that this is a good solution,
+[104:19 -> 104:22] and then we continue it with chain of more chain of thought
+[104:22 -> 104:26] or intermediate reasoning until we get to the final answer.
+[104:27 -> 104:29] So, and that's their calling it meta-chain of thought.
+[104:29 -> 104:32] They're saying that we have to change our data set
+[104:32 -> 104:35] instead of having a simple chain of thought
+[104:35 -> 104:37] followed by the question and train the model
+[104:37 -> 104:39] on those chain of thought data.
+[104:39 -> 104:42] Why not we collect different data,
+[104:42 -> 104:45] which has a sequence of chain of dots.
+[104:45 -> 104:48] Remember, each of these Z1, Z2 by themselves
+[104:48 -> 104:51] is a sequence of dots.
+[104:51 -> 104:54] And then basically, this setup is saying
+[104:54 -> 104:59] that we have to collect data such that after the question,
+[104:59 -> 105:03] there is a chain of dot, which is not necessarily OK
+[105:03 -> 105:05] or correct, another chain of dot, and all the way
+[105:05 -> 105:07] to the kth chain of dot.
+[105:07 -> 105:12] And finally, we have the correct final chain of dot solution.
+[105:12 -> 105:14] which has its own intermediate steps,
+[105:14 -> 105:17] followed by the final answer.
+[105:17 -> 105:21] And they're calling this Z1, Z2, ZK latent thoughts,
+[105:21 -> 105:24] meaning that they're just the process of thinking.
+[105:26 -> 105:29] So that's mostly what the paper is proposing,
+[105:29 -> 105:32] and they're saying that if we train the model on such data,
+[105:32 -> 105:37] it would learn to think and try different methods
+[105:38 -> 105:40] or different directions, backtrack,
+[105:40 -> 105:46] continue other thoughts until it reaches the final solution.
+[105:46 -> 105:51] So the most difficult part is the data preparation part.
+[105:51 -> 105:53] And again, we're not going to go into the details,
+[105:53 -> 105:55] because there are a lot of details.
+[105:55 -> 106:00] But if we can use some LLMs to generate such data,
+[106:00 -> 106:04] and we use it to train the model, the model
+[106:04 -> 106:10] would be capable of thinking and searching and backtracking.
+[106:10 -> 106:14] So again, for complex problems, we
+[106:14 -> 106:18] would have a sequence of data with more latent thoughts.
+[106:18 -> 106:21] And naturally, for simpler questions,
+[106:21 -> 106:25] we would have examples with less latent thoughts.
+[106:25 -> 106:27] And then we can follow this method.
+[106:27 -> 106:31] We can use inference time compute to sample various solutions
+[106:31 -> 106:32] from the LLM.
+[106:32 -> 106:35] Then we can use them to generate some initial data set.
+[106:35 -> 106:38] And then we can follow the same paradigm
+[106:38 -> 106:42] that a store paper was using to bootstrap the model iteratively.
+[106:42 -> 106:46] Basically, we train the model on our initial data set.
+[106:46 -> 106:47] We make it better.
+[106:47 -> 106:49] Again, we sample more solutions from it.
+[106:49 -> 106:51] We generate a better data set.
+[106:51 -> 106:54] We continue training the model on this new data set,
+[106:54 -> 106:56] and so on.
+[106:56 -> 107:00] And again, training is identical to COT or normal LLM training.
+[107:00 -> 107:04] Once we have this data, it becomes our new text
+[107:04 -> 107:07] that the model is expected to learn its distribution
+[107:07 -> 107:08] and predicted.
+[107:08 -> 107:11] So that's meta, COT.
+[107:11 -> 107:15] And again, if we go to a charge PPT and select
+[107:15 -> 107:18] its reasoning models, and we ask some question,
+[107:18 -> 107:21] we would see that the model during its thinking process,
+[107:21 -> 107:24] it has basically those latent thoughts.
+[107:24 -> 107:26] It starts some thinking at some point with backtracks,
+[107:26 -> 107:28] it tried different ideas and so on.
+[107:28 -> 107:30] For example, let me write,
+[107:30 -> 107:53] Can you figure out what are the most difficult questions in international mathematical Olympiad?
+[107:53 -> 108:03] IMO and share why you believe it is the most difficult.
+[108:03 -> 108:05] So I don't care about the answer.
+[108:05 -> 108:08] I just want to show the thinking process of this model.
+[108:08 -> 108:11] Let me enter this.
+[108:11 -> 108:12] So first we see this thinking.
+[108:17 -> 108:22] And probably after a while now, we would see some actual latent
+[108:22 -> 108:25] and see here it says the user wants to know the hardest problem.
+[108:25 -> 108:29] I'm going to search for post or research papers that rank the hardest
+[108:29 -> 108:34] I'm a problems. After this it may search the web and try to collect more information.
+[108:34 -> 108:39] And again it may think it may change its strategy, it may backtrack.
+[108:39 -> 108:45] And finally after all those latent thoughts are over, it would come up with the final output,
+[108:45 -> 108:48] which is the actual questions and why it believes they are most difficult.
+[108:48 -> 108:51] So here it says I want to choose a setup widely
+[108:51 -> 108:53] regarded and again it's searching.
+[108:53 -> 108:56] So putting this function calling and searching aside,
+[108:56 -> 109:00] everything else that we see is basically those latent thoughts
+[109:00 -> 109:06] that is trying to search over all possible directions and possibilities.
+[109:06 -> 109:08] In the output space and okay,
+[109:08 -> 109:12] here again it seems like opening the site may be tricky.
+[109:12 -> 109:16] Okay. Again, you get the high level idea.
+[109:16 -> 109:20] I just wanted to show that how Chagepites is doing it.
+[109:20 -> 109:21] It's reasoning model.
+[109:21 -> 109:24] They perhaps have something similar to this.
+[109:24 -> 109:26] I don't know what they're doing.
+[109:26 -> 109:29] It may not be metacioty, but they have some mechanism
+[109:29 -> 109:31] to train their model to internalize search
+[109:31 -> 109:33] so that the model by itself, it knows
+[109:33 -> 109:36] how to explore different directions
+[109:36 -> 109:38] and come up with a solution.
+[109:39 -> 109:42] I think this paper also has some nice visuals
+[109:42 -> 109:46] of showing how this thinking and backtracking works.
+[109:46 -> 109:48] Again, this is meta-cot paper,
+[109:48 -> 109:51] and they're saying that basically after we train,
+[109:51 -> 109:55] the model is basically showing
+[109:55 -> 109:58] some kind of search and backtracking signs.
+[110:01 -> 110:04] So for this algorithm, for example,
+[110:04 -> 110:08] they have basically they are experimenting with
+[110:08 -> 110:10] different ways of training this model,
+[110:10 -> 110:13] different ways of collecting their data.
+[110:13 -> 110:15] And in many cases, they are trying to have their data
+[110:15 -> 110:18] in such a way that some backtracking is also involved.
+[110:18 -> 110:20] So they search, backtrack, search again.
+[110:24 -> 110:26] So I think, yeah, that was the visual I wanted to show.
+[110:28 -> 110:31] Okay, and here, basically,
+[110:32 -> 110:35] they are also evaluating existing models
+[110:35 -> 110:38] such as OpenAI as O1, DeepSick R1,
+[110:38 -> 110:41] and Gemini 2 thinking model.
+[110:41 -> 110:44] And they're saying that these are some of the solutions,
+[110:44 -> 110:47] some of this is basically the output for this question.
+[110:47 -> 110:50] And then if I zoom in, they're identifying
+[110:50 -> 110:53] certain backtracking efforts, which also verifies
+[110:53 -> 110:57] that this internalizing series is perhaps what most
+[110:57 -> 111:02] these models are using to train their model.
+[111:02 -> 111:05] So here they have some solutions and then our equation here,
+[111:05 -> 111:06] let me define this.
+[111:06 -> 111:09] And at this point, the model says,
+[111:09 -> 111:11] but we can consider this.
+[111:11 -> 111:14] So basically it's trying to use some previously
+[111:16 -> 111:20] generated tokens here and backtrack to here.
+[111:20 -> 111:21] And again, it comes here.
+[111:21 -> 111:26] So this pattern is happening both for O1 and DeepSick R1.
+[111:26 -> 111:28] Here, DeepSick says wait, actually,
+[111:28 -> 111:32] since this is money of degree to end the leading term.
+[111:32 -> 111:35] So again, it's relying on some previous information
+[111:35 -> 111:37] to make more logical steps.
+[111:40 -> 111:45] So yeah, that's the visual I wanted to show on some more examples.
+[111:45 -> 111:48] This is just very interesting to read.
+[111:48 -> 111:51] And that's about internalizing search.
+[111:51 -> 111:56] There are lots of details how to collect the data.
+[111:56 -> 111:59] But the most difficult part is collecting the data.
+[111:59 -> 112:01] Once the data is collected, the training
+[112:01 -> 112:04] is almost identical.
+[112:04 -> 112:07] And another interesting observation before I wrap up
+[112:07 -> 112:11] this final technique is that just because during the data
+[112:11 -> 112:14] collection process, we have less latent thoughts
+[112:14 -> 112:16] for simpler question and more latent thoughts
+[112:16 -> 112:19] for complex questions.
+[112:19 -> 112:21] The model would learn it that way.
+[112:21 -> 112:23] So what that means is that at inference time,
+[112:23 -> 112:26] when we ask a simple question, the model would not really
+[112:26 -> 112:30] explore lots of different questions or search for a long time.
+[112:30 -> 112:32] Everything would be short because this is just
+[112:32 -> 112:36] how it learned it from the training data set.
+[112:36 -> 112:39] For simpler questions, there are less latent thoughts.
+[112:39 -> 112:43] So the model can faster come up with its final COT answer.
+[112:43 -> 112:46] And for complex questions, again, according
+[112:46 -> 112:49] to the collected data set, the model
+[112:49 -> 112:52] knows to perform more search, extensive search trial,
+[112:52 -> 112:55] all different sorts of ideas, more backtracking,
+[112:55 -> 112:58] and generating the final answer.
+[112:58 -> 113:02] So that and open AI is also doing something similar.
+[113:02 -> 113:08] In fact, this paper, the same paper metaciot is evaluating open AI and they're saying that
+[113:08 -> 113:14] for difficult questions, open AI is spending more time at inference time to searching and
+[113:14 -> 113:19] figuring out and for simpler questions they are spending less time, which can also validate
+[113:19 -> 113:25] the idea of internalizing search in their model.
+[113:25 -> 113:26] So that's it.
+[113:26 -> 113:34] That's the final way that we can make our model to perform search and thinking and complex reasoning.
+[113:34 -> 113:35] And we learned all of this.
+[113:35 -> 113:40] One final thing I want to share is that all this can be combined again.
+[113:40 -> 113:43] We don't have to only internalize search and just stop there.
+[113:43 -> 113:50] For example, for the same question that I asked here, you saw initially the model that it was
+[113:50 -> 113:52] showing thinking, but it was not showing anything.
+[113:52 -> 113:54] It was just saying thinking.
+[113:54 -> 114:00] So that part is probably when the model is running some search at inference time against
+[114:00 -> 114:06] some verifier to figure out which direction or which set of directions has the highest potential.
+[114:06 -> 114:12] And once those directions are determined, then we started seeing the actual thoughts and latent
+[114:12 -> 114:14] thoughts and reasoning traces.
+[114:14 -> 114:23] And that's when basically now the model, the O3 is using its model to generate thoughts and
+[114:23 -> 114:26] and go where all possible solutions.
+[114:26 -> 114:30] And behind the scenes, the algorithm
+[114:30 -> 114:37] can also employ other methods for scaling inferencing.
+[114:37 -> 114:40] For example, it can have a self-consistency.
+[114:40 -> 114:43] So it explores different ideas in the beginning.
+[114:43 -> 114:48] And by the way, here it thought for three minutes and 32 seconds.
+[114:48 -> 114:56] and lots of searches and thinking and intermediate latent thoughts.
+[114:56 -> 115:02] And then finally, here we see the final COT output.
+[115:02 -> 115:05] And basically it says below is a short list.
+[115:05 -> 115:06] And these are some of the questions.
+[115:06 -> 115:10] And here is what makes these particle problems so hard,
+[115:10 -> 115:13] and this, and then some takeaway.
+[115:13 -> 115:15] So that's it.
+[115:15 -> 115:17] Let's wrap up the reasoning topic.
+[115:17 -> 115:20] And we switch to a feature like deep research,
+[115:20 -> 115:23] and we'll briefly see how deep research is relying
+[115:23 -> 115:28] on reasoning models to provide a very detailed report
+[115:28 -> 115:29] on different topics.
+[115:31 -> 115:34] All right, so let's understand deep research a little bit
+[115:34 -> 115:37] and see how they're really built in practice.
+[115:38 -> 115:42] In previous lectures, we saw multi-step agents,
+[115:42 -> 115:45] and we also saw multi-agent systems.
+[115:45 -> 115:46] And then we mentioned that deep research
+[115:46 -> 115:48] is a popular use case.
+[115:48 -> 115:51] And in those systems, we saw that there is this agent here,
+[115:51 -> 115:55] and it's communicating with an LLM and also some tools.
+[115:55 -> 115:59] And then in the prompt, we are using prompt engineering
+[115:59 -> 116:03] technique to set up this agent such that when it's sending
+[116:03 -> 116:07] some requests to the LLM, it pushes the LLM to think.
+[116:07 -> 116:11] Basically, what we shared previously was more on,
+[116:11 -> 116:14] and also what we shared in frameworks like React,
+[116:14 -> 116:17] It's more like on prompt engineering mechanisms.
+[116:17 -> 116:20] It's more prompt-based.
+[116:20 -> 116:23] Now, in practice, after the reasoning models,
+[116:23 -> 116:28] we can easily switch from the traditional LLM
+[116:28 -> 116:30] to thinking or reasoning LLM.
+[116:30 -> 116:32] And this way, we can just get rid of unnecessary prompt
+[116:32 -> 116:33] engineering work.
+[116:33 -> 116:38] So the agent doesn't have to worry about whether the LLM
+[116:38 -> 116:40] would think or reason or not.
+[116:40 -> 116:42] Because by default, the LLM is capable of thinking
+[116:42 -> 116:44] or even searching and backtracking.
+[116:45 -> 116:49] So that's how deep research tools are built in practice.
+[116:49 -> 116:51] They're not using a normal LLM
+[116:51 -> 116:55] and they're not using React to prompt those LLMs
+[116:55 -> 116:59] for thinking or chain of thought request.
+[116:59 -> 117:04] But in practice, the LLM itself knows how to think and reason.
+[117:05 -> 117:08] And again, deep research was introduced first
+[117:08 -> 117:14] I think open AI and it was released in February or it was around that date.
+[117:16 -> 117:22] Basically, they are defining it as a new agent capability that conducts multi-step research on the internet for complex tasks.
+[117:22 -> 117:27] It accomplishes in tens of minutes of what would take a human many hours.
+[117:28 -> 117:31] So they're explaining why it's needed.
+[117:31 -> 117:35] They're not saying how they're building it in detail, but they're just describing the feature.
+[117:35 -> 117:42] And then there are some updates here, and I just realized that their final update July 17th.
+[117:42 -> 117:52] Basically, they are giving deep research feature access to visual browser as well as part of their chat GPT agent.
+[117:52 -> 118:01] So now it's even more capable because now it has access to a browser and can visually go to a browser, search it, extract information,
+[118:01 -> 118:05] and use them as part of its data collection process.
+[118:07 -> 118:09] So, and also to see that in practice,
+[118:09 -> 118:14] this is a JPT UI, and basically we can select deep research.
+[118:18 -> 118:21] Yes, basically we can select deep research,
+[118:21 -> 118:24] and then we can get a detailed report about something.
+[118:24 -> 118:27] A lot of times it first gets back to us
+[118:27 -> 118:28] with some clarifying questions,
+[118:28 -> 118:31] and then once it knows all those clarifying questions,
+[118:31 -> 118:33] It knows it has the answer for them.
+[118:33 -> 118:37] It would just go and start its agent process.
+[118:37 -> 118:38] So let me enter something.
+[118:38 -> 118:42] We would not wait for it because it takes very long,
+[118:42 -> 118:44] typically, tens of minutes.
+[118:44 -> 118:48] And I'll share later its output, its report,
+[118:48 -> 118:50] in case you are interested to see.
+[118:50 -> 118:59] So I can ask something like, can you create a detailed summary
+[118:59 -> 119:04] of every technique for training, thinking,
+[119:05 -> 119:08] and reasoning models.
+[119:09 -> 119:11] Something like this.
+[119:11 -> 119:14] So now it may ask us some clarifying questions
+[119:14 -> 119:16] to help you best could you clarify what you mean
+[119:16 -> 119:18] by thinking and reasoning models are really
+[119:18 -> 119:21] referring to AI models like LLMs, cognitive.
+[119:21 -> 119:26] Yes, LLMs and different techniques
+[119:26 -> 119:42] techniques state of the art, which makes them to think, reason, internalize, search, and
+[119:42 -> 120:03] and applies inference time scaling to search against verifiers and all other similar techniques.
+[120:03 -> 120:09] Apologies for my missus spelling, I know, but the model understands them.
+[120:09 -> 120:15] So here it says, I'll prepare a detailed summary, and then it's a starting researching.
+[120:15 -> 120:20] And then here if we click, we would see the activity and all the sources.
+[120:20 -> 120:22] So again, I'm not going to wait.
+[120:22 -> 120:30] It's going to take very long, but I would include whatever the output is as part of the lecture.
+[120:30 -> 120:33] So that's deep research tool.
+[120:33 -> 120:36] And that's it.
+[120:36 -> 120:40] And one more thing in practice, we saw that deep research is not a multi-step agent, it's
+[120:40 -> 120:42] multi-agent.
+[120:42 -> 120:44] So in practice, the system looks like this.
+[120:44 -> 120:49] Prompt comes, it goes to a prompt writer internally, we are not seeing it.
+[120:49 -> 120:54] The prompt writer fixes some of the grammar issues or missus spelling and so on.
+[120:54 -> 120:56] And then this would go to a manager agent.
+[120:56 -> 121:03] And manager agent would simultaneously run multiple web search agents.
+[121:03 -> 121:05] Basically, each of these are having access to tools,
+[121:05 -> 121:11] a thinking LLM and memory, and perform the search on the web.
+[121:11 -> 121:14] And then once they all are done, the manager agent
+[121:14 -> 121:18] would summarize their gathered information
+[121:18 -> 121:23] and come up with a final report and share it with the user.
+[121:23 -> 121:27] So yeah, that's reasoning models, thinking models,
+[121:27 -> 121:29] and application like deep research.
+[121:29 -> 121:31] We would see many examples in the project
+[121:31 -> 121:35] of different ways to use inference-time scaling.
+[121:35 -> 121:37] And also, we'll see a real example
+[121:37 -> 121:41] to build something like deep research, but a lot simpler.
