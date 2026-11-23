@@ -1,0 +1,2586 @@
+[00:00 -> 00:03] All right, great.
+[00:03 -> 00:05] So we can start.
+[00:05 -> 00:06] Hello, everyone.
+[00:06 -> 00:09] This is our final deep dive session.
+[00:09 -> 00:10] And I have mixed feelings.
+[00:10 -> 00:12] It's great that we made it so far.
+[00:12 -> 00:14] And then we've been able to go over
+[00:14 -> 00:16] all these different projects.
+[00:16 -> 00:19] It's also not so good that it's going
+[00:19 -> 00:22] to be the last deep dive.
+[00:22 -> 00:25] And then we have to end the session there,
+[00:25 -> 00:26] go for tomorrow.
+[00:26 -> 00:29] So I'll have also some logistics and words at the end.
+[00:29 -> 00:34] So we can keep all those kind of logistical stuff for the end.
+[00:34 -> 00:37] For now, we can start doing the deep dive of the project
+[00:37 -> 00:39] and going through it.
+[00:39 -> 00:41] And then after that, we'll do logistics.
+[00:41 -> 00:47] And then we'll do a short thank you and goodbye kind of note.
+[00:47 -> 00:50] So let's start.
+[00:50 -> 00:53] First, four weeks, the focus of the course
+[00:53 -> 00:57] was on LLMs and text generation.
+[00:57 -> 01:01] And that's because a lot of the applications that
+[01:01 -> 01:03] are out these days, like AI-based apps or startups,
+[01:03 -> 01:07] are mostly based on tech generation.
+[01:07 -> 01:11] But there is also a different domain, which
+[01:11 -> 01:13] is image and video generation.
+[01:13 -> 01:15] And a lot of companies, which are more focused on creative work
+[01:15 -> 01:20] and images videos, so they heavily rely on those kind of
+[01:20 -> 01:22] techniques, not tech generation.
+[01:22 -> 01:25] And one obvious example is adobe.
+[01:25 -> 01:29] I mean, it's not only Adobe, but most companies like Canva
+[01:29 -> 01:32] and all other like startups that are focused
+[01:32 -> 01:37] on some sort of offering like creative services,
+[01:37 -> 01:40] they are mostly focused on a different set of techniques,
+[01:40 -> 01:43] which we covered in last week.
+[01:43 -> 01:47] Now, the project is also something very similar
+[01:47 -> 01:50] to build a multi-modal generation agent.
+[01:50 -> 01:53] And when the name says multi-modal generation agent,
+[01:53 -> 01:55] it's more focused on image and video generation
+[01:55 -> 01:56] at its core.
+[01:56 -> 01:59] So the main learning of this project
+[01:59 -> 02:01] is image and video generation.
+[02:01 -> 02:03] And basically we would reinforce the topics
+[02:03 -> 02:05] that we learned in the lecture.
+[02:05 -> 02:08] And I have the lecture open here.
+[02:08 -> 02:16] So a quick review in the lecture, we first discussed various
+[02:16 -> 02:18] techniques, VAE's GANs.
+[02:18 -> 02:22] Those are other techniques for generating images.
+[02:22 -> 02:24] And then finally we switch to diffusion models, which
+[02:24 -> 02:25] is a state of the art.
+[02:27 -> 02:29] And these days they're also,
+[02:29 -> 02:32] like some companies are also using some hybrid techniques,
+[02:32 -> 02:34] but let's assume that diffusion models
+[02:34 -> 02:38] are what give us the highest quality image and videos.
+[02:39 -> 02:41] And then text to image, which just adds a text
+[02:41 -> 02:44] so that we can influence the image generation.
+[02:44 -> 02:46] And then we went over all different architectures,
+[02:46 -> 02:49] including unit, DIT, how to build this neural network,
+[02:49 -> 02:51] what is forward, backward, pass.
+[02:51 -> 02:56] and then diffusion process also forward and backward diffusion process and sampling,
+[02:56 -> 03:02] like diffusion sampling. So these are more like concepts and foundations that we've covered in the lecture.
+[03:02 -> 03:07] Then it comes to the code and like applied kind of focus.
+[03:07 -> 03:13] Then you typically do not need to focus, you don't need to take care of some details.
+[03:13 -> 03:16] For example, units are rarely used these days.
+[03:16 -> 03:20] The industry switched to DIT architecture.
+[03:20 -> 03:22] So, and DIT is just a transformer based.
+[03:22 -> 03:25] So now the underlying architecture is transformer.
+[03:25 -> 03:27] And even for that, we don't need to,
+[03:27 -> 03:29] we saw also in previous projects,
+[03:29 -> 03:32] like there are a lot of libraries and tools for abstraction.
+[03:32 -> 03:33] So we don't necessarily need to go
+[03:33 -> 03:36] and implement DIT architecture.
+[03:36 -> 03:38] If we search DIT architecture or transformer based,
+[03:38 -> 03:40] you would see a lot of,
+[03:42 -> 03:45] you would see a lot of different like implementation.
+[03:45 -> 03:47] So we don't need to implement this.
+[03:47 -> 03:49] So what we focus on in the project
+[03:49 -> 03:52] is to use some pre-trained model, load it,
+[03:52 -> 03:55] and then see how this text-to-image generation works.
+[03:55 -> 03:58] And in particular, we want to better understand
+[03:58 -> 04:00] the sampling process.
+[04:00 -> 04:03] And also quick review of sampling process
+[04:03 -> 04:04] in diffusion models.
+[04:04 -> 04:06] After we train a diffusion model,
+[04:06 -> 04:08] the sampling process is the process
+[04:08 -> 04:10] where we start from a pure noise.
+[04:10 -> 04:12] And the way that this model was trained
+[04:12 -> 04:14] was to iteratively denoise the input image.
+[04:14 -> 04:17] So we start from this, we pass it to the model,
+[04:17 -> 04:19] which we would load in our project.
+[04:19 -> 04:23] And then the model would predict the noise.
+[04:23 -> 04:27] And then if we subtract that noise from the input,
+[04:27 -> 04:30] we would get a more clear image or less noisy image.
+[04:30 -> 04:32] And this is an iterative process.
+[04:32 -> 04:36] So in practice in the original paper of DDPM,
+[04:36 -> 04:38] it was suggesting to do 1000 steps
+[04:38 -> 04:41] to go from pure noise to this clear image.
+[04:41 -> 04:42] But then over time,
+[04:42 -> 04:43] there were a lot of effort on efficiency
+[04:43 -> 04:45] because it was taking very long time
+[04:45 -> 04:47] to generate one single image.
+[04:47 -> 04:50] So then there was this DDIM paper where it suggested
+[04:50 -> 04:53] to make certain changes and then instead we can make it
+[04:53 -> 04:55] work in 50, the steps only.
+[04:55 -> 04:58] And then there was also more work on making those
+[04:58 -> 05:00] steps less and less.
+[05:00 -> 05:03] So this is what we would see mostly in the project.
+[05:03 -> 05:05] We go from this noise and then this whole thing
+[05:05 -> 05:06] is also implemented.
+[05:06 -> 05:09] So we don't like similar to LLMs and text generation
+[05:09 -> 05:12] where we don't have to implement the top P or top K sampling.
+[05:12 -> 05:15] There was just this loop and then hugging face
+[05:15 -> 05:17] was already giving us the implementation.
+[05:17 -> 05:18] It's the same process.
+[05:18 -> 05:21] In practice, when we want to implement
+[05:21 -> 05:24] or we want to build a text to image or text to video model,
+[05:24 -> 05:28] most of these functionalities are already given or provided.
+[05:28 -> 05:30] So this is just a quick overview.
+[05:30 -> 05:33] So the project starts with building a text to image
+[05:33 -> 05:36] and just playing around with some hyper parameters
+[05:36 -> 05:41] to see what makes difference and how it makes difference.
+[05:41 -> 05:44] And then after that, we do the same for the video.
+[05:44 -> 05:49] And then finally, at the very end, we put together everything we learned.
+[05:49 -> 05:53] And we also add a router, which can be a lightweight LLM,
+[05:53 -> 05:57] to make it a multi-modal generation agent, where you can just ask it anything.
+[05:57 -> 06:01] And if your request is just a text-based request, you would answer text.
+[06:01 -> 06:04] If it's an image generation request, it would generate an image.
+[06:04 -> 06:07] And if it's a video generation request, it would generate video.
+[06:07 -> 06:09] And that's very similar to a chagepit.
+[06:09 -> 06:11] If I ask, how are you?
+[06:11 -> 06:13] How are you?
+[06:13 -> 06:18] It would output text because my question type, the nature of my question requires just a textual output.
+[06:18 -> 06:27] But if I say generate an image of a dog, then it would be different.
+[06:27 -> 06:28] The UI is different.
+[06:28 -> 06:33] So what is happening under the hood, there is some mechanism or some model that determines
+[06:33 -> 06:39] that this request is an image generation request and then it no longer sends it to the same model,
+[06:39 -> 06:40] same GPT-5 model.
+[06:40 -> 06:43] it now sends it to an image model.
+[06:43 -> 06:46] I think for Open Air is GPT image or something like that,
+[06:46 -> 06:49] or I don't know what they are doing under the boot.
+[06:49 -> 06:50] But one of their latest image models
+[06:50 -> 06:55] that they introduced was their GPT image.
+[06:56 -> 06:58] But anyway, we would just try to build something like this.
+[06:58 -> 07:01] I don't know if it works for videos or not.
+[07:01 -> 07:02] I think it would not.
+[07:02 -> 07:04] I'm not sure if I asked to generate a video,
+[07:04 -> 07:07] it would generate a video using sorta model.
+[07:07 -> 07:12] Let me try generate a video of a doc.
+[07:15 -> 07:18] I can't directly generate or render videos.
+[07:18 -> 07:20] There is definitely some reasoning behind it,
+[07:20 -> 07:24] but yeah, what we would build is capable of doing this.
+[07:24 -> 07:26] It's just a simplified version,
+[07:26 -> 07:28] but it would be capable of doing that.
+[07:28 -> 07:31] All right, so now we can go to the project.
+[07:31 -> 07:36] I downloaded this project and I opened it on Kerzur here.
+[07:37 -> 07:40] And then this we are going to run it on Google Colab
+[07:40 -> 07:42] because image generation and video generation models
+[07:42 -> 07:46] are more intense and requires more computation.
+[07:48 -> 07:51] So it's typically required GPUs, good models out there,
+[07:51 -> 07:53] and powerful GPUs.
+[07:53 -> 07:56] And so in this case, I prefer just to rely on Google Colab
+[07:56 -> 07:57] so we can use their GPU.
+[07:59 -> 08:02] And one more thing to note before we start,
+[08:02 -> 08:05] as we move to, as we move,
+[08:05 -> 08:10] As we move forward in this project,
+[08:11 -> 08:15] there might be cases where we first implement something simpler,
+[08:15 -> 08:17] and then we try to grind it,
+[08:17 -> 08:18] and then we run into efficiency issues,
+[08:18 -> 08:20] and then we go back and fix things,
+[08:20 -> 08:23] or try to make it more efficient.
+[08:23 -> 08:25] So that's intentional.
+[08:25 -> 08:30] So I have opened this call app, and it's already here.
+[08:30 -> 08:40] And so, yeah, now I guess we can start doing the projects step by step.
+[08:40 -> 08:45] So the first part is text to image.
+[08:45 -> 08:51] The environment set up, in this case, we are relying on some pre-trained text to image and
+[08:51 -> 08:53] text to video models.
+[08:53 -> 08:56] They are hosted on, they are provided by hugging face.
+[08:56 -> 09:05] So if I search text to image models, a game face, it would probably give me a list of possible
+[09:05 -> 09:07] models out there which I can use.
+[09:07 -> 09:12] So it might be an interesting practice if you are curious to go read some of these and try
+[09:12 -> 09:17] some of these like flux are really, really good, especially the newer versions.
+[09:17 -> 09:21] Some of these I think this is pretty recent and coin as always it's the model, the models
+[09:21 -> 09:23] are awesome.
+[09:23 -> 09:25] And then decibel diffusion.
+[09:25 -> 09:27] So all these are interesting models, and some of those are very unique.
+[09:27 -> 09:32] So if you're interested, it's typically a good practice to try some of these.
+[09:32 -> 09:37] But basically, what all of these are offering is, let's say, when.
+[09:37 -> 09:43] If you click on them, you can use this model.
+[09:43 -> 09:46] And then basically, it shows you how to use it.
+[09:46 -> 09:51] It shows you the instruction and the model ID to use.
+[09:51 -> 09:56] So some of these models require you to log in.
+[09:56 -> 09:58] And then for logging in into Hugging phase,
+[09:58 -> 09:59] you require a token.
+[09:59 -> 10:01] So I'm going to do the token here,
+[10:01 -> 10:05] just so we go over it live.
+[10:05 -> 10:10] So here we can click access tokens,
+[10:12 -> 10:14] and then my password.
+[10:16 -> 10:19] And then here I have a bunch of already from before
+[10:19 -> 10:20] some tokens.
+[10:20 -> 10:25] You can create a new token or you can decide to refresh some of this.
+[10:25 -> 10:27] I think I can refresh this one.
+[10:31 -> 10:32] And then it would give me a new token.
+[10:32 -> 10:38] I'm copying it and pasting it here.
+[10:41 -> 10:45] So now this should allow me to download whatever models that require
+[10:45 -> 10:49] hugging face login to work and I can download.
+[10:49 -> 10:52] So let me run this cell.
+[10:58 -> 10:59] Great.
+[10:59 -> 11:03] And now let's also import these libraries
+[11:03 -> 11:05] to make sure that we have all the dependencies
+[11:05 -> 11:06] that we need.
+[11:06 -> 11:06] Since we are on Google Colab,
+[11:06 -> 11:09] we already have the dependencies most likely.
+[11:09 -> 11:10] So it would just run.
+[11:10 -> 11:13] But the libraries that we are importing here
+[11:13 -> 11:16] is one is torch, which is for our like torch related,
+[11:16 -> 11:18] like basic stuff.
+[11:18 -> 11:21] Transformers is the hugging face transformer
+[11:21 -> 11:22] beside in previous projects.
+[11:22 -> 11:24] It's mostly for the to load the LLM
+[11:24 -> 11:25] and we'll see why we need LLM,
+[11:25 -> 11:27] that's for routing purposes.
+[11:28 -> 11:30] Oh, a random GCR just minor things
+[11:30 -> 11:35] and diffuser is basically image and video generation version
+[11:35 -> 11:37] of transformers offered by hugging face.
+[11:37 -> 11:42] So with diffusers, you can just load models and use them.
+[11:42 -> 11:43] All right, so it seems we are good.
+[11:43 -> 11:47] The CUDA true, so we are on GPU.
+[11:47 -> 11:51] So GPU is available and torch is good and it's a good version.
+[11:51 -> 11:57] One more thing I want to make sure is that I select the right runtime.
+[11:57 -> 12:00] So I want to use GPU or not CPU.
+[12:00 -> 12:03] So change runtime type.
+[12:03 -> 12:06] So it's already on T4, which is good.
+[12:06 -> 12:11] Great. So the R set up will go to the text to image.
+[12:11 -> 12:16] There are again lots of different text to image models that you can use.
+[12:16 -> 12:23] In this case, we are going to rely on what is suggested here,
+[12:23 -> 12:25] stable diffusion Excel.
+[12:25 -> 12:29] So I have already this here.
+[12:29 -> 12:31] So this is a stability AI,
+[12:31 -> 12:34] a stable diffusion Excel base one.
+[12:34 -> 12:35] This is just the model ID.
+[12:35 -> 12:38] We use it to load the model.
+[12:38 -> 12:43] So the rest I just implemented,
+[12:43 -> 12:47] they are very, again, the auto complete.
+[12:50 -> 12:53] All right, that's probably fine.
+[12:53 -> 12:55] So you can do pipeline.
+[12:55 -> 12:58] So previously for text, we used to do pipeline text
+[12:58 -> 13:01] or just pipeline object.
+[13:01 -> 13:04] So here I'm going to do pipe image
+[13:04 -> 13:09] and then diffusion pipeline, which we imported here.
+[13:09 -> 13:11] This is used to load pre-trained pipelines,
+[13:11 -> 13:13] image generation pipelines.
+[13:13 -> 13:15] And then dot from pre-trained.
+[13:15 -> 13:19] So this is very similar to how we used to do it for text
+[13:21 -> 13:23] from pre-trained.
+[13:23 -> 13:26] So a couple of things we need to pass, model ID.
+[13:29 -> 13:30] Let's keep it like that.
+[13:31 -> 13:35] And, all right.
+[13:35 -> 13:38] So this is going to load the model.
+[13:38 -> 13:44] Now, if you load the model, it's going to take quite some time,
+[13:44 -> 13:45] because by default, it's going to be on CPU.
+[13:45 -> 13:51] So I'm going to move this loaded model to CUDA, which
+[13:51 -> 13:56] is the GPU that is available on Google Cola.
+[13:56 -> 14:00] You can also say if torus.cuda.is available as CPU.
+[14:00 -> 14:06] So here, we are just moving the loaded pre-trained model
+[14:06 -> 14:08] into GPU if available.
+[14:08 -> 14:10] So now let me run this.
+[14:10 -> 14:15] It would else CPU.
+[14:18 -> 14:20] It may take a while because some of these models,
+[14:20 -> 14:22] they do have billions of parameters,
+[14:22 -> 14:28] and just loading them is several gigabytes, and it takes time.
+[14:28 -> 14:32] So in this project, we would have a little bit of overhead
+[14:32 -> 14:35] while these models are being downloaded.
+[14:35 -> 14:38] So in the meantime, I will just go to the next cell
+[14:38 -> 14:40] and go over the implementation,
+[14:40 -> 14:43] and then we'll come back by that time it should be ready.
+[14:43 -> 14:44] But you can see there are a bunch of things
+[14:44 -> 14:49] that the pipeline is downloading.
+[14:49 -> 14:51] So one is the like texting folder.
+[14:51 -> 14:53] This is important because we signed a lecture
+[14:53 -> 14:56] that in text to video models,
+[14:57 -> 14:59] after training your model,
+[14:59 -> 15:01] there is this texting folder part.
+[15:01 -> 15:02] So that's part of it.
+[15:02 -> 15:05] That's basically a way so you can influence the generation
+[15:05 -> 15:06] with your description.
+[15:06 -> 15:08] You provide the description, the description
+[15:08 -> 15:11] goes to the texting folder, which is usually trained separately.
+[15:11 -> 15:13] And then the output of this texting folder
+[15:13 -> 15:18] would be just a sequence of vectors.
+[15:18 -> 15:20] And then those sequence of vectors along with the pure noise
+[15:20 -> 15:22] goes into the diffusion model.
+[15:22 -> 15:25] And this is how the generation works.
+[15:25 -> 15:28] So going back here, so that's why it's
+[15:28 -> 15:29] downloading the texting folder.
+[15:29 -> 15:31] This is what texting folder is.
+[15:31 -> 15:34] also tokenizer for the text encoder.
+[15:35 -> 15:36] What else?
+[15:36 -> 15:37] Some configs for the model,
+[15:37 -> 15:41] like which specify the hyper parameters,
+[15:41 -> 15:45] the hyper parameters of this Estable Diffusion model.
+[15:45 -> 15:46] And then a bunch of other things,
+[15:46 -> 15:48] like the actual safe tensors,
+[15:48 -> 15:50] like the actual weights of the model
+[15:50 -> 15:51] that is being downloaded.
+[15:51 -> 15:53] And those are usually like 10 gigabytes
+[15:53 -> 15:57] of storage needed.
+[15:57 -> 15:59] So while this is being downloaded,
+[15:59 -> 16:02] Let's go here and let's implement this.
+[16:03 -> 16:05] So here now we downloaded the model.
+[16:05 -> 16:07] It's already pre-trained, meaning that the weights
+[16:07 -> 16:10] are already adjusted to correctly generate images
+[16:10 -> 16:13] when you provide a textual description.
+[16:13 -> 16:17] So let's create a prompt here cinematic.
+[16:17 -> 16:19] I will use the same examples
+[16:19 -> 16:23] that we have in the solution that we would release.
+[16:23 -> 16:24] So we keep things consistent.
+[16:24 -> 16:45] So, for this prompt, I used chat GPT to give me a prompt, just a random prompt.
+[16:45 -> 16:50] So this is where it's coming from if you're curious.
+[16:50 -> 16:53] So we have this prompt.
+[16:53 -> 16:55] Now, the rest is very simple.
+[16:55 -> 16:58] Hugging face already abstracted away all those loops
+[16:58 -> 17:01] and iterations and denoising and subtracting the noise
+[17:01 -> 17:04] and like passing the input to the model,
+[17:04 -> 17:06] they're subtracting the noise and getting
+[17:06 -> 17:09] a denoise model, denoise version of the image,
+[17:09 -> 17:11] again passing it to the model and so on.
+[17:11 -> 17:13] So this loop is already,
+[17:18 -> 17:22] this loop here, it's already available by Hugging Face.
+[17:22 -> 17:25] So we don't need to implement it.
+[17:25 -> 17:27] If in future you are interested to learn how to implement this,
+[17:27 -> 17:29] you can go and take a look at the implementation
+[17:29 -> 17:31] of the diffusion pipeline.
+[17:31 -> 17:34] And you would see this the loop.
+[17:34 -> 17:35] It's not, it's very simple.
+[17:36 -> 17:41] So to use this, we can say pipe image
+[17:41 -> 17:42] and simply pass the prompt.
+[17:44 -> 17:48] And then since it may, it outputs different things
+[17:48 -> 17:51] and then it may expect the batches.
+[17:51 -> 17:56] So here we also take the, like do dot images zero
+[17:56 -> 17:58] to get the image.
+[18:00 -> 18:02] Great, so now we have this.
+[18:02 -> 18:06] And then I print image to see what the output is.
+[18:06 -> 18:08] So let's see where we are.
+[18:12 -> 18:16] Okay, we are half a rule here.
+[18:16 -> 18:19] And then it may not also work.
+[18:19 -> 18:20] That's the,
+[18:27 -> 18:30] so that's because this is not the most efficient way
+[18:30 -> 18:31] to load this model.
+[18:33 -> 18:36] Let me figure out a better way to make this faster.
+[18:41 -> 18:42] Okay, perhaps we can just continue.
+[18:42 -> 18:45] Well, that is being downloaded.
+[18:45 -> 18:46] So,
+[18:49 -> 18:53] Or maybe we'll wait.
+[18:53 -> 18:55] It's...
+[18:55 -> 19:23] So in the meantime, I can explain this part.
+[19:23 -> 19:28] What is going to happen here is that when we call pipe image and send this prompt, under
+[19:28 -> 19:32] the hood, the prompt goes into the texting coder.
+[19:32 -> 19:35] The texting coder produces a sequence of vectors.
+[19:35 -> 19:40] The sequence of vectors along with the model, they go into a loop, they start with a pure
+[19:40 -> 19:45] random noise, and then at each step, it denoises this image.
+[19:45 -> 19:51] So the image becomes clearer and clearer, and it becomes more similar to this sentence.
+[19:51 -> 19:58] Now, there are a fixed set of steps that is loop continues.
+[19:58 -> 20:01] And it also depends on how the model was trained.
+[20:01 -> 20:06] There was this DDPM paper.
+[20:06 -> 20:10] DDPM, if you are interested, you can read it.
+[20:10 -> 20:19] It's basically the paper that introduced the text, like diffusion model with generated images
+[20:19 -> 20:25] with a reasonable quality. So this paper based on all the theories and mathematical details,
+[20:25 -> 20:33] it was suggesting 1000 steps, I think. Yes, so they set 1000 steps for the denoising process.
+[20:35 -> 20:41] And then later there was this DDIM paper, when it just changes the in fairness time process,
+[20:41 -> 20:48] to go from 1000 denoising steps into 50 steps. So it's typically much, much, much faster and more
+[20:48 -> 20:56] efficient. So again, if you're interested, there are lots of theories and details, but if you search 50,
+[21:01 -> 21:08] so you see these are like different number of steps where they go over the denoising process,
+[21:08 -> 21:14] and they're showing that 50 is a reasonable number of iterations based on the error. And obviously,
+[21:14 -> 21:19] if you do more denoising process, the error would be less, meaning that the images would be
+[21:19 -> 21:25] clearer, but there is a trade-off between the quality of the generated content and the
+[21:28 -> 21:36] cost and time. So let's go back here. Okay, this is downloaded. Let me run this. I think, again,
+[21:36 -> 21:42] we have to wait. So the 50 that you are seeing here are the number of iterations. It's the same
+[21:42 -> 21:48] So under the hood by default, this pipe image is relying on DDIM, not DDPM, and the default value is 50.
+[21:48 -> 21:55] We can easily change it to smaller or larger numbers to see how it changes.
+[21:55 -> 22:03] So while it's running, this is basically the experiment for 2.3, experimenting with different inference steps.
+[22:03 -> 22:14] And again, what you should expect is that as you increase the number of steps, you should
+[22:14 -> 22:17] see higher quality images.
+[22:17 -> 22:24] And as you decrease the number of steps, you would see less quality images, but faster images
+[22:24 -> 22:26] are going to be generated faster.
+[22:26 -> 22:32] So what we are going to do here is we are going to experiment with this.
+[22:32 -> 22:39] 10, 25 and 50 are three different thresholds that we would use to see how the quality would
+[22:39 -> 22:43] be different.
+[22:43 -> 22:46] And then this part is just plotting, so it's already provided, so I only need to implement
+[22:46 -> 22:48] the core part.
+[22:48 -> 22:56] So for the prompt, let me use the exact same prompt here.
+[22:56 -> 22:58] So we have the prompt.
+[22:58 -> 23:01] Now, let's also create a list of steps list,
+[23:03 -> 23:07] just to be faster for the purpose of live session,
+[23:07 -> 23:09] I'll set a smaller values.
+[23:09 -> 23:12] So I'll set five, 15 and 30,
+[23:12 -> 23:13] but in practice you can't show a different thing.
+[23:13 -> 23:16] So I think that's the purpose of this stuff.
+[23:16 -> 23:17] Visualizing the diffusion process
+[23:17 -> 23:19] with all different steps.
+[23:19 -> 23:21] So we are not gonna do this, it's gonna take time,
+[23:21 -> 23:23] but the logic of implementation
+[23:23 -> 23:25] is going to be exactly similar to this.
+[23:25 -> 23:30] just this steps list can be all values from zero to 50.
+[23:31 -> 23:33] All right, so we have three steps
+[23:33 -> 23:37] that we are interested to see how it would look like.
+[23:37 -> 23:39] I'll go over each steps.
+[23:41 -> 23:44] I would generate the image.
+[23:51 -> 23:53] Num, inference steps,
+[23:53 -> 23:57] It is what hugging face diffuser is providing us
+[23:57 -> 24:02] to control the number of inferences steps
+[24:02 -> 24:04] or denoising steps.
+[24:04 -> 24:07] So for this we'll set it to a steps.
+[24:08 -> 24:13] And then, so there is this guidance, the scale.
+[24:13 -> 24:16] I'm not going to go too deep into this.
+[24:16 -> 24:18] If you are interested, I would suggest to read the
+[24:18 -> 24:29] I don't know if this is the same paper or not.
+[24:29 -> 24:35] So I suggest you first take a look at this classifier free diffusion guidance and then
+[24:35 -> 24:39] you would get a sense of what the guidance means.
+[24:39 -> 24:41] So I'm not going to cover that.
+[24:41 -> 24:43] All right.
+[24:43 -> 24:46] So there was an error and that was expected.
+[24:46 -> 24:59] We are seeing CUDA out of memory, and then it's because these models are big, and the free GPUs are not too powerful.
+[24:59 -> 25:07] So just loading the model this way won't work. So I'll go back and I'll make it more efficient.
+[25:07 -> 25:13] So when we say from pre-trained, there are other things that we can specify.
+[25:13 -> 25:16] One thing that we can specify is the dtype.
+[25:16 -> 25:21] Let me go over what dtype is.
+[25:21 -> 25:24] By default, neural network models, including
+[25:24 -> 25:27] element and diffusion models, are trained,
+[25:27 -> 25:31] are saved with float32,
+[25:31 -> 25:34] meaning that each weight or each parameter of
+[25:34 -> 25:36] this neural network has four bytes.
+[25:36 -> 25:40] Now, one way to keep these things more efficient,
+[25:40 -> 25:44] We can just load them and ask PyTorch,
+[25:44 -> 25:46] or in this case, just hugging face takes care of it,
+[25:46 -> 25:50] to set the type to something more efficient.
+[25:50 -> 25:52] So in this case, we can set it to float 16,
+[25:52 -> 25:56] which only requires two bytes per parameters.
+[25:56 -> 26:00] So this way, if the model required, let's say,
+[26:00 -> 26:03] like, I don't know, like 20 gigabytes of memory to be loaded,
+[26:03 -> 26:09] but just this simple change, it now requires almost half of that.
+[26:09 -> 26:11] So 10 GB, let's say.
+[26:11 -> 26:14] And that makes a big difference, because the best GPUs out there,
+[26:14 -> 26:17] like H100, they have like 80 gigabytes of memory.
+[26:17 -> 26:20] And then we need some buffer in the memory
+[26:20 -> 26:22] to be available for the generation process.
+[26:22 -> 26:29] So it's always good to save that memory for generation.
+[26:29 -> 26:34] So this simple change can make a big, big difference.
+[26:34 -> 26:39] So that's basically the main thing that we needed to do here.
+[26:41 -> 26:45] If you are interested, you can search this variant, I'm not covering it here.
+[26:45 -> 26:46] But these are just minor things.
+[26:46 -> 26:51] The key thing is just to load it in lower precision type.
+[26:52 -> 26:55] So I hope that if I run it again, it would not.
+[26:56 -> 26:57] I don't know what's going to happen.
+[26:57 -> 27:00] I don't know if it has to download the whole thing or not.
+[27:01 -> 27:02] Oh, and one more thing before I do this.
+[27:02 -> 27:06] So that's one way that we can make this thing more efficient.
+[27:09 -> 27:13] The other thing is after this is loaded, there is this attention mechanism.
+[27:13 -> 27:15] So we already discussed attention.
+[27:17 -> 27:20] And attention is typically not efficient because it's.
+[27:22 -> 27:27] It's not efficient because it grows.
+[27:28 -> 27:30] It's grows with the sequence lens.
+[27:30 -> 27:33] So it's a square, like S square,
+[27:33 -> 27:38] the time complexity of it as the sequence length increases.
+[27:39 -> 27:42] And in images and videos, we saw in the lecture
+[27:42 -> 27:45] that the first step is to convert the image
+[27:45 -> 27:48] or video into a sequence of vectors.
+[27:48 -> 27:50] And that's because we want to keep it
+[27:50 -> 27:53] and make it proper for transform and to process it.
+[27:53 -> 27:55] And in high resolution images or videos or models
+[27:55 -> 27:58] that are trained with high resolution images and videos,
+[27:58 -> 28:00] this sequence is going to be very long.
+[28:00 -> 28:04] So since the sequence is long, computing the attention
+[28:04 -> 28:07] scores within the DIT model is going to take a lot of time
+[28:07 -> 28:09] and requires a lot of memory.
+[28:09 -> 28:11] So attention is typically the bottleneck.
+[28:11 -> 28:13] There has been a lot of work, a lot of efforts
+[28:13 -> 28:16] on making attention more efficient.
+[28:16 -> 28:18] And one really, really good paper
+[28:18 -> 28:21] that in practice many companies are relying on
+[28:21 -> 28:23] is flash attention paper.
+[28:23 -> 28:28] And right now they have flash attention three, I think.
+[28:28 -> 28:30] Or maybe there are also more recent versions.
+[28:30 -> 28:35] So this paper, if you are interested, you can take a look.
+[28:35 -> 28:38] It's very difficult if you don't have a hardware background
+[28:38 -> 28:41] or you don't also understand it fully.
+[28:41 -> 28:45] But then they go into the very lower levels of,
+[28:45 -> 28:48] like they rely on a lot of characteristics of,
+[28:48 -> 28:51] like the how the GPUs are designed and how these things work.
+[28:51 -> 28:57] And then they use that to make the attention more efficient.
+[28:57 -> 28:58] So this is one example.
+[28:58 -> 29:03] There are other variants of making attention linear.
+[29:03 -> 29:09] It's time complexity in terms of memory that is needed.
+[29:09 -> 29:16] So these are only really if you are really interested to know the low levels and how GPUs work.
+[29:16 -> 29:27] But in practice, we almost always need to rely on those efficient versions of attention.
+[29:27 -> 29:30] Both when we are training and when we are using the model.
+[29:30 -> 29:36] Otherwise, these models would be quite expensive and it's not even possible to load them.
+[29:36 -> 29:42] That's why a lot of startups or companies that are offering to generate images or videos,
+[29:42 -> 29:45] especially for videos, the length of the video is limited.
+[29:45 -> 29:48] So initially it was like two seconds and then it was five seconds.
+[29:48 -> 29:52] And even these days, I don't think there is any company that can generate images
+[29:52 -> 29:57] natively using the foundation model over like 10 seconds or something.
+[29:57 -> 30:01] That's mostly because the attention is the bottleneck and also these models,
+[30:01 -> 30:05] they're big enough and the memory of the GPU is limited.
+[30:05 -> 30:10] So one thing that I'm going to do here is to set,
+[30:10 -> 30:12] enable the attention and slicing.
+[30:12 -> 30:15] If you are interested, I'm not going to go over this.
+[30:15 -> 30:19] like the high level I covered, it's all about making attention more efficient.
+[30:20 -> 30:28] So now with these two lines, things should be more efficient, I hope. Let me rerun this.
+[30:31 -> 30:36] Okay, since it's going to do it from the start, just to make sure we are safe,
+[30:36 -> 30:43] I'm going to restart the session just in case the memory is not empty. So let me run this again.
+[30:45 -> 30:48] import.
+[31:09 -> 31:12] All right. And then now I'm going to run this.
+[31:12 -> 31:20] Great. So it's going to just run and download the model and move it to GPU and make sure
+[31:20 -> 31:25] that the parameters are lower precision and then it will enable the attentionless list.
+[31:25 -> 31:31] So while it's being run, after it runs, I would run this again with the same set of inferences
+[31:31 -> 31:36] steps 50 and then we'll see if it works or not and what the image looked like. But what
+[31:36 -> 31:40] we should expect is that first it should work meaning that we should not see Kuda out of memory
+[31:40 -> 31:43] error and second it should be faster.
+[31:44 -> 31:46] So let's see if that's going to be the case.
+[31:49 -> 31:53] I'm going to move forward while that's being run and going through this implementation.
+[31:54 -> 32:03] So we set these three steps and then we went through them and then we generate the image using the very similar code as before.
+[32:04 -> 32:09] But the only different thing is that we now set the numinferencing steps and we set it to a steps.
+[32:09 -> 32:14] And these keep changing with newer versions
+[32:14 -> 32:16] and depending on what tool you are using.
+[32:16 -> 32:17] So the best way to figure this out
+[32:17 -> 32:20] is just search the documentations.
+[32:24 -> 32:25] Like something like this,
+[32:25 -> 32:29] and then we'll just probably show you how to use pipelines.
+[32:34 -> 32:39] So if I search, so you would see that
+[32:39 -> 32:40] This is how it's being used.
+[32:40 -> 32:43] So these kind of documentations are typically very useful
+[32:43 -> 32:48] before implementing any text to image or video generation models.
+[32:50 -> 32:53] So yeah, just wanted to share that these things keep being changed
+[32:53 -> 32:57] and I don't even memorize most of these things.
+[32:57 -> 32:59] As long as you know what you are looking for,
+[32:59 -> 33:02] it can be found online with some searches.
+[33:03 -> 33:06] Great, so this is done.
+[33:06 -> 33:14] We have the images.
+[33:14 -> 33:17] And now I need to create a list of images here.
+[33:17 -> 33:19] Oh, it's already here.
+[33:19 -> 33:20] Now we need to append.
+[33:20 -> 33:24] So we'll append all these generated images into the image.
+[33:24 -> 33:27] So we keep a list of images.
+[33:27 -> 33:33] And once we have that, oh, my session crashed, unfortunately,
+[33:33 -> 33:35] after using all available.
+[33:42 -> 33:44] I don't know what happened.
+[33:47 -> 33:52] The best way is to rerun it again.
+[34:03 -> 34:19] In practice, in companies, these things are not going to happen because you typically have
+[34:19 -> 34:22] access to good, powerful GPUs.
+[34:22 -> 34:28] All right, this is also good.
+[34:28 -> 34:42] And by the way, these things happen a lot.
+[34:42 -> 34:48] I remember when I was training foundation model in Adobe for text-to-video generation.
+[34:48 -> 34:54] I was dealing with this CUDAI-acob memory like 20% of my time.
+[34:54 -> 34:59] That was for training, so that's a different story, but still it happens frequently.
+[34:59 -> 35:03] And then you just need to figure out what is happening, what is the bottleneck, how can
+[35:03 -> 35:08] it be more efficient and so on.
+[35:08 -> 35:12] So it's going to be an unfortunate thing.
+[35:12 -> 35:15] So let me just copy paste what we had.
+[35:24 -> 35:42] This seems to be loading.
+[35:42 -> 35:52] I'm going to also put this here.
+[35:52 -> 35:59] And then our implementation for the system.
+[36:15 -> 36:21] It's also just a best practice kind of suggestion that I learned is that it's always good to load
+[36:21 -> 36:24] It's always good to load, so when you are loading the model,
+[36:24 -> 36:25] which is very time consuming,
+[36:25 -> 36:28] it's always best to have it in a single cell.
+[36:28 -> 36:32] So don't even move it to CUDA or whatever.
+[36:32 -> 36:35] And then all these things can be run in the next cell.
+[36:35 -> 36:37] So if there is a typo issue,
+[36:37 -> 36:39] which apparently I had a typo issue,
+[36:39 -> 36:42] but if there are some problems or something is wrong,
+[36:42 -> 36:45] I mean, you don't have to wait again to download the model.
+[36:45 -> 36:49] So in this case, I was not following my own best practice,
+[36:49 -> 36:52] but that's typically a good thing.
+[36:52 -> 36:55] It helps to prototype faster.
+[36:55 -> 36:57] All right, so while this is gonna take a while
+[36:57 -> 37:01] to be loaded as we saw,
+[37:01 -> 37:03] and then after those two, I'm going to run this.
+[37:04 -> 37:06] And then this part I already covered
+[37:06 -> 37:08] visualizing the diffusion process.
+[37:08 -> 37:10] It's optional, you're not gonna implement it.
+[37:10 -> 37:12] The implementation is going to be exactly similar to this.
+[37:12 -> 37:14] Just the difference is that
+[37:14 -> 37:19] You just need to go over all the steps.
+[37:20 -> 37:22] So the next cell is text to video.
+[37:22 -> 37:25] I'm going to pause here.
+[37:25 -> 37:27] And while this is being run,
+[37:27 -> 37:30] we can maybe slightly change the format decision
+[37:30 -> 37:31] and take some questions.
+[37:33 -> 37:35] For the questions, please keep them technical
+[37:35 -> 37:38] and relevant to the text to image only.
+[37:38 -> 37:41] For anything else, we would just cover them at the very end.
+[37:41 -> 37:45] So only please questions relevant to what we just implemented
+[37:45 -> 37:48] or if it's related to text to image.
+[37:55 -> 37:56] Sonia?
+[37:56 -> 37:57] Yes, hi, Ali.
+[37:57 -> 37:59] Thank you for the session.
+[37:59 -> 38:06] So like you said, hugging faces hosting all these models.
+[38:06 -> 38:10] So all these, we picked one that's stable, diffusion,
+[38:10 -> 38:14] Excel, all these are open-weight, open-source,
+[38:14 -> 38:16] or whatever is on the interface.
+[38:16 -> 38:17] Yeah, that's a good question.
+[38:17 -> 38:22] In general, if a tool or library, like Hugging Face,
+[38:24 -> 38:27] is allowing you or offering some models,
+[38:27 -> 38:29] they must be open-weight,
+[38:29 -> 38:34] because that's the only way that these tools or libraries
+[38:34 -> 38:36] can host those models and then you can download them.
+[38:36 -> 38:38] As soon as you download them,
+[38:38 -> 38:39] you have access to the model.
+[38:39 -> 38:41] like here, like this pipe image.
+[38:41 -> 38:43] I mean, this is one way you can download it,
+[38:43 -> 38:45] but what is happening under the hood here
+[38:45 -> 38:46] is it's actually downloading the model.
+[38:46 -> 38:50] So you can go and inspect and look at all the weights,
+[38:50 -> 38:51] even fine-tune them.
+[38:51 -> 38:56] So typically whatever you see here is open weight.
+[38:56 -> 38:58] You can download them and use them.
+[38:58 -> 39:00] You need to pay attention to their license
+[39:00 -> 39:03] because some of them are allowing commercial use cases,
+[39:03 -> 39:05] some may not, so that's a different story.
+[39:05 -> 39:08] But in terms of just accessing to the model's weight,
+[39:08 -> 39:12] Yes, they must be open to be hosted in these places.
+[39:13 -> 39:17] Okay, and then we just use like that access token,
+[39:17 -> 39:21] that may be second step to access them, right?
+[39:21 -> 39:24] Yes, yes, and that's more for authentication purposes.
+[39:24 -> 39:27] Yes, and I think many other APIs
+[39:27 -> 39:28] or also tools require that.
+[39:28 -> 39:33] I think even LAMO, like META, LAMO, like LAMO from META,
+[39:34 -> 39:35] when they released the model,
+[39:35 -> 39:38] they were also requiring some sort of authentication
+[39:38 -> 39:40] to go through some forms or something like that.
+[39:40 -> 39:44] So for all these big models that are certain risks,
+[39:44 -> 39:47] there is always some kind of authentication required
+[39:47 -> 39:51] and some like agreement kind of thing.
+[39:52 -> 39:53] I see, okay, God.
+[39:53 -> 39:56] So this is just, this API keys required
+[39:56 -> 39:58] for some security reasons, right?
+[39:58 -> 40:00] Something, even if anything, I believe.
+[40:00 -> 40:01] I think so.
+[40:03 -> 40:05] We can ask trackypity to see if there are other reasons.
+[40:05 -> 40:07] There might be also other reasons,
+[40:07 -> 40:09] but I feel one important aspect is for big models,
+[40:09 -> 40:11] they are quite capable.
+[40:11 -> 40:13] And in general, you need to make sure
+[40:13 -> 40:18] that you know the policy and you accept the agreements
+[40:19 -> 40:21] or whatever they are having yet.
+[40:21 -> 40:22] Got it.
+[40:22 -> 40:25] So if you don't mind, I've read it online,
+[40:25 -> 40:28] but if you could go a little bit over torch,
+[40:28 -> 40:31] just for a few seconds maybe,
+[40:31 -> 40:33] or whatever you want to give.
+[40:33 -> 40:36] If it's a little bit torch here.
+[40:37 -> 40:40] Or you want me to do on my own, I can do it if you want to skip it.
+[40:42 -> 40:47] If it's to isolated, if possible, let's skip it for the for the no worries.
+[40:47 -> 40:53] No worries. So yeah, and then you know, like we said in runtime,
+[40:54 -> 41:02] we set it to use the T4 GPU, right? Change runtime, we did that. And again,
+[41:02 -> 41:09] do we still need to write this code that .2 could I mean despite of that?
+[41:09 -> 41:13] Oh yes, yes, we need to do that.
+[41:13 -> 41:20] And in general, what is going to happen is when you change that one time, basically it's giving you access to the accelerator.
+[41:20 -> 41:27] So in general, let's say, forget about Cola, Cola, they might also have their own defaults, but this is the general case.
+[41:27 -> 41:33] general case. You have a machine in your company and then the machine also
+[41:33 -> 41:38] offers you a GPU. So you have access on your machine, you have access to GPU. And
+[41:38 -> 41:41] just now this GPU can be cloud-based or it can be a physical GPU. It doesn't matter.
+[41:41 -> 41:48] So you have an ID and then the ID is, there is also a GPU available to you. Now
+[41:48 -> 41:51] the just the fact that there is a GPU like a Harvard GPU available to you, it
+[41:51 -> 41:56] It doesn't mean that it's going to be used.
+[41:56 -> 41:59] So in order to use them, you need to move tensors.
+[41:59 -> 42:01] And at the end of the day, everything is just a tensor.
+[42:01 -> 42:04] I mean, we see this image and it's an object.
+[42:04 -> 42:07] But if you go into the model, the model itself
+[42:07 -> 42:08] is just a tensor.
+[42:08 -> 42:11] The input that you sent, like this sentence here,
+[42:11 -> 42:13] it's going to be a set of tensors, right?
+[42:13 -> 42:15] It's going to go to the tokenizer.
+[42:15 -> 42:18] The tokenizer output is going to be a sequence of tokens.
+[42:18 -> 42:21] And then sequence of tokens, they will be presented
+[42:21 -> 42:23] just numbers and they're in a tensor.
+[42:23 -> 42:26] So everything is going to be tensor.
+[42:26 -> 42:28] In order to use your accelerator,
+[42:28 -> 42:30] whether it's GPU, TPU or anything,
+[42:30 -> 42:35] you have to explicitly move your tensors to GPU
+[42:35 -> 42:38] and also move them back from GPU to CPU.
+[42:38 -> 42:40] If for certain use cases,
+[42:40 -> 42:45] you want your process, your computations to happen on CPU.
+[42:45 -> 42:46] And that's also common.
+[42:46 -> 42:48] In certain data processing workloads,
+[42:48 -> 42:53] You occasionally want to run things on CPU for different reasons.
+[42:56 -> 42:58] Okay, so this is crashed again.
+[43:13 -> 43:17] I think I was, I think I just used a lower level model.
+[43:17 -> 43:20] this was just crashing so many times.
+[43:22 -> 43:25] Yeah, I think it also depends on sometimes when you
+[43:29 -> 43:30] when you open the call app,
+[43:30 -> 43:35] it provides more powerful GPUs.
+[43:35 -> 43:36] So it also depends on that.
+[43:36 -> 43:39] In general, I can switch to a smaller model,
+[43:39 -> 43:39] but
+[43:47 -> 43:56] Last time was, the first time was better, it was loaded the model and it went through the
+[43:56 -> 43:57] iteration.
+[43:57 -> 44:04] So I think this time it failed when it was downloading the model.
+[44:04 -> 44:10] It is obviously something related to like just the fact that we are using colab is free version,
+[44:10 -> 44:12] the GPUs are not good enough and so on.
+[44:12 -> 44:19] So I'm going to move forward with the implementation of the video while this time this one is going
+[44:19 -> 44:21] to be downloaded.
+[44:21 -> 44:28] Let me make sure that it's restarted.
+[44:51 -> 45:13] Okay, I really want to show this because it's going to run.
+[45:13 -> 45:15] I have tested this before the session.
+[45:15 -> 45:19] So I think it's just the call apping issue.
+[45:19 -> 45:22] I really want to show this before I move to the video.
+[45:22 -> 45:25] So this is going to be one last attempt.
+[45:25 -> 45:28] If it doesn't work, I would continue to the text to video.
+[45:28 -> 45:30] And in the meantime, I see there are lots of greats now,
+[45:30 -> 45:33] so I can take more questions.
+[45:33 -> 45:34] I think I finished.
+[45:34 -> 45:37] I want to ask a little bit more.
+[45:37 -> 45:38] Can you take care?
+[45:38 -> 45:39] Sure.
+[45:39 -> 45:40] Do you have more questions?
+[45:40 -> 45:42] Or is this the same?
+[45:42 -> 45:46] I mean, if that's OK, let me move forward with more questions.
+[45:46 -> 45:50] And then still I can take more questions at the very end.
+[45:50 -> 45:51] Yeah, thanks, Lonyon.
+[45:55 -> 45:55] Harpreet.
+[45:57 -> 45:58] Hey, Ali.
+[45:58 -> 45:59] So one quick question.
+[45:59 -> 46:02] So what you are experiencing is pretty natural
+[46:02 -> 46:05] in a proper ML pipeline, right?
+[46:05 -> 46:07] You try something, it fails.
+[46:07 -> 46:09] How do we make sure that we are checkpointing
+[46:09 -> 46:13] all the steps so that when a new code is deployed,
+[46:13 -> 46:16] you start from the step where it failed,
+[46:16 -> 46:17] rather than redoing the whole thing,
+[46:17 -> 46:22] which will cost time, money, everything, right?
+[46:22 -> 46:25] So what's the best practices where we check point
+[46:25 -> 46:28] and make sure that we start from a place where it failed?
+[46:28 -> 46:32] So I assume you are mostly referring to training time.
+[46:32 -> 46:32] Because at inference time, there is-
+[46:32 -> 46:34] No, not even training time.
+[46:34 -> 46:38] So even this time where we are actually doing inference
+[46:38 -> 46:40] for a user, right?
+[46:40 -> 46:42] A user asks a question, it runs through a rack pipeline
+[46:42 -> 46:45] or any other pipeline that we build,
+[46:45 -> 46:47] or image generation pipeline,
+[46:47 -> 46:49] and it fails in one of the steps, right?
+[46:49 -> 46:53] So when we do a retry or do a code fix, any of the options.
+[46:53 -> 46:56] So we start from a point where it failed,
+[46:56 -> 46:58] rather than from step zero.
+[46:59 -> 47:02] Okay, there is a still one more question I have for you.
+[47:02 -> 47:07] Are you referring to the, like from the developer point of view,
+[47:07 -> 47:11] as you are developing the inference code,
+[47:11 -> 47:15] Or you are asking this from the user perspective,
+[47:15 -> 47:17] where we want the user to have a best practices.
+[47:17 -> 47:19] So, like the best experience.
+[47:19 -> 47:21] So, when the user enters something,
+[47:21 -> 47:25] what are best practices to employ
+[47:25 -> 47:28] so that they don't see a failure thing?
+[47:29 -> 47:30] Which one you think?
+[47:30 -> 47:32] Let's take the second scenario first,
+[47:32 -> 47:34] where the user is trying to ask a question
+[47:34 -> 47:36] or a rag this application, some failure happened.
+[47:36 -> 47:39] And now we recover it, how do we recover from it?
+[47:39 -> 47:41] and we start from the step where it failed,
+[47:41 -> 47:43] rather from step zero.
+[47:45 -> 47:46] It typically doesn't happen in practice.
+[47:46 -> 47:48] At least I've rarely seen it happen.
+[47:48 -> 47:51] I mean, as long as you have dedicated GPUs,
+[47:51 -> 47:53] which companies typically have for this purpose,
+[47:53 -> 47:56] so they have full GPUs, it's already tested
+[47:56 -> 47:58] and it's already available.
+[47:58 -> 48:00] And then everything is already unit tested,
+[48:00 -> 48:04] in a sense that we know that when the user's query comes,
+[48:04 -> 48:08] we ensure that after it's being converted
+[48:08 -> 48:13] with sequence of tokens, we drop if the sequence of tokens
+[48:13 -> 48:14] is more than a certain length.
+[48:14 -> 48:18] So all those things are put in place.
+[48:18 -> 48:20] If that's the case, it rarely happens.
+[48:20 -> 48:22] It only happens if there is a failure from GPUs.
+[48:22 -> 48:27] And that can be quite common, like failure, like GPU failures.
+[48:27 -> 48:29] But in practice, what happens is that
+[48:31 -> 48:32] there is a fallback mechanism.
+[48:32 -> 48:34] So when the questions come, when one GPU fails,
+[48:34 -> 48:38] There is a, like typically the platform
+[48:38 -> 48:40] that companies use, money tour all these GPUs
+[48:40 -> 48:42] and how it works and which ones are healthy,
+[48:42 -> 48:43] which one requires a restart.
+[48:44 -> 48:47] And then they take care of all these routing requests.
+[48:47 -> 48:50] So in case there is a request going into a GPU
+[48:50 -> 48:54] and the GPU fails for any reason, like the hardware fails,
+[48:54 -> 48:56] the request would be routed to a different GPU
+[48:56 -> 48:59] because there is not a single GPU in practice
+[48:59 -> 49:03] that are serving users requests at inferencedent.
+[49:03 -> 49:08] are typically like 10 or even hundreds of GPUs that are all dedicated only for inference.
+[49:09 -> 49:13] Okay, just crash again. Yeah, does that...
+[49:13 -> 49:19] How do we take a little bit and how do we do it from the developers point of view when they're
+[49:19 -> 49:21] developing the inference that they're doing?
+[49:24 -> 49:28] Yeah, it's mostly the thing that I just described. For example, from the developer point of view,
+[49:28 -> 49:31] you need to make sure that you have certain limits. You make sure that, for example, the
+[49:31 -> 49:36] the sequence is not going to ever exceed the certain
+[49:36 -> 49:39] threshold that your model or your system can support.
+[49:39 -> 49:41] So if the model, if the user, let's say,
+[49:41 -> 49:45] enters something here like a very big paragraph,
+[49:45 -> 49:47] you obviously don't want that.
+[49:47 -> 49:48] It may not work.
+[49:48 -> 49:51] So those are all the kind of smaller, small things.
+[49:51 -> 49:54] You need to make sure that you have as a developer
+[49:54 -> 49:59] of the application so that nothing unexpected happens.
+[49:59 -> 50:00] So that is one example.
+[50:00 -> 50:04] like we've seen a lot in production.
+[50:04 -> 50:07] The users enter something very big
+[50:07 -> 50:11] and like to feel paragraph sometimes.
+[50:11 -> 50:13] And then it goes to the text encoder,
+[50:13 -> 50:17] the text encoder generate a very long sequence of IDs
+[50:17 -> 50:18] and then things would fail.
+[50:18 -> 50:21] So it's always good to have those kind of simple
+[50:21 -> 50:23] if statements, if that's the case,
+[50:23 -> 50:26] some heuristic like drop certain parts of the text
+[50:26 -> 50:30] or rewrite it just to make sure to avoid.
+[50:30 -> 50:33] And beside that, yeah, sorry, yeah.
+[50:33 -> 50:37] And for training, when there are like 10 steps in the training,
+[50:37 -> 50:39] and we find out there's a bug in, let's say, six step,
+[50:39 -> 50:43] and they fix a bug or fine tune one of the parameters,
+[50:43 -> 50:45] and they want to start from the six step,
+[50:45 -> 50:48] not do the first five, which would have taken, let's say,
+[50:48 -> 50:49] four days to train.
+[50:49 -> 50:52] That can work, but in practice, it's not going to be data slow.
+[50:52 -> 50:54] I mean, if you see like,
+[50:54 -> 50:57] charge if it takes like 10 or 20 seconds, right?
+[50:57 -> 51:02] So doing that would introduce a lot of complexity
+[51:02 -> 51:04] if you want to check point,
+[51:06 -> 51:08] like certain a step.
+[51:08 -> 51:11] It also requires a lot of additional storage
+[51:11 -> 51:12] because as you are generating those,
+[51:12 -> 51:15] you have to just keep check point them
+[51:15 -> 51:17] and you need to do this for every different user.
+[51:17 -> 51:19] And this whole thing is gonna,
+[51:19 -> 51:21] I mean, in case something fails,
+[51:21 -> 51:25] it would just save probably a few seconds of user's time.
+[51:25 -> 51:28] So it's in practice the complexity is more than the value
+[51:28 -> 51:29] that it brings.
+[51:29 -> 51:33] At least I haven't seen like checkpointing at inference time.
+[51:33 -> 51:36] And a lot of these companies, I don't know about OpenAI,
+[51:36 -> 51:41] but I know a lot of companies offer text to image models.
+[51:41 -> 51:44] They work a lot on efficiency.
+[51:44 -> 51:45] So at the end of the day, the model
+[51:45 -> 51:51] that they end up deploying, it requires even less than 50
+[51:51 -> 51:52] steps.
+[51:52 -> 51:54] It's like less.
+[51:54 -> 51:56] There are also some works like consistency models
+[51:56 -> 51:59] if you are interested to read them.
+[51:59 -> 52:03] They are suggesting ways to make this number of
+[52:03 -> 52:07] inferences steps to down to five to or even one.
+[52:07 -> 52:12] So also take a look at and also one of the authors is Ilya.
+[52:13 -> 52:16] So this is a very interesting work
+[52:16 -> 52:18] which suggests how to go from like even 50
+[52:18 -> 52:20] or 20 steps to a smaller.
+[52:20 -> 52:24] I think they also have two or even one steps.
+[52:24 -> 52:27] And there are a lot of follow-up papers on top of
+[52:27 -> 52:31] after this consistency models with the same purpose.
+[52:31 -> 52:34] So long as they're short, companies typically do not even
+[52:34 -> 52:36] do 50 steps.
+[52:36 -> 52:39] They have a more efficient, faster model using different
+[52:39 -> 52:39] techniques.
+[52:39 -> 52:43] And then just the checkpointing is just too much complexity.
+[52:43 -> 52:52] All right, so I guess I'll move forward.
+[52:52 -> 52:54] This is gonna work, it used to work.
+[52:54 -> 52:56] I don't know.
+[52:56 -> 53:01] Even the loading seems to be slightly different now from the first time.
+[53:01 -> 53:04] Yeah, I don't know.
+[53:04 -> 53:11] I'm just going to restart this, run it and go to the text to video section.
+[53:11 -> 53:40] So, yeah, I took a screenshot of what you...
+[53:40 -> 53:42] what we should have seen.
+[53:42 -> 53:46] This was expected.
+[53:46 -> 53:54] So this is for this cell experimenting with inference steps.
+[53:54 -> 54:06] Let me also show you the actual 50-step image.
+[54:06 -> 54:13] Is that visible?
+[54:13 -> 54:17] You can see this big high resolution image.
+[54:17 -> 54:25] So this is the output that we were expecting to see with 50 steps of denoising.
+[54:25 -> 54:33] So you can see it's pretty, it's high resolution and it's also reasonably good quality.
+[54:33 -> 54:44] All right, so that was the 50th step output that we should be very expecting to see here.
+[54:44 -> 54:45] and then for...
+[54:44 -> 54:49] this code, five, 15 and 30, this is the output.
+[54:49 -> 54:54] You can see 30 is not as good as 50,
+[54:55 -> 55:00] and 50 is, and five is even worse.
+[55:00 -> 55:05] Let me also add 50 here so we can compare.
+[55:05 -> 55:17] This is 50 and then you can see 30 is not as good as 50.
+[55:17 -> 55:21] There are some like, it seems here,
+[55:21 -> 55:24] like this areas does not seem to be too clear,
+[55:24 -> 55:27] and then it just keeps getting worse and worse.
+[55:27 -> 55:28] You see at five steps,
+[55:28 -> 55:32] it's not acceptable, the quality.
+[55:32 -> 55:37] So if you also printed that step one or two, it's just pure noise.
+[55:37 -> 55:40] And then it just keeps getting better and better and better.
+[55:40 -> 55:46] And as you continue beyond 50, it would probably even be better, but not significantly.
+[55:46 -> 55:50] So 50 is a good standard in practice that is typically used.
+[55:50 -> 55:52] All right.
+[55:52 -> 55:57] So that crashed also.
+[55:57 -> 56:00] So I'm not going to even run this next time.
+[56:00 -> 56:02] So I'm going to just run the video part.
+[56:15 -> 56:19] I don't know if I switched to this, it would solve the issue or not.
+[56:19 -> 56:21] So this is what I was referring to sometimes,
+[56:21 -> 56:27] but like randomly, Colab just provides more powerful GPUs.
+[56:27 -> 56:30] So in those cases, probably, it can easily run things.
+[56:34 -> 56:36] Yeah, for now, we can just keep it.
+[56:38 -> 56:42] So let me run these two and then go to the video part.
+[56:57 -> 57:11] So, whatever we covered for images, it's exactly similar for videos.
+[57:11 -> 57:15] It's just the model itself was trained for videos.
+[57:15 -> 57:21] So these days, the best models, even the model architecture is the same.
+[57:21 -> 57:25] So it's still a DIT, a transformer based model.
+[57:25 -> 57:32] And then for images, the input image goes into a talk.
+[57:32 -> 57:33] So let me go here.
+[57:33 -> 57:37] It goes into a patchification process.
+[57:41 -> 57:43] So in images, when we are training,
+[57:43 -> 57:45] the image goes to this patchify process.
+[57:45 -> 57:48] And then we would end up with the sequence of vectors.
+[57:48 -> 57:50] The same is true for videos.
+[57:50 -> 57:57] So that's the only part that is just different between image to text to image and text to video generation models.
+[57:59 -> 58:02] When it's a video, we have also a third dimension here.
+[58:03 -> 58:07] But regardless of that, we can still run, we can still divide and flatten,
+[58:08 -> 58:10] and then we would end up with a sequence of vectors again.
+[58:11 -> 58:14] And once we get this sequence of vectors, the rest is the same,
+[58:14 -> 58:18] meaning that the positional encoding, transformer and un-pachifying is going to be very similar.
+[58:20 -> 58:27] I think there was also a, maybe a visual gear for videos, yes.
+[58:27 -> 58:32] So this is the only difference, text to image and text to video.
+[58:32 -> 58:34] The rest of the training is exactly similar.
+[58:34 -> 58:37] The training data is different instead of images we have videos,
+[58:37 -> 58:39] and that's the only difference.
+[58:39 -> 58:41] And the patchifier is also different.
+[58:41 -> 58:48] But the models are the architecture of the model is typically very similar
+[58:48 -> 58:51] similar or overlaps a lot.
+[58:51 -> 58:55] So, and again, same story, hugging face also
+[58:55 -> 58:57] offers video text to video models.
+[58:59 -> 59:02] Hugging face text to video and models.
+[59:05 -> 59:07] Probably we would see just a collection
+[59:07 -> 59:10] of different possibilities.
+[59:10 -> 59:11] So this is the one that we would use,
+[59:11 -> 59:16] but there will be more models.
+[59:18 -> 59:22] So yeah, and Cog video is very good.
+[59:22 -> 59:26] I've used it before, but it's going to be interesting
+[59:26 -> 59:28] to try these different models.
+[59:28 -> 59:32] We are going to start with this model ID,
+[59:32 -> 59:35] and then do something very similar to what we did before.
+[59:36 -> 59:41] We'll do this time pipe bit equal diffusion pipeline
+[59:41 -> 60:01] diffusion pipeline.From pretrained video model ID will set the type to video model ID.
+[60:01 -> 60:06] and we would set the t-type to torch dot float 16.
+[60:16 -> 60:16] And,
+[60:20 -> 60:21] the 16.
+[60:21 -> 60:23] So this is going to be the code.
+[60:25 -> 60:27] I'm going to follow the best practice that I suggested here.
+[60:27 -> 60:30] So I'm here, I'm going to just load this model.
+[60:30 -> 60:34] Hopefully it would work, but let's see.
+[60:34 -> 60:36] And then in the next cell, I would,
+[60:45 -> 60:48] here I would implement the next two lines.
+[60:51 -> 60:52] So,
+[60:56 -> 60:58] this is too detailed,
+[60:58 -> 61:01] So I'm not gonna explain it,
+[61:01 -> 61:04] but I'm going to just provide a high level overview.
+[61:04 -> 61:07] So these models, diffusion models,
+[61:07 -> 61:11] both image diffusion models and video diffusion models,
+[61:11 -> 61:15] there is this thing called a scheduler.
+[61:15 -> 61:20] And a scheduler just refers to these inference steps.
+[61:21 -> 61:26] So how to go from pure noise to the clean version
+[61:26 -> 61:27] and what are the time steps
+[61:27 -> 61:30] that we should jump to at each step.
+[61:30 -> 61:34] So for example, one scheduler may just uniformly go down
+[61:34 -> 61:39] from time step, you know, zero to 1,000,
+[61:39 -> 61:41] let's say if we want to do 1,000,
+[61:41 -> 61:43] some may go with a different schedule.
+[61:43 -> 61:47] They go from 1,000 to 900, from 900 to 700.
+[61:47 -> 61:51] So they introduced this concept of jumping
+[61:51 -> 61:54] from one time step to another.
+[61:54 -> 61:59] So this is too detailed, so I'm not gonna cover it here,
+[61:59 -> 62:02] but if you're interested and if you search for the schedulers,
+[62:02 -> 62:05] you would see like what are different schedulers,
+[62:05 -> 62:07] how they work and so on.
+[62:07 -> 62:09] So that's it.
+[62:09 -> 62:11] So I'm going to copy paste.
+[62:17 -> 62:19] Okay, session.
+[62:24 -> 62:29] I think that was from before.
+[62:29 -> 62:39] Okay. Okay. It loaded. So these two lines are just setting up loading the config of the scheduler that this model was trained on.
+[62:39 -> 62:46] And then we also just some efficiency work. So let me run this.
+[62:46 -> 62:53] Okay. This was fast. And then the next part is just generating video. Very similar to images.
+[62:53 -> 62:56] So here, let's say we have a prompt like
+[62:56 -> 62:59] astronaut working on Mars at sunrise.
+[62:59 -> 63:02] I obtained this from chat GPT.
+[63:03 -> 63:08] And then it's just the same as before.
+[63:09 -> 63:14] We send the prompt and numframes,
+[63:15 -> 63:19] like desired numframes, I set it to 16.
+[63:19 -> 63:23] And num in parents' steps, I set it to 25.
+[63:23 -> 63:32] So we get this, we sent prompt and 16 frames as we desire for generation and num in frames
+[63:32 -> 63:39] for steps to our loaded model and then we get the frames, output frames.
+[63:39 -> 63:46] So also depending on what the return is pipe with return, we may need to extract the actual
+[63:46 -> 63:47] frame that we want.
+[63:47 -> 63:51] So this is just minor.
+[63:51 -> 63:54] I get the frames of the, for this example.
+[63:56 -> 63:59] Let me run this and see if it works or not.
+[63:59 -> 64:00] Hopefully it would work.
+[64:01 -> 64:06] Print the frames.shape.
+[64:06 -> 64:09] So here I'm also going to print the shape of the frames
+[64:09 -> 64:13] just to see the, like what is the resolution
+[64:13 -> 64:15] of the generated images.
+[64:15 -> 64:17] One thing that we expect here is 16
+[64:17 -> 64:20] because the number of frames are expected to be 16.
+[64:20 -> 64:22] So let me run this.
+[64:47 -> 65:16] So again, it's not going to be super slow if we load the model in an efficient way, you
+[65:16 -> 65:19] you know, for generating the videos into 25 steps,
+[65:19 -> 65:21] it took like less than a minute,
+[65:22 -> 65:23] if it doesn't crash again.
+[65:23 -> 65:25] But even if it crashes, but in practice,
+[65:25 -> 65:26] it's going to be less than a minute.
+[65:26 -> 65:27] So in less than a minute,
+[65:31 -> 65:34] all right, so, and this is the shape.
+[65:34 -> 65:39] 16 is refers to the number of frames.
+[65:39 -> 65:42] 256 by 256 was the default that was generated
+[65:42 -> 65:46] for this video, and three is the RGB, the channels.
+[65:46 -> 65:50] So now we have these video frames, which is great.
+[65:50 -> 65:54] Now let's visualize the first frame.
+[65:55 -> 66:00] So we can easily use the image library.
+[66:01 -> 66:06] So we can write from array, feed frames,
+[66:07 -> 66:08] the first frame.
+[66:08 -> 66:11] So if we print these video frames,
+[66:11 -> 66:13] let me first print it,
+[66:13 -> 66:16] with frames of zero.
+[66:16 -> 66:19] So I'm just printing the first frame.
+[66:19 -> 66:21] Let's see what we see.
+[66:22 -> 66:25] So it's just a bunch of numbers, which is fine.
+[66:25 -> 66:28] These are referring to the actual pixels.
+[66:28 -> 66:31] So now one thing we need to do is typically for,
+[66:31 -> 66:34] it depends on which library you used to visualize.
+[66:35 -> 66:37] In most cases, they require, sometimes they do a scale,
+[66:37 -> 66:40] but in most cases, they require the range to be between
+[66:40 -> 66:42] from zero to 255.
+[66:43 -> 66:46] So, and it's also provided here.
+[66:46 -> 66:52] So, we would do the same and then see if we can actually visualize the first frame of the
+[66:52 -> 66:54] generated video.
+[66:54 -> 66:58] With frame zero.
+[66:58 -> 67:04] So now here we just multiply this by 255 to bring these values to scale them.
+[67:04 -> 67:06] Right now they are in the range of zero to one.
+[67:06 -> 67:10] We are scaling them to a range of zero to 255.
+[67:10 -> 67:18] And then we do this, and then I also change the type to int.
+[67:18 -> 67:25] So that they go from float to int.
+[67:25 -> 67:30] So if you run this in a separate cell and print it, you would see the numbers are going
+[67:30 -> 67:35] to be nice and in between 0 to 255.
+[67:35 -> 67:37] Now if I run this.
+[67:37 -> 67:39] Great.
+[67:39 -> 67:43] So this is the first frame of this generated video.
+[67:43 -> 67:48] Now convert frames to MP4.
+[67:48 -> 67:54] So this part is just some pure software engineering work.
+[67:54 -> 67:56] So you can use different libraries.
+[67:56 -> 67:58] I'm going to use what if users also
+[67:58 -> 68:01] offer for these purposes.
+[68:01 -> 68:06] So they have export, export to video,
+[68:10 -> 68:13] and then we can also call this,
+[68:15 -> 68:17] and send all the frames.
+[68:17 -> 68:19] So what I'm doing here is I'm sending all these video frames
+[68:19 -> 68:22] that we just visualize the first frame.
+[68:22 -> 68:26] I'm just sending all of it to this tool.
+[68:26 -> 68:27] And this export to video just takes care
+[68:27 -> 68:29] of everything that we did here.
+[68:29 -> 68:31] It's just not gonna do it for a single frame.
+[68:31 -> 68:34] It's going to do it for the video and export it as a video
+[68:34 -> 68:37] and save it somewhere and give us the path.
+[68:40 -> 68:42] And then let me train the path as well.
+[68:43 -> 68:45] So let's see what we would see.
+[68:45 -> 68:49] Okay, so it was exported to a video and this is the path.
+[68:49 -> 68:53] Now let's inspect it.
+[68:53 -> 68:55] And to inspect it, it's very simple.
+[68:55 -> 68:58] Again, there are different ways these things can be inspected.
+[68:58 -> 69:02] It took me a while to figure out the right library.
+[69:02 -> 69:04] So apparently I Python display, you can import video
+[69:04 -> 69:07] and then simply do video path.
+[69:07 -> 69:09] But if you manually go to this location
+[69:09 -> 69:13] and download this file,
+[69:13 -> 69:16] you would be able to play the video.
+[69:16 -> 69:19] This is just a way to visualize the video in the notebook.
+[69:19 -> 69:37] Okay. So I need to do mbed equal true. Hopefully, good work. Okay. So this is the video. If I
+[69:37 -> 69:43] play it, it's just one second because I asked for 16 frames and it's also not super good
+[69:43 -> 69:49] or high resolution just because the model we are using, the model ID is like one of those
+[69:49 -> 69:51] efficient model, but as you change the model,
+[69:51 -> 69:52] everything else is the same.
+[69:52 -> 69:54] Just bigger model, more parameters.
+[69:54 -> 69:56] This would turn out to be more higher quality
+[69:56 -> 69:59] and also higher resolution.
+[69:59 -> 70:03] So, but this is actually our video generation.
+[70:03 -> 70:04] And it was reasonably fast.
+[70:04 -> 70:07] It was one minute, even on this on Google Colab.
+[70:08 -> 70:11] So, okay, that's video part.
+[70:11 -> 70:13] We can rack it up.
+[70:13 -> 70:15] It's also interesting to try different
+[70:15 -> 70:16] numframes and inference steps.
+[70:16 -> 70:19] Also note that we use 25 inference steps.
+[70:19 -> 70:21] If we increase it to 50, this may turn out
+[70:21 -> 70:23] probably a bit nicer.
+[70:25 -> 70:28] But what is important, I mean, this whole purpose
+[70:28 -> 70:30] of this project and this code is not just
+[70:30 -> 70:31] to get this video.
+[70:31 -> 70:35] It's basically to show that in order to generate videos,
+[70:35 -> 70:36] this is the process.
+[70:36 -> 70:38] In order, so this is the difficult part,
+[70:38 -> 70:42] to go from zero to something like this.
+[70:42 -> 70:44] In order to go from something like this
+[70:44 -> 70:49] to something really great is just a matter of changing your model.
+[70:49 -> 70:53] Just change your model to a better, more powerful pre-trained model
+[70:53 -> 70:56] or train your own model and just switch that.
+[70:56 -> 70:58] And the rest is going to be similar.
+[70:58 -> 71:02] And then suddenly you would see much, much better videos.
+[71:06 -> 71:08] So, okay, so that's it.
+[71:08 -> 71:10] And then the last part, which is,
+[71:11 -> 71:13] it's going to overlap with what we saw,
+[71:13 -> 71:16] but basically it's just going to put together every single learned.
+[71:16 -> 71:23] Here, the purpose is to create a single setup or a single system that can process requests
+[71:23 -> 71:28] of users and then determine what this request is.
+[71:28 -> 71:36] Is it going to be satisfied just in a textual way or some image or video generation is required?
+[71:36 -> 71:40] In order to do that, we need one additional component.
+[71:40 -> 71:46] And what we want is an LLM to decide if a given query
+[71:46 -> 71:50] is just a text query or its image or video generation model.
+[71:50 -> 71:53] And so this part, we are already very familiar.
+[71:53 -> 71:56] We can pick some model.
+[71:56 -> 72:05] And I'm going to pick gm3, 1b instruction tune.
+[72:05 -> 72:09] And then the rest is just loading the tokenizer, the model,
+[72:09 -> 72:13] and then or just a pipeline.
+[72:13 -> 72:15] So let me copy paste to save time.
+[72:20 -> 72:22] So just simple as self, I'm loading
+[72:22 -> 72:26] the tokenizer of this model, the model itself, the weights,
+[72:26 -> 72:30] and then some efficiency related thing.
+[72:30 -> 72:33] And then here I'm creating this pipeline of calling it
+[72:33 -> 72:35] which is a text generation model.
+[72:35 -> 72:37] Gemma is a text generation model.
+[72:37 -> 72:39] So here I'm just gonna load it.
+[72:39 -> 72:41] Let me run this.
+[72:41 -> 72:45] While it's being run, let's go to the next cell.
+[72:45 -> 72:49] So this part is going to be simple.
+[72:49 -> 72:53] In this function, it's a helper function.
+[72:53 -> 72:55] We are going to implement something.
+[72:55 -> 72:57] So it determines.
+[72:57 -> 73:01] So, we're going to implement something.
+[73:01 -> 73:15] Basically, if the mod is image, it's just a routing function, a simple helper routing
+[73:15 -> 73:16] function.
+[73:16 -> 73:20] If the mod is image, it would send this prompt to the loaded image pipe.
+[73:20 -> 73:24] If the mod is video, it would send it to the loaded video pipe.
+[73:24 -> 73:29] And if it's a text, it would just text care of it.
+[73:29 -> 73:32] Now, so let's just narrow it down.
+[73:32 -> 73:34] The generate media, let's just focus on image and video,
+[73:34 -> 73:35] not text.
+[73:35 -> 73:37] So that would be handled somewhere.
+[73:39 -> 73:42] So this part is also quite straightforward
+[73:42 -> 73:45] and it's just some software engineering code.
+[73:45 -> 73:50] If mode equal image, return,
+[73:52 -> 73:54] pipe image prompt,
+[73:54 -> 74:02] That images of zero, this is already implemented before.
+[74:02 -> 74:11] Else, it is video or we can check if it's video, but for now, let's assume it's going to be video.
+[74:11 -> 74:25] video. Then we can write frames equal, pipe, bit, round, num, frames. I'll keep it, I'll
+[74:25 -> 74:35] keep it as small intentionally to keep things fast. Num, inference, steps, 25. And then I'll
+[74:35 -> 74:47] get, I want all the frames. Or I can do this, and then return frames. So this is the generate
+[74:47 -> 74:55] media. It's just simply deciding which model to call based on the model. Now the next thing
+[74:55 -> 75:01] is LLM generate. This part is taking care of if the request is a text kind of request.
+[75:01 -> 75:05] So we've seen this before, it's also simple.
+[75:05 -> 75:08] And one or two lines of code, we send the request
+[75:08 -> 75:13] to the model that we loaded and instantiated here.
+[75:15 -> 75:18] It's still loading, it's two gigabytes.
+[75:18 -> 75:20] Hopefully you're not gonna run out of memory.
+[75:21 -> 75:25] So, new, so prompt,
+[75:28 -> 75:30] then max new,
+[75:31 -> 75:48] tokens equals max new tokens, and then temperature equals temperature.
+[75:48 -> 75:51] So we have the output here.
+[75:51 -> 75:56] And I can ask it to use a top P top key.
+[75:56 -> 75:57] Do not do sample.
+[75:57 -> 76:01] So basically it sampled from the probabilities.
+[76:01 -> 76:11] use a greedy sampling. So that's it. Then I can just return the, based on the format
+[76:11 -> 76:16] and what it returns. I have it from before, but it usually requires some
+[76:16 -> 76:19] inspection. You need to print the output to see what it outputs and then extract
+[76:19 -> 76:28] the part that you want. So these are just minor things. I've already inspected what
+[76:28 -> 76:33] output look like and then I'm just extracting the actual content which is the response of the
+[76:33 -> 76:38] Gemma to this prompt. So this should be the implementation of these two helper functions.
+[76:40 -> 76:44] Let me see if this is complete. Okay, this one seems to be complete. So we have the Gemma
+[76:44 -> 76:50] other than model successfully it's loaded. We have also successfully loaded the video model.
+[76:50 -> 76:54] We don't have the image model, it crashed so I'm not gonna run those but in practice we
+[76:54 -> 76:58] we would have also that already loaded in memory.
+[76:58 -> 77:00] So now let me run this function.
+[77:00 -> 77:02] These are just helper functions.
+[77:02 -> 77:06] Unless I have syntax error.
+[77:09 -> 77:10] Okay.
+[77:10 -> 77:11] And now this is the main part.
+[77:11 -> 77:13] This is the routing part.
+[77:13 -> 77:15] This is the part where we classify a prompt,
+[77:15 -> 77:17] whether it's an image or video.
+[77:18 -> 77:21] So this part is going to be similar
+[77:21 -> 77:22] to what we saw earlier.
+[77:22 -> 77:24] I'm going to copy paste my code
+[77:24 -> 77:26] and then walk over it.
+[77:33 -> 77:36] Okay, it looks very long, but it's very simple.
+[77:37 -> 77:39] We create a system prompt,
+[77:39 -> 77:42] and then the system prompt, we instruct a model
+[77:42 -> 77:45] and LLM to what to do, what we want.
+[77:45 -> 77:46] And here we want to classify this prompt
+[77:46 -> 77:51] into one of the types, whether it's image, video or text.
+[77:51 -> 77:55] So here I'm very clearly asking,
+[77:56 -> 78:00] here I'm very clearly asking the model to,
+[78:00 -> 78:03] you are a routing assistant for a multi-modal generation system,
+[78:03 -> 78:05] decide whether the user requests is
+[78:05 -> 78:07] a factual or conversational question,
+[78:07 -> 78:11] an image generation or video generation, and use this format.
+[78:11 -> 78:13] So this is my system prompt.
+[78:13 -> 78:16] Then I form, construct these messages.
+[78:16 -> 78:18] The role is a system,
+[78:18 -> 78:21] and then I pass this system prompt, I create it here.
+[78:21 -> 78:27] The role for the user and this is just a prompt that is given as the input of this function
+[78:27 -> 78:35] We want to classify this prompt. So the user message as the prompt itself and the system is just giving the instructions
+[78:39 -> 78:46] All right, then the next to be just send a message to the LLM generate the gem model. Oh, we send this message to
+[78:47 -> 78:49] this
+[78:49 -> 78:51] LLM generate here
+[78:51 -> 78:56] to figure out if this request, like the mode of the request.
+[78:56 -> 78:58] So this LLM generate was just responsible
+[78:58 -> 79:02] to use this log gema and run this prompt.
+[79:02 -> 79:06] So we are using it here for the purpose of classification.
+[79:06 -> 79:09] So I send a message to LLM generate.
+[79:09 -> 79:11] I get the response.
+[79:11 -> 79:18] This is the response to this query, as well as the prompt,
+[79:18 -> 79:21] as the input prompt.
+[79:21 -> 79:22] So here we have the prompt.
+[79:22 -> 79:24] Then we use some regular expression.
+[79:24 -> 79:26] This is not a big deal, but basically it's
+[79:26 -> 79:30] just to extract this part and figure out
+[79:30 -> 79:32] if it's the output is QA image or video.
+[79:35 -> 79:39] And if there is a match, these are just pure.
+[79:39 -> 79:40] I'm not going to go over them.
+[79:40 -> 79:43] The whole purpose of this part is to,
+[79:43 -> 79:46] from the response of the generated response from LLM,
+[79:46 -> 79:52] We figure out if it has this, this, or this.
+[79:52 -> 79:56] So this is good.
+[79:56 -> 79:59] We have this classified prompt function as well.
+[80:05 -> 80:06] Great.
+[80:06 -> 80:09] So now the last part is our agent.
+[80:09 -> 80:16] This is also similar to what we've seen before.
+[80:16 -> 80:20] It is going to use our helper functions and just call them.
+[80:20 -> 80:29] So, given the user prompt to this multi-model agent,
+[80:29 -> 80:34] so now this user prompt is what you saw here by this user prompt.
+[80:34 -> 80:37] So, the first time that a user enters
+[80:37 -> 80:38] something in your platform.
+[80:40 -> 80:42] The user prompt, so the first thing we need to do
+[80:42 -> 80:43] is we need to first classify.
+[80:43 -> 80:47] So we send it to the classify prompt that we implemented.
+[80:47 -> 80:48] Here we get the decision.
+[80:49 -> 80:54] If the decision has a type, we get the type of it.
+[80:56 -> 80:57] And by default, we set it to Q and A.
+[80:57 -> 81:01] So if there are some errors or it cannot be parsed,
+[81:01 -> 81:02] we set it to Q and A.
+[81:02 -> 81:05] Otherwise, it's going to be the type produced
+[81:05 -> 81:08] by this LLM Gemma model.
+[81:08 -> 81:11] And now simply we can just have an if statement.
+[81:11 -> 81:15] If the client is Q&A, this is a system prompt.
+[81:15 -> 81:16] You are a helpful assistant.
+[81:16 -> 81:20] We form the message with this system and user prompt
+[81:20 -> 81:22] and send it to the LLM generate again.
+[81:22 -> 81:24] Otherwise, if it's not Q&A,
+[81:24 -> 81:28] it's certainly a media generation request.
+[81:28 -> 81:30] So then we send it to generate media.
+[81:30 -> 81:33] And generate media would just take care of
+[81:33 -> 81:37] deciding whether to send it to image or video model.
+[81:37 -> 81:38] Here we also send the mode,
+[81:38 -> 81:41] specifying whether this is an image or video.
+[81:41 -> 81:43] There are better ways probably to implement this.
+[81:43 -> 81:47] This is just one way things can be more cleaner or more modularized.
+[81:47 -> 81:51] But this is obvious to one way that this could be implemented.
+[81:51 -> 81:56] Now, let me also run this.
+[81:56 -> 81:59] Great. Now it's time to test it.
+[82:07 -> 82:15] Here.
+[82:15 -> 82:22] So I have just three different prompts here in the list.
+[82:22 -> 82:25] The first is what is the capital of Iceland.
+[82:25 -> 82:30] The second is generate an image of a neuron, a dragon, whatever, and then finally create
+[82:30 -> 82:35] a short video of a paper plane folding itself.
+[82:35 -> 82:36] This can be anything.
+[82:36 -> 82:37] This is just for a demo.
+[82:37 -> 82:41] In practice, these are coming from users.
+[82:41 -> 82:45] Now all I need to do is whenever there is a request like this, I would just send it to
+[82:45 -> 82:46] the multi-model agent.
+[82:46 -> 82:52] And under the hood, first, it would be classified, whether it's a Q&A image or video, then it
+[82:52 -> 82:55] would send it to the corresponding model.
+[82:55 -> 82:59] And then the result would be the actual result.
+[82:59 -> 83:01] Now here we print the prompt.
+[83:01 -> 83:04] And then we say if the result is a string, it means that it wasn't Q&A.
+[83:04 -> 83:09] So it's just the response in text format, just present it, just print it.
+[83:09 -> 83:12] Otherwise it's a media.
+[83:12 -> 83:13] So we need to display it.
+[83:13 -> 83:15] And if it's image, we just use the display.
+[83:15 -> 83:19] If it's video, we first export it, save it.
+[83:19 -> 83:22] And then here we can just show it.
+[83:22 -> 83:28] For now, I'm going to remove this line just because we don't have image model loaded.
+[83:28 -> 83:31] Now let me run this.
+[83:31 -> 83:33] What we expect as the output is two things.
+[83:33 -> 83:38] One is the response to this and one is a video about this.
+[83:38 -> 83:45] And remember, all we are doing is we are just writing our request in a textual format.
+[83:45 -> 83:51] This whole system, this multimodal agent would figure out what is the nature of the request
+[83:51 -> 83:54] and which model it should be used for this.
+[83:54 -> 83:55] So let me run this.
+[83:55 -> 84:01] Hopefully it's going to run without crashing so we can't conclude it.
+[84:01 -> 84:04] So what is the capital of Iceland?
+[84:04 -> 84:07] Okay, this was quite fast because the text model was fast.
+[84:07 -> 84:11] So it says the capital of Iceland is this place.
+[84:12 -> 84:14] Yeah, I cannot read it, sorry.
+[84:14 -> 84:19] And then the video seems to be being generated successfully.
+[84:20 -> 84:23] So what it's showing is that it was successfully able
+[84:23 -> 84:26] to figure out that the second request
+[84:26 -> 84:27] was a video generation request.
+[84:27 -> 84:35] was successfully routed to our loaded video model. And now it's in the denoising iteration for 25 steps.
+[84:37 -> 84:40] And then let's see what the video gonna look like.
+[84:57 -> 85:17] All right, that is complete.
+[85:17 -> 85:18] Probably it's now being saved.
+[85:18 -> 85:19] Okay.
+[85:19 -> 85:26] It's trying to prompt the video path and the actual video.
+[85:26 -> 85:30] So yeah, not super good, but just the fact
+[85:30 -> 85:32] that the whole setup is working, that's
+[85:32 -> 85:33] the most difficult part.
+[85:33 -> 85:36] Getting this done is just switching the model
+[85:36 -> 85:38] to something better.
+[85:38 -> 85:43] And then the last part is our UI is nothing but just a simple UI.
+[85:52 -> 85:56] Where we can ask a question here, if it's image,
+[85:56 -> 85:58] it would be shown here if it's video,
+[85:58 -> 86:00] it would have been shown here.
+[86:00 -> 86:01] So I'm not going to write it.
+[86:01 -> 86:03] It's just the same process.
+[86:03 -> 86:08] It's just the same code cleaned up in this function.
+[86:08 -> 86:11] So that's how typically these things can be implemented.
+[86:11 -> 86:13] It's just a simple prototype, but in practice,
+[86:13 -> 86:15] the core of it is the same.
+[86:15 -> 86:17] The rest is just some efficiency or cleanup
+[86:17 -> 86:21] and make sure things are fallback mechanism for everything
+[86:21 -> 86:25] that might happen and those kind of things.
+[86:25 -> 86:26] So yeah, that's it.
+[86:26 -> 86:30] I think we can now wrap up our last project.
+[86:31 -> 86:36] So a couple of logistical stuff I want to go over
+[86:37 -> 86:39] and then I'll take questions.
+[86:40 -> 86:43] So a couple of things.
+[86:43 -> 86:45] I sent an announcement
+[86:47 -> 86:51] for end of the course checklist.
+[86:51 -> 86:54] Please go over them when you get a chance.
+[86:55 -> 86:57] A couple of things that I want to emphasize.
+[86:57 -> 86:59] One is that the final project,
+[86:59 -> 87:02] please make sure to add your caps on project to
+[87:02 -> 87:05] the shared sheet that we had and be shared.
+[87:05 -> 87:07] So that's one thing.
+[87:07 -> 87:10] The second thing is for presentation.
+[87:10 -> 87:13] If you open this sheet,
+[87:14 -> 87:18] so there are two columns here present on November 9th,
+[87:18 -> 87:21] or present on November 30th.
+[87:21 -> 87:25] Please, if your projects are already ready,
+[87:25 -> 87:31] present tomorrow. If it's not ready and you are still interested to work more on the projects,
+[87:31 -> 87:35] you have the option to present it on here. But what is important is that please make sure to
+[87:37 -> 87:43] to fill this and mark this, especially if you want to present tomorrow. Because later today we
+[87:43 -> 87:50] would finalize this and then finalist day schedule of tomorrow's demo day. So that's one thing.
+[87:50 -> 87:56] Please make sure to have if you want to present tomorrow, please make sure to market yes for tomorrow.
+[87:58 -> 88:02] So that's about the projects. And the additional thing, it's optional.
+[88:02 -> 88:08] Of course, we officially be concluded tomorrow and this is completely optional.
+[88:08 -> 88:15] This is just an extra demonstration. So you get more time to work on your projects and spend more
+[88:15 -> 88:22] time to build something. So it's also going to be recorded. So no push for joining. Only
+[88:22 -> 88:26] join if you want to present or if you are interested to see the presentations. I encourage
+[88:26 -> 88:39] you to join, but no push. Next is course survey. We have a course survey. We really, really care
+[88:39 -> 88:45] about this and appreciate if you can spend a few minutes filling them. It's going to be really
+[88:45 -> 88:55] helpful for us. We want to use it to improve our course content and the format and everything that
+[88:55 -> 89:01] we are doing. So we really want to know your opinion. Please, please prioritize this.
+[89:01 -> 89:11] GitHub access. So we will make the GitHub private today and then we'll send invites to you. So
+[89:11 -> 89:19] once you accept the invite, you would have access to the repo. It's, and if there was any issues,
+[89:19 -> 89:26] just please write to us. You can DM me or just post it and then we'll make sure to resend it.
+[89:26 -> 89:29] or if you need a different email to be recent
+[89:29 -> 89:32] and you haven't received for any reason, just let us know.
+[89:32 -> 89:34] This is going to be made private
+[89:34 -> 89:37] because I want to also push the solution
+[89:37 -> 89:38] so you have access to,
+[89:38 -> 89:42] but I also don't want to make sure that future cohorts,
+[89:42 -> 89:44] they would have a good learning experience,
+[89:44 -> 89:47] so I don't want the solutions to be easily accessible.
+[89:47 -> 89:50] So that's the reasoning behind it.
+[89:51 -> 89:53] And then you will have access to the portal and community.
+[89:53 -> 89:56] And so you will see all the materials.
+[89:56 -> 89:59] As we change the material or improve them in future,
+[89:59 -> 90:01] we would also update your course portal.
+[90:01 -> 90:04] So you would see any changes or any improvements.
+[90:04 -> 90:08] And then the certificates will be issued tomorrow.
+[90:08 -> 90:11] Again, if there are questions, concerns, please post them.
+[90:11 -> 90:13] So that's one thing.
+[90:13 -> 90:16] The other thing is the,
+[90:17 -> 90:23] so there was a lot of good requests throughout the course about good questions and
+[90:23 -> 90:28] request about different resources or different topics like security, AI eval,
+[90:28 -> 90:34] RAGs and so on. So I created a bunch of PDFs and in each PDF I added some good
+[90:34 -> 90:37] reading list which I think can be helpful. So in case you are interested
+[90:37 -> 90:43] about any of those, you can go and take a look. It is already uploaded in the course
+[90:43 -> 90:51] platform. It is under, let me think, it is if you go to the
+[90:51 -> 90:54] the core portal.
+[90:54 -> 90:57] And you don't need to do this view course,
+[90:57 -> 90:59] but if you go to the course portal and here,
+[90:59 -> 91:03] under the capstone project files,
+[91:03 -> 91:04] you would see this additional links.
+[91:04 -> 91:08] It's a zip, and it has, I think, 24 or 26 PDFs,
+[91:08 -> 91:10] with reading materials.
+[91:10 -> 91:14] And they are just mostly links.
+[91:14 -> 91:18] And that's just one thing I wanted to let you know.
+[91:18 -> 91:22] Demo day, I already talked about repo, some folks,
+[91:22 -> 91:25] I saw they asked about the solutions.
+[91:25 -> 91:28] Again, I removed the solutions for the reason
+[91:28 -> 91:29] that I just explained.
+[91:29 -> 91:33] The solutions are going to be available for you
+[91:33 -> 91:35] under deep dives.
+[91:35 -> 91:38] So if you go in your course portal,
+[91:41 -> 91:43] for any week that you want to see the solution,
+[91:43 -> 91:45] like project one, deep dive, project two,
+[91:45 -> 91:47] and any week, like project four, deep dive.
+[91:47 -> 91:50] If you go here into files,
+[91:50 -> 91:52] you would see the solution for now.
+[91:52 -> 91:56] After we make the repo private,
+[91:56 -> 91:58] I would push the solutions again.
+[91:58 -> 92:01] That's about that.
+[92:01 -> 92:05] I saw some questions whether after the session concludes,
+[92:05 -> 92:08] they would be able to ask questions or there would be support.
+[92:08 -> 92:13] The course would be officially wrapped up tomorrow.
+[92:13 -> 92:15] By tomorrow, obviously,
+[92:15 -> 92:17] if any questions you have, please post them,
+[92:17 -> 92:21] I would certainly make sure to respond as before.
+[92:21 -> 92:25] After the course concludes, I still encourage everyone
+[92:25 -> 92:28] to contribute because the whole purpose of our cohort
+[92:28 -> 92:31] was the community that we have formed
+[92:31 -> 92:35] and we would continue being part of moving forward.
+[92:35 -> 92:39] So I encourage anybody to contribute.
+[92:39 -> 92:42] This contribution means if you have questions, please ask.
+[92:42 -> 92:45] If you see questions that you know the answer, please answer.
+[92:45 -> 92:48] And myself included when I see questions.
+[92:48 -> 92:50] And if I try to also prioritize,
+[92:50 -> 92:53] but it may be a little bit more delayed
+[92:53 -> 92:55] compared to what you've seen throughout the course.
+[92:55 -> 92:58] But all of us, I really encourage all of us
+[92:58 -> 93:02] to share resources, anything, anything
+[93:02 -> 93:04] that would be helpful for others.
+[93:04 -> 93:06] So yes, please continue asking your questions
+[93:06 -> 93:07] whenever there are questions.
+[93:07 -> 93:10] And please also answer questions.
+[93:10 -> 93:11] I would also try to answer.
+[93:13 -> 93:13] That's one thing.
+[93:13 -> 93:18] And one last thing before we finish is the survey.
+[93:21 -> 93:23] So I know I talked about the survey,
+[93:23 -> 93:24] but I just wanted to emphasize,
+[93:24 -> 93:26] please fill the survey,
+[93:26 -> 93:28] that's going to be very important for us.
+[93:28 -> 93:31] And so far, like you provided a lot of feedback
+[93:31 -> 93:33] and we try to adapt as quickly as we could
+[93:33 -> 93:34] and improve the course.
+[93:34 -> 93:37] So there was a lot of value in it.
+[93:37 -> 93:40] So we promise as you give us feedback,
+[93:40 -> 93:42] I will try to improve.
+[93:42 -> 93:44] And then that's it.
+[93:44 -> 93:49] So one last thing is just I wanted to thank you.
+[93:50 -> 93:51] So I think it was great.
+[93:51 -> 93:55] Last couple of weeks, I also learned a lot.
+[93:57 -> 94:00] I was answering lots of questions
+[94:00 -> 94:03] and I also learned because for some of those questions,
+[94:03 -> 94:05] I had to do some research and see what is out there
+[94:05 -> 94:08] to make sure that my answers are accurate.
+[94:08 -> 94:10] So there was also a lot of learning for me
+[94:10 -> 94:12] and I had a lot of interactions.
+[94:12 -> 94:16] So thank you everyone, thank you for contributing
+[94:16 -> 94:17] and being part of this.
+[94:18 -> 94:20] So yeah, that was the last thing.
+[94:20 -> 94:22] And then I shared all of this
+[94:22 -> 94:26] because I was not sure if tomorrow folks would,
+[94:27 -> 94:29] like how many people would join?
+[94:29 -> 94:33] I encourage everybody to join,
+[94:33 -> 94:36] it's going to be very nice demonstration
+[94:36 -> 94:38] people would share what they're doing.
+[94:38 -> 94:40] But I shared all these logistical things
+[94:40 -> 94:42] in case tomorrow you are not able to join.
+[94:43 -> 94:46] So tomorrow is not going to be anything from my side.
+[94:46 -> 94:47] It's just going to be different teams
+[94:47 -> 94:49] or different people presenting.
+[94:50 -> 94:52] So yeah, I just shared everything.
+[94:52 -> 94:54] Thank you again and I'll take questions now.
+[95:00 -> 95:01] Hi, Kia.
+[95:03 -> 95:04] Oh, yes. Hi, Ali.
+[95:04 -> 95:05] Can you hear me?
+[95:05 -> 95:06] Hey, yes.
+[95:06 -> 95:09] Okay, very quick, a few questions.
+[95:09 -> 95:12] Number one is related to text to image.
+[95:12 -> 95:17] Is there some package or library on Hocking phase,
+[95:18 -> 95:23] whatnot, we can call to do safety check of the output?
+[95:26 -> 95:27] That's a good question.
+[95:27 -> 95:28] I don't know to be honest.
+[95:28 -> 95:29] I don't know if they were like out of the,
+[95:29 -> 95:32] like there's some tools or as you mentioned,
+[95:32 -> 95:35] like a model out of the box you can use
+[95:35 -> 95:37] to ensure the outputs are safe.
+[95:37 -> 95:41] But the process is kind of the same.
+[95:41 -> 95:43] So what you need to do if you want to implement,
+[95:43 -> 95:46] let's say that setup is you write a new function,
+[95:46 -> 95:49] and the model that you need to load is a vision language model.
+[95:49 -> 95:58] So if you search LMRN.
+[95:58 -> 96:17] And you go to leaderboard, you would see vision, no vision.
+[96:17 -> 96:33] So I think I can, I can share, very, you can find vision language models, but what you need to do is you need to load vision language models. For example, a good candidate is going through VL.
+[96:33 -> 96:45] VL stands for vision language model. So once you load this, you can pass both input text as well as input images. So you can then pass the generated image.
+[96:45 -> 96:48] And then you can also send the instruction,
+[96:48 -> 96:51] which is processed its image and let me know if it has
+[96:51 -> 96:54] certain content or its wide lens or things like that.
+[96:54 -> 96:57] So it's just going to be in terms of the format,
+[96:57 -> 97:01] the implementation is going to be very similar to this.
+[97:01 -> 97:04] You just need to load a different model and then send
+[97:04 -> 97:07] both your generated content and the instruction.
+[97:07 -> 97:12] Okay. Got it. Second question also texts to image.
+[97:12 -> 97:21] Can you walk us through a simple process on fine tuning a generated image?
+[97:21 -> 97:25] So I don't want to have another friend.
+[97:25 -> 97:28] You mean fine tuning a model, right?
+[97:28 -> 97:33] No, the image let's say the generated image you have with the building.
+[97:33 -> 97:38] Let's say you want to change the tall building to be XYZ.
+[97:38 -> 97:45] how involved it is to ask the same model without training it,
+[97:45 -> 97:48] I want you to update this particular one you just gave me.
+[97:48 -> 97:51] So we keep it relating to it.
+[97:51 -> 97:53] That's a good question.
+[97:53 -> 97:55] It depends on the model.
+[97:55 -> 97:58] If the model is not trained with those instructions,
+[97:58 -> 98:00] it won't be able to handle those requests.
+[98:00 -> 98:01] So that's one thing.
+[98:01 -> 98:04] So for example, if typically when you train an image,
+[98:04 -> 98:05] text to image model,
+[98:05 -> 98:12] You train it on pairs of images and their descriptions. Those descriptions are not in a format like edit or make changes, right?
+[98:12 -> 98:15] It's just the description of the image. If you train a model like that,
+[98:16 -> 98:22] you cannot at one time at inference time, you cannot send requests like make this
+[98:23 -> 98:28] building bigger or edit this image or things like that because it's going to be so those kind of
+[98:29 -> 98:33] Instructions would be it would have a different distribution from your training date
+[98:33 -> 98:38] Now, this is how original text to image models were trained.
+[98:38 -> 98:42] And later on, they were trained on also edit instructions.
+[98:42 -> 98:44] So then they were training these models.
+[98:44 -> 98:49] It was also being trained on certain examples of input image
+[98:49 -> 98:51] and then edit instruction.
+[98:51 -> 98:55] And then the model were responsible to generate the correct,
+[98:55 -> 98:57] like generate an image with the correct edits
+[98:57 -> 98:58] to the provided image.
+[98:58 -> 99:01] If the model is like that, then you can use it, of course.
+[99:01 -> 99:05] You can always ask it to generate something.
+[99:05 -> 99:06] If you don't like it, you can send it back,
+[99:06 -> 99:09] send the image back and ask some follow-up,
+[99:09 -> 99:12] like provide some follow-up instruction edit.
+[99:12 -> 99:14] And then the model would just do it.
+[99:14 -> 99:17] Most estate of the art image models these days
+[99:17 -> 99:19] are having that functionality.
+[99:19 -> 99:22] So for example, here, if I send something,
+[99:22 -> 99:27] like make some changes, like, can you edit this and make,
+[99:27 -> 99:35] edit this and make the dog smaller and white.
+[99:35 -> 99:40] It exactly knows what we are talking about.
+[99:40 -> 99:43] It would send this image along with
+[99:43 -> 99:46] this instruction to the underlying model,
+[99:46 -> 99:49] and then the model would generate a new image,
+[99:49 -> 99:52] conditioned on your instruction and this image.
+[99:52 -> 99:56] The reason that it's going to be able to do this is because this is
+[99:56 -> 99:58] how it's trained.
+[99:58 -> 100:01] If it's not trained like that, it won't be able to do it.
+[100:01 -> 100:03] The model that we loaded here,
+[100:03 -> 100:05] which we actually couldn't load,
+[100:05 -> 100:07] but we were supposed to load,
+[100:07 -> 100:08] that model is not capable of doing that.
+[100:08 -> 100:10] So if you send an instruction like this,
+[100:10 -> 100:12] it would not produce your desired outcome.
+[100:15 -> 100:18] So how can we tell which model we can load
+[100:18 -> 100:22] to have this capability from a huge list of models?
+[100:22 -> 100:24] Yeah, you just need to go and read their website
+[100:24 -> 100:26] or project description or paper.
+[100:26 -> 100:28] That's their simplicity.
+[100:28 -> 100:29] Got it.
+[100:29 -> 100:34] My last question is related to project five.
+[100:34 -> 100:38] So I ran into issues of running out of GPU
+[100:38 -> 100:39] and I refused to purchase.
+[100:39 -> 100:42] So I just wait till the next day.
+[100:42 -> 100:45] I noticed that we can purchase like one time
+[100:45 -> 100:48] for like 99 unit or 100.
+[100:48 -> 100:52] I have a hard time translating what it means.
+[100:52 -> 100:54] Like how much one time do I have
+[100:54 -> 100:59] with if I pay this amount, like 100 compute units.
+[101:01 -> 101:02] What does that equate to?
+[101:03 -> 101:06] So in general, I don't know about that particular example,
+[101:06 -> 101:10] but in general the way it works is that you either buy
+[101:10 -> 101:15] physical GPU or you rent GPU from some cloud providers,
+[101:15 -> 101:18] rent H100 GPU.
+[101:18 -> 101:23] So either you go and directly rent it from let's say AWS
+[101:23 -> 101:28] Or there are a bunch of different startups and companies that are offering it some additional
+[101:28 -> 101:31] features or things like that. You can also buy from those.
+[101:33 -> 101:37] So I don't know which of these are the best. I'm not really
+[101:38 -> 101:45] promoting any of these. So I heard about them. They are big inference
+[101:46 -> 101:52] engine providers. So you can also ask them what you want. But in practice, for example,
+[101:52 -> 101:57] you say you want H100 and you want this many,
+[101:58 -> 102:00] and then you submit your request or you rent it,
+[102:00 -> 102:02] and then the rent is typically per hour.
+[102:02 -> 102:05] So you get charged like 20 hours per hour
+[102:05 -> 102:09] if you rent one single H100 GPU.
+[102:10 -> 102:12] As long as you have that GPU,
+[102:12 -> 102:14] you can run computations on it.
+[102:14 -> 102:16] So you can load the model on it,
+[102:16 -> 102:19] you can perform computations on that GPU,
+[102:19 -> 102:21] you can train models, you can even run
+[102:21 -> 102:25] inference on big models on that GPU and so on.
+[102:25 -> 102:27] So that's typically how it works.
+[102:28 -> 102:29] Okay. Yeah.
+[102:29 -> 102:34] The Compute units I talk about is specifically from Colab Pro,
+[102:35 -> 102:37] because when I ran out, it asked me to pay.
+[102:42 -> 102:46] To be honest, I have never paid with Google Colab,
+[102:46 -> 102:48] so I don't know how it works.
+[102:48 -> 102:50] I can search and share with you.
+[102:50 -> 102:51] Okay. Thank you.
+[102:51 -> 102:58] Anyway, I don't think if as long as things are just at a like curiosity phase and you want to experiment something, it might be fine.
+[102:58 -> 103:11] But in order to develop more like real prototypes or production systems, typically you need to rent a GPU and switch from Kola.
+[103:11 -> 103:13] So just a side note.
+[103:13 -> 103:16] All right. Thank you. Does it? Thank you.
+[103:16 -> 103:18] Yeah.
+[103:18 -> 103:23] Hey, hey, can you hear me?
+[103:23 -> 103:24] Yes.
+[103:24 -> 103:31] Yeah, I have to question one of them, you almost answered it already about the solution.
+[103:31 -> 103:41] So when all said and done after you make the data quality private, you will have the solution for the assignment today's assignment to write.
+[103:41 -> 103:46] Sure, yes, I mean, when I change it to private, I would push.
+[103:46 -> 103:51] But for today's assignment, I think it's already available if you are.
+[103:51 -> 103:52] Oh, okay.
+[103:52 -> 103:58] I have to check. I can. It should be available. If not, I am going. Let me check right now.
+[103:58 -> 104:05] Yes, it's already available.
+[104:05 -> 104:06] Okay.
+[104:06 -> 104:10] And my second question was about the inference steps, right?
+[104:10 -> 104:13] The default value is 3050, right?
+[104:14 -> 104:19] So how do we start with 50th and then test it
+[104:21 -> 104:23] and iteratively increase it order?
+[104:23 -> 104:25] How do we set the value of that?
+[104:25 -> 104:27] So typically 50 is a standard,
+[104:27 -> 104:30] and that's because it was proposed in the DDIN paper,
+[104:30 -> 104:31] and it's reasonably in terms of error,
+[104:31 -> 104:36] you have the least drop in the quality.
+[104:37 -> 104:42] So the good practice is to start from 50,
+[104:42 -> 104:44] and then you see if it works for you or not,
+[104:44 -> 104:46] both in terms of quality and speed.
+[104:46 -> 104:49] If it's too slow, then you can gradually switch
+[104:49 -> 104:53] to smaller values or switch to models that work better
+[104:53 -> 104:55] with the smaller inference steps.
+[104:55 -> 104:59] And that can include consistency models as I share.
+[104:59 -> 105:02] So that's typically the best practice.
+[105:02 -> 105:03] And if the quality is not good,
+[105:03 -> 105:06] you may want to increase this number of inference steps
+[105:06 -> 105:08] and also issue a different model.
+[105:09 -> 105:11] Okay, but for a given prompt,
+[105:11 -> 105:13] let's say with a given prompt,
+[105:13 -> 105:17] I find that 60 is the number that it gives good email, right?
+[105:19 -> 105:20] Then for the another prompt,
+[105:20 -> 105:23] it may or may not be the good output, right?
+[105:23 -> 105:28] No, no, that's not typically a worry in practice.
+[105:28 -> 105:35] If 60 works, it typically works regardless of the prompt. It typically works across.
+[105:37 -> 105:41] And that's because the model, I mean, if the model can generate good image for a certain
+[105:41 -> 105:47] prompt at 60, it's very likely that it can generate the same quality images for all different types
+[105:47 -> 105:56] of prompts. Okay. So typically, I mean, practice, you almost, I have never seen people keep changing
+[105:56 -> 105:59] They fix it. They come up with something that works and then they fix it.
+[106:00 -> 106:01] Okay.
+[106:02 -> 106:03] Okay.
+[106:03 -> 106:03] Thanks.
+[106:04 -> 106:04] Yeah.
+[106:07 -> 106:08] You, Jan?
+[106:09 -> 106:10] Hi, Ali.
+[106:11 -> 106:12] Can you hear me?
+[106:12 -> 106:13] Yes.
+[106:14 -> 106:14] Great.
+[106:15 -> 106:19] I have a question related to the training process in the future model.
+[106:19 -> 106:25] So it's not intuitive to me that the training process starts with a random noise
+[106:25 -> 106:28] and let the model learn how to denoise it
+[106:28 -> 106:29] and then I'll put the image.
+[106:29 -> 106:32] So I mean, it's amazing to see the results,
+[106:32 -> 106:35] but can you tell me what's the motivation behind
+[106:35 -> 106:37] of using this denoising technique?
+[106:40 -> 106:41] Sure.
+[106:41 -> 106:43] So I would say the best way, like intuitive way,
+[106:43 -> 106:44] if you want to think about this,
+[106:44 -> 106:49] is that you want to train a model
+[106:49 -> 106:52] that if it's given this image,
+[106:52 -> 106:58] It just produces a slightly less noisy image.
+[106:58 -> 107:00] This should be doable, right?
+[107:00 -> 107:03] Because if there are certain signals already in the image,
+[107:03 -> 107:09] we should be able to train a neural network to figure out how can it make it slightly less noisy.
+[107:09 -> 107:11] So that's the key idea,
+[107:11 -> 107:14] like the key intuition for the diffusion process.
+[107:14 -> 107:19] If we can train a model to make this image with certain obvious patterns that we are seeing,
+[107:19 -> 107:22] It's slightly late noisy, less noisy.
+[107:22 -> 107:25] Given that we have access to ground truth values,
+[107:25 -> 107:29] meaning that we can, we have already a correct answer here,
+[107:29 -> 107:32] which is less no easier version of this.
+[107:32 -> 107:34] So we already have that, that's the ground truth.
+[107:34 -> 107:37] Given that we have that ground truth,
+[107:37 -> 107:40] and there are obvious signals present here,
+[107:40 -> 107:43] if we train a neural network that can go from this
+[107:44 -> 107:47] to the ground truth,
+[107:47 -> 107:49] then this whole thing would work, right?
+[107:49 -> 107:51] because that's all we need.
+[107:51 -> 107:53] At the end of the day, all we need is a model
+[107:53 -> 107:57] that can just make a noisy image slightly less noisy.
+[108:00 -> 108:04] Because then we can put it in a loop.
+[108:04 -> 108:08] It can keep the noisy an image step by step.
+[108:10 -> 108:12] Does that make more sense now?
+[108:12 -> 108:15] Or there are certain parts that you think it's confusing?
+[108:15 -> 108:32] I think it's just not intuitive to think about this method of or it's start with the random noise, like we don't see any pattern in it and then it can get right.
+[108:32 -> 108:40] Yeah. So, random noise is a good point. So, but what I described, was that makes sense? Like when there is a signal in the image.
+[108:40 -> 108:51] Yeah, because like you say, we already see like the face in the image just have some noise, but we still see some pattern in it.
+[108:51 -> 108:52] Yes.
+[108:52 -> 109:02] Or is it the denoising technique is a common method in research?
+[109:02 -> 109:09] Sorry, I think I'm thinking I can't find a very good visual, which might help.
+[109:29 -> 109:47] Okay, so I think this is the video I was looking for.
+[109:47 -> 109:51] Before you see this, I'm coming back here.
+[109:51 -> 109:53] When the signal is clear, we are good.
+[109:53 -> 109:54] When it's not clear.
+[109:54 -> 109:58] Now the question is how can it go from random, like pure noise?
+[109:58 -> 110:04] And the answer to this is that, and I assume we are talking about pure image generation,
+[110:04 -> 110:09] not text to image generation, because when there is a text to image generation problem,
+[110:09 -> 110:16] even when the input initial noise is random, like pure random noise, the text still can
+[110:16 -> 110:19] influence because the model was trained on such pairs as well.
+[110:19 -> 110:25] The model occasionally was trained on a pure noise and the textual description of let's
+[110:25 -> 110:28] I want like a lady in this format.
+[110:28 -> 110:31] And then the diffusion model has seen that
+[110:31 -> 110:33] for this particular description,
+[110:33 -> 110:35] even when there is a random noise,
+[110:35 -> 110:38] this is the right way to move to our right direction,
+[110:38 -> 110:40] to denoise it.
+[110:40 -> 110:41] This is for text to image.
+[110:41 -> 110:43] Then it's pure image generation.
+[110:44 -> 110:46] The way that the model figure this out,
+[110:46 -> 110:47] when the input is random noise,
+[110:47 -> 110:52] is it's also trained with those kind of examples as well.
+[110:52 -> 110:54] So during the training,
+[110:54 -> 110:57] we do not always send these kind of images with some signals.
+[110:57 -> 111:00] We occasionally send pure noise,
+[111:01 -> 111:06] and then show some signals.
+[111:06 -> 111:09] So the model would learn that whenever the input
+[111:09 -> 111:11] is a pure noise,
+[111:11 -> 111:16] how can it, like in what direction it should subtract noises
+[111:16 -> 111:21] iteratively so that at some point it becomes a clear image?
+[111:21 -> 111:23] Again, this is pure image generation.
+[111:23 -> 111:28] In text-to-image generation, things are easier because this whole generation is also influenced
+[111:28 -> 111:29] by the text.
+[111:29 -> 111:35] And for during training, the model has seen lots of different texts, even when the input
+[111:35 -> 111:37] is pure noise.
+[111:37 -> 111:42] So if you think of this, the model learns this trajectory if you think of it.
+[111:42 -> 111:46] So this trajectory is what the model is learning.
+[111:46 -> 111:50] So when you start from a random noise, you are starting from somewhere here.
+[111:50 -> 111:57] The model already has some ideas how to move in what direction to move back so that it
+[111:57 -> 112:00] leads to a good clear image.
+[112:00 -> 112:05] So yeah, I hope that clear things up a little bit.
+[112:05 -> 112:07] Yeah, it helps.
+[112:07 -> 112:13] Just one question, I don't know if it makes sense, but is it related to some space that
+[112:13 -> 112:19] the model wanted to learn the relationship between the text and then the image?
+[112:19 -> 112:22] Yes, that's exactly what happens.
+[112:22 -> 112:22] Yeah.
+[112:22 -> 112:28] Basically, the model is learning a conditional distribution given the noisy image as well as
+[112:28 -> 112:29] the text.
+[112:29 -> 112:33] So the model is learning to go from this to a less noisy image.
+[112:33 -> 112:39] So when you train on lots of data, like billions of examples, the model would eventually learn
+[112:39 -> 112:47] that even when the input is just pure noise, but for a given for a certain description or
+[112:47 -> 112:51] prompt, this is the right way to move to subtract noise.
+[112:54 -> 112:54] Okay, thank you.
+[112:56 -> 112:56] Yeah.
+[112:59 -> 112:59] Time here.
+[113:06 -> 113:06] Hey, time here.
+[113:07 -> 113:08] Please go ahead.
+[113:08 -> 113:15] Can we hear me now?
+[113:15 -> 113:16] Thank you.
+[113:16 -> 113:22] Yeah, actually, I also had, I think on Wednesday, I had asked about noise.
+[113:22 -> 113:29] So it's, I mean, you help me, but still the question is, looks like diffusion model is based on noise.
+[113:29 -> 113:33] still the question is, looks like diffusion model is based on noise.
+[113:34 -> 113:40] So the question comes to my mind, can't we train the model without noise?
+[113:40 -> 113:47] Just giving, so I think you explained, I mean, still I am trying to comprehend.
+[113:47 -> 113:53] I'll continue, but my question is around, there is hugging face,
+[113:53 -> 113:56] Olama, Lanchain, PyTorch.
+[113:56 -> 114:00] I have some understanding on when to use what.
+[114:00 -> 114:04] If you can just talk briefly on that.
+[114:05 -> 114:08] Sure, I think that the first question
+[114:08 -> 114:12] that determines is whether you are dealing
+[114:12 -> 114:16] or you want to deal with text or image video generation.
+[114:16 -> 114:19] If it's text, the libraries that you typically require
+[114:19 -> 114:23] is Pagging Face, let's say for development,
+[114:23 -> 114:26] like transformers and what we saw in the first four weeks,
+[114:26 -> 114:31] or some tools like Ollama that are built as inference engines.
+[114:32 -> 114:34] So you can load pre-trained algorithms.
+[114:35 -> 114:39] If your use case is to deal with images and videos,
+[114:39 -> 114:42] then you may no longer need some other set of tools
+[114:42 -> 114:44] or libraries.
+[114:44 -> 114:47] And one example we saw today was hugging faced diffusers.
+[114:49 -> 114:50] So it's just a different library
+[114:50 -> 114:52] which is hosting open-weight models
+[114:52 -> 114:56] and then you can load them and just run them or fine tune them.
+[114:56 -> 115:00] So that's basically the difference between all those tools and libraries.
+[115:00 -> 115:02] Like for example, Langchain is expecting,
+[115:02 -> 115:04] Langchain, I think Langchain,
+[115:04 -> 115:09] if you search Langchain, they are saying that Langchain provides the engineering platform
+[115:09 -> 115:12] and open source framework developers use to build
+[115:12 -> 115:14] case and deploy reliable AI agents.
+[115:14 -> 115:16] So it's more focused on AI agents.
+[115:16 -> 115:20] It's going to give you all the tools for to build agents.
+[115:20 -> 115:24] It's not going to give you tools for training or building,
+[115:24 -> 115:26] let's say text to video models.
+[115:26 -> 115:29] I'm saying for inference changes.
+[115:29 -> 115:36] Like together, I think they do have lots of image models.
+[115:37 -> 115:41] Yeah. So they have lots of different vision language models,
+[115:41 -> 115:44] vision models like text to image models and so on,
+[115:44 -> 115:47] text to image models.
+[115:47 -> 115:50] So it all depends on figuring out what you are building.
+[115:50 -> 115:51] If you're building agent,
+[115:51 -> 115:52] there are certain tools.
+[115:52 -> 115:54] If you are building text-based models,
+[115:54 -> 115:55] there's certain tools that you can use.
+[115:55 -> 115:59] If it's more on an image or video generation,
+[115:59 -> 116:01] then you most likely need inference tools that
+[116:01 -> 116:04] are designed for hosting those models.
+[116:05 -> 116:08] Okay. Thank you.
+[116:08 -> 116:10] Yeah.
+[116:12 -> 116:14] Sonia?
+[116:14 -> 116:15] Yes. Hi, Ali.
+[116:15 -> 116:18] So first, thank you so much for the class.
+[116:18 -> 116:20] And thank you to all the cohort participants.
+[116:20 -> 116:22] We all helped out each other.
+[116:22 -> 116:24] And I really liked that.
+[116:24 -> 116:26] And I really benefited from it.
+[116:26 -> 116:28] So thanks to everybody.
+[116:28 -> 116:32] And again, to start, there's a diffusion question
+[116:32 -> 116:36] that was earlier asking.
+[116:36 -> 116:37] And I was hearing the explanation.
+[116:37 -> 116:40] But see here during training, you said,
+[116:40 -> 116:44] there is billions of data is given.
+[116:44 -> 116:49] So from this initial random noise during the inference time,
+[116:49 -> 116:54] it can go in all those billions of directions.
+[116:54 -> 116:58] It's like it can have so many permutations
+[116:58 -> 116:59] and combinations.
+[117:01 -> 117:06] So just randomly, it just, it chooses,
+[117:06 -> 117:10] it decides to choose some permutation and combination.
+[117:10 -> 117:11] Is that right?
+[117:11 -> 117:17] That's exactly right. So that's why in chat GPT, okay.
+[117:17 -> 117:19] So I think my laptop is getting various.
+[117:19 -> 117:22] Let me close these tabs and let me show you.
+[117:29 -> 117:34] Okay. Your understanding is exactly accurate, right?
+[117:34 -> 117:35] Just because of this process,
+[117:35 -> 117:38] when you start for a random noise,
+[117:38 -> 117:40] even with some text input like a doc,
+[117:40 -> 117:42] You
+[117:42 -> 117:46] Here we don't have any text I mean when text is
+[117:47 -> 117:53] Yeah, when there is no text it's even worse because now there is no control really over generation
+[117:53 -> 117:58] Right and that's how the very early version of image generation models were working and that was the problem
+[117:58 -> 118:01] Yeah, I mean it was nice in a sense that you could generate things
+[118:01 -> 118:07] But then you had zero control over it you start from some random noise sometimes it gives you a dog sometimes it gives you a
+[118:07 -> 118:09] like a
+[118:09 -> 118:14] Office or sometimes it give you a phone like like all these different sorts of depending on the training data
+[118:14 -> 118:18] It's trying it's trying to average out the training data
+[118:18 -> 118:24] So if there are lots of let's say car examples in the training data that in many cases you would end up to a car
+[118:25 -> 118:30] With a car if you start from randomness. So when it's image generation, it's always very random. You have no control
+[118:30 -> 118:36] When it's text to video, it's less random because now you can influence at least you can say that hey, I want dogs, right?
+[118:36 -> 118:40] but you still have no control.
+[118:40 -> 118:42] So for example, to better understand,
+[118:42 -> 118:45] here I asked JADGPT to generate an image of a dog,
+[118:45 -> 118:47] it generated this for me,
+[118:47 -> 118:49] and then it's giving two examples.
+[118:49 -> 118:52] What it means, well, I mean, what is happening under the hood?
+[118:52 -> 118:54] It's just starting from two different noises.
+[118:55 -> 118:57] It's just starting from two different noises
+[118:57 -> 119:01] with the exact same query that I have here.
+[119:01 -> 119:02] And then each time it's run basically,
+[119:02 -> 119:04] it runs the model two times.
+[119:04 -> 119:06] So the model generates two different images
+[119:06 -> 119:10] the exact same problem. The reason for that is just because they start from two different
+[119:10 -> 119:18] noises. And if I ask it one more time here, it's almost impossible I get this. The only
+[119:18 -> 119:25] way that I can get this is as a developer, you set all your random seeds to something fixed.
+[119:25 -> 119:29] So that next time you make sure that even the random noise that you start from is exactly
+[119:29 -> 119:35] the same random noise. And you also make sure that there is no stochasticity in your sampling
+[119:35 -> 119:40] process. That's the only way you can get the exact same thing. In practice, it's not the case. Here,
+[119:41 -> 119:46] is not giving you access to those kind of things. And it's very likely that it's not fixed. So it's
+[119:46 -> 119:51] random. So now here, if you see, it's a different doc.
+[119:53 -> 120:02] So, yeah, I mean, I get that, okay, when there is this text prompt is given, it is a little bit
+[120:02 -> 120:09] guided, you know, there is some guidance. But in that diffusion model here, it can be like any
+[120:09 -> 120:14] of those permutation combinations of that billions of it, it can be any of it, right? Is that right?
+[120:14 -> 120:16] Yes, that's right.
+[120:16 -> 120:23] Right, we do understand. Okay, all right, so that helps. And then if you could please
+[120:23 -> 120:33] this go back to your solution, you know, that we did today. And in that I, I, I, like, for
+[120:33 -> 120:40] example, here, couple of times, you know, you said that hugging face does this, like,
+[120:40 -> 120:47] for example, this number inference steps is a parameter given by hugging face. So now
+[120:47 -> 120:57] here we are using the models which are we picking a model out of all that is hosted by hugging face.
+[120:57 -> 121:03] So is it then these you know like here you said and I mean for example this inference steps and
+[121:03 -> 121:12] then in the loop also you said you know hugging face is doing it. So is it then is it that model is
+[121:12 -> 121:18] just something that is downloaded and beyond that hugging faces providing this interface to
+[121:19 -> 121:25] control with all this or it is doing something you know. Yes.
+[121:28 -> 121:34] Exactly. This is a class like pipeline class let's say right you can write image generation
+[121:34 -> 121:41] pipeline. You can think of the hugging face what is providing to to use something like this. This is
+[121:41 -> 121:42] This is a very simplified version.
+[121:42 -> 121:44] There is a class, right?
+[121:44 -> 121:46] This is just a Python class.
+[121:47 -> 121:52] And then you can specify which model you want.
+[121:52 -> 121:55] It would load the model here, load model.
+[121:55 -> 121:58] It does self.model under the hood, whatever the code
+[121:58 -> 122:01] is required to load the model.
+[122:01 -> 122:04] It would give you the call,
+[122:04 -> 122:06] which is where you would just pass this prompt.
+[122:06 -> 122:11] self prompt and then it generates image for you.
+[122:14 -> 122:18] And then to generate image, there is a fordo for I in range.
+[122:18 -> 122:23] Now, in parents' steps, do something like denoise.
+[122:24 -> 122:25] That's it.
+[122:25 -> 122:25] And denoising is very simple.
+[122:25 -> 122:26] You just need to pass
+[122:29 -> 122:34] denoise image self dot model to send the prompt.
+[122:34 -> 122:36] You send the prompt, let's say,
+[122:37 -> 122:41] you also send the image, the prep image,
+[122:43 -> 122:45] or we can, yeah, so we can,
+[122:46 -> 122:49] prep image,
+[122:50 -> 122:52] you send the previous image on prompt,
+[122:52 -> 122:55] you get the denoise, and this whole thing is in a loop,
+[122:55 -> 122:57] and then at the very end, you would end up
+[122:57 -> 122:59] with a clear image, so you return it.
+[122:59 -> 123:01] This is roughly a very simplified version
+[123:01 -> 123:03] of the implementation you can think of.
+[123:03 -> 123:06] It's just a class, so you can load the model.
+[123:06 -> 123:11] You can specify the num in parent steps here or here,
+[123:11 -> 123:13] or you can set some default here,
+[123:13 -> 123:17] and then you can adjust it here if it's provided.
+[123:17 -> 123:18] You know, you can just play with this,
+[123:18 -> 123:22] but this is the way that is implemented.
+[123:25 -> 123:29] So like a model can be anything,
+[123:29 -> 123:32] but this num in parent steps, for example,
+[123:32 -> 123:43] is a parameter that hugging phase has interacting in the implementation or whatever manifestation
+[123:43 -> 123:44] of that model.
+[123:44 -> 123:45] Exactly.
+[123:45 -> 123:46] Yeah.
+[123:46 -> 123:48] And if you switch to a different tool, they may call it differently.
+[123:48 -> 123:51] But then you need to always look for something like this.
+[123:51 -> 123:54] Either it's not me friends steps or nama steps or whatever.
+[123:54 -> 123:57] You need to look for this always.
+[123:57 -> 124:04] So model is like the agent was calling all these tools.
+[124:04 -> 124:15] So that similar way hugging face is calling this model, but then it has all these parameters
+[124:15 -> 124:16] or whatever.
+[124:16 -> 124:17] It is controlling everything.
+[124:17 -> 124:18] Kind of.
+[124:18 -> 124:21] It seems to me.
+[124:21 -> 124:30] Okay. And there was this code. If you can go where this prompt code of classify, I think
+[124:30 -> 124:40] classify prompt code. Yeah, here. Like this system prompt and messages, we wrote, we are
+[124:40 -> 124:47] writing at two different places. I didn't understand why is that system a prompt? Yeah,
+[124:47 -> 124:51] This whole system prompt, it is written in two different places.
+[124:51 -> 124:54] If I got it right, or I'm not sure if I got it right.
+[124:54 -> 124:56] It's only here, right?
+[124:56 -> 124:57] Is it only here?
+[124:57 -> 124:58] It's not at another place?
+[124:58 -> 125:02] I mean, I see here.
+[125:02 -> 125:03] Here also you are giving.
+[125:03 -> 125:05] Why is that?
+[125:05 -> 125:09] Because we are basically solving different problems here.
+[125:09 -> 125:13] I mean, here, our purpose is that we already
+[125:13 -> 125:20] know that it's a Q&A kind of request. So we use the LLM to answer this question and then the
+[125:20 -> 125:25] instruction is just simply you are a helpful assistant. Here our goal is different. In this
+[125:25 -> 125:30] function our goal is to classify prompt. So we set a different instructions than we are sending it to
+[125:30 -> 125:42] the model. So then okay so this prompt is for classification and for classification purpose
+[125:42 -> 125:45] this system prompt and other model.
+[125:45 -> 125:47] Yeah, this is just there.
+[125:47 -> 125:49] I mean, it's not even necessary.
+[125:49 -> 125:51] It's in this case, it's just you are a simple assistant.
+[125:51 -> 125:53] But depending on what you are implementing
+[125:53 -> 125:55] and what your LLM want to behave,
+[125:55 -> 125:58] you can figure out the right system.
+[125:58 -> 126:00] Here, the way we want this to behave
+[126:00 -> 126:05] is just to answer the like Q&A question provided by the user.
+[126:05 -> 126:08] So we just set an instruction like this.
+[126:08 -> 126:12] So we don't need this kind of prompt for this generate media?
+[126:14 -> 126:17] No, no, because for a generate video,
+[126:17 -> 126:22] the way it's trained on pairs of descriptions,
+[126:22 -> 126:25] or captions, and images, or videos.
+[126:25 -> 126:30] So all they expect as an input is just a caption,
+[126:30 -> 126:32] or description.
+[126:32 -> 126:34] It's just different ways that they are being trained.
+[126:34 -> 126:43] This whole general media both for image and video, we don't need a prompt the way we put
+[126:43 -> 126:44] it for text.
+[126:44 -> 126:46] Is that that's what that is?
+[126:46 -> 126:50] Yes, yes, we don't need system prompt or things like that.
+[126:50 -> 126:58] We just the way it's trained is on pairs of images and descriptions, right?
+[126:58 -> 127:03] So at inference time, you also need to follow that you cannot provide like a system.
+[127:03 -> 127:06] model is not expecting that it's not trained to deal with that.
+[127:09 -> 127:19] I see. Okay. Okay. All right. I think that 50 was the default 50 is a default number of steps
+[127:19 -> 127:23] and we can also increase it, right? If it must be the documentation.
+[127:24 -> 127:28] You can increase it here. You can go all the way up to, I think, I don't know what is the max.
+[127:28 -> 127:35] But as you increase, over time you won't see a lot of quality improvement, but as you increase,
+[127:35 -> 127:42] you would see the slowness, so the speed would hurt. So it also depends on the model. Some models
+[127:42 -> 127:47] are, the performance is not going to be improved at a certain point. But yes, you can theoretically
+[127:47 -> 127:56] go above 50. Okay. And this survey that you're seeing, do it by tomorrow end or by?
+[127:56 -> 128:07] Whenever you find the time, there is no pressure to do it immediately, but at some point you share it with us.
+[128:07 -> 128:22] Okay, great. And then all these notebook files, when you will give us this private access to GitHub, will there be in that GitHub or no?
+[128:22 -> 128:24] It is the same, it's the same repo.
+[128:24 -> 128:27] You just would make it private and then send you invites.
+[128:27 -> 128:29] So you would receive an email if you accept an invite,
+[128:29 -> 128:31] you would have access to the same repo.
+[128:34 -> 128:35] I see. OK.
+[128:35 -> 128:37] Yeah. And if you've run it into any issues,
+[128:37 -> 128:38] you can just post it.
+[128:38 -> 128:40] I mean, the channels would be there.
+[128:40 -> 128:42] Still, yeah.
+[128:42 -> 128:43] OK, OK, got it.
+[128:43 -> 128:44] Yeah, got it.
+[128:44 -> 128:46] Yeah, I just want to share that I actually
+[128:46 -> 128:48] had to purchase that in $9.99.
+[128:48 -> 128:52] I ended up purchasing because it was like constantly
+[128:52 -> 128:59] crashing and I was, yeah, I just did the minimal one just, just
+[128:59 -> 129:04] sharing. Okay. Yeah. Thank you. Thank you so much, Ellie. And to
+[129:04 -> 129:08] everybody also, thank you. Appreciate it. Really appreciate it.
+[129:09 -> 129:13] Yeah, thanks, Sonia. So while I'm going to go to the next
+[129:13 -> 129:16] question, I'm going to run this again to see if it's gonna run.
+[129:16 -> 129:21] Oh, actually it is connected.
+[129:21 -> 129:23] Okay, then there is no hope.
+[129:23 -> 129:32] Okay, go ahead, Viva.
+[129:32 -> 129:33] Thank you, Ali.
+[129:33 -> 129:34] I was waiting for my turn.
+[129:34 -> 129:35] So I have two part question.
+[129:35 -> 129:38] I will start with the second question.
+[129:38 -> 129:46] Since we are at the end of this entire exercise, my question was, we learned from my question
+[129:46 -> 129:52] perspective we learned too much that's taking time for me to consume and internalize. What
+[129:52 -> 129:59] is expected in the industry after we are done with this one and the takeaway from my side
+[129:59 -> 130:05] should be that I should earn so much understanding and experience so that I can go and counter the
+[130:05 -> 130:16] interviews. So what level of questions and expectations are expected from the interviews?
+[130:16 -> 130:19] And what can we use this as a stepping stone?
+[130:19 -> 130:21] So whatever we are learning here,
+[130:21 -> 130:24] is this good enough to start for interviewing?
+[130:24 -> 130:26] Or should we have a more experience?
+[130:26 -> 130:31] Sure, I can share my thoughts.
+[130:31 -> 130:32] Okay, I think there are more hopes
+[130:32 -> 130:34] that it's gonna work this time.
+[130:35 -> 130:37] Sorry, I can share my thoughts.
+[130:37 -> 130:39] The first thing I want to share is that
+[130:39 -> 130:42] it really depends on the company and that role, right?
+[130:42 -> 130:44] So sometimes a smaller companies have more unique way
+[130:44 -> 130:47] to interview, so they would structure everything about that.
+[130:47 -> 130:51] And also they would structure it around their need,
+[130:51 -> 130:52] especially if they're smaller teams,
+[130:52 -> 130:55] because sometimes they have a very particular need,
+[130:55 -> 130:57] let's say, on implementing a kernel
+[130:57 -> 131:00] or a CUDA kernel for a certain thing.
+[131:00 -> 131:02] So in those cases, you cannot really generalize.
+[131:02 -> 131:04] In those cases, the question is most likely
+[131:04 -> 131:06] going to be around very low level,
+[131:06 -> 131:10] like GPU understanding or GPU characteristics,
+[131:10 -> 131:12] how to implement GPU kernels and so on.
+[131:12 -> 131:16] So that's about that.
+[131:16 -> 131:21] But in general, what you can expect from AI interviews
+[131:21 -> 131:24] is that there is this component of machine learning system design,
+[131:24 -> 131:26] or they may call it something different,
+[131:26 -> 131:28] like AI system design.
+[131:28 -> 131:30] Based on what you learned, especially
+[131:30 -> 131:35] from the guided learnings, you basically should know.
+[131:35 -> 131:38] Like theoretically, you should know everything that they
+[131:38 -> 131:41] may ask.
+[131:41 -> 131:43] Again, it also depends on their focus.
+[131:43 -> 131:45] If they're focused on a gen AI role,
+[131:45 -> 131:47] then there will be more questions around gen AI.
+[131:47 -> 131:50] If, for example, a lot of roles by meta
+[131:51 -> 131:55] are focused on, are for their search and recommendation teams.
+[131:55 -> 131:58] So there will be less questions on gen AI.
+[131:58 -> 132:02] There will be more questions on search and recommendation.
+[132:02 -> 132:07] Actually, a lot of messages that are received from people
+[132:07 -> 132:15] that like the machine learning book helped them to get a role at meta, like a lot of them are at meta.
+[132:15 -> 132:18] Like a lot of people that say good things about the machine learning book,
+[132:18 -> 132:23] machine learning system design interview book, they are from meta.
+[132:23 -> 132:27] And that's because meta asks a lot of questions about search and recommendation systems, if that's the role.
+[132:27 -> 132:34] And other companies which ask about Genoa, then Genoa topics are or become more important.
+[132:34 -> 132:47] Long as very short, what I want to say is that if the interview is typical, if it's from a big company, it's a typical role, there is not a specific need, it's not like super senior.
+[132:47 -> 132:56] If it's typical, you should know everything that they expect, assuming that you know all the concepts that were covered in the guided learnings.
+[132:56 -> 133:00] Now, if there are more emphasis or focus on a certain topic,
+[133:00 -> 133:05] you may still need to go and read those papers or additional links or resources that I shared,
+[133:05 -> 133:07] or even you may need to go beyond that.
+[133:07 -> 133:13] But you should know the concepts and foundations of most of those interviews,
+[133:13 -> 133:16] I would say, for machine learning system design.
+[133:16 -> 133:20] Got it. One follow up on the same one, right?
+[133:20 -> 133:24] So do they expect us, is it more like a system design interview
+[133:24 -> 133:28] interview or do they actually build something over there,
+[133:28 -> 133:30] like they're in the interview?
+[133:30 -> 133:32] Yeah, system design is more default these days.
+[133:32 -> 133:34] So almost all companies that I'm aware of,
+[133:34 -> 133:37] they do ask some sort of machine learning system design.
+[133:37 -> 133:40] In most cases, it's theory.
+[133:40 -> 133:43] Occasionally, they may also need to implement some coding.
+[133:43 -> 133:45] If they want you to implement something,
+[133:45 -> 133:47] it's not typically a big project.
+[133:47 -> 133:50] The projects that you've seen are more like to better understand
+[133:50 -> 133:53] the concepts or you build some prototypes.
+[133:53 -> 133:58] This kind of coding is less useful in actual coding interviews, like ML coding interviews.
+[133:58 -> 134:02] In ML coding interviews, they typically ask something like the first project if you go and review it,
+[134:02 -> 134:09] that's more aligned with what you would typically see in coding, ML coding interviews. It's just
+[134:09 -> 134:14] simpler questions. They just ask you to implement something very simple or implement attention or
+[134:14 -> 134:18] something like that. It remains at that level in most cases.
+[134:18 -> 134:28] My first question will be towards which is generative AI towards video generation from
+[134:28 -> 134:29] the frame.
+[134:29 -> 134:36] So let's say we need to build a system where we only know the starting of the video which
+[134:36 -> 134:44] is a few frames or short clip and end of the video which is either a clip or a few image.
+[134:44 -> 134:51] So does the diffusion model is suitable to generate fill in all the gaps between these two frames
+[134:51 -> 134:52] to complete it?
+[134:52 -> 134:53] Yes, yes.
+[134:53 -> 134:55] You just need to train them.
+[134:55 -> 134:57] You just need to train the model that way.
+[134:57 -> 134:58] And it's a typical use case.
+[134:58 -> 135:06] If you go to one way and well, they offer a lot of these fancy kind of features.
+[135:06 -> 135:08] But this is under the how they are training.
+[135:08 -> 135:09] It's just very simple.
+[135:09 -> 135:11] It's just different way of training.
+[135:11 -> 135:16] If they want to offer to their customer a feature that you can provide first few frames and it
+[135:16 -> 135:20] will just complete it, they need to also train the model that way.
+[135:20 -> 135:27] They need to train it by providing a few frames and then noise the remaining frames and ask
+[135:27 -> 135:31] the model to predict the noisy frames.
+[135:31 -> 135:33] This is how it works.
+[135:33 -> 135:40] Thank you.
+[135:40 -> 135:41] Yeah.
+[135:41 -> 135:44] Video.
+[135:44 -> 135:47] Video continuation.
+[135:47 -> 135:52] Oh, extend video.
+[135:52 -> 135:55] Yeah. Runway, for example, as this extend video.
+[135:55 -> 136:00] So there is this paper, if just just continuing that from.
+[136:00 -> 136:05] a meta, EMU 3.5?
+[136:05 -> 136:10] No. EMU 3, meta.
+[136:10 -> 136:15] If you read this, this is a good paper to read.
+[136:15 -> 136:21] To understand how you can train, you can go to understand how to go beyond PU text to video,
+[136:21 -> 136:24] and how to train the model so it can do other things as well,
+[136:24 -> 136:29] including continuing the videos, even in painting, out painting,
+[136:29 -> 136:34] painting and all those kinds of sorry, this is not a paper. You have to search for in the
+[136:34 -> 136:42] video. This one. This is a good place to to understand how you can train your model with
+[136:42 -> 136:44] more capabilities.
+[136:44 -> 136:52] Okay, so this vision model right, basically all these
+[136:52 -> 136:55] model are these.
+[136:58 -> 137:05] Let me frame my question right, so we have a transformer model and we previously had the CNN and GNN models right so for to
+[137:05 -> 137:13] understand the image and generating frames and everything. So in recent times all those these the newer models that are capable of generating the entire video
+[137:13 -> 137:21] footage. Are they a combination of transformer always a transformer or there is a there is a separate thing coming out that is replacing the transformer.
+[137:22 -> 137:24] in order to understand the two-percation.
+[137:24 -> 137:27] No, from as far as I know it's all transformer-based.
+[137:29 -> 137:30] And it's pure transformer.
+[137:30 -> 137:35] I have seen in most cases companies completely drop any kind of convolution layers.
+[137:35 -> 137:38] So it's just pure decoder on the transformer.
+[137:38 -> 137:39] Very similar to text generation.
+[137:40 -> 137:42] So it's pure transform model now?
+[137:43 -> 137:44] Yes.
+[137:44 -> 137:45] Oh, awesome.
+[137:45 -> 137:45] Thank you.
+[137:46 -> 137:47] Of course.
+[137:48 -> 137:49] Russell.
+[137:49 -> 137:53] Hi Ali, good evening, can you hear me?
+[137:53 -> 137:55] Yes, yes I can.
+[137:55 -> 137:57] Thank you, first of all, thank you so much.
+[137:57 -> 138:00] This past few weeks had been really amazing.
+[138:00 -> 138:04] Genivize, learning from you and also from the cohort participants.
+[138:04 -> 138:06] I learned a lot in the Zoom chat also.
+[138:06 -> 138:09] Thank you so much.
+[138:09 -> 138:13] I try to keep in short, so many questions.
+[138:13 -> 138:19] I have one question about the existence 2.4, if I am right.
+[138:19 -> 138:23] I lost you for a second. You have one question about what?
+[138:24 -> 138:26] 2.4. Can you hear me?
+[138:27 -> 138:30] I can hear you. I just lost you for a second.
+[138:31 -> 138:35] Okay, sorry about that. Then, yeah, in the one of the video, sorry,
+[138:35 -> 138:43] text to image generation. We have to switch like the move the latent tensors, right, to CPU
+[138:44 -> 138:48] immediately after the step, like when they are doing the processing every step,
+[138:48 -> 138:53] we have to move the answers to the CPU to avoid the GPU memory
+[138:53 -> 138:53] build up, right?
+[138:53 -> 138:58] But why doesn't the diffuser library does this automatically?
+[138:58 -> 139:01] Like why should we have to do because I'm trying to scale it
+[139:01 -> 139:02] to production?
+[139:02 -> 139:06] Let's say, how will I keep like, is it advisable to do it manually
+[139:06 -> 139:09] every time or the library should take care of it?
+[139:09 -> 139:13] Like if the GPU is not available, so it's too CPU.
+[139:13 -> 139:15] Is that a valid question for us all?
+[139:15 -> 139:17] No, of course, it is a good question.
+[139:17 -> 139:21] And it makes me also thinking about it.
+[139:21 -> 139:23] Obviously, there are some reasons.
+[139:23 -> 139:26] And I think usually these things are not provided
+[139:26 -> 139:29] if there is not a consensus yet.
+[139:30 -> 139:31] What is the best way to do it?
+[139:31 -> 139:33] This is the best answer that I can provide.
+[139:33 -> 139:36] So I think if it's not provided here,
+[139:36 -> 139:37] it is something that different people,
+[139:37 -> 139:39] different companies, different teams might want
+[139:39 -> 139:41] to do it differently,
+[139:41 -> 139:43] depending on their infrastructure or their algorithm.
+[139:43 -> 139:45] And then they would do it anyway,
+[139:45 -> 139:46] by on their own.
+[139:46 -> 139:49] So it's not something that is going to be super helpful,
+[139:49 -> 139:50] if it's going to,
+[139:50 -> 139:53] or it's not going to be something that the library
+[139:53 -> 139:55] or the diffuser, let's say, can abstract it away.
+[139:55 -> 139:58] This is, you could explain it in general
+[139:58 -> 140:00] and my answer was more generic,
+[140:00 -> 140:03] not for a particular thing.
+[140:04 -> 140:05] Yeah.
+[140:07 -> 140:10] Is that something to do with the,
+[140:10 -> 140:12] what is it security related issues?
+[140:12 -> 140:15] maybe because it's a hardware trying to.
+[140:15 -> 140:20] I don't think it's going to be security related.
+[140:20 -> 140:22] I think it's just something because at the end of the day
+[140:22 -> 140:25] for most production systems that you want to build,
+[140:25 -> 140:28] at the end of the day you have companies do a lot of these things.
+[140:28 -> 140:32] They do not even rely on diffusion pipeline.
+[140:34 -> 140:35] I mean, I'm pretty sure, for example,
+[140:35 -> 140:37] OpenAI is not using diffusion pipeline.
+[140:37 -> 140:41] Not pretty sure, but I'm 99% sure that they're not using diffusion pipeline.
+[140:41 -> 140:46] They are implementing their own, they are having their own model,
+[140:46 -> 140:48] they train their own model, and then they figure out
+[140:48 -> 140:51] like the best, most efficient way to move computations
+[140:51 -> 140:54] across their accelerators.
+[140:54 -> 140:55] That's how it's been done in practice
+[140:55 -> 140:57] in production by big companies.
+[140:57 -> 140:58] So it's not gonna really be useful
+[140:58 -> 141:03] if some of these tools provide those kind of functionalities.
+[141:05 -> 141:06] I see.
+[141:06 -> 141:07] Thank you.
+[141:07 -> 141:09] So moving on to the next question,
+[141:09 -> 141:11] I will try to probably rush you.
+[141:11 -> 141:13] Sorry, because I know others have asked as well.
+[141:15 -> 141:18] So thank you for the late and representation.
+[141:18 -> 141:21] I was so I tried two models.
+[141:21 -> 141:23] I saw one discrepancy.
+[141:23 -> 141:26] I don't know if industry is going to standardize this or not.
+[141:26 -> 141:28] You may have please share your perspective.
+[141:28 -> 141:33] So what happens is when you're decoding the latents to this images,
+[141:33 -> 141:34] right?
+[141:34 -> 141:37] I think the PIL images to visualize them, right?
+[141:37 -> 141:44] So I think some of the models return, say it's like a numpy array and some are returning as a PIL image.
+[141:44 -> 141:48] So why is the discrepancy between these formats?
+[141:48 -> 141:52] Yeah, I mean, it's always been there.
+[141:52 -> 141:55] This is something just out of our hands.
+[141:55 -> 142:00] I know there are lots of different libraries to work with images and like,
+[142:00 -> 142:03] perform like do image manipulation and all those things.
+[142:03 -> 142:06] They all have different assumptions when they're implemented.
+[142:06 -> 142:11] So I think it's there and it's going to be there for longer.
+[142:13 -> 142:14] Even NumPy and PyTorch,
+[142:14 -> 142:17] and PyTorch is supposed to be very, very similar to NumPy,
+[142:17 -> 142:19] but still there are libraries and similar namings
+[142:19 -> 142:21] with different functionalities.
+[142:21 -> 142:22] So I think it's just unavoidable.
+[142:22 -> 142:25] As the software is being changed or developed or evolved,
+[142:25 -> 142:28] there would be certain parts that as diversions happens.
+[142:30 -> 142:32] Yeah, yeah, completely agree.
+[142:32 -> 142:35] And my last question is mostly about,
+[142:35 -> 142:37] I know maybe it is an odd question,
+[142:37 -> 142:41] but I work in this some like regulated industries, GDPR,
+[142:41 -> 142:43] U-Data, et cetera.
+[142:43 -> 142:47] So for example, use case is a pharmaceutical industry.
+[142:47 -> 142:53] Now you want to train these models for your specific brand.
+[142:53 -> 142:55] And when they generate these images,
+[142:55 -> 142:58] you need to make sure that it is brand conscious.
+[142:58 -> 143:00] How do you do this in the model?
+[143:00 -> 143:02] Is it more like prompt engineering,
+[143:02 -> 143:05] or is it like how do you end this?
+[143:06 -> 143:09] To make sure and your questions,
+[143:09 -> 143:11] so your question is if there is a use case
+[143:11 -> 143:13] where you want your to find you in an image model
+[143:13 -> 143:16] or train an image model that generate a certain image
+[143:16 -> 143:18] just like with a logo or something like that.
+[143:18 -> 143:20] What is the right way to do that, right?
+[143:22 -> 143:24] Exactly, I think it's more about like the brand consciousness
+[143:24 -> 143:27] and also related to compliance, et cetera.
+[143:27 -> 143:29] Can we train it?
+[143:29 -> 143:32] Is it part of prompt engineering or how does it happen?
+[143:32 -> 143:36] in the fight doing sorry not for anything.
+[143:36 -> 143:40] Yeah, so if you want your model to generate certain things,
+[143:40 -> 143:42] let's say you have a company,
+[143:42 -> 143:44] you want to everything to be influenced
+[143:44 -> 143:46] around your logo, for instance,
+[143:46 -> 143:48] the right way is to make sure that your training data
+[143:48 -> 143:49] is like that.
+[143:49 -> 143:53] So you can always train your model on big image data.
+[143:53 -> 143:56] And then after that, you can find it on a small set of
+[143:58 -> 144:02] images with a particular characteristic
+[144:02 -> 144:02] that you look for.
+[144:02 -> 144:05] It can be logos, it can be anything.
+[144:05 -> 144:07] So if you find in your model on that data,
+[144:07 -> 144:10] the model would very likely generate those kind of images.
+[144:15 -> 144:17] So there was this work we got dream with.
+[144:17 -> 144:20] So they train a model on, let's say,
+[144:20 -> 144:22] the images of this dog only.
+[144:22 -> 144:25] And then the model is able to generate this dog
+[144:25 -> 144:28] in different scenes.
+[144:28 -> 144:31] So now you can replace this dog with anything that you want,
+[144:31 -> 144:33] and then you can customize a model to your name.
+[144:35 -> 144:38] In terms of compliance,
+[144:38 -> 144:40] it can be also, you can think of it the opposite.
+[144:40 -> 144:42] You may want to train a model that, for instance,
+[144:42 -> 144:46] do not generate any logos for IP related things.
+[144:46 -> 144:47] It's the same as story.
+[144:47 -> 144:49] You need to make sure that you don't have such examples
+[144:49 -> 144:50] in your training data.
+[144:50 -> 144:52] So it all goes back to your training data.
+[144:54 -> 144:55] I see.
+[144:55 -> 144:58] And is that expensive compared to,
+[144:58 -> 145:01] Like, like, because fine tuning is an expensive process.
+[145:01 -> 145:06] No, it is very, very, like it's very practical
+[145:06 -> 145:08] for even for various small companies.
+[145:08 -> 145:10] It typically, for example, this remove,
+[145:10 -> 145:13] you can easily start from a really good text to image model,
+[145:13 -> 145:16] diffusion model, you apply this technique
+[145:16 -> 145:19] on your like 20 examples of a certain image
+[145:19 -> 145:21] and then train it for like 20 minutes or something.
+[145:21 -> 145:22] So it's just one day of work.
+[145:22 -> 145:24] And in general, to customize model,
+[145:24 -> 145:26] it's super fascinating requires less GPUs
+[145:26 -> 145:28] as long as your data is high quality.
+[145:30 -> 145:32] I see, thank you so much, Ali.
+[145:32 -> 145:34] I appreciate your patience.
+[145:34 -> 145:34] Yeah, yeah, yeah.
+[145:34 -> 145:35] Thanks.
+[145:35 -> 145:36] Thanks.
+[145:40 -> 145:44] Next question is, next hand is Prasad.
+[145:46 -> 145:47] Hi Ali.
+[145:47 -> 145:48] Quick question.
+[145:51 -> 145:52] You mentioned there is a,
+[145:52 -> 145:55] you uploaded some documents, right?
+[145:55 -> 146:00] G file, can you show me how to access that?
+[146:00 -> 146:03] Another one is, you also said there is some digital books
+[146:03 -> 146:05] you're putting into the portal.
+[146:05 -> 146:09] I want to see where I can access those digital books.
+[146:11 -> 146:14] Sure, so your first question is about the reading materials
+[146:14 -> 146:16] that I mentioned I've created.
+[146:16 -> 146:17] Right, right.
+[146:17 -> 146:18] Sure.
+[146:18 -> 146:21] So that's in your course portal.
+[146:21 -> 146:26] And the last, if you go to the last capstone project,
+[146:29 -> 146:31] files, here is the zip file.
+[146:31 -> 146:34] If you unzip it, you would see 20 something PDFs
+[146:34 -> 146:35] with different topics and links.
+[146:37 -> 146:38] Okay.
+[146:38 -> 146:39] Yeah.
+[146:39 -> 146:40] And for the books, I think there was an announcement.
+[146:40 -> 146:42] I can please post your question.
+[146:42 -> 146:44] I can share that thread in the announcement.
+[146:44 -> 146:46] So you can just follow that.
+[146:48 -> 146:49] Okay.
+[146:49 -> 146:51] In the thread you said, okay.
+[146:51 -> 146:53] Just, no, just post your question.
+[146:53 -> 146:56] I would share a thread with the instructions.
+[146:58 -> 146:58] Okay, cool.
+[147:03 -> 147:04] Cara?
+[147:06 -> 147:07] Here Lee.
+[147:07 -> 147:08] Thanks for this question.
+[147:09 -> 147:12] Yeah, I have one question after this
+[147:12 -> 147:13] text to image generation.
+[147:13 -> 147:16] So once we generate the image,
+[147:16 -> 147:20] how do you, how we can evaluate those?
+[147:20 -> 147:23] like basically when what are the image being generated.
+[147:23 -> 147:28] So, okay.
+[147:28 -> 147:38] So basically, is this the FID1 is the one that we can use in production?
+[147:38 -> 147:41] Yes, for evaluation of image generation,
+[147:41 -> 147:44] there are typically three things you want to evaluate.
+[147:44 -> 147:48] One is quality, one is diversity, and one is image takes alignment.
+[147:48 -> 147:51] Quality is obvious, like what you want to measure,
+[147:51 -> 147:52] basically you want to make sure that the quality
+[147:52 -> 147:54] of your generated content is good.
+[147:54 -> 147:57] And FID is a very typical metric that is being used.
+[147:57 -> 148:00] Even in most recent image generation papers,
+[148:00 -> 148:02] you see the report, their numbers on FID.
+[148:04 -> 148:05] And same for diversity.
+[148:05 -> 148:09] Even FID can also measure the diversity to some extent.
+[148:09 -> 148:12] For text alignment, you want to, your images,
+[148:12 -> 148:14] to also adhere to the prompt that was provided.
+[148:14 -> 148:17] So for example, when you enter an image of a dog,
+[148:17 -> 148:19] you don't want to get an image of a cat.
+[148:19 -> 148:21] So you want to measure that alignment.
+[148:21 -> 148:23] And that's typically done by Clippascope.
+[148:23 -> 148:25] It's a very common practice.
+[148:25 -> 148:27] Clipp is a model that has a shared embedding space.
+[148:27 -> 148:32] So it's simply, when you pass a prompt and an image,
+[148:32 -> 148:34] it would pass the image to image in order,
+[148:34 -> 148:35] prompt to the texting order.
+[148:35 -> 148:37] And since it's in the shared embedding space,
+[148:37 -> 148:40] it can simply measure the distance.
+[148:40 -> 148:43] Ideally, the distance should be very low
+[148:43 -> 148:47] if there is a high alignment between text and image.
+[148:47 -> 148:51] So this is the typical metric for image text alignment.
+[149:00 -> 149:01] Thanks for the question.
+[149:01 -> 149:03] Chet, Chet, Chet,
+[149:03 -> 149:03] stop.
+[149:06 -> 149:08] Hi, thank you for the session.
+[149:08 -> 149:10] And thank you for everybody
+[149:11 -> 149:13] for asking questions that really help.
+[149:13 -> 149:18] I had a question about something that I saw in one of the Adobe programs.
+[149:18 -> 149:21] I'm not sure if it was Illustrator or Photoshop.
+[149:21 -> 149:27] So what they showed me was that they made an image and after a while,
+[149:27 -> 149:33] it turned into a 3D model and I was not able to understand.
+[149:33 -> 149:36] It seemed like generated AI, but that's not an image anymore.
+[149:36 -> 149:40] It has turned into a 3D model and it's not even a video.
+[149:40 -> 149:48] video. So I was trying to understand is it something proprietary or do we have open models that do this thing?
+[149:49 -> 149:55] Sure, basically irrespective of Adobe, I'm not going to talk about Adobe, but there is this topic
+[149:55 -> 150:01] of text to 3D, very similar to text to image and text to video. So you intertext, you get 3D outputs.
+[150:02 -> 150:07] And we have also image to 3D models, like it's just different way to be trained. So the input is going,
+[150:07 -> 150:10] It's all about what is the input, what is the output.
+[150:10 -> 150:13] These models, the input is text, the output is going to be a 3D asset.
+[150:13 -> 150:17] And a good example is open-era's model.
+[150:17 -> 150:20] So if you go here, you can take a look at this paper.
+[150:20 -> 150:23] It's basically a text to 3D model.
+[150:23 -> 150:26] And it's just, most likely it's just a diffusion model.
+[150:26 -> 150:28] I mean, I know that the best models out there are diffusion models.
+[150:28 -> 150:30] This is probably a diffusion model.
+[150:30 -> 150:34] This is now quite old now, but it should be also diffusion list.
+[150:34 -> 150:37] But regardless of that, this is text to 3D.
+[150:37 -> 150:40] And you can search and take a look at these.
+[150:40 -> 150:42] What is text to 3D, hugging face?
+[150:42 -> 150:45] It's probably giving a good explanation.
+[150:45 -> 150:47] But at its core, it's not different.
+[150:47 -> 150:48] It's just a diffusion model.
+[150:48 -> 150:51] And all the main differences that the data
+[150:51 -> 150:52] is going to be different.
+[150:52 -> 150:54] Input text, output, 3D.
+[150:54 -> 150:56] And for 3D, we obviously need a way
+[150:56 -> 151:00] to represent them or tokenizer.
+[151:00 -> 151:00] That's the main difference.
+[151:00 -> 151:05] And you can also search image to 3D.
+[151:05 -> 151:14] to 3D. And there are also some models for image to 3D models. Again, Hagen-Face have a page for that.
+[151:14 -> 151:18] And then if you go there, you would probably see also some lots of different models.
+[151:18 -> 151:23] This is more common path to go from image to 3D. So in practice, this works better.
+[151:23 -> 151:28] So people typically build a pipeline where you go from text to image and then from image to 3D.
+[151:30 -> 151:31] And then you can see a bunch of models here.
+[151:31 -> 151:40] Thank you so much. Just one more question and it might not be a good question. So what
+[151:40 -> 151:45] I noticed is when there are developments in a field, usually there would be some competitions
+[151:45 -> 151:54] and everybody tries to solve some kind of problem. When it comes to AI right now, are
+[151:54 -> 152:00] there any competitions that are something you would like to follow to develop your understanding
+[152:00 -> 152:06] of okay, this is where people are trying to focus a lot to work on the next breakthrough.
+[152:07 -> 152:09] You mean like coding competitions, right? Not the
+[152:09 -> 152:13] competitions between, you're not referring to like companies competing with a show.
+[152:13 -> 152:18] Companies just coding competitions that work on a specific type of problem.
+[152:18 -> 152:23] Sure, I can check, I have, I used to participate a lot, when I was younger in
+[152:23 -> 152:28] coding competitions, like in, you know, like data structure and those kind of things.
+[152:28 -> 152:34] So I'm pretty aware of those. Unfortunately, I didn't participate much on AI competitions.
+[152:34 -> 152:40] I don't think even if it exists or if it's how big they are. I can search if I find something
+[152:40 -> 152:51] I can share. I know Hugging, not Hugging Face. Okay, I now even don't remember the name of that.
+[152:51 -> 152:57] I would share. Oh, Kaggle, thanks. I started in the comment. So Kaggle is used to have some
+[152:57 -> 153:04] interesting like competitions for vision and then perhaps it's very likely that they've switched to
+[153:04 -> 153:10] AI these days. So you may also want to take a look at those competitions here. So yeah,
+[153:10 -> 153:20] they have different competitions here. So I just don't know how relevant they can be.
+[153:20 -> 153:25] It depends also on the purpose of people. I mean, if I am not sure how relevant they would be when
+[153:25 -> 153:34] you want to build something or create or prototype some idea because these are this can be too focused
+[153:35 -> 153:42] like something very specific. So but yeah you can't take a look at this. Okay thank you so much.
+[153:43 -> 153:43] Yeah thanks.
+[153:43 -> 153:53] I think Craig was also before me.
+[153:53 -> 154:00] So I was asking that you know you mean about this debugging like in the current assignment
+[154:00 -> 154:05] you know it was crashing and I was again and again asking chat GPT and trying to understand
+[154:05 -> 154:11] and so it was it would be it I really felt a need to be able to put break points and debug
+[154:11 -> 154:15] and understand better at this session in the five.
+[154:15 -> 154:20] So in, then you answered my question on the chat.
+[154:20 -> 154:25] But so are you saying that in the workplace,
+[154:25 -> 154:30] we do not use Colab or JupyterLab.
+[154:30 -> 154:34] We use like developers or are you,
+[154:34 -> 154:39] and anybody writing code is using this VS code and cursor
+[154:39 -> 154:43] so that they can debug and maybe they are more robust?
+[154:44 -> 154:49] Well, Colab, it's almost always no if you are in a company,
+[154:49 -> 154:53] and there are many reasons because companies are dealing with codes.
+[154:53 -> 154:58] They don't want those to be shared somewhere online, on the cloud, or things like that.
+[154:59 -> 155:05] I mean, there might be some, I mean, I'm sure Colab is also offering certain things
+[155:05 -> 155:07] for enterprises. I don't know.
+[155:07 -> 155:11] But in practice, there are also limitations with code apps.
+[155:11 -> 155:15] So in practice, people in companies are using an ID
+[155:15 -> 155:17] and the company's infrastructure.
+[155:17 -> 155:20] Google had their own ID when I was there.
+[155:23 -> 155:25] And it's similar to VS code, it's just a different ID
+[155:25 -> 155:28] and it's really great.
+[155:28 -> 155:30] So people used to code there.
+[155:30 -> 155:34] And then other companies, they have to pick some IDs.
+[155:34 -> 155:36] I mean, VS code and cursor are good.
+[155:36 -> 155:39] I mean, Keraset is just a clone of VS code.
+[155:39 -> 155:41] So I would say VS code is generally very good
+[155:41 -> 155:43] to start coding.
+[155:43 -> 155:47] And then within VS code, still in many cases,
+[155:47 -> 155:49] when you are experimenting or prototyping,
+[155:49 -> 155:52] you use Jupyter Notebook.
+[155:52 -> 155:53] So that's a different story.
+[155:53 -> 155:56] Jupyter Notebook is good for prototypes and quick experiments.
+[155:57 -> 155:59] But everything is typically within,
+[155:59 -> 156:04] like the ID is something like VS code.
+[156:06 -> 156:11] Okay, so is that this cursor, there is a cursor product also where you do
+[156:11 -> 156:15] whatever, why coding or something? Is it the same cursor or different?
+[156:16 -> 156:22] It is the same cursor. So the cursor is a clone of VS code, but it's like a wrapper on top of that. So they also offer like
+[156:23 -> 156:25] agentic
+[156:25 -> 156:32] Service edge with some subscriptions. That doesn't necessarily mean that you have to subscribe or buy it. You can just use the cursor ID
+[156:32 -> 156:35] and work with it.
+[156:35 -> 156:36] I mean, just there is no point.
+[156:36 -> 156:38] I mean, because it's just a clone of VS code.
+[156:38 -> 156:42] If people that typically use Kercer
+[156:42 -> 156:44] are also interested in the web coding aspect of it.
+[156:44 -> 156:49] So they have also, they use their completion services,
+[156:49 -> 156:50] auto complete services.
+[156:51 -> 156:54] But yeah, that's the same company.
+[156:54 -> 156:55] Oh, I see, got it.
+[156:55 -> 157:00] And you know, like somebody was asking about evaluations.
+[157:00 -> 157:05] So, like I know you went over all kinds of evaluations for everything.
+[157:05 -> 157:14] So, when a company is developing a product, there is for all three modes, text, image, video.
+[157:14 -> 157:23] Is an evaluator also implemented to see how accurate the output is?
+[157:25 -> 157:28] Yes, yes. There is a lot of evaluations going on when they are building the systems.
+[157:28 -> 157:30] One is like offline evaluation before they deploy,
+[157:30 -> 157:33] they make sure that every component is good enough
+[157:33 -> 157:37] and meet constraints, both the image model, video model,
+[157:37 -> 157:40] text model, and even the routing mechanism,
+[157:40 -> 157:42] like there be classified the prompt.
+[157:42 -> 157:45] So all those should be independently evaluated
+[157:45 -> 157:48] and ensure that they work good enough.
+[157:49 -> 157:51] And then also the safety evaluation
+[157:51 -> 157:53] and all those things happen to make sure
+[157:53 -> 157:55] that the outputs are also safe.
+[157:55 -> 158:04] And after that, the models are being deployed, but even after deployment, there is also a continuous
+[158:04 -> 158:05] monitoring and evaluation.
+[158:05 -> 158:10] So the monitoring, a lot of things like how fast the generations are happening, like request
+[158:10 -> 158:15] when there is a drop or when something is unusual, we try to figure out what is wrong or what
+[158:15 -> 158:17] been wrong.
+[158:17 -> 158:18] And same for failures.
+[158:18 -> 158:23] We look into failures in production and see what is causing them.
+[158:23 -> 158:25] So the evaluation is just a continuous process.
+[158:25 -> 158:28] It starts from the very beginning before event deployment,
+[158:28 -> 158:33] all the way to the entire deployment
+[158:33 -> 158:37] and even after deployment process of deploying features.
+[158:37 -> 158:37] OK, got it.
+[158:37 -> 158:38] Yeah, that's all.
+[158:38 -> 158:40] Thank you again very much.
+[158:40 -> 158:41] Appreciate it.
+[158:41 -> 158:42] Sure.
+[158:42 -> 158:44] Thanks.
+[158:44 -> 158:44] Craig?
+[158:47 -> 158:49] Hello.
+[158:49 -> 158:57] Thank you for the course, the curriculum and all the reading material was excellent.
+[158:57 -> 159:05] I took a class in AI and data science at the beginning of 2024.
+[159:05 -> 159:10] And like all the material in this course is like new.
+[159:10 -> 159:14] So it's like the field is growing very fast.
+[159:14 -> 159:17] So I appreciate all the work that you did
+[159:17 -> 159:20] putting this course together.
+[159:20 -> 159:24] I got a lot out of it and best wish to you
+[159:24 -> 159:25] in teaching future cohorts.
+[159:25 -> 159:27] I encourage you to keep teaching.
+[159:27 -> 159:29] You're a very good teacher.
+[159:29 -> 159:30] Thank you so much.
+[159:30 -> 159:31] Thanks for the kind words.
+[159:31 -> 159:33] Also, thanks for the PRs.
+[159:33 -> 159:35] I still know that they're pending PRs.
+[159:35 -> 159:36] I'm just waiting for the right time to measure them.
+[159:36 -> 159:38] So thanks.
+[159:38 -> 159:39] No problem.
+[159:39 -> 159:43] So the question that I have is not so much technical,
+[159:43 -> 159:46] But in one of the other questions you answered,
+[159:46 -> 159:48] you mentioned like meta,
+[159:50 -> 159:55] and how they interview for ML positions.
+[159:55 -> 159:58] But at the same time, like a few weeks ago,
+[159:58 -> 160:03] meta laid off like 600 people in their AI division.
+[160:04 -> 160:07] So I mean, as someone who is working
+[160:07 -> 160:12] and needs to keep working for the next 10 years or so,
+[160:12 -> 160:17] because I'm not financially set where I can do that.
+[160:18 -> 160:23] Like what is your recommendation for us to sort of adapt
+[160:23 -> 160:28] and future proof our careers in the next five, 10 years,
+[160:29 -> 160:31] or even one or two years?
+[160:31 -> 160:35] Because I'm very concerned that the direction
+[160:35 -> 160:37] in which companies are moving,
+[160:37 -> 160:39] I mean, they're moving very fast.
+[160:39 -> 160:47] They're laying off people, they're saying, oh, we're trying to get more efficient, we need
+[160:47 -> 160:52] to spend more money on GPUs or whatever excuse they're giving.
+[160:52 -> 160:54] So that's fine.
+[160:54 -> 161:04] But as workers, as civilians, what is your opinion or recommendation for us to future proof our
+[161:04 -> 161:11] careers and honestly survive in this age of AI that we're not going on the dole to survive.
+[161:13 -> 161:21] Sure. That's a great point. And to be honest, I'm also, it's the first time I'm seeing these kind
+[161:21 -> 161:29] of rapid changes and AI. So it's also new for me. I mean, I don't want to say something that
+[161:29 -> 161:35] turn out to be wrong, you know, two years or five years from now. I think my honest answer would be
+[161:35 -> 161:44] I don't know because I don't know how it's going to evolve. I mean, at some point, you may think that
+[161:45 -> 161:50] okay, if it's going to be about AI, then maybe I adapt to AI and learn AI more and make sure that,
+[161:50 -> 161:54] you know, I'll be prepared and make sure that I can be a good AI engineer or researcher.
+[161:54 -> 161:58] And that could be one strategy.
+[161:58 -> 162:01] It's probably going to be safer compared to some other
+[162:01 -> 162:05] expertise which can be automated by AI.
+[162:05 -> 162:08] So that can be a short-term strategy.
+[162:08 -> 162:11] But I think longer term probably it's going to be more
+[162:11 -> 162:12] complicated than that.
+[162:12 -> 162:15] And I have no idea what's going to work, what's not going to work.
+[162:18 -> 162:20] I think we know what the strategy should be.
+[162:20 -> 162:23] The strategy should be to learn something that is not
+[162:23 -> 162:30] easy to be replaced. We just don't know how, what AI would end up replacing by when. So that's the
+[162:30 -> 162:35] answer we don't know. And since we don't know that, it becomes difficult to figure out the right strategy.
+[162:37 -> 162:42] So short answer, I don't know, these are good questions. I just shared what came to my mind, but
+[162:42 -> 162:45] beyond that, I have no strong opinion.
+[162:45 -> 162:51] Yeah, I'm sorry, great.
+[162:51 -> 162:57] Yeah, it's hard to anticipate many of these things.
+[162:57 -> 163:02] I typically see a lot of people, like say, things like, you know, in two years, this would
+[163:02 -> 163:04] be like that in five years, it's going to be like that.
+[163:04 -> 163:09] But a lot of those things turn out to be not accurate.
+[163:09 -> 163:16] So the best way is just to adapt to short term and see how can we adapt and learn something
+[163:16 -> 163:23] that is more relevant in the near future for companies or for the carrier and just follow
+[163:23 -> 163:24] that.
+[163:24 -> 163:25] So that's one way.
+[163:25 -> 163:27] I mean, the other way to think about this is just also passion is important.
+[163:27 -> 163:32] I mean, some people may care more about doing something that they're passionate about and
+[163:32 -> 163:37] let's focus on the actual carrier progress.
+[163:37 -> 163:39] So in those cases, the strategy is simple.
+[163:39 -> 163:42] I may just do what you like and what you are passionate about
+[163:42 -> 163:44] and just keep doing it.
+[163:44 -> 163:46] So yeah, that's really all I can share.
+[163:50 -> 163:53] All right, so I think we also went through all the questions.
+[163:53 -> 163:56] I want to thank you, all of you again.
+[163:56 -> 163:59] I would still see you tomorrow and in the other demo session
+[163:59 -> 164:00] as well.
+[164:00 -> 164:01] But yeah, thanks again.
+[164:01 -> 164:02] Thanks.
+[164:02 -> 164:04] It was awesome to just spend time
+[164:04 -> 164:05] and going through all of these
+[164:05 -> 164:07] and going through all the questions.
+[164:07 -> 164:08] Please keep posting questions
+[164:08 -> 164:10] and answering questions on the course portal.
+[164:10 -> 164:12] Yep, thank you so much, bye.
