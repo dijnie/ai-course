@@ -1,0 +1,2582 @@
+[00:00 -> 00:01] All right, I guess we can start.
+[00:01 -> 00:05] Hey, welcome to this week.
+[00:05 -> 00:08] This week we are going to do the deep dive for the reasoning models.
+[00:08 -> 00:13] Then a bunch of things before we start going over the project,
+[00:13 -> 00:17] the content of the next week is released and next week is going to be focused on
+[00:17 -> 00:23] image and video generation which is just the last piece of generally the general stack.
+[00:23 -> 00:28] So far we've been focused on using transformers to generate text,
+[00:28 -> 00:30] token by token.
+[00:30 -> 00:31] But so far, we have not talked about how
+[00:31 -> 00:33] to generate images or videos.
+[00:33 -> 00:36] So that's going to be the focus of this week,
+[00:36 -> 00:37] like the upcoming week.
+[00:37 -> 00:42] And the video, the project is also going to be around that.
+[00:42 -> 00:47] So the project is also pushed here.
+[00:47 -> 00:51] So your goal would be to build a multimodal agent,
+[00:51 -> 00:53] multimodal generation agent.
+[00:53 -> 00:57] And then, yeah, so it's going to be the last piece
+[00:57 -> 00:59] of the puzzle.
+[00:59 -> 01:01] So this is regarding that.
+[01:01 -> 01:03] A few other things before we start,
+[01:03 -> 01:10] I found this Stanford video for reinforcement learning.
+[01:10 -> 01:13] It talks about more traditional reinforcement learning.
+[01:13 -> 01:17] And then right after that, it talks about RLHF.
+[01:17 -> 01:21] So if you are interested, and RLHF again
+[01:21 -> 01:23] was the most important than the last piece
+[01:23 -> 01:26] in the training LMS.
+[01:26 -> 01:30] So if you are interested and you want to deep dive and learn more,
+[01:30 -> 01:33] this is a really good video.
+[01:33 -> 01:37] And it's like 19 hours ago, so it's quite recent.
+[01:37 -> 01:40] So that's one thing I wanted to share.
+[01:40 -> 01:43] The other thing I wanted to share is this playbook,
+[01:43 -> 01:46] very recently published by HuggingFace.
+[01:46 -> 01:49] And it basically talks about the pre-training,
+[01:49 -> 01:52] like lots of details about pre-training,
+[01:52 -> 01:54] how big models starts with a small ablation.
+[01:54 -> 02:01] And so it's giving you the practical recipe that is happening in most companies to go from
+[02:01 -> 02:08] building something in a smaller scale and then gradually improving it and then finally like
+[02:08 -> 02:10] the infrastructure and production.
+[02:10 -> 02:13] So this is going to be an interesting read.
+[02:13 -> 02:19] All right, so I guess with that we can go to the project.
+[02:19 -> 02:23] So the focus of the project for this week is built at Deep Research System.
+[02:23 -> 02:28] And assuming that we've watched the videos, but if not, it's fine.
+[02:28 -> 02:33] The research system is just simply an agent plus a reasoning LLM.
+[02:33 -> 02:38] Last week we learned about agents and we saw that agents are simply an LLM put in a loop
+[02:38 -> 02:41] and given some access to tools.
+[02:41 -> 02:45] Deep research is just the same system, agent LLM in a loop.
+[02:45 -> 02:50] Now the difference is that this LLM is fine-tuned to be a reasoning LLM and thinking LLM.
+[02:50 -> 02:57] So this LLM now thinks instead of LLM just directly producing tokens one by one, and as
+[02:57 -> 03:03] part of that is going to be the function calls, but instead of doing that immediately, it would
+[03:03 -> 03:05] instead think first.
+[03:05 -> 03:08] And as it's thinking, it would come up with better ways of calling some of these tools
+[03:08 -> 03:11] that are given and using their outputs and so on.
+[03:11 -> 03:14] So that's what we will be doing today.
+[03:14 -> 03:19] And that's what most deep research systems are, like the core of deep research systems are.
+[03:19 -> 03:24] Deep Research is something that is provided by most AI labs,
+[03:24 -> 03:28] like OpenAI has it, Anthropic has it, I think,
+[03:28 -> 03:30] Grok has it, and Gemini has it.
+[03:30 -> 03:33] So all of these are providing that functionality.
+[03:33 -> 03:35] And we are going to build a simplified version.
+[03:35 -> 03:36] So that's the goal.
+[03:36 -> 03:40] And the roadmap and the steps are similar to what we've seen.
+[03:40 -> 03:42] It has the same pattern.
+[03:42 -> 03:43] We'll do the installation.
+[03:43 -> 03:45] I've already installed my Kanda environment.
+[03:45 -> 03:47] It's deep research that me activated.
+[03:49 -> 04:17] I think I have to activate the research too.
+[04:17 -> 04:19] Perfect.
+[04:19 -> 04:23] And then this is the environments and the dependencies.
+[04:23 -> 04:29] So I think mostly I need to just check this to make sure that this is the new version.
+[04:29 -> 04:33] Keep show this.
+[04:35 -> 04:38] 940. Perfect.
+[04:38 -> 04:42] So I have this and then I have the project open,
+[04:42 -> 04:45] let me also select the kernel.
+[04:47 -> 04:54] Great. So, okay, so far good. And now the next piece is the Olamma. Let's just also set
+[04:54 -> 05:16] that up and run it. What was the name? Deep research term. Deep research term. Olamma serve.
+[05:16 -> 05:26] Great. And now going back to the first terminal just to do a quick sanity check,
+[05:26 -> 05:33] all the more at least. Great. So it's working and it's already sent a request here and got the response back.
+[05:33 -> 05:38] So we are good. I'm going to minimize this. So the screen is more visible.
+[05:38 -> 05:41] All right. So in this project,
+[05:41 -> 05:46] we are going to start with this lama 3.2, 3 billion.
+[05:46 -> 05:47] And then later when we switch to,
+[05:47 -> 05:51] so this is the exploration phase to play with this model and
+[05:51 -> 05:53] implement some of the techniques that we learned,
+[05:53 -> 05:54] like inference-time and scaling techniques.
+[05:54 -> 05:57] And then after that, when we switched to building
+[05:57 -> 05:59] the deep research system,
+[05:59 -> 06:01] we would switch to deep-seak R1.
+[06:01 -> 06:03] And then again, as part of this,
+[06:03 -> 06:07] you can try other models as well and the library is here.
+[06:07 -> 06:17] If you go to this library and select Thinking Models,
+[06:17 -> 06:21] you would see all possibilities that we can use at Thinking.
+[06:21 -> 06:24] Also, these tools models also,
+[06:24 -> 06:25] many of these are also Thinking Models.
+[06:25 -> 06:31] So many of these can also be used for our purpose.
+[06:31 -> 06:37] But anyway, so let's get back to the project.
+[06:37 -> 06:40] Now we have the models.
+[06:40 -> 06:43] Okay. So here we are going to start with
+[06:43 -> 06:44] inference time and scaling techniques.
+[06:44 -> 06:47] We are going to see some of those techniques in practice.
+[06:47 -> 06:49] Just a quick review,
+[06:49 -> 06:53] inference time and scaling techniques are relying on the base LLM.
+[06:53 -> 06:57] By base LLM, I mean it's still instruction fine-tuned.
+[06:57 -> 06:58] So it's a chat model,
+[06:58 -> 07:00] but it's not a thinking model.
+[07:00 -> 07:02] It is not going to think.
+[07:02 -> 07:06] It is going to produce tokens one by one,
+[07:06 -> 07:13] like the final answer as soon as you just give the input prompt to it.
+[07:13 -> 07:15] So in first time scaling,
+[07:15 -> 07:17] we are going to start from that base model.
+[07:17 -> 07:20] Then we are going to apply some techniques.
+[07:20 -> 07:26] It's mostly prompting techniques and also some search algorithms.
+[07:26 -> 07:31] Then use those techniques to make this model to think.
+[07:31 -> 07:35] We are not changing the parameters of the model, the base element.
+[07:35 -> 07:37] everything is going to be unchanged.
+[07:37 -> 07:41] We are just going to write a wrapper around it,
+[07:41 -> 07:45] and then that wrapper is going to push the model's behavior
+[07:45 -> 07:47] toward that direction, to think.
+[07:47 -> 07:50] So we'll go one by one and learn what that means.
+[07:52 -> 07:54] So we'll start with the first one,
+[07:54 -> 07:58] which was few-shot chain of dot.
+[07:58 -> 08:00] So chain of dot, we already know what that means.
+[08:00 -> 08:04] Chain of dot is in the prompt we show to the model
+[08:04 -> 08:07] how reasoning look like.
+[08:07 -> 08:10] And then since it's already in its context,
+[08:10 -> 08:12] the model would somehow learn from it
+[08:12 -> 08:17] and generate tokens in a very similar pattern.
+[08:17 -> 08:19] So that's the idea behind Chain of Thought,
+[08:19 -> 08:21] in general, Chain of Thought prompting.
+[08:21 -> 08:24] Now, few-shot means that we include some examples
+[08:24 -> 08:28] as part of its context.
+[08:28 -> 08:31] Zero-shot, COT is just we don't provide an example.
+[08:31 -> 08:33] We just ask the model to think step-by-step
+[08:33 -> 08:35] or reason is step by step.
+[08:36 -> 08:39] So now let's implement.
+[08:39 -> 08:41] The first part is,
+[08:47 -> 08:48] let me delete this.
+[08:49 -> 08:52] All right, the first part is creating this client,
+[08:53 -> 08:55] open AI,
+[08:56 -> 08:59] oh, it's the beginning of the month
+[08:59 -> 09:03] and it's again suggesting me auto-completion.
+[09:03 -> 09:05] This is not ideal because I want to type it.
+[09:05 -> 09:08] It makes the learning better.
+[09:08 -> 09:08] But anyway,
+[09:11 -> 09:13] Olama, it's there.
+[09:13 -> 09:16] And then the base URL is this.
+[09:18 -> 09:20] So this is the client.
+[09:20 -> 09:22] And let me run it to make sure everything looks good.
+[09:24 -> 09:25] Okay, it doesn't look good.
+[09:28 -> 09:30] Okay, it's just a client.
+[09:30 -> 09:38] Great. Now we have the client. To be honest, I don't know how the fastest way to turn off
+[09:38 -> 09:51] the auto completion. But anyway, so we have the client. Now the next thing is write some
+[09:51 -> 09:58] examples. So just to save time, I've already written some examples. I'm going to copy paste.
+[09:58 -> 09:59] It's just a string at the end of the day,
+[09:59 -> 10:02] but it's just showing some examples
+[10:02 -> 10:04] in a format that we desire.
+[10:06 -> 10:09] So we call it few shot examples,
+[10:09 -> 10:11] and at the end of the day, it's just a string.
+[10:11 -> 10:14] But then within this string, we are showing some questions,
+[10:14 -> 10:17] which is typical math questions.
+[10:17 -> 10:20] And intentionally, we are using math questions
+[10:20 -> 10:22] because that's one domain that reasoning models really shine.
+[10:22 -> 10:24] When you want to solve math questions,
+[10:24 -> 10:27] it's really important to have a step-by-step approach.
+[10:27 -> 10:29] Basically, all the previous steps would help you
+[10:29 -> 10:32] to get to the next step.
+[10:32 -> 10:34] So that's why a lot of times reasoning models initially
+[10:34 -> 10:37] started in math domain.
+[10:37 -> 10:38] So we have this math question.
+[10:38 -> 10:41] It is 3 PM in London and the rest of it.
+[10:41 -> 10:43] And then the answer is like this.
+[10:43 -> 10:44] London is five hours ahead.
+[10:44 -> 10:47] So we subtract five.
+[10:47 -> 10:49] The final answer is 10 AM.
+[10:50 -> 10:53] Now, this is the first example.
+[10:53 -> 10:55] And then the fact that they are providing some kind of
+[10:55 -> 10:58] like reasoning or sequence of steps,
+[10:58 -> 11:01] we are hoping that the model would learn from it.
+[11:02 -> 11:04] And then the next question is again,
+[11:04 -> 11:07] another question holds whatever like water
+[11:07 -> 11:12] and then the answer is net field equal five minus three
+[11:12 -> 11:16] equal to two times three equal eight,
+[11:16 -> 11:18] the final answer is 68.
+[11:19 -> 11:21] Now, this is the second example
+[11:21 -> 11:23] and just two or three examples is typically sufficient
+[11:23 -> 11:27] for like in few shot crumpting, in few shot COT prompting.
+[11:29 -> 11:33] Now we have this, now one thing also to note is that
+[11:33 -> 11:38] both of these examples are ending their response
+[11:39 -> 11:41] with the final answer is.
+[11:41 -> 11:44] So the model is very likely just to pick it up
+[11:44 -> 11:46] and answer the question that we would ask
+[11:46 -> 11:48] in a very similar format and ending it
+[11:48 -> 11:50] with the final answer is.
+[11:50 -> 11:52] So this is a very powerful thing
+[11:52 -> 11:53] because it gives us more flexibility
+[11:53 -> 11:56] to control the behavior of the model.
+[11:57 -> 11:59] All right, so now we have few shot examples.
+[11:59 -> 12:02] Now let's also ask a question.
+[12:03 -> 12:08] A rectangle has, let me copy paste what I have.
+[12:14 -> 12:15] All right, so we have the question,
+[12:15 -> 12:19] we have the few shot examples, we have the question.
+[12:19 -> 12:22] Now let's construct our prompt.
+[12:22 -> 12:25] Now we can say our prompt equal very simple
+[12:25 -> 12:29] few shot examples plus question.
+[12:29 -> 12:33] Or we can also make sure that this question,
+[12:33 -> 12:35] this is the question that, I mean here,
+[12:35 -> 12:36] we are just defining it in practice.
+[12:36 -> 12:38] It's going to come from the user,
+[12:38 -> 12:40] if we are an app developer.
+[12:40 -> 12:43] So we cannot expect a user to follow this format,
+[12:43 -> 12:46] like Q followed by the actual question.
+[12:46 -> 12:49] So if you really want the model to perform
+[12:49 -> 12:51] and stay consistent.
+[12:51 -> 12:54] We have to also wrap this question
+[12:54 -> 12:55] and make sure that it's in the,
+[12:55 -> 12:57] it's following the same format.
+[12:57 -> 12:58] So what I'm going to do here,
+[12:58 -> 13:01] instead of just writing few short examples plus questions,
+[13:01 -> 13:03] I would do this.
+[13:03 -> 13:08] I would write this and then question.
+[13:10 -> 13:14] And then next line, A.
+[13:16 -> 13:18] So, all right, so we have question
+[13:18 -> 13:20] and we have prompt.
+[13:20 -> 13:23] Now, the next part is just picking the model.
+[13:23 -> 13:27] So the model would be lama3.
+[13:27 -> 13:31] It's so sad that the autocompletion is just writing all this.
+[13:35 -> 13:38] Response equal client chat completion create.
+[13:38 -> 13:40] So this is correct.
+[13:40 -> 13:45] And then model is good.
+[13:45 -> 13:50] then the messages we have roles and content is good.
+[14:00 -> 14:02] So the rest of it are just hyperparameter.
+[14:02 -> 14:10] So I would just set the temperature equal something reasonable here.
+[14:10 -> 14:15] And then that's it. I mean the rest we can, we can inspect later.
+[14:15 -> 14:18] Now we can print the content.
+[14:18 -> 14:21] So let's see now what happens.
+[14:21 -> 14:25] What we expect is that the model should now answer this question,
+[14:25 -> 14:27] but it should not produce the final answer.
+[14:27 -> 14:30] It should have a sequence of reasoning steps.
+[14:30 -> 14:33] And then ideally, if the model is good enough at taking things up,
+[14:33 -> 14:36] it should also follow this format at the very end to say,
+[14:36 -> 14:38] it should say the final answer is,
+[14:38 -> 14:40] Let me run this.
+[14:53 -> 14:55] Great. So we have to solve the problem,
+[14:55 -> 14:57] we need to find the length of the rectangle.
+[14:57 -> 15:00] So it's following the sequence of the steps.
+[15:00 -> 15:03] Then at the very end, it says so the length of
+[15:03 -> 15:06] the rectangle is 15 centimeters.
+[15:06 -> 15:08] So one thing I want to note that is
+[15:08 -> 15:11] LAMA 3.2 is already a very good model.
+[15:11 -> 15:13] It's a very powerful model.
+[15:13 -> 15:17] And it's very likely that it's already trained on examples
+[15:17 -> 15:19] with a sequence of steps.
+[15:19 -> 15:22] But the power of FU-Shot prompting is more,
+[15:22 -> 15:26] it shines more than you have less powerful model,
+[15:26 -> 15:30] or LLMs that are not trained on FU-Shot examples.
+[15:30 -> 15:33] Basically, it's not they're not trained on these kind of
+[15:33 -> 15:36] examples in their training data.
+[15:36 -> 15:40] Lama 3.2 is very likely that it was trained on those kind of data.
+[15:40 -> 15:43] So even if we don't provide these examples,
+[15:43 -> 15:47] I feel like the model would still follow those steps.
+[15:47 -> 15:51] Let's quickly verify this.
+[15:51 -> 15:54] So I'm just removing the few shot examples.
+[15:54 -> 15:56] So it's no longer a few shot setup.
+[15:56 -> 15:57] So let's see if the model would still
+[15:57 -> 16:01] produce in a somewhat similar format with all those
+[16:01 -> 16:02] step-by-step reasons.
+[16:06 -> 16:18] So again, it's exactly producing the similar response with sequence of a steps.
+[16:18 -> 16:22] And again, that's mainly because the model is good enough and it was like, the model is
+[16:22 -> 16:27] powerful and it was already trained on similar data.
+[16:27 -> 16:28] So that's one thing.
+[16:28 -> 16:32] Then the other thing, let me put the future examples back.
+[16:36 -> 16:40] And then we also add a system prompt,
+[16:42 -> 16:46] roll system, and here say,
+[16:47 -> 16:52] strictly follow the format of the examples provided.
+[16:54 -> 16:56] And just to make it more clear,
+[16:56 -> 17:00] that's two final answer is.
+[17:06 -> 17:09] So I'm trying to make the format a little bit more specific
+[17:09 -> 17:14] to see if now with this additionally provided system prompt,
+[17:14 -> 17:16] the even the Lama model would
+[17:18 -> 17:21] like look at our examples and try to follow it.
+[17:21 -> 17:24] So now what we expect is that the answer should now end
+[17:24 -> 17:25] with this kind of format.
+[17:25 -> 17:27] Let me rerun this one last time.
+[17:39 -> 17:42] Great, so the model saw the examples
+[17:42 -> 17:44] and then it also followed the system prompt
+[17:44 -> 17:46] and now it's producing the exact same way that I want.
+[17:46 -> 17:48] So this is very powerful
+[17:48 -> 17:50] because now I have access to a really good model
+[17:50 -> 17:53] and then now I can control this behavior and format.
+[17:53 -> 17:57] So that's typically what Fuchsia chain of that does.
+[17:58 -> 18:01] Now, what we are gonna do next, this was optional,
+[18:01 -> 18:04] but what we are going to do next is,
+[18:04 -> 18:06] this time I'm going to implement also this optional.
+[18:06 -> 18:09] Optionals are generally meaning that it's just a follow-up
+[18:09 -> 18:12] like example, so we are not implementing them.
+[18:12 -> 18:13] But in this case, I'm going to implement
+[18:13 -> 18:15] because it's going to be interesting to see what happens
+[18:15 -> 18:18] when the switch to GPT-2.
+[18:18 -> 18:20] And now GPT-2 is just a pre-trained model.
+[18:20 -> 18:22] It's not instruction fine-tuned,
+[18:22 -> 18:26] and it's not reinforced land.
+[18:26 -> 18:29] So it's just a pre-trained model.
+[18:29 -> 18:33] It's very good at completing sentences, talking by talking.
+[18:33 -> 18:36] And now, and that's certainly, like GPT2,
+[18:36 -> 18:39] certainly is not a thinking or reasoning model.
+[18:39 -> 18:41] It was not trained on such data.
+[18:41 -> 18:43] It was trained on big data, and some part of that
+[18:43 -> 18:47] like large pre-training data might have had
+[18:47 -> 18:50] like reasoning a step, but it was not by intention.
+[18:50 -> 18:53] and it's probably not a lot of those kind of examples.
+[18:54 -> 18:59] So now, so we are going to switch to GPT2,
+[18:59 -> 19:01] do the same thing and see what happens.
+[19:03 -> 19:06] So I have this code a little bit here.
+[19:06 -> 19:08] I'm going to just copy paste.
+[19:10 -> 19:11] You can ignore this part.
+[19:11 -> 19:13] It's mostly on my side, on my Mac.
+[19:13 -> 19:15] I want to make sure that the setup is good
+[19:15 -> 19:19] and I can run these things faster on my accelerator.
+[19:19 -> 19:24] So now, so the next thing is we can create a pipeline
+[19:24 -> 19:26] from hugging face.
+[19:38 -> 19:41] So here is the GPT-2, if we want to use it
+[19:41 -> 19:44] and then use this model transformers.
+[19:44 -> 19:47] Basically this is the, this is kind of the comment
+[19:47 -> 19:49] that we need to use this model.
+[19:49 -> 19:52] So let me now go back here.
+[19:53 -> 19:56] And now I load this pipeline
+[19:58 -> 20:01] or we can call it anything, I'm gonna call it pipeline.
+[20:01 -> 20:03] And then I'm going to add a bunch of things,
+[20:03 -> 20:06] the type just to keep things efficient.
+[20:07 -> 20:08] Here I'm just going to,
+[20:10 -> 20:12] when I'm loading it, I'm asking the types
+[20:12 -> 20:14] to be in a lower precision.
+[20:14 -> 20:17] So float 16 instead of float 32.
+[20:17 -> 20:22] So now we are using less bytes to restore each parameter.
+[20:22 -> 20:24] So it's going to be more efficient.
+[20:24 -> 20:26] And then finally, the device.
+[20:26 -> 20:28] So now we have this pipeline.
+[20:28 -> 20:35] If I print it, let me not print it here.
+[20:35 -> 20:38] Let me create a new cell, because this
+[20:38 -> 20:39] is going to take a while probably.
+[20:39 -> 20:42] It's going to download the model.
+[20:42 -> 20:45] So it's going to, OK, five seconds.
+[20:45 -> 20:50] And then the device is set to MPS, which means that it should be fast enough.
+[20:50 -> 20:57] And now if I print pipeline, it's just a transformer object, text generation pipeline object.
+[20:57 -> 21:00] Now it's time to use my few shot examples.
+[21:00 -> 21:05] So I'm going to copy paste them and use the exact same question.
+[21:15 -> 21:18] And then prompt.
+[21:19 -> 21:23] Okay, so far it's good.
+[21:23 -> 21:26] So here first I'm going to,
+[21:28 -> 21:29] first I'm going to,
+[21:29 -> 21:32] so the assignment is asking us to,
+[21:35 -> 21:38] GPT to the goal is to test whether or few shot alone
+[21:38 -> 21:40] can elicit a structure reasoning.
+[21:41 -> 21:43] All right, so now let's do this.
+[21:43 -> 21:48] out equal pipeline, then we pass the prompt,
+[21:49 -> 21:54] max length or max new tokens.
+[21:56 -> 21:57] You can set it to 128.
+[21:59 -> 22:02] And then new sample bots.
+[22:02 -> 22:05] For now, we are just going to stick to the greedy decoding.
+[22:05 -> 22:08] So we are saying do sample is false.
+[22:08 -> 22:11] So when it's producing the tokens one by one,
+[22:11 -> 22:12] at each time there is this probability distribution
+[22:12 -> 22:15] and it simply picks the highest probability as the next token.
+[22:17 -> 22:19] So we have do sample false,
+[22:19 -> 22:22] and then we have use cache equal false.
+[22:22 -> 22:26] I mean, this is minor, so I'm not going to explain it,
+[22:26 -> 22:30] but in practice, we can also rely on some caching mechanism
+[22:30 -> 22:33] and set this to true, so everything would be more efficient.
+[22:34 -> 22:36] And now we have this, so let's print it.
+[22:38 -> 22:40] So what do we expect here?
+[22:40 -> 22:43] We are providing these examples.
+[22:43 -> 22:47] So basically what the model would see.
+[22:47 -> 22:55] Let me create a new cell in the prompt.
+[22:55 -> 22:58] So what the model, what the GPT to model would see here,
+[22:58 -> 23:05] is simply some questions starting with Q and then some answers.
+[23:05 -> 23:10] And then at the very end, it's our real question.
+[23:10 -> 23:14] here a rectangle has a parameter of whatever,
+[23:14 -> 23:17] and then the question, and then the answer, and then done.
+[23:17 -> 23:19] So now GPT is just next-looking prediction,
+[23:19 -> 23:20] and it's just continuing this.
+[23:20 -> 23:22] But as it's continuing this,
+[23:22 -> 23:25] we are expecting that the model should somehow answer
+[23:25 -> 23:29] the latest question, assuming that the model is good enough.
+[23:30 -> 23:32] So now let's print this.
+[23:40 -> 23:47] I'm going to take a while.
+[23:47 -> 23:54] Again, because we are using just transformers backend and it's not optimized, so it's not
+[23:54 -> 23:59] super fast and also my machine is not powerful enough.
+[23:59 -> 24:08] Okay, but 27 seconds and then here is the response.
+[24:08 -> 24:13] This is just printing everything from the start.
+[24:13 -> 24:17] And then this was my question and this was my answer.
+[24:17 -> 24:27] And then it says a rectangle as perimeter 40 seconds and with 40 centimeters and with
+[24:27 -> 24:28] 5.
+[24:28 -> 24:35] The final answer is 6.5.
+[24:35 -> 24:52] quite. So it's definitely incorrect. Now, this is just because GPT2 is not good. It's,
+[24:52 -> 24:58] the size is not, it doesn't have too many parameters and also it's not trained on very large data.
+[24:58 -> 25:04] And we are also not using Greed Research, which makes it even worse. So if we see the rest of
+[25:04 -> 25:09] because we have the ask the model to produce one to an eight new tokens.
+[25:09 -> 25:11] Let's see what is the rest.
+[25:11 -> 25:18] So here it answers this and then it says a tank holds 60.
+[25:18 -> 25:21] So it's just repeating my question.
+[25:21 -> 25:26] And that's one of the main issues in general when we are doing grid research.
+[25:26 -> 25:28] Now let's change this.
+[25:28 -> 25:34] Let's make this clear grid out and then we also update.
+[25:34 -> 25:46] this. And now let's also see if we improve the sampling like top
+[25:46 -> 25:54] layout pipeline. So everything is going to be the same. This is just the functionality
+[25:54 -> 25:58] that hugging face is giving us. We can easily change some of these flags and then it will
+[25:58 -> 26:03] switch the text decoding algorithm. All we need to do is we need to just set new sample
+[26:03 -> 26:13] to true and then we also provide the top P or top K. Let me let me do top P. Top P is probably a good
+[26:13 -> 26:29] default to use and then top P equals 0.95 or 9 whatever and then temperature 0.8 to introduce some
+[26:29 -> 26:46] creativity. And then finally use cache box. Now let's print it. I'm going to comment this.
+[26:48 -> 26:52] Or if I comment this, I have to also comment this. So let me
+[26:52 -> 26:57] me create a new cell.
+[26:59 -> 27:02] Great, so now let's run this one more time
+[27:02 -> 27:03] and see if it makes any difference
+[27:03 -> 27:06] by just improving, like changing the decoding algorithm.
+[27:08 -> 27:10] But what is interesting is that the model
+[27:10 -> 27:12] is kind of following is still the format,
+[27:12 -> 27:15] even though it's GPT-2, even though it's not powerful
+[27:15 -> 27:17] and it's just a completion model,
+[27:17 -> 27:19] it is still following the same format
+[27:19 -> 27:21] with the final answer is.
+[27:21 -> 27:24] even for my new question here.
+[27:24 -> 27:26] So that's at least good.
+[27:26 -> 27:30] So it can pick up from the examples that we share.
+[27:30 -> 27:31] So we change the example.
+[27:48 -> 27:49] Let's just run it again, maybe this time
+[27:49 -> 27:51] we were not lucky.
+[28:06 -> 28:13] Okay, so now this time it says a rectangle has the perimeter and then how much water?
+[28:13 -> 28:17] Okay, it messed up again.
+[28:17 -> 28:19] It's just because it's GPT-2.
+[28:19 -> 28:26] So, but what is interesting is that it is trying to follow some like a step-by-step reasoning.
+[28:26 -> 28:33] So it understands what like it basically it's showing that chain of thought prompting can
+[28:33 -> 28:35] be very powerful.
+[28:35 -> 28:38] even the model is not as strong or powerful.
+[28:39 -> 28:42] So that's, I think we can wrap up this section
+[28:42 -> 28:44] for few-shot COT printing.
+[28:44 -> 28:47] And then the next part is going to be faster
+[28:47 -> 28:52] because now we also don't need to show examples.
+[28:54 -> 28:57] So here, all we need to do is we need to create our client
+[28:57 -> 29:00] and a question and then we construct the prompt
+[29:00 -> 29:02] and just send it to the open API.
+[29:02 -> 29:22] Let me do this client equal this and then here we have question like why do we use neural
+[29:22 -> 29:27] networks to build LLMs.
+[29:33 -> 29:36] And then after question, we construct a prompt.
+[29:36 -> 29:41] So we say, so this prompt, we can also include some kind
+[29:42 -> 29:43] of system instruction.
+[29:43 -> 29:48] So we can say you are a knowledgeable, knowledgeable tutor.
+[29:48 -> 29:50] Knowledgeable like tutor.
+[29:51 -> 29:55] Answer the question.
+[29:56 -> 30:00] And then we can put the question here.
+[30:02 -> 30:08] And then so far we just provided like a system prompt in the same prompt and then the question.
+[30:08 -> 30:15] Now in order to make zero shots, you have to happen, we need to add this let's think step by step.
+[30:15 -> 30:23] So, there was this whole paper that was showing that just adding a let's think a step by step
+[30:23 -> 30:29] 0 shot COT fronting.
+[30:29 -> 30:36] He was just showing that just adding this single phrase of let's think a step by step can improve
+[30:36 -> 30:40] the quality of your responses a lot.
+[30:40 -> 30:45] So I think they had an interesting example somewhere.
+[30:53 -> 30:54] So it's here.
+[30:54 -> 30:56] They're just comparing different methods, like few shot
+[30:56 -> 30:57] and then few shot chain of thought,
+[30:57 -> 30:59] showing some step by step reasons.
+[30:59 -> 31:02] And then zero shot only when they just asked the model
+[31:02 -> 31:03] to answer.
+[31:03 -> 31:06] And then here is what they're proposing, zero shot COT.
+[31:06 -> 31:08] So all they do is very similar to zero shot.
+[31:08 -> 31:10] They're not just, they're not showing any examples.
+[31:10 -> 31:14] any new examples, all they are doing is that they're just adding this let's think as the
+[31:14 -> 31:20] by step. And then this alone, they're showing that it improves the results a lot. And then
+[31:20 -> 31:25] they call it zero shut COT. So we are doing, we are going to do something very similar.
+[31:25 -> 31:31] So we add this let's think as the by step. And now we have everything. So we can just
+[31:31 -> 31:40] select this model and then response client chat completion, create model role.
+[31:40 -> 31:45] So let's just remove this because we already added the message here.
+[31:45 -> 31:46] This is not the best way.
+[31:46 -> 31:56] It's usually good that you separate your system prompt or like high level instructions or information
+[31:56 -> 31:58] that you're providing in a system prompt.
+[31:58 -> 32:01] But for now we are just putting everything in a prompt.
+[32:01 -> 32:10] So we have this as the message and the temperature, let's just set it very low.
+[32:10 -> 32:11] So that's it.
+[32:11 -> 32:16] Now we can print it.
+[32:16 -> 32:19] Let's print it the next set.
+[32:19 -> 32:41] All right, so it says, oh, that's because there was a problem here.
+[32:41 -> 32:44] So now the prompt should include my question too.
+[32:44 -> 32:45] So let me rerun this.
+[32:49 -> 33:18] All right.
+[33:18 -> 33:21] Now if we printed, we would get all the, like,
+[33:22 -> 33:24] let's break down the processes step by step.
+[33:24 -> 33:26] So the fact that it's producing this kind of thing,
+[33:26 -> 33:29] it might be because we added, let's think a step by step.
+[33:29 -> 33:33] So it just says, it's basically trying to break down the task
+[33:33 -> 33:38] in a more detailed, and produce a more detailed response.
+[33:40 -> 33:43] All right, so I think we can wrap up the COT,
+[33:45 -> 33:47] zero shot and field shot prompting.
+[33:47 -> 33:49] Now the next thing is self consistency.
+[33:51 -> 33:55] So a brief review of self consistency.
+[33:57 -> 33:59] The idea behind self consistency,
+[33:59 -> 34:03] so there was this paper that came out from Google.
+[34:03 -> 34:05] And then the idea of self consistency is that,
+[34:05 -> 34:07] okay, we are given a base model, base LLM,
+[34:07 -> 34:09] it's not a thinking model.
+[34:09 -> 34:12] How can we spend more compute when we are generating
+[34:12 -> 34:17] the tokens so that we end up with a better output quality?
+[34:17 -> 34:20] And what they're suggesting is that we can,
+[34:20 -> 34:24] for certain domains like math, we can just,
+[34:24 -> 34:26] oh, I think they don't have a good visual.
+[34:32 -> 34:35] Okay, this is the, perhaps the best visual.
+[34:35 -> 34:38] But I think my visual is nicer.
+[34:38 -> 34:39] So let's go here.
+[34:43 -> 34:45] So what self-consciousness does,
+[34:45 -> 34:50] It's very, it's very like a special case
+[34:51 -> 34:52] of best of end sampling.
+[34:52 -> 34:55] Like best of end in general refers to using the model
+[34:55 -> 34:57] and sample end times from it.
+[34:57 -> 35:02] Like end different generations for a fixed front.
+[35:02 -> 35:04] And then somehow pick the best response.
+[35:04 -> 35:08] Self consistency is more, is simpler.
+[35:08 -> 35:11] What they are saying is that, okay, we have this LLM
+[35:11 -> 35:13] in order to improve the quality of the output,
+[35:13 -> 35:16] let's just pass the prompt.
+[35:17 -> 35:19] And then run generation multiple times,
+[35:19 -> 35:20] like independent from each other.
+[35:20 -> 35:24] So we generate like four outputs,
+[35:24 -> 35:26] and let's say this prompt is in a certain domain, like math.
+[35:26 -> 35:28] So it's easily verifiable.
+[35:28 -> 35:29] So when we look at this,
+[35:29 -> 35:32] we can just look at the final output
+[35:32 -> 35:33] and verify if it's correct or not.
+[35:35 -> 35:39] So we do this, and then we just see what is the consensus.
+[35:39 -> 35:43] So this can simply do a majority voting
+[35:43 -> 35:45] and see if, for example, out of these three,
+[35:45 -> 35:48] out of these four, three of them are saying
+[35:48 -> 35:50] that the final answer is three,
+[35:50 -> 35:52] and then one of them is saying that the final answer is one.
+[35:52 -> 35:56] So they just rely on the final answer is three variant,
+[35:56 -> 35:59] and just out show that to the user.
+[35:59 -> 36:04] So this can be considered as thinking, to some extent.
+[36:05 -> 36:07] Basically, when we ask something from Chagipita
+[36:07 -> 36:09] and it shows us thinking,
+[36:09 -> 36:11] we don't know what's going on under the hood.
+[36:11 -> 36:13] I mean, there are some fixed set of techniques,
+[36:13 -> 36:15] but in particular, open area, we don't know.
+[36:15 -> 36:18] But the moment that we are seeing thinking,
+[36:18 -> 36:21] it basically, what that means is that they're using
+[36:21 -> 36:24] the more compute to generate more tokens,
+[36:24 -> 36:26] and then figuring out which one is better
+[36:26 -> 36:31] to be pursued further or finally showed to the user.
+[36:31 -> 36:34] So, and this is one simple example of doing that.
+[36:34 -> 36:36] Because the user should just wait
+[36:36 -> 36:38] until all these responses are generated.
+[36:38 -> 36:42] And then also the algorithm should pick the majority voting
+[36:42 -> 36:45] answer, and then it will show to the user.
+[36:45 -> 36:48] So this is self-concessance, and we want to implement it.
+[36:48 -> 36:51] And we want to implement this majority voting thing.
+[36:51 -> 36:56] But there is a more generic case of self-consistency,
+[36:56 -> 36:58] which is in general like best of end sampling.
+[36:58 -> 37:00] In best of end sampling, we don't have to necessarily
+[37:00 -> 37:02] do majority voting.
+[37:02 -> 37:05] We can figure out a way to pick the best response.
+[37:05 -> 37:07] It doesn't have to be true majority voting.
+[37:07 -> 37:10] We can use a separate model, like a reward model,
+[37:10 -> 37:13] to score these responses and then pick the best response.
+[37:14 -> 37:17] So this was just, I wanted just to share some context
+[37:17 -> 37:19] before going to the implementation.
+[37:20 -> 37:22] So let's go here.
+[37:24 -> 37:27] Now we want to do self consistency.
+[37:27 -> 37:30] And now we have the client, we have also the model.
+[37:30 -> 37:33] We want to implement some functions.
+[37:33 -> 37:34] And then once we have these functions,
+[37:34 -> 37:36] we want to send this question,
+[37:36 -> 37:39] what is the square root of 144?
+[37:39 -> 37:41] And then we just run this function,
+[37:41 -> 37:44] self-consistent questions, send a question.
+[37:44 -> 37:47] And here by default, it runs 10 different generations
+[37:47 -> 37:51] and then pick the most frequent answer.
+[37:52 -> 37:55] For the start, I'm going to send like four,
+[37:55 -> 37:56] but then I'm going to switch to 10.
+[37:58 -> 38:01] And then here, the output of the self-consistent function
+[38:01 -> 38:03] that we are going to write is the winner
+[38:03 -> 38:04] and like the counter,
+[38:04 -> 38:06] like how many of those generations
+[38:06 -> 38:10] where believing that the answer is something.
+[38:10 -> 38:12] And then we print the counter and winner.
+[38:12 -> 38:15] So that's what we are going to do in this step.
+[38:18 -> 38:21] And then this COT answer is where,
+[38:22 -> 38:25] this COT answer is just where we generate a step-by-step
+[38:25 -> 38:27] reasoning chain for the given question
+[38:27 -> 38:29] and extract the final answer.
+[38:29 -> 38:32] So remember, we need the final answer.
+[38:32 -> 38:34] We need to extract the final answer
+[38:34 -> 38:36] Because right after that, we want to run majority voting.
+[38:36 -> 38:39] For majority voting, it's just a simple fixed heuristic.
+[38:41 -> 38:44] So we need just one single number.
+[38:44 -> 38:48] Otherwise, the majority voting would fail if it has text
+[38:48 -> 38:50] because it might be in different,
+[38:50 -> 38:51] there might be different warnings.
+[38:53 -> 38:55] So this is what this COT answer would do.
+[38:56 -> 38:58] We are going to, here, we are going to send a question
+[38:58 -> 39:02] to an LLM and then get the response back.
+[39:02 -> 39:04] And then we are using some regular expression
+[39:04 -> 39:08] to extract the final answer from the response.
+[39:08 -> 39:11] And then we would send it to, we would just return.
+[39:13 -> 39:14] So let's do it.
+[39:18 -> 39:21] Let's have a system prompt or I'll call it prompt.
+[39:23 -> 39:27] Answer the following question
+[39:30 -> 39:31] with a step.
+[39:32 -> 39:47] by step reasoning and final answer after. So this part is very important because in order to easily
+[39:47 -> 39:56] parse the final output, we have to make it very unique like the format of like the format that
+[39:56 -> 40:00] that the model would show us the final answer in its output.
+[40:01 -> 40:04] So that's why I'm just introducing very unique,
+[40:04 -> 40:08] something very unique here, like therefore or final answer.
+[40:08 -> 40:09] I'm going to do therefore.
+[40:11 -> 40:12] Therefore,
+[40:14 -> 40:17] so that can be the prompt.
+[40:18 -> 40:20] And then let me also do this.
+[40:26 -> 40:37] And then here I'm going to send the question.
+[40:37 -> 40:41] And then here I'm going to also do, let's think step by step.
+[40:41 -> 40:44] So I'm basically using all the techniques that we've learned.
+[40:44 -> 40:48] I am doing zero shot COT prompting.
+[40:48 -> 40:54] I'm also asking it to follow a very specific format so I can parse.
+[40:54 -> 41:00] So it already completed the code for me. I get the response here. Now I'm not going to return this response
+[41:03 -> 41:09] What I'm going to do here is let's just remove these things so we can test everything
+[41:17 -> 41:20] Let's just for now, let's just return it and then
+[41:20 -> 41:23] and I write tests so it completes for me.
+[41:23 -> 41:26] What is the square root of 144?
+[41:28 -> 41:29] Let's just run this for now.
+[41:29 -> 41:32] It's just a simple like one generation.
+[41:38 -> 41:40] All right, it should look good now.
+[41:50 -> 41:54] Great. So the final answer is correct.
+[41:54 -> 41:59] And then it's also following a step-by-step reasoning, which is great.
+[41:59 -> 42:02] Now, if I run this one more time,
+[42:02 -> 42:06] it may not necessarily show the correct solution.
+[42:06 -> 42:08] Now, this is a very simple problem.
+[42:08 -> 42:09] So the model we are using is powerful.
+[42:09 -> 42:12] So it's likely that it would produce the correct answer.
+[42:12 -> 42:14] But that's not always the case,
+[42:14 -> 42:17] especially if it's switched to a less powerful model.
+[42:17 -> 42:27] But now what is, what is, so basically what is, let me first increase this like 1.4 rerun
+[42:27 -> 42:35] this.
+[42:35 -> 42:43] By the way, the previous one was not good enough because after the therefore it was a comma
+[42:43 -> 42:47] and then it was empty. So we have to fix this prompt.
+[42:58 -> 43:05] Okay, here it says, therefore this isn't one the best answer from. So just because we increase
+[43:05 -> 43:10] the temperature, the answer is not good enough anymore. And I'm intentionally increasing it a
+[43:10 -> 43:14] a little bit because we want to see the value of self-consistency.
+[43:14 -> 43:17] If it's very low and since the model is good,
+[43:17 -> 43:18] it would always produce 12.
+[43:18 -> 43:20] So self-consistency is not going to be,
+[43:20 -> 43:23] it's not going to show the point.
+[43:23 -> 43:27] So let's just stick to 1.1.1 and then here,
+[43:27 -> 43:29] let's just clarify that,
+[43:29 -> 43:34] answer the step-by-step answer after final answer,
+[43:34 -> 43:39] after therefore, for example,
+[43:39 -> 43:46] you produce steps and then say, therefore,
+[43:50 -> 43:56] therefore, not 12, like therefore,
+[43:56 -> 44:09] Therefore, like,
+[44:09 -> 44:16] actual number, it's number one.
+[44:16 -> 44:36] So the reason this part is important because we want to extract the number from it, therefore, 15.
+[44:36 -> 44:54] So, now let me rerun this one more time to see if it looks good.
+[44:54 -> 45:00] Maybe this is what confusing the model.
+[45:00 -> 45:13] and only include the final number after their phone.
+[45:13 -> 45:30] Let's just continue.
+[45:30 -> 45:32] This is the best we can have for now.
+[45:32 -> 45:34] I think if we decrease this, it may work.
+[46:02 -> 46:04] That was a good one.
+[46:21 -> 46:23] Anyway, so I don't want to spend more time here.
+[46:27 -> 46:30] We'll see 10 generations soon anyway for the self consistency.
+[46:30 -> 46:32] So let's just move forward.
+[46:32 -> 46:38] So here I'm going to extract the content from the response.
+[46:38 -> 46:41] And then here is just a regular expression that I had from before.
+[46:41 -> 46:44] I'm not going to explain it. I'm just asking it to follow the therefore.
+[46:44 -> 46:47] And then right after therefore is basically the final output.
+[46:47 -> 46:49] So just extract that.
+[46:52 -> 46:57] So here then we have the match.
+[46:57 -> 47:02] And then here we simply return the content,
+[47:02 -> 47:06] as well as the match.group,
+[47:07 -> 47:11] one.strip, I mean, this is just some formatting and minor,
+[47:11 -> 47:14] so I'm not gonna go over it, and it's none.
+[47:15 -> 47:19] So now if we run this, let's see what happens.
+[47:27 -> 47:38] The main point of this exercise is just to understand the implementation and self consistency.
+[47:38 -> 47:42] I mean, whether the model make it correct or not, that's not the point.
+[47:42 -> 47:47] Just the important part is that how self consistency can be really implemented in practice.
+[47:47 -> 47:52] And what does it mean that when we say models are thinking?
+[47:52 -> 47:59] So, alright, so we have the output here, so it says to find the square root of whatever.
+[47:59 -> 48:02] This is the content.
+[48:02 -> 48:09] And then I think somewhere it should be the...
+[48:09 -> 48:20] Okay, there was no match just because the model is not following the therefore part.
+[48:20 -> 48:23] So that means just switch to what I originally had.
+[48:32 -> 48:35] All right, so we have this function for extracting,
+[48:35 -> 48:37] sending the request to the model
+[48:37 -> 48:39] and getting the response back.
+[48:39 -> 48:41] And then let's just reduce this.
+[48:41 -> 48:42] So this is already tested.
+[48:42 -> 48:46] Now let's go to the next function, which is that consistent.
+[48:46 -> 48:51] So here we are just gonna have a list of answers.
+[48:51 -> 48:52] And then we'll just go over,
+[48:55 -> 48:59] we'll go like we generate end times using the model,
+[48:59 -> 49:00] using the COT answer.
+[49:00 -> 49:01] COT answer.
+[49:04 -> 49:09] So this many time generate the answer
+[49:11 -> 49:14] and it's the opposite because we want the match.
+[49:14 -> 49:16] We want the extracted match.
+[49:16 -> 49:27] want the actual content. So we do this and then so we have the COT answer of question. Now we
+[49:27 -> 49:37] should append it, answers that append. And finally, we just need to run the majority voting. So we can
+[49:37 -> 49:44] rely on the Python's collection counter to count. And then after we have the counts, we can
+[49:44 -> 49:47] and get the winner.
+[49:53 -> 49:58] Winner and this counter most common.
+[49:58 -> 50:00] So these are minor things.
+[50:00 -> 50:03] I had to search online and read the documentation
+[50:03 -> 50:05] to understand how it really works,
+[50:05 -> 50:07] what it expects like this zero and one
+[50:07 -> 50:08] and all those things.
+[50:08 -> 50:09] So don't worry about those.
+[50:09 -> 50:11] In general, it's very difficult to remember all these.
+[50:11 -> 50:16] So it's always best to do like collections, counter, Python.
+[50:17 -> 50:20] And then we just show like what it expects,
+[50:20 -> 50:23] how it works and how you can use it.
+[50:23 -> 50:25] So, yep.
+[50:26 -> 50:29] And so we have this winner here
+[50:29 -> 50:33] and then we return the winner and the counter.
+[50:34 -> 50:36] I believe this should work.
+[50:37 -> 50:41] Now, let's just run it with four generations.
+[50:41 -> 50:44] So now we are having, we are basically,
+[50:46 -> 50:49] we are going to have four independent generation
+[50:49 -> 50:52] extract their final answer and then run majority voting
+[50:52 -> 50:52] and then show it.
+[50:54 -> 50:56] So let me run this now.
+[51:03 -> 51:06] It's gonna take a while because now it's gonna run it four times.
+[51:11 -> 51:29] It should end anytime soon, like four times nine, 36.
+[51:29 -> 51:33] So we should expect it ends at around 36.
+[51:33 -> 51:35] Great.
+[51:35 -> 51:38] So actually it worked.
+[51:38 -> 51:48] There was three of the generations.
+[51:48 -> 51:49] They were saying 12.
+[51:49 -> 51:51] Then even this one,
+[51:51 -> 51:55] which was different is just because of the formatting problem.
+[51:55 -> 51:58] Probably if we spend more time on the prompt engineering,
+[51:58 -> 52:00] make sure we have a good prompt.
+[52:00 -> 52:02] We also produce some examples and included as
+[52:02 -> 52:04] few shot examples in the system prompt.
+[52:04 -> 52:05] This won't happen.
+[52:05 -> 52:13] Now, if I increase the temperature to 1.1,
+[52:13 -> 52:18] let me rerun this quickly.
+[52:18 -> 52:20] We would see more variations here,
+[52:20 -> 52:21] because now the model is more creative,
+[52:21 -> 52:27] it's occasionally would pursue incorrect directions,
+[52:27 -> 52:31] and then here we would see more different numbers.
+[52:31 -> 52:33] Let's just do it.
+[52:47 -> 52:49] Okay, 20 more seconds.
+[52:55 -> 52:59] But that's basically the high level idea of self-consistency paper.
+[52:59 -> 53:02] The implementation is very simple, usually just two functions.
+[53:02 -> 53:07] One is the pure generation, and then the other is just running that function multiple times.
+[53:07 -> 53:11] Now if you switch to more generic cases, which is just best of sampling,
+[53:11 -> 53:17] here instead of doing majority voting, you need to implement your own, like,
+[53:17 -> 53:20] scoring system, which can rely on some other elements.
+[53:20 -> 53:25] Basically now here at this point, you can send these answers to another lightweight LLM,
+[53:25 -> 53:31] and ask it to score it and get the score back and then here just return the winner, which is the highest score.
+[53:33 -> 53:38] Alright, so here we get these votes and then, okay, now the answer is not ideal anymore.
+[53:39 -> 53:46] So that's self-fungistency. If you do prompt engineering correctly, if you set this temperature to something reasonable,
+[53:46 -> 53:50] it would generally work quite well because now you're spending more compute
+[53:50 -> 53:53] and then letting the model try different approaches
+[53:53 -> 53:54] and they pick the best one,
+[53:54 -> 53:56] like pick the most consistent one.
+[53:58 -> 54:01] So that's one way of introducing thinking
+[54:01 -> 54:04] to the non-resending or non-thinking models.
+[54:05 -> 54:07] Now, remember this Lama model that we are using,
+[54:07 -> 54:09] it was not a thinking model.
+[54:09 -> 54:12] It is a reasoning model in a sense
+[54:12 -> 54:14] that it generates sequence of reasons,
+[54:14 -> 54:15] but it's not a thinking model.
+[54:15 -> 54:18] So what that means is that whenever you ask a question
+[54:18 -> 54:19] from it, it's not going to think,
+[54:19 -> 54:22] it's going to just produce answer.
+[54:22 -> 54:23] But with this mechanism,
+[54:23 -> 54:25] we are just forcing this thinking process.
+[54:27 -> 54:30] All right, so we are done with self consistency.
+[54:30 -> 54:31] The other thing that we would implement
+[54:31 -> 54:33] is sequential revision.
+[54:34 -> 54:38] Now sequential revision is again, a quick,
+[54:40 -> 54:42] just to give a quick context here.
+[54:44 -> 54:45] In sequential revision,
+[54:45 -> 54:49] It's things happen in a sequential form.
+[54:49 -> 54:53] So now instead of asking this LLM to generate independently
+[54:53 -> 54:55] and in parallel generate multiple responses,
+[54:55 -> 54:59] we ask the LLM to generate something
+[54:59 -> 55:03] and then we ask another LLM or the same LLM to revise it.
+[55:04 -> 55:07] And this can happen multiple times in practice
+[55:07 -> 55:09] I've seen K equal to two or three,
+[55:09 -> 55:11] meaning that we have one or two more follow up steps
+[55:11 -> 55:14] to revise, but theoretically you can just increase
+[55:14 -> 55:18] this number. And as you increase, there is a trade off. You are spending more compute,
+[55:18 -> 55:24] which is not ideal, but you are, you are likely to get better revisions.
+[55:29 -> 55:31] So, all right. So let's go here.
+[55:31 -> 55:50] Here, the implementation is not, it's straightforward.
+[55:50 -> 55:55] We first create the, let me delete this.
+[55:55 -> 56:05] So we first create the messages with roles and then the system prompt and then the role.
+[56:05 -> 56:10] So here we can say you are helpful assistant.
+[56:10 -> 56:12] Keep your answer.
+[56:12 -> 56:24] clear and correct. And then we have the role with the user and question. So this is our message.
+[56:24 -> 56:38] Then next, I'm going to first create a draft. This is the first time for the first generation.
+[56:38 -> 56:45] I manually send this request to the model and get the response.
+[56:45 -> 56:48] So this sounds good.
+[56:48 -> 57:01] And then right here, I'm going to just get the message that content that the strips are here.
+[57:01 -> 57:04] So here I'm just getting the output.
+[57:04 -> 57:09] Let me print draft to see if everything is working.
+[57:17 -> 57:20] Would equal sequential revision.
+[57:30 -> 57:32] This question.
+[57:32 -> 57:34] So let me run this one to see if it's working.
+[58:02 -> 58:09] Oh.
+[58:09 -> 58:24] All right.
+[58:24 -> 58:25] So it's working.
+[58:25 -> 58:26] It's returning the draft.
+[58:26 -> 58:28] This is the first draft.
+[58:28 -> 58:34] Now, what we need to do next is we need to now do the iterative process,
+[58:34 -> 58:36] start the iterative process.
+[58:36 -> 58:42] It can be simple as just having a for loop for these many steps, max steps.
+[58:42 -> 58:48] And then here I'm going to just copy paste and then explain it just to keep it
+[58:48 -> 58:52] consistent with the solution that we would release.
+[58:52 -> 58:55] So here is the system role and then the content is just simply you are a helpful
+[58:55 -> 59:00] simply you are a helpful assistant improved answers by making them clearer and more accurate. So
+[59:02 -> 59:07] all the subsequent calls are going to have this system prompt which is we are explicitly asking
+[59:07 -> 59:12] to make it more clear. And then the user which is the question the original question
+[59:13 -> 59:19] and then here we are going to send the draft and this draft would keep getting updated each time
+[59:19 -> 59:29] we are in this loop. And then finally is the user which we are asking as the user prompt is
+[59:29 -> 59:34] we are please re-voice your answer make it clearer, more accurate and better written.
+[59:35 -> 59:42] Only include the new answer. So everything looks good. Here is the new role that we've seen.
+[59:42 -> 59:45] we have typically an assistant role as well.
+[59:46 -> 59:53] And that's what we, and this is how the model would know which responses or which parts are
+[59:54 -> 59:57] generated by the model itself. So if you go to
+[60:00 -> 60:10] tick tokenizer and select one model like something, like GPT4. So you would see we have
+[60:10 -> 60:12] have system prompt, user prompt, and assistant.
+[60:12 -> 60:16] Assistant is used more to maintain the chat history,
+[60:16 -> 60:19] because in chat history, there are questions from the user
+[60:19 -> 60:20] and the answers from the model.
+[60:20 -> 60:22] So in order to separate these things,
+[60:22 -> 60:25] we have this assistant tag as well.
+[60:25 -> 60:27] So here, within the assistant,
+[60:27 -> 60:30] we typically put the models output.
+[60:33 -> 60:36] So that's why we are sending the draft,
+[60:36 -> 60:38] because it was generated by the model.
+[60:38 -> 60:43] So we want to make sure that the model knows that this is just an assistant message.
+[60:44 -> 60:45] So now we have the messages.
+[60:46 -> 60:51] It's just as simple as now creating the next draft, send everything to it,
+[60:52 -> 60:53] getting the response.
+[60:54 -> 60:56] And then that's it.
+[60:57 -> 61:00] In the next iteration, the draft would be sent back again,
+[61:00 -> 61:03] and then the model would try to just make it better.
+[61:04 -> 61:06] And then after this for loop, we are done.
+[61:06 -> 61:09] So we can return draft.
+[61:12 -> 61:17] Now, if I run this, I expect to see,
+[61:20 -> 61:25] let me add a printer statement here to print draft.
+[61:25 -> 61:30] Great. So now at each step, we are gonna print the draft.
+[61:30 -> 61:34] So now here, we don't need to even print it anymore.
+[61:34 -> 62:02] anymore. So let me run this with three, three steps.
+[62:02 -> 62:07] So the draft one was to find the area of the rectangle we need to determine the dimensions
+[62:07 -> 62:10] and then it's just continuing that.
+[62:10 -> 62:12] So I'm not going to verify or check the answers.
+[62:12 -> 62:16] The purpose is just to show the implementation and the idea.
+[62:16 -> 62:23] So now here, so it's, okay, so now it's processing this and it's probably producing the second
+[62:23 -> 62:29] draft.
+[62:29 -> 62:35] So draft one was here.
+[62:35 -> 62:36] Draft two is here.
+[62:36 -> 62:39] To solve this problem, we can start by setting an equation.
+[62:39 -> 62:45] So we see that the output is becoming different from the first attempt.
+[62:45 -> 62:48] And then draft three, which is the final one, is here.
+[62:48 -> 62:52] To solve this problem, we can start by setting up the equation and so on.
+[62:52 -> 62:55] So this is another way that thinking model works.
+[62:55 -> 63:00] So they just under the hood, they just continue refining and making the draft better and better.
+[63:00 -> 63:03] And then once it's done, then they show this final answer to the user.
+[63:03 -> 63:07] So this is the moment that you would see in chat with UI's that the model start producing
+[63:07 -> 63:08] tokens.
+[63:08 -> 63:15] While it's working on this, you may see things like thinking icon or some others may be open
+[63:15 -> 63:19] source and show the thinking process as well.
+[63:19 -> 63:21] So that's sequential revision.
+[63:21 -> 63:23] Next is three of Tuts.
+[63:23 -> 63:28] And tree of tuts is a bit more advanced.
+[63:28 -> 63:34] And what is going to happen in tree of tuts is at each step we would generate, we have some
+[63:34 -> 63:38] partial solutions or a set of solutions.
+[63:38 -> 63:42] And then we try to like, point this tree efficiently.
+[63:42 -> 63:47] So for example, if a partial solution is not ideal or it's not going in the right direction,
+[63:47 -> 63:53] we would just stop continuing those branches.
+[63:53 -> 63:56] and then the good branches we would just continue doing it.
+[63:56 -> 64:00] So the important piece that we need for TOT to work
+[64:00 -> 64:03] is we need to have a function or module
+[64:03 -> 64:06] that given the question and a partial answer,
+[64:06 -> 64:08] it can give us some scoring.
+[64:08 -> 64:13] That how good this or how likely this partial solution
+[64:13 -> 64:16] is going to lead to something good.
+[64:17 -> 64:20] So that's mostly what we need.
+[64:20 -> 64:26] And one thing to point out here is that tree of thought
+[64:26 -> 64:31] and self consistency that we saw is not very different.
+[64:31 -> 64:33] Basically, TOT is just more efficient,
+[64:33 -> 64:36] because in chain of thought, we are just blindly having
+[64:36 -> 64:40] like n different chain of thought generation.
+[64:40 -> 64:43] And then at the very end, we figure out which one is good.
+[64:43 -> 64:46] Here is more efficient because, yes, we start with n
+[64:46 -> 64:49] or even more independent generations.
+[64:49 -> 64:53] But then as we are continuing these generations,
+[64:53 -> 64:57] like each time we generate a sequence of thoughts or steps,
+[64:57 -> 65:01] we prune them, prune them like the bad directions.
+[65:01 -> 65:02] So it's going to be more efficient.
+[65:02 -> 65:04] So what that means is that it's more efficient.
+[65:04 -> 65:07] So we can now, for the same compute
+[65:07 -> 65:10] that we previously spent for self consistency,
+[65:10 -> 65:12] if we spend it for two, it's very likely
+[65:12 -> 65:15] we get better results because it allows us
+[65:15 -> 65:17] to explore more branches.
+[65:17 -> 65:23] So, yeah, that's what we are going to implement for TOT.
+[65:23 -> 65:30] And for this one, I'm going to copy the code and then we'll just walk over it because it's
+[65:30 -> 65:35] less AI related and it's more like just pure algorithmic implementations and it's pretty
+[65:35 -> 65:37] straightforward.
+[65:37 -> 65:40] So I'm going to just copy paste and we'll go over that.
+[65:47 -> 65:52] All right, so here we are going to implement three of TOTS,
+[65:52 -> 65:55] and we are going to implement it for two different examples.
+[65:55 -> 65:57] One is a word ladder puzzle.
+[65:57 -> 66:00] Word ladder puzzle is given a vocabulary,
+[66:00 -> 66:03] a set of vocabulary and source and target.
+[66:03 -> 66:07] We want to have a sequence of possibilities to go from
+[66:07 -> 66:09] this source to this target.
+[66:10 -> 66:14] This is the simple algorithmic question,
+[66:14 -> 66:16] and there are different implementations in
+[66:16 -> 66:17] dynamic programming and so on.
+[66:17 -> 66:20] So they're not AI based or like LLM based.
+[66:20 -> 66:23] But here we are just want to use this example as
+[66:23 -> 66:29] a way to understand tree of thought and everything is going to be like LLM based.
+[66:29 -> 66:31] So it's not deterministic necessarily.
+[66:31 -> 66:35] It just all depends on what LLM's think at any given step about a partial solution.
+[66:35 -> 66:39] And if it feels that it's in the right direction,
+[66:39 -> 66:42] we can just continue that direction.
+[66:42 -> 66:46] But there are very simpler implementation to solve this problem in
+[66:46 -> 66:48] like pure data structures and algorithms.
+[66:50 -> 66:51] For example, in this example,
+[66:51 -> 66:56] we are given heat as the source and the cog as the target.
+[66:56 -> 66:58] And then this can be one possible solution,
+[66:58 -> 67:00] like heathot.cog.
+[67:03 -> 67:07] So, all right, so that's the problem we want to solve.
+[67:07 -> 67:10] And then we want to implement these three of TOT functions.
+[67:10 -> 67:12] We have a start, we have a goal,
+[67:12 -> 67:14] and we are given a vocabulary.
+[67:14 -> 67:18] And we want to just now practice forming this tree.
+[67:18 -> 67:23] And at each step, we calculate if a partial solution
+[67:25 -> 67:27] is good enough or not.
+[67:27 -> 67:29] Again, this word ladder puzzle here,
+[67:29 -> 67:33] the goal is just to practice implementing tree of tots.
+[67:33 -> 67:37] So this particular example is not also element based.
+[67:37 -> 67:40] It's just a practice to implement forming this tree.
+[67:40 -> 67:42] And as we are moving forward,
+[67:42 -> 67:46] we introduce some reward or a scoring mechanism and a score.
+[67:46 -> 67:48] And then based on this score, we just
+[67:48 -> 67:51] run this search algorithm and see if we ever
+[67:51 -> 67:54] get to the output, which is the target.
+[67:54 -> 68:00] So just to clarify this point, so this is not an LLM based.
+[68:00 -> 68:02] So this is a start.
+[68:02 -> 68:03] This is goal.
+[68:03 -> 68:07] And then work app max-step is indicating
+[68:07 -> 68:12] how deep we are okay to go and form this tree.
+[68:14 -> 68:17] So we don't want to, because certain branches
+[68:17 -> 68:19] may go forever and may go too deep.
+[68:19 -> 68:20] So we don't want that to happen.
+[68:20 -> 68:21] We want to constrain that.
+[68:23 -> 68:27] All right, so we have a helper function here, neighbors.
+[68:27 -> 68:28] Given a word and vocabulary,
+[68:28 -> 68:30] we want to find all the neighbors,
+[68:30 -> 68:33] all the other words in this vocabulary
+[68:33 -> 68:36] that we can transition from this word.
+[68:36 -> 68:39] So this can be just, we are just simply
+[68:39 -> 68:43] enumerating over all the characters of the word.
+[68:43 -> 68:48] And then we also, going over all possible English characters
+[68:48 -> 68:52] assuming that everything is in English and lowercase.
+[68:52 -> 68:55] And then we say that if the character is not the same,
+[68:55 -> 69:00] and then if everything else in the word is the,
+[69:00 -> 69:03] like if we change only one character,
+[69:03 -> 69:07] like the iTH character and change it to something else,
+[69:07 -> 69:08] if it exists in the vocabulary.
+[69:08 -> 69:12] So that word is a candidate word,
+[69:12 -> 69:14] basically a possible candidate to transition
+[69:14 -> 69:16] from this word to that word.
+[69:16 -> 69:18] This is just one implementation.
+[69:18 -> 69:21] There are different ways that this can be implemented.
+[69:21 -> 69:26] So it's not important like how we implement it.
+[69:26 -> 69:28] So this is neighbors.
+[69:28 -> 69:31] And then the three of dots here, we have,
+[69:31 -> 69:34] we go first we go over all the depth.
+[69:34 -> 69:36] And then at each depth, they have the candidates.
+[69:38 -> 69:41] So now for each partial path.
+[69:41 -> 69:43] So this frontier is responsible to keep track
+[69:43 -> 69:45] of all the partial path.
+[69:45 -> 69:48] Like at any given time, like if you're at a step,
+[69:48 -> 69:52] like depth two, it would hold this partial thinking
+[69:52 -> 69:56] like these two, it would hold these two, these two,
+[69:56 -> 69:58] like whatever.
+[69:58 -> 70:01] And it would not, basically would hold anything,
+[70:01 -> 70:02] any candidate partial solution.
+[70:04 -> 70:06] So, all right.
+[70:06 -> 70:09] So we just go over them and then we see if,
+[70:14 -> 70:16] so basically here we just try to,
+[70:19 -> 70:20] it's easier to explain here.
+[70:20 -> 70:23] At each partial solution, first we want to know
+[70:23 -> 70:26] what are all other possibilities
+[70:26 -> 70:28] that we can expand this partial solution.
+[70:28 -> 70:30] So we want to expand this partial solution one step.
+[70:32 -> 70:34] So this is what's happening here
+[70:34 -> 70:36] and these are, we formed these candidates.
+[70:36 -> 70:38] These are all the candidates.
+[70:38 -> 70:39] Now the next thing is that, okay,
+[70:39 -> 70:41] which of these candidates should we explore?
+[70:41 -> 70:44] So here we need to specify a scoring mechanism.
+[70:46 -> 70:50] So for the scoring, it can be anything in practice
+[70:50 -> 70:52] when it's LLM based, it can be an LLM scoring.
+[70:52 -> 70:54] Here it's just, we use some heuristics
+[70:54 -> 70:56] as the edit distance to the goal.
+[70:56 -> 71:01] So how close we are at this partial solution
+[71:01 -> 71:04] to reach to our target work or goal.
+[71:05 -> 71:07] So we just sort all these candidates.
+[71:08 -> 71:12] And then based on this provided beam width, which is four,
+[71:12 -> 71:16] we expand our set of partial solutions
+[71:16 -> 71:19] and keep the top four.
+[71:19 -> 71:22] So again here, let's say from here,
+[71:22 -> 71:26] there are 10 possible expansions.
+[71:26 -> 71:31] We sort all of those based on how close they are to get to
+[71:31 -> 71:33] the output like their distance,
+[71:33 -> 71:37] and then we pick the top four,
+[71:37 -> 71:43] and then we add four new partial solutions to our frontier.
+[71:47 -> 71:49] That's basically it.
+[71:49 -> 71:51] I'm not going to spend more time on this.
+[71:51 -> 71:53] It's very algorithmic.
+[71:53 -> 71:56] But if you can't review this,
+[71:56 -> 72:00] it's already released in the digital.
+[72:00 -> 72:02] So you can't review it, but this is working.
+[72:02 -> 72:05] We are just building a search algorithm
+[72:05 -> 72:08] and then forming this tree and using some heuristics.
+[72:08 -> 72:10] Here is negative edit distance.
+[72:10 -> 72:13] We form it and as soon as we meet the goal here,
+[72:13 -> 72:16] we just end it.
+[72:16 -> 72:19] So here you see that the output is a sequence
+[72:19 -> 72:21] of a correct output.
+[72:21 -> 72:22] like if we go from heat to cog,
+[72:22 -> 72:26] and then each step is just one word, one character different.
+[72:28 -> 72:29] So now this was just,
+[72:29 -> 72:33] and this was just to warm up to understand
+[72:33 -> 72:35] like three of thoughts how to form a tree
+[72:35 -> 72:37] and how to keep track of partial solutions.
+[72:37 -> 72:41] Now here we want to build a more generic TOT search.
+[72:41 -> 72:44] And now this time we want to, it's going to be AI based.
+[72:44 -> 72:46] So now we have this question, designer,
+[72:46 -> 72:54] Design a plan for a weekend science workshop for the 12 years old.
+[72:54 -> 72:58] It's all messed up. So anyway.
+[72:59 -> 73:03] So what we want to do is we want to run this tree of search and
+[73:03 -> 73:07] tree of search would just go for depth of two and width of two.
+[73:07 -> 73:10] Build this tree, score partial solutions,
+[73:10 -> 73:13] and as soon as it reaches something that is good,
+[73:13 -> 73:15] it would return the solution and the score,
+[73:15 -> 73:18] and then we will just print it. So now we want to implement this.
+[73:21 -> 73:27] So still I'm going to copy paste because there is no point to write this. This is going to be
+[73:27 -> 73:33] very similar to what we've seen in earlier section. So here for the proposed start,
+[73:36 -> 73:40] here is where we are expanding. So it's equivalent of
+[73:40 -> 73:45] of like here we are expanding.
+[73:48 -> 73:51] And then this part in Propose.Art's our goal
+[73:51 -> 73:53] is to give a question and a state.
+[73:54 -> 73:55] And we want to,
+[74:00 -> 74:02] Propose up to K next thoughts
+[74:02 -> 74:04] to extend this partial solution.
+[74:04 -> 74:06] And then this is a specified here.
+[74:06 -> 74:07] You are exploring solutions.
+[74:07 -> 74:08] This is the problem.
+[74:08 -> 74:10] The current partial solution is this.
+[74:10 -> 74:13] proposed at most K different next thoughts.
+[74:13 -> 74:16] And then we just leave it to the LLM to figure out
+[74:16 -> 74:21] what each, like, what, like, what a thought means.
+[74:22 -> 74:25] But most of the time they do reasonably good.
+[74:25 -> 74:28] So now, and this is just a typical sending request,
+[74:28 -> 74:31] and then we get the response back, the returning.
+[74:31 -> 74:34] So here we are just expanding.
+[74:34 -> 74:42] Now, here we need to score a given state.
+[74:42 -> 74:50] So, here again, it's just all coming up with a good prompt and sending it to the LLM.
+[74:50 -> 74:53] Now, these LLMs, we are using the same model in practice, it can be different.
+[74:53 -> 74:57] For example, for scoring, it can be a model that is specialized or very good at a scoring
+[74:57 -> 75:01] or it can be a reward model, or you can use at least a very lightweight model because
+[75:01 -> 75:03] it's a simpler problem than generation.
+[75:03 -> 75:06] It's just you're giving a question and a state,
+[75:06 -> 75:08] it just needs to score it.
+[75:08 -> 75:11] So all of these are contexts dependent.
+[75:11 -> 75:13] So depending on what problem you are solving,
+[75:13 -> 75:15] like you figure out what is the best model to use.
+[75:15 -> 75:17] Here we are just using the same model.
+[75:19 -> 75:22] So here we send a problem and then we ask it to rate from
+[75:22 -> 75:25] zero to 10 how promising this partial solution is.
+[75:26 -> 75:30] So we have our two helper functions.
+[75:30 -> 75:33] One to a score, a given a state, one to expand it.
+[75:33 -> 75:36] Now we can implement our tree of tuts.
+[75:36 -> 75:38] And the implementation of tree of tuts
+[75:38 -> 75:43] is similar to what we've seen here.
+[75:43 -> 75:50] So let me print it.
+[75:50 -> 75:52] So again, we have a frontier.
+[75:52 -> 75:56] In the very beginning, it's an empty.
+[75:56 -> 75:59] So the goal is to go over these and expand this,
+[75:59 -> 76:00] and then score them.
+[76:00 -> 76:03] And then as we are scoring them,
+[76:03 -> 76:07] We can also introduce some filtering mechanism, but we don't have to.
+[76:07 -> 76:10] So it all depends on, there is a lot of flexibility.
+[76:11 -> 76:14] So we start from something for the number of depth.
+[76:15 -> 76:22] We have like these candidates, then we go over all the current partial solutions.
+[76:22 -> 76:24] We propose taught.
+[76:24 -> 76:28] And then now with that taught, we have a reform in new state.
+[76:28 -> 76:29] We score it.
+[76:29 -> 76:32] We add it to our candidates.
+[76:32 -> 76:46] we sort all the candidates, we keep the top k most like most like most like most like the top k responses that are more likely to be good.
+[76:46 -> 76:56] And then everything there, we just add then the width like two more partial solutions to the frontier.
+[76:56 -> 77:02] So these are for us to just control like when we are forming this tree.
+[77:02 -> 77:13] And then at the very end, we have this frontier and then we can just print it or we can get the one with the highest score.
+[77:13 -> 77:21] So we have in the frontier, we have the partial solutions and the corresponding score.
+[77:21 -> 77:27] So that's it. We are returning it and then let's just run this and ask,
+[77:27 -> 77:31] design a plan and see how it works.
+[77:51 -> 78:04] I'm trying to remember how long it used to take to.
+[78:04 -> 78:10] Oh, actually.
+[78:10 -> 78:19] So while it's running, the next section is training models.
+[78:19 -> 78:21] So we are not going to go over training.
+[78:21 -> 78:25] It typically requires compute and infrastructure.
+[78:25 -> 78:28] There are some explanations here if you're interested.
+[78:28 -> 78:39] The pseudocode is always very simple when we want to train a model to be a reasoning or thinking model.
+[78:39 -> 78:42] So far we've explored inference time techniques.
+[78:42 -> 78:45] In the lecture, we also cover training time techniques.
+[78:45 -> 78:48] Training time techniques is when we start from a base model,
+[78:48 -> 78:51] the update is parameter so that it becomes a thinking model.
+[78:51 -> 78:54] One very good example of thinking model,
+[78:54 -> 78:58] it's also shared in the lecture is deep-seek R1.
+[78:58 -> 79:01] Then in deep-seek R1, it's already trained to think.
+[79:01 -> 79:05] So what that means is that when you ask the question and it starts to produce tokens,
+[79:05 -> 79:08] first the tokens are written as thinking tag.
+[79:09 -> 79:12] And then after that, it generates the final answer.
+[79:12 -> 79:16] So, and there are different techniques to train a model
+[79:16 -> 79:20] to become able to be able to reason and later think.
+[79:20 -> 79:23] One example was a star, and a star is just to train
+[79:23 -> 79:25] on chain of thought reasoning inputs.
+[79:25 -> 79:29] So we collect data in a format that it has a sequence
+[79:29 -> 79:34] of reasons, and then we continue SFD the model on that data.
+[79:34 -> 79:38] You can read the paper, it's called self-touch reasoner.
+[79:38 -> 79:39] The pseudocode is very simple.
+[79:39 -> 79:41] We keep collecting data,
+[79:43 -> 79:45] and the data is in the form of step-by-step reasons
+[79:45 -> 79:46] or rationals.
+[79:46 -> 79:49] And then we fine-tune the model on that data,
+[79:49 -> 79:51] and then we again use this new model
+[79:51 -> 79:53] to generate better rationals.
+[79:53 -> 79:56] And then we just, so there is this loop.
+[79:56 -> 79:59] So the model just keeps getting better and better
+[79:59 -> 80:00] at thinking.
+[80:00 -> 80:05] And then here is just the reinforcement learning methods.
+[80:05 -> 80:07] And then reinforcement learning methods is just we generate
+[80:07 -> 80:11] some reasoning and then we, based on the reasoning,
+[80:11 -> 80:14] we score them and then we apply the PPO
+[80:14 -> 80:15] to update the parameters.
+[80:15 -> 80:18] So the model becomes better at generating outputs
+[80:18 -> 80:22] that are more valid or more like the reasonings
+[80:22 -> 80:22] that are better.
+[80:24 -> 80:26] All right, so getting back here,
+[80:28 -> 80:32] we have the answer, it took one minute, 30 seconds.
+[80:32 -> 80:34] Again, my machine is not powerful.
+[80:34 -> 80:37] If you run this on Colab and with some GPU or TPUs,
+[80:37 -> 80:39] it's going to be much, much faster.
+[80:39 -> 80:43] So here it's just showing me the best solution with a score of eight.
+[80:43 -> 80:47] So what that means is that the model already explored different solutions,
+[80:47 -> 80:50] and then it came up with different scoring for different solutions,
+[80:50 -> 80:53] and then eventually the best solution and the score was eight.
+[80:53 -> 81:01] So this is another way of introducing thinking in non-thinking in GLLMs.
+[81:01 -> 81:07] So great, and we have also completed here.
+[81:07 -> 81:12] And then training is, we also covered that.
+[81:14 -> 81:17] So now the next part is the deep research agent.
+[81:17 -> 81:20] Now here is where we are going to,
+[81:20 -> 81:23] so this part, the section four is similar
+[81:23 -> 81:26] to the last weeks project.
+[81:26 -> 81:28] Now the main difference is that we are going to switch
+[81:28 -> 81:30] to a reasoning model.
+[81:30 -> 81:31] In this case, DeepSick R1.
+[81:31 -> 81:36] because again, in deep research setup,
+[81:37 -> 81:41] the goal is that we go and search different websites,
+[81:41 -> 81:43] collect their information,
+[81:43 -> 81:46] and then come up with a final output.
+[81:46 -> 81:48] So it's kind of a research task.
+[81:48 -> 81:51] And in order to do the research task well,
+[81:51 -> 81:53] usually we need a thinking model,
+[81:53 -> 81:55] a model that can think first.
+[81:55 -> 81:58] And as it's thinking, it may come up with a better way
+[81:58 -> 82:01] of like which, what search queries to use,
+[82:01 -> 82:05] which websites to search, which information to collect and so on.
+[82:05 -> 82:08] So that's why deep research is traditionally
+[82:08 -> 82:11] was using a reasoning model.
+[82:11 -> 82:15] So again, the code is very simple.
+[82:15 -> 82:21] So I'm not going to implement this.
+[82:21 -> 82:23] Let me just copy paste the code here.
+[82:23 -> 82:33] It is exactly the same code as the last week.
+[82:33 -> 82:39] So here we just send the query and get the actual body of the response as the result and
+[82:39 -> 82:40] send it.
+[82:40 -> 82:42] This is our search tool.
+[82:42 -> 82:46] So last project we saw that we can do this.
+[82:46 -> 82:48] The results are another way we can create tools.
+[82:48 -> 82:57] And that's by importing tool from Langchanger tools and explicitly creating a tool object.
+[82:57 -> 83:01] So here we say that the name is this, the function is this and this is the description.
+[83:01 -> 83:06] So now from this, Langchanger would be able to generate a schema for this tool.
+[83:06 -> 83:10] It's just a different way of generating this tool.
+[83:10 -> 83:17] So let me run this and then here.
+[83:17 -> 83:20] So here now we are having this model.
+[83:20 -> 83:22] First we would initialize it, then we build the agent,
+[83:22 -> 83:24] and then finally we ask it where.
+[83:24 -> 83:28] So I'm going to just copy paste here.
+[83:28 -> 83:30] Same as before, we are using Olama,
+[83:30 -> 83:34] we create this LMM with this model, DeepSick R18 billion.
+[83:34 -> 83:37] It may crash on my laptop now, I may have to restart,
+[83:37 -> 83:38] but if it happens I would do it.
+[83:39 -> 83:41] So this is temperature.
+[83:41 -> 83:44] The agent, similar to last week, we initialize an agent,
+[83:44 -> 83:47] and then we pass the tools that we already specified.
+[83:47 -> 83:51] here search to the LLM and the agent type,
+[83:51 -> 83:53] and then we keep the variables to true
+[83:53 -> 83:56] so that we can think this loop process.
+[83:57 -> 84:00] And then our question is what are the best resources
+[84:00 -> 84:02] to learn machine learning in 25,
+[84:02 -> 84:04] and then we can just invoke it.
+[84:06 -> 84:08] So let me run this.
+[84:08 -> 84:11] While it's running, you would see the,
+[84:11 -> 84:15] so while it's running, I have something to share.
+[84:15 -> 84:17] So last time we saw
+[84:18 -> 84:22] the zero shot from description and those kind of agent types.
+[84:22 -> 84:24] This time we are using open-end functions.
+[84:24 -> 84:28] It's basically a different way of you can think of it a different framework.
+[84:28 -> 84:34] So instead of following a React framework in that particular style and enforce it through prompting,
+[84:34 -> 84:36] here we are using open-end functions.
+[84:36 -> 84:46] And what is happening under the hood is that we are using a model that was trained for tool-calling as well.
+[84:46 -> 84:48] So this model was trained for tool calling.
+[84:48 -> 84:51] So it already knows,
+[84:51 -> 84:53] given a set of tools,
+[84:53 -> 84:54] it already is trained for that.
+[84:54 -> 84:56] So it already knows,
+[84:56 -> 84:58] whenever I'm given a set of tools,
+[84:58 -> 84:59] these are the tools that I have to pick,
+[84:59 -> 85:03] and this is the format that I have to request
+[85:03 -> 85:05] for the tools to be called.
+[85:07 -> 85:11] In most cases, the models that were trained for tool calling,
+[85:11 -> 85:14] they produce their output for tool calling in a certain format,
+[85:14 -> 85:15] like in a JSON format.
+[85:15 -> 85:20] So it's no longer a React format where we specify the model,
+[85:20 -> 85:22] like in the prompt, we tell the model,
+[85:22 -> 85:24] hey, follow this format when you want to call the tool.
+[85:24 -> 85:27] It already knows and it already follows a certain format,
+[85:27 -> 85:29] which is typically a JSON.
+[85:29 -> 85:33] So OpenNet functions just simplify this process.
+[85:33 -> 85:37] It no longer relies on a React process.
+[85:37 -> 85:42] It expects a model trained for tool calling instead of tools,
+[85:42 -> 85:44] so that it can extract a schema.
+[85:44 -> 85:47] And then when it passes those tools and the question to the LLM,
+[85:47 -> 85:50] and then the LLM wants to call some tools,
+[85:50 -> 85:54] it would produce the, the, in a JSON format.
+[85:54 -> 85:58] So Langshan already implemented this.
+[85:58 -> 86:02] So then we say agent type open and functions is the same loop.
+[86:02 -> 86:05] Now the difference is that the parsing is different,
+[86:05 -> 86:09] because now the expectation is that this LLM would output
+[86:09 -> 86:12] its intention to call tools in a different format,
+[86:12 -> 86:16] and open-end functions is just agent type open-end functions
+[86:16 -> 86:20] by blank chain already knows how to correctly parse it.
+[86:20 -> 86:22] So that's the main difference and the main purpose was to
+[86:22 -> 86:26] also show different variations of these things.
+[86:26 -> 86:29] So that was one different.
+[86:29 -> 86:30] So now it's still running,
+[86:30 -> 86:36] it's been two minutes and 25 seconds.
+[86:36 -> 86:45] So while it's running, I'm starting to hear some noise from my laptop.
+[86:45 -> 86:56] Okay, I'll give it a little bit more time to run, but it should work.
+[86:56 -> 87:03] So in the meantime, this is optional, so we are not going to implement it.
+[87:03 -> 87:06] It's just an interesting assignment or exercise
+[87:06 -> 87:07] if you are interested.
+[87:07 -> 87:12] In practice, deep research feature is multi-agent.
+[87:12 -> 87:13] It's not a single agent here.
+[87:13 -> 87:15] We created a single agent.
+[87:15 -> 87:18] In practice, multiple agents, each of them individually
+[87:18 -> 87:21] go and search the web, collect the information.
+[87:21 -> 87:24] And then there is a coordinator where it's also an agent,
+[87:24 -> 87:27] but it's just responsible, like it's a lit research.
+[87:27 -> 87:29] Sometimes they call it lit research.
+[87:29 -> 87:33] It's just responsible to collect all the findings
+[87:33 -> 87:37] from all these subagents and then clean them up and return it.
+[87:37 -> 87:40] So that's how in practice this is implemented.
+[87:42 -> 87:45] So if you're interested, you can just implement it,
+[87:45 -> 87:48] multiple subagents and one lead agent.
+[87:50 -> 87:52] So that's it.
+[87:52 -> 87:55] Let's just give a little bit more time
+[87:55 -> 87:57] to see if it works or not.
+[87:59 -> 88:00] All right.
+[88:00 -> 88:01] Okay.
+[88:01 -> 88:02] It ended.
+[88:02 -> 88:03] And then this is the process.
+[88:03 -> 88:25] So you can see the thinking tags.
+[88:25 -> 88:27] And that's what I meant by thinking models.
+[88:27 -> 88:30] So DeepSick R1 was trained to think.
+[88:30 -> 88:35] What that means is that anytime there is some input, it first, it is still, it's a next token
+[88:35 -> 88:38] predictor, but it always starts with think.
+[88:38 -> 88:40] And then here is the thinking process.
+[88:40 -> 88:44] So here it says, okay, user is asking about best resources.
+[88:44 -> 88:50] First, I need to consider what makes a resource best, and then it adds more clarification and
+[88:50 -> 88:52] then comes up with a systematic way.
+[88:52 -> 88:57] And then at some point, it determines that, okay, I need to call the web, and then produces
+[88:57 -> 89:01] the tool calling request in JSON format.
+[89:01 -> 89:03] And then Langchain takes care of the rest.
+[89:03 -> 89:09] It just sends the request, get the response back, send it back to the DeepSick R1.
+[89:09 -> 89:12] And then DeepSick R1 continue generating.
+[89:12 -> 89:18] And then finally, let's see.
+[89:18 -> 89:23] And then finally, at this point, it is done with the search,
+[89:23 -> 89:24] with the thinking part.
+[89:24 -> 89:27] And then, basically, at this point,
+[89:27 -> 89:30] it's done, like the entire agent process.
+[89:30 -> 89:31] And then here is the final output.
+[89:31 -> 89:34] This is the thinking part.
+[89:34 -> 89:36] And here, thinking ends.
+[89:36 -> 89:39] And then here is the final answer, which says, OK,
+[89:39 -> 89:41] let's break down the best ways to learn.
+[89:41 -> 89:45] Here are the best resources, foundational knowledge,
+[89:45 -> 89:48] and some more details, and core machine learning,
+[89:48 -> 89:49] and even some websites.
+[89:51 -> 89:53] What is interesting is that many of these
+[89:53 -> 89:56] are obtained online from internet by searching web.
+[89:56 -> 90:01] So, yeah, that's a simplified version of DeepSick.
+[90:01 -> 90:04] And we also saw different ways to make a model think
+[90:04 -> 90:06] at inference time and also at training time.
+[90:07 -> 90:12] So with that, I think we can now switch to questions.
+[90:14 -> 90:15] So there was one thing,
+[90:15 -> 90:17] I already shared these two resources.
+[90:17 -> 90:22] I, I, I, there was a lot of requests about some resources on,
+[90:25 -> 90:27] like some links, learning more about AI security
+[90:27 -> 90:28] and some other stuff.
+[90:28 -> 90:33] So I created some PDFs with some links that are,
+[90:33 -> 90:36] I manually venture those and they look very useful.
+[90:36 -> 90:38] So I'm going to release them soon.
+[90:38 -> 90:41] So in case you are interested to learn about a certain topic
+[90:41 -> 90:45] like LLM security or context engineering or things like that,
+[90:45 -> 90:47] you can, you can follow these texts.
+[90:47 -> 90:49] I would release them soon.
+[90:51 -> 90:52] So that's it.
+[90:52 -> 90:54] I had a bunch of other links open.
+[90:54 -> 90:56] I wanted to go over them, I think.
+[90:57 -> 91:01] Oh, actually, no, this is the function calling.
+[91:01 -> 91:02] If you are interested to learn more
+[91:02 -> 91:05] about the function calling part that I mentioned,
+[91:05 -> 91:09] like models that are trained to call functions
+[91:09 -> 91:12] in a JSON format, you can take a look at this page,
+[91:12 -> 91:14] OpenAI function calling guide.
+[91:14 -> 91:19] So, yeah, now that's all I can.
+[91:19 -> 91:20] I wanted to share.
+[91:20 -> 91:23] So, let's take questions now.
+[91:30 -> 91:32] Rahul?
+[91:32 -> 91:36] Hey, Ali. Thanks for the lecture.
+[91:36 -> 91:40] So, one thing is in terms of training the model,
+[91:40 -> 91:43] can you share some more details on how do we,
+[91:43 -> 91:46] What's the process if you were to train a model?
+[91:46 -> 91:50] Do we have to load a model on a machine,
+[91:50 -> 91:53] run it in the training mode, and feed the data,
+[91:53 -> 91:58] whether it's through RLHF or through, you know, COT data?
+[91:59 -> 92:02] What does that process look like if you were to train a model?
+[92:04 -> 92:04] Exactly.
+[92:04 -> 92:07] So you, if it's pre-training,
+[92:07 -> 92:09] meaning that you still don't have any model,
+[92:09 -> 92:11] you create a neural network model,
+[92:11 -> 92:14] So which we went through in the first week.
+[92:14 -> 92:17] You create something and typically it's a decoder
+[92:17 -> 92:21] only transformer based and already hugging face
+[92:21 -> 92:23] and many other platforms already allows you
+[92:23 -> 92:27] to just import it, just import a decoder only transformer
+[92:27 -> 92:30] and just you provide the hyper parameters.
+[92:30 -> 92:32] But anyway, you upload your,
+[92:32 -> 92:36] you create your model and all the weights
+[92:36 -> 92:38] in the beginning are random.
+[92:38 -> 92:40] You have also some data, you create a data loader.
+[92:40 -> 92:42] So data is just pieces of text.
+[92:42 -> 92:45] You pass them to the tokenizer, you get sequence of tokens,
+[92:45 -> 92:47] and then you train your model in a loop.
+[92:47 -> 92:51] You keep passing a fixed length of tokens to the model,
+[92:51 -> 92:53] and then you ask the model,
+[92:53 -> 92:56] basically the model produced the next token.
+[92:56 -> 92:58] And then based on how accurate the probabilities
+[92:58 -> 93:01] for the next token are, you penalize
+[93:01 -> 93:02] or you update the parameters.
+[93:02 -> 93:04] Not you, but the optimizer.
+[93:04 -> 93:07] So, and this is just in a loop.
+[93:07 -> 93:09] So the optimizer keeps updating the parameters
+[93:09 -> 93:11] of the model until at some point,
+[93:11 -> 93:14] their probabilities that the model generate
+[93:14 -> 93:17] for the next token is good enough,
+[93:17 -> 93:18] given your training data.
+[93:20 -> 93:23] You would, so I think, I mean,
+[93:23 -> 93:27] I think most likely if a company were to train a model
+[93:27 -> 93:28] with a specific data set,
+[93:28 -> 93:31] they would start with the pre-trained model already,
+[93:31 -> 93:34] whether it's nothing that model has to be open source,
+[93:34 -> 93:37] right, otherwise this pre-taining would not work, right?
+[93:37 -> 93:42] We will start with open source pre-tenemodel and then you will, I think instead of starting
+[93:42 -> 93:47] from the scratch, you would then based on how that model or what that model outputs, you will look
+[93:47 -> 93:54] at the data and either feed with the specific data set that you want to adjust the weights for
+[93:54 -> 93:58] so that it gets trained on that specific data set as a part of a star.
+[93:59 -> 94:05] Or the second one you mentioned about the reward model, it's like, you know, we reward the model.
+[94:05 -> 94:09] So how do you, can you share like, what could be the steps that we need to follow?
+[94:10 -> 94:17] Sure. If that's okay, I can share resources because if you're interested, there are a lot
+[94:17 -> 94:24] of good resources, you can go over them. I can briefly share an overview of how it works.
+[94:25 -> 94:33] For example, this nanochat, I think, by Andre. So I think he also, I think he was supposed
+[94:35 -> 94:39] I think the training code should be somewhere.
+[94:41 -> 94:42] Yeah, you can share it, I think,
+[94:42 -> 94:43] completely fine, you can share it.
+[94:43 -> 94:47] And I'm going to share this, it's going to be very helpful,
+[94:47 -> 94:49] and also it's implemented in a fantastic way.
+[94:49 -> 94:51] It's very clean and minimal.
+[94:51 -> 94:54] So here's the training loop, like typically.
+[94:54 -> 94:55] And again, this training loop is the same
+[94:55 -> 94:58] for pre-training and SFDS, just the data would be different.
+[94:58 -> 95:00] So it's almost always the same.
+[95:00 -> 95:05] So you go for a certain number of iterations, right?
+[95:06 -> 95:08] And then here you,
+[95:26 -> 95:29] yeah, perhaps you can take a look at this pipeline,
+[95:29 -> 95:35] But this is the fixed training loop that is typically out there for pre-training and
+[95:37 -> 95:38] SFT.
+[95:38 -> 95:42] Now, I believe that you would also find the mid-training for
+[95:44 -> 95:47] mid-training model, like same as pre-training but simpler.
+[95:48 -> 95:50] And then you may see more code here.
+[95:50 -> 95:53] So that is a really good place to take a look.
+[95:53 -> 95:57] It also has tokenizer and chat web and SFT.
+[95:57 -> 95:59] So here is the RL part.
+[95:59 -> 96:05] So, and it's relying on GRPO, which is a simpler way,
+[96:05 -> 96:09] and it converges faster, like a different RL algorithm
+[96:09 -> 96:10] that was proposed by DeepSick.
+[96:10 -> 96:15] So here you can see the code as well.
+[96:15 -> 96:18] So that is one good place to take to go over,
+[96:18 -> 96:20] and the other is just a training playbook
+[96:20 -> 96:22] that I shared in the beginning.
+[96:22 -> 96:27] It was shared very recently, was the yesterday, like two days ago.
+[96:27 -> 96:28] And it's very lengthy.
+[96:28 -> 96:33] So I think it would take a while, like many, many hours to risk, I think.
+[96:33 -> 96:36] So breathing time, two to four days.
+[96:36 -> 96:40] So this would give you probably all unit for training.
+[96:40 -> 96:44] OK, and I'm just forgetting the concept where you have a predefined model,
+[96:44 -> 96:47] and then you add your own model to it, right?
+[96:47 -> 96:51] And then the combination of the, you feed the data in both of these models,
+[96:51 -> 96:56] and I think the output is depending upon the output generated
+[96:56 -> 97:00] by the pre-ten model plus the addition model that you develop.
+[97:01 -> 97:02] And I don't remember what it's called,
+[97:02 -> 97:04] but if you can share something like,
+[97:04 -> 97:06] how do we start, if you were to start it again,
+[97:06 -> 97:08] I don't know when or why,
+[97:08 -> 97:09] but if you were to start it,
+[97:09 -> 97:10] how would you build that model?
+[97:10 -> 97:14] If you can share something like some starting point,
+[97:14 -> 97:16] I think that would be very good.
+[97:16 -> 97:18] Yeah, yeah, sure.
+[97:18 -> 97:19] And this might end up,
+[97:19 -> 97:21] I may end up emphasizing this even more.
+[97:21 -> 97:22] I haven't read it fully yet.
+[97:22 -> 97:27] I just read some part of it and it was amazing.
+[97:27 -> 97:28] So I'm going to continue reading this.
+[97:28 -> 97:32] And if certain parts are more relevant also, I would share.
+[97:32 -> 97:34] But sure, I'll definitely.
+[97:34 -> 97:35] Okay. Thank you.
+[97:40 -> 97:42] Niharika.
+[97:42 -> 97:43] Yeah, hi, Ellie.
+[97:43 -> 97:46] Thank you for today's session.
+[97:46 -> 97:48] I have a question, like two questions.
+[97:48 -> 97:53] So one is on self consistency example that we implemented today.
+[97:56 -> 98:02] So self consistency is all about we are parallising multiple generations, right?
+[98:03 -> 98:06] Whereas in this example, we have a for loop here, right?
+[98:07 -> 98:11] And that looks like a sequential to me.
+[98:12 -> 98:17] How are we making this, like how the model is parallising this, right?
+[98:17 -> 98:20] because I see that this is in a loop,
+[98:20 -> 98:21] eventually a loop.
+[98:21 -> 98:22] Okay.
+[98:22 -> 98:24] Yeah, that's a great point.
+[98:25 -> 98:28] This is not an ideal implementation.
+[98:28 -> 98:31] It is in practice you can have multiple threads
+[98:31 -> 98:35] or you can in fact parallelize on multiple machines
+[98:35 -> 98:36] or GPU nodes.
+[98:36 -> 98:40] So what parallel means in parallel sampling
+[98:40 -> 98:42] is not the parallel that you are referring to.
+[98:42 -> 98:46] So what you are referring to is how to parallelize the compute
+[98:46 -> 98:50] so that we end up getting the output
+[98:50 -> 98:52] or the computations faster.
+[98:52 -> 98:54] In this case, you are right,
+[98:54 -> 98:57] my code is not parallelized.
+[98:57 -> 98:58] It can be parallelized easily.
+[98:58 -> 99:03] In practice, you can just have send these COT answers
+[99:04 -> 99:09] to one GPU and then very quickly gather the responses.
+[99:12 -> 99:14] So that is different from the,
+[99:14 -> 99:19] What we refer to as parallel sampling.
+[99:19 -> 99:21] So what we mean by parallel
+[99:21 -> 99:24] just means that these are independent samples.
+[99:24 -> 99:27] These are not sequential samples.
+[99:27 -> 99:28] So no matter how you implement it,
+[99:28 -> 99:30] you can even implement it in the worst,
+[99:30 -> 99:34] like least efficient way using a for loop.
+[99:34 -> 99:36] But the fact that these samples,
+[99:36 -> 99:38] like these generations are sampled in parallel.
+[99:38 -> 99:41] So that's why we are referring to that as parallel sampling.
+[99:43 -> 99:44] Does that make sense?
+[99:44 -> 99:49] Yeah, got it. So do you have any references to see how we can parallelize this?
+[99:49 -> 99:56] Oh, then in terms of the code? Yeah. Sure. Sure. I can't share. Please, please just write
+[99:56 -> 100:00] me a message and one of the channels and then I can share with you. It's more like, you know,
+[100:00 -> 100:09] if it's on GPUs, it's like, yeah, I can share. Okay, got it. And another question I have
+[100:09 -> 100:17] is on tree of thought. So the analogy you used was with the word ladder. So word ladder
+[100:17 -> 100:24] we are giving vocabulary and based on that vocabulary at every level it is deciding which
+[100:24 -> 100:34] one to pick and which one to leave. So in terms of LLM, how it is getting that vocabulary?
+[100:34 -> 100:38] I see that there is no vocabulary that we are providing, right?
+[100:38 -> 100:40] Oh, yeah.
+[100:40 -> 100:46] So in the word ladder, so it's just a different problem setup, right?
+[100:46 -> 100:51] So for example, for word ladder, if the problem is word ladder, we always have a vocabulary.
+[100:51 -> 100:56] And then at any step, we can always provide also that vocabulary as part of the context
+[100:56 -> 100:59] to the LML, if we want to go the LML route.
+[100:59 -> 101:04] And then at any partial solutions like this one and like these two, let's say, we would
+[101:04 -> 101:10] just pass these two along with the input and the vocabulary to the LLM and just ask the
+[101:10 -> 101:17] LLM, hey, how likely is it to lead to a good solution, just a score?
+[101:17 -> 101:19] Does that answer your question?
+[101:19 -> 101:26] So the reason that in the second part of the sequential revision, we didn't have a vocabulary
+[101:26 -> 101:29] is because just the problem statement was different.
+[101:29 -> 101:32] He was no longer a word ladder problem.
+[101:32 -> 101:33] He was more generic.
+[101:33 -> 101:36] He was just a partial sequence of thoughts.
+[101:36 -> 101:40] It is not clear to anyone who is the right path.
+[101:40 -> 101:43] It was just a brain storming, not a brain storming,
+[101:43 -> 101:46] but it was a very generic question.
+[101:46 -> 101:47] So when the question is generic,
+[101:47 -> 101:50] and the problem statement is not like a very fixed,
+[101:50 -> 101:54] like a word ladder, it doesn't have a fixed solution,
+[101:54 -> 101:57] then, and there is no vocabulary, of course.
+[101:57 -> 102:01] So we just rely more on the LLM to make its own judgment when it's scoring.
+[102:03 -> 102:06] Okay, so what would be the practical implementation?
+[102:06 -> 102:13] Like in real world scenario, what are the use cases that we will be solving with tree of thought?
+[102:13 -> 102:15] Oh, so it's still parallel sampling.
+[102:15 -> 102:26] It's a technique for inference time scaling technique to have a model think more
+[102:26 -> 102:30] and therefore you discover better solutions
+[102:30 -> 102:31] before showing it to the user.
+[102:32 -> 102:36] So TOT is similar to self-consistency.
+[102:36 -> 102:38] It's just more efficient.
+[102:38 -> 102:40] In self-consistency, you are this.
+[102:42 -> 102:47] You independently and in parallel sample these generations
+[102:48 -> 102:51] and then at the very end, you figure out which one is the best.
+[102:51 -> 102:52] And you only, if this is the best,
+[102:52 -> 102:54] you only show this to the user.
+[102:56 -> 103:00] Tree of thought, it's still the same. So every time you have a model and you want to
+[103:00 -> 103:07] spend more inference time compute to show better outputs to the user, you can use it.
+[103:08 -> 103:16] Just its benefit is that it's more efficient than self consistency, because now you are
+[103:16 -> 103:19] quickly pruning branches that are not good enough.
+[103:19 -> 103:28] But how many branches to span, like how do we decide that here?
+[103:28 -> 103:31] These are, this is very context dependent.
+[103:31 -> 103:43] It depends on your problem, your memory compute, your, you know, how heavy you want your search
+[103:43 -> 103:50] system to be. In general, this is exponential as you are forming this tree because if at each step
+[103:50 -> 103:59] you expand each node with 10 different thoughts or partial thoughts, basically at each depth it's
+[103:59 -> 104:06] at each depth it's just 10x it's just getting 10xed. Like it's exponentially it's growing, right?
+[104:06 -> 104:15] It's not 10, it's getting like 10 and then 10 times 10 and then so on.
+[104:15 -> 104:21] So there is not a simple number or hyper parameters.
+[104:21 -> 104:26] You have to experiment with different things and see what works best.
+[104:26 -> 104:31] I haven't seen in practice depth of like very long depth,
+[104:31 -> 104:34] like 15 or things like that.
+[104:34 -> 104:36] I've never seen those.
+[104:36 -> 104:40] I usually seen like a smaller numbers, like five, 10.
+[104:40 -> 104:42] And also in terms of expansion,
+[104:42 -> 104:45] I also haven't seen like crazy numbers,
+[104:45 -> 104:49] like 100 new, like new thoughts.
+[104:51 -> 104:53] But it all depends also on the problem
+[104:53 -> 104:57] and how much additional compute you want to introduce
+[104:57 -> 105:00] for this because it's, think of it as a very costly process.
+[105:00 -> 105:02] Each time you are expanding,
+[105:02 -> 105:07] you're sending a request to your LLM and the LLM's are costly.
+[105:08 -> 105:11] So there are lots of trade-offs.
+[105:12 -> 105:15] And what is that parameter that we should be using
+[105:15 -> 105:19] to control this depth?
+[105:19 -> 105:21] So, yeah, one is the depth, like, you know,
+[105:21 -> 105:24] to what extent, like, how did you want to form this tree?
+[105:24 -> 105:25] We had a depth here.
+[105:25 -> 105:28] I've released the solution, so you can also look offline,
+[105:28 -> 105:31] but it's basically the depth, which is this for loop.
+[105:31 -> 105:35] And then the width is like how many new thoughts per node you want to expand?
+[105:35 -> 105:39] Or, yeah, you want to expand.
+[105:39 -> 105:43] So these are the main two parameters that you can control your space of, like your search
+[105:43 -> 105:44] or space.
+[105:44 -> 105:49] Okay, so that is controlled by us, like not by LLM, right?
+[105:49 -> 105:54] This step is controlled by you because that's only, this is just only related to your search
+[105:54 -> 105:55] system.
+[105:55 -> 105:57] It has nothing to do with the LLM.
+[105:57 -> 106:01] The LLM part is only here and here.
+[106:01 -> 106:05] it proposes a thought it is for them. It has no idea about what's going outside of
+[106:05 -> 106:12] LLM, which is a search mechanism. So the LLM has no idea about the search mechanism.
+[106:12 -> 106:17] It's just like they have this as a wrapper on top of the LLM's. The LLM just you ask
+[106:17 -> 106:23] it what to do it does for you. Okay, got it. Okay, thank you, Ali. Yeah.
+[106:23 -> 106:24] Thank you.
+[106:24 -> 106:25] Sonia?
+[106:25 -> 106:36] Yes, hi, thank you for the session.
+[106:36 -> 106:44] So I would like to know, you know, initially when in the terminal, when you activated this
+[106:44 -> 106:50] deep research environment, why did you choose deep research too?
+[106:50 -> 106:56] You know, you had one and then you chose two and even in the environment file, it was written.
+[106:56 -> 107:04] The name is, you know, deep research, something internal on your machine or something.
+[107:04 -> 107:05] Yeah.
+[107:05 -> 107:08] So it's just my, my, my, my, my contact environments.
+[107:08 -> 107:11] First I had deep research, which was outdated.
+[107:11 -> 107:12] And then I created a new one.
+[107:12 -> 107:14] I just named it deep research too, but it's the same thing.
+[107:14 -> 107:15] It's this fine.
+[107:15 -> 107:16] Okay.
+[107:16 -> 107:17] Okay.
+[107:17 -> 107:19] On your side, you don't need to do this.
+[107:19 -> 107:21] You can't just do deep research.
+[107:21 -> 107:23] Okay, okay.
+[107:23 -> 107:26] And then in the terminal window,
+[107:29 -> 107:31] you were running this Olama,
+[107:31 -> 107:36] Sir, Olama 3, 2 billion, whatever,
+[107:36 -> 107:37] you know, something like that.
+[107:37 -> 107:41] And in that terminal, I noticed
+[107:41 -> 107:45] that you also activated this environment.
+[107:45 -> 107:51] So, is it that you know in Vini?
+[107:51 -> 107:53] In Olama, I activated it.
+[107:53 -> 107:59] Yeah, first in the terminal window, like there is another tab.
+[107:59 -> 108:03] You opened another tab in which you did Olama, sir.
+[108:03 -> 108:04] Oh yeah, yeah.
+[108:04 -> 108:09] I did because Olama had to be also installed.
+[108:09 -> 108:11] I think if I...
+[108:11 -> 108:19] But do we need to activate also in every window?
+[108:19 -> 108:20] No, no, you don't.
+[108:20 -> 108:22] Even my base or llama runs.
+[108:22 -> 108:26] I mean, typically you want to activate an environment if you're relying on some P packages
+[108:26 -> 108:30] that is not installed in your base one, like base konda environment.
+[108:30 -> 108:31] But you don't have to.
+[108:31 -> 108:34] I mean, right now I was able to just do a llama serve my base konda.
+[108:34 -> 108:38] But in general, you want to switch to konda environments.
+[108:38 -> 108:41] If you have, you plan to use certain PIP packages,
+[108:41 -> 108:44] that's which are installed in that Condi-Vam.
+[108:44 -> 108:47] I mean, in this case, it was not necessary, you're right.
+[108:47 -> 108:52] And I'm sorry, I didn't get what do you mean by this base?
+[108:52 -> 108:55] Could you still, what is that?
+[108:55 -> 108:56] Why, what do I mean by what?
+[108:56 -> 108:59] You were saying something like base, what is that?
+[108:59 -> 109:02] Oh, this is just a base Condi-Vam environment.
+[109:02 -> 109:06] So these are just different Condi-Vam environments.
+[109:06 -> 109:11] like if I do Kornva and list, like I have base,
+[109:11 -> 109:14] which is the default and then a bunch of other things.
+[109:14 -> 109:17] So my point is if you want to use a library
+[109:17 -> 109:20] and it's not, it's only installed in certain environment,
+[109:20 -> 109:21] you have to activate it.
+[109:21 -> 109:23] If not, then you don't have to.
+[109:24 -> 109:26] Got it, got it.
+[109:26 -> 109:27] Okay.
+[109:27 -> 109:28] And
+[109:30 -> 109:35] towards the end in that multi-agent exercise,
+[109:35 -> 109:41] I want to make sure if I got it right.
+[109:41 -> 109:51] You said that in this multi-agent, here we are using say, supposing there is only, in
+[109:51 -> 109:55] the question, is only using web agent like here.
+[109:55 -> 110:04] So even this multi-agent, it will have multiple web agents running.
+[110:04 -> 110:06] Is that what you said?
+[110:06 -> 110:07] Yes.
+[110:07 -> 110:08] Yes.
+[110:08 -> 110:12] So it would have, it would simultaneously,
+[110:12 -> 110:16] so imagine you generate, so here we create one agent.
+[110:16 -> 110:18] So imagine you have a for loop and generate first,
+[110:18 -> 110:20] generate a list of agents,
+[110:20 -> 110:22] and then each agent would simultaneously,
+[110:22 -> 110:23] you can just invoke them.
+[110:23 -> 110:26] So they would go search a web, use the tools,
+[110:26 -> 110:28] gather, collect data that they need,
+[110:28 -> 110:32] and then would just come back with their own results.
+[110:32 -> 110:34] Now you also need a lead agent to coordinate.
+[110:34 -> 110:38] So the lead agent would collect all the results provided by the agent.
+[110:38 -> 110:41] And then, you know, lead agent is also an agent.
+[110:41 -> 110:42] It's not too different.
+[110:42 -> 110:46] You can just use a different LLM, but it's still an LLM with a particular system.
+[110:46 -> 110:50] So, yeah.
+[110:50 -> 110:51] Yeah.
+[110:51 -> 110:57] And so like in this multi-agent thing, yeah, I know you covered last time,
+[110:57 -> 110:59] but I'm asking again.
+[110:59 -> 111:04] It could be multi, say multiple web agents
+[111:04 -> 111:09] and also it could be multiple different kinds of agents, right?
+[111:10 -> 111:12] Yes, yes, you have full flexibility.
+[111:12 -> 111:15] I mean, in practice, it's usually the same from what I've read
+[111:15 -> 111:18] on like, anthropic and other labs.
+[111:18 -> 111:21] They typically just create sub-agents
+[111:21 -> 111:26] and each sub-agent is the same, like exactly the same sub-agents,
+[111:26 -> 111:28] but just like 10 different sub-agents.
+[111:28 -> 111:31] And then each subagent would just go and search them.
+[111:31 -> 111:35] It's just to make things faster, right?
+[111:35 -> 111:38] Not only faster, but also to increase the coverage.
+[111:38 -> 111:41] Because with agents, there is a loop.
+[111:41 -> 111:43] So when they have a certain thinking,
+[111:43 -> 111:47] and then they do a function called, they search the web,
+[111:47 -> 111:50] they may continue going in that particular direction.
+[111:50 -> 111:53] And they may no longer be able to recover and step back
+[111:53 -> 111:55] as humans do.
+[111:55 -> 111:57] So the other benefit of having multiple agents
+[111:57 -> 112:01] that there would be more like diverse exploration.
+[112:02 -> 112:05] Yeah, like multiple directions those agents are going.
+[112:05 -> 112:06] Exactly.
+[112:07 -> 112:14] Okay, yeah. I don't know why I wrote somewhere clean up question or not. Here, I don't know
+[112:14 -> 112:18] where it came from. But anyway, that's not thing.
+[112:18 -> 112:19] Okay, awesome.
+[112:22 -> 112:22] Shashank.
+[112:24 -> 112:33] Thanks Ali for the wonderful session. I have a couple of questions. First is like, you know,
+[112:33 -> 112:40] we went through these various options of inducing basically thinking in the LLMs. Is there any
+[112:40 -> 112:47] guideline on like, you know, which method to use when or is it like mainly experimental driven?
+[112:47 -> 112:49] For this one?
+[112:51 -> 112:54] Like we talked about self-consistency, COT,
+[112:54 -> 112:56] self-consistency, right?
+[112:57 -> 113:04] Yeah, is there any guideline like, you know, this particular method works, etc, you know, it's kind of yeah
+[113:04 -> 113:06] There are some studies
+[113:08 -> 113:11] You know again this whole field is evolving so fast though tomorrow
+[113:11 -> 113:16] There might be a new study that is slightly different or they may come with more findings
+[113:16 -> 113:18] But there was a study from DeepMind,
+[113:18 -> 113:23] and then they were suggesting that for tasks,
+[113:23 -> 113:25] which are simpler.
+[113:25 -> 113:28] Sequential revision usually works better.
+[113:28 -> 113:31] And that's because if the task is simpler,
+[113:31 -> 113:33] it's very likely that the model would be just get it right,
+[113:33 -> 113:36] at least the right direction in the first attempt.
+[113:36 -> 113:37] So all you need to do is just ask the model
+[113:37 -> 113:41] to keep rewising it, rewising its previous draft.
+[113:41 -> 113:44] Whereas in more difficult questions,
+[113:44 -> 113:46] let's say like very, very difficult coding questions
+[113:46 -> 113:48] or math questions.
+[113:49 -> 113:52] Sequential revision is not as good as like parallel sampling.
+[113:52 -> 113:55] And that's because if the problem is very difficult,
+[113:55 -> 114:00] it's more important for the model to get the opportunity
+[114:00 -> 114:04] to explore different ideas in parallel.
+[114:05 -> 114:07] If you do sequential revision,
+[114:07 -> 114:09] then as soon as you generate the first draft,
+[114:09 -> 114:12] the model has no way to recover from it.
+[114:12 -> 114:14] So it has to just continue revising that.
+[114:14 -> 114:15] So it's not ideal.
+[114:15 -> 114:18] Then the problem at hand requires creativity.
+[114:19 -> 114:22] To be honest, I don't know what to search for the paper.
+[114:27 -> 114:29] Okay, just in case, like, you know, if you happen to find it,
+[114:29 -> 114:31] it will be great if you can share it.
+[114:31 -> 114:32] Yeah, that's on.
+[114:32 -> 114:33] That's on.
+[114:33 -> 114:34] Sure, I would share it.
+[114:34 -> 114:36] I mean, I can't find it later and share it.
+[114:36 -> 114:38] That's a wonderful paper.
+[114:38 -> 114:41] Oh, actually, I think I know a quick way to find it.
+[115:00 -> 115:02] Yeah, this is the paper.
+[115:02 -> 115:04] A scaling LLM custom compute optimally
+[115:04 -> 115:05] can be more effective.
+[115:05 -> 115:10] It talks about different variants of inference-time scaling,
+[115:10 -> 115:13] and you would understand it is,
+[115:13 -> 115:15] I mean, we covered most of this.
+[115:15 -> 115:17] This is just more theoretical.
+[115:17 -> 115:23] But one section that they have, sorry, one section
+[115:23 -> 115:27] that they have is about the comparison
+[115:27 -> 115:30] between sequential revision and parallel sampling.
+[115:30 -> 115:32] And they are sharing their findings.
+[115:32 -> 115:35] And they are saying that in certain problems,
+[115:35 -> 115:37] they find that parallel sampling works better,
+[115:37 -> 115:39] especially when the problem is more difficult.
+[115:39 -> 115:41] Yeah, so just you can take a look here.
+[115:41 -> 115:43] Sorry, I think I interrupted you, go ahead.
+[115:45 -> 115:47] Oh no, no, this is great, thank you.
+[115:47 -> 115:49] I have one more question.
+[115:49 -> 115:53] So like we looked at these agents
+[115:53 -> 115:54] from a specific task point of view, right?
+[115:54 -> 115:57] But when you're building, developing a strategy
+[115:57 -> 115:59] or defining a strategy for enterprise,
+[115:59 -> 116:01] like agentic AI strategy for enterprise,
+[116:01 -> 116:06] Is there any case studies done?
+[116:06 -> 116:12] Like, is there any paper that kind of tells
+[116:12 -> 116:13] like what to look out for?
+[116:13 -> 116:16] What are the best practices out there?
+[116:16 -> 116:19] I know it's evolving, but I'm just curious.
+[116:19 -> 116:22] Sure. I can't look and see if I find good papers.
+[116:22 -> 116:24] I have collected some links.
+[116:24 -> 116:27] I would share soon on different topics.
+[116:27 -> 116:31] You may find some of those relevant to what you're looking for,
+[116:31 -> 116:33] But I also try, if I find, if I come up with,
+[116:33 -> 116:35] the problem is for many of these,
+[116:35 -> 116:39] there is no like single recipe or single strategy.
+[116:39 -> 116:42] It's really like context dependent,
+[116:42 -> 116:44] and it depends on a lot of things.
+[116:44 -> 116:45] I'm going to release this,
+[116:45 -> 116:49] and also if I find something about the best strategy
+[116:49 -> 116:52] or things like that for enterprise, I can also share that.
+[116:54 -> 116:57] Yeah, that would be awesome.
+[116:57 -> 117:01] Sure. Thank you.
+[117:01 -> 117:02] Yeah, thanks.
+[117:05 -> 117:06] Vibah.
+[117:07 -> 117:10] Yeah, I have twofold questions.
+[117:10 -> 117:15] So when you were talking about the scoring somewhere, right?
+[117:15 -> 117:19] So how does that scoring works and what, how do we score?
+[117:19 -> 117:23] Oh, so we don't score the LMS scores for us.
+[117:23 -> 117:29] So you pass this input and partial solution and you provide some very specific system from to the LMS and say,
+[117:29 -> 117:32] let's score this based on something.
+[117:33 -> 117:38] So we had this here, if you think, for scoring.
+[117:38 -> 117:40] So for this, so if you see here,
+[117:40 -> 117:43] this was our system prompt, like a score state.
+[117:43 -> 117:46] So we asked the LLM to rate from one to 10,
+[117:46 -> 117:49] how promising this partial solution is.
+[117:49 -> 117:52] We passed the problem and the state,
+[117:52 -> 117:54] and then the model would just output something.
+[117:54 -> 117:59] So it's gonna score it based on its training.
+[118:04 -> 118:07] It's gonna, so the LLM basically gonna score it
+[118:07 -> 118:09] based on its own judgment.
+[118:09 -> 118:11] So that's one simple way.
+[118:11 -> 118:15] In practice, like AI labs, like OpenAI,
+[118:15 -> 118:17] they have their own reward models.
+[118:17 -> 118:18] And then they use that reward model.
+[118:18 -> 118:21] So that model is specialized and trained for this purpose
+[118:21 -> 118:26] to score solutions or partial solutions.
+[118:26 -> 118:29] So they use those models to score.
+[118:29 -> 118:31] In our examples, we just use the simple LLM,
+[118:31 -> 118:34] which would work for simple problems like this,
+[118:34 -> 118:37] like the problem that we saw.
+[118:37 -> 118:38] But as the problem has become more difficult,
+[118:38 -> 118:43] like a Olympiad question or things like that,
+[118:43 -> 118:45] it becomes more important to make sure that
+[118:45 -> 118:50] you have a specialized model that can score partial solutions.
+[118:51 -> 118:57] Right, so for the question those are open ended and we don't have definite deterministic
+[118:57 -> 119:05] answers for that. The scoring for that will. That will also be under under deterministic.
+[119:08 -> 119:13] So, can you repeat again?
+[119:13 -> 119:21] So the questions, right, other than mathematical questions that can have a range of correct
+[119:21 -> 119:30] answers that can be scored, but open-ended questions like philosophy or history or expanding
+[119:30 -> 119:33] on something.
+[119:33 -> 119:38] The scoring, how does model know that how to score that?
+[119:38 -> 119:43] I mean, the model is expected to have very good knowledge of the world.
+[119:43 -> 119:47] And based on the internet, since it was trained on internet data, most algorithms, right?
+[119:47 -> 119:51] So they are expected to know which answer is better in general.
+[119:52 -> 119:58] So for example, here in ChajuPT, if we ask, like, which answer is better.
+[119:59 -> 120:04] And then we provide two solutions, like two very, like even out of domain,
+[120:04 -> 120:06] like very specific examples.
+[120:06 -> 120:15] The model would still know probably which one is better solution or better output.
+[120:15 -> 120:18] That's because these models have seen a lot of different examples.
+[120:18 -> 120:23] So they've learned in general what to look for and then they're comparing different solutions.
+[120:23 -> 120:26] If it's in creative writing or things like that,
+[120:26 -> 120:30] they know these patterns are typically better in creative writing.
+[120:30 -> 120:34] So they go and look for those patterns in your provided examples.
+[120:34 -> 120:42] And yeah, they can reliably produce this course in most cases.
+[120:44 -> 120:45] Got it.
+[120:45 -> 120:50] And the other question is you mentioned somewhere like if the agent or
+[120:50 -> 120:53] that particular path of the solution could not recover.
+[120:54 -> 120:56] Can you elaborate on that?
+[120:56 -> 120:58] Does that usually happens?
+[120:58 -> 121:00] And is it expected to happen?
+[121:00 -> 121:03] And how do you mean like a sequential revision setup?
+[121:04 -> 121:15] So it can happen, yes. I mean, if so imagine you ask a very difficult IMO like math olympia question from an LLM. So the prompt goes here.
+[121:15 -> 121:22] The LLM generates some response as an attempt to solve it. And then you keep passing this for revisions.
+[121:22 -> 121:29] Now the problem is that this LLM in the second, but here it has no way to recover from the original attempt.
+[121:29 -> 121:32] So it just tries to make it better and better.
+[121:32 -> 121:35] But in reality, that initial solution may not be,
+[121:35 -> 121:39] may not lead to the correct final solution.
+[121:39 -> 121:44] So in sequential revision, this model has no way to recover from the initial attempt of
+[121:44 -> 121:47] this element.
+[121:47 -> 121:55] Whereas if it was like a parallel sampling, these samples are independent.
+[121:55 -> 122:06] So they don't, if this one, if this, the first one has an incorrect, you know, idea or attempt,
+[122:06 -> 122:09] it's not going to influence other attempts.
+[122:09 -> 122:12] So that's what I meant by sequential revision.
+[122:12 -> 122:17] If the first attempt is not in the right direction for difficult questions, then there would
+[122:17 -> 122:20] be not an easy way to recover from it.
+[122:20 -> 122:23] Got it.
+[122:23 -> 122:29] So it's the way we are passing like sequentially arranging it.
+[122:29 -> 122:31] That's the side effect of it.
+[122:31 -> 122:33] It cannot take the change itself.
+[122:33 -> 122:34] Yeah, exactly.
+[122:34 -> 122:39] And again, that deep learning paper, that deep mind paper that I shared,
+[122:39 -> 122:42] so they go in more detail and they share that.
+[122:42 -> 122:47] What are the findings and when sequential revision can be better than for example.
+[122:47 -> 122:54] I understood. Thank you.
+[122:54 -> 122:56] We wish.
+[122:56 -> 123:00] Really good afternoon. Thanks for your session.
+[123:00 -> 123:06] My question is related by is a generic one related to Olama set up.
+[123:06 -> 123:14] I have an old Mac does an eating model and the response from Olama has been super straight takes like about two minutes at times.
+[123:14 -> 123:18] I tried using Google Colab for one of the project exercise
+[123:18 -> 123:20] and running Ola mine background thread.
+[123:20 -> 123:24] However, I found that one is slow as well.
+[123:24 -> 123:28] Is there any like a general kind of what's the optimal way
+[123:28 -> 123:33] to post Ola like posting on a cloud or something like that?
+[123:33 -> 123:37] I see some alternative suggestions in Zoom chat
+[123:37 -> 123:40] to like store Ola model on an external drive.
+[123:41 -> 123:44] Like does it help getting the response quicker?
+[123:44 -> 123:49] are just trying to see what's the quicker way to get the response from Olamo.
+[123:49 -> 123:55] I can check and get back to you. So just to make sure I understand the scenario.
+[123:55 -> 124:02] So you, your machine, it was slow and then your machine was it, is it CPU only, right?
+[124:02 -> 124:10] Yes. Okay. It was slow, which is expected because it's CPU. Now CPU and then now you tried on Colab,
+[124:10 -> 124:13] But, can't call up, you tried Olama.
+[124:13 -> 124:20] Yes, and Cola, what I did was like, I got some some Jaminai and then it suggested that
+[124:20 -> 124:27] I should run Olama in a background thread so that it can serve the, like, the service on
+[124:27 -> 124:30] the background thread, it can serve using that API call.
+[124:30 -> 124:38] But even that is slower because like, it takes time, like I see, it takes for like 10, 10 seconds
+[124:38 -> 124:40] or something like that to respond back,
+[124:40 -> 124:45] and for me it takes minutes and get stuck sometimes.
+[124:45 -> 124:49] So that's where I wanted to see what's the best way
+[124:49 -> 124:52] to make it quicker, or like, if not my machine,
+[124:52 -> 124:54] how can I still experiment with the concepts
+[124:54 -> 124:58] that you're teaching, but it's better.
+[124:58 -> 125:01] Yeah, I can please also ping me.
+[125:01 -> 125:04] I can try, so I first try to reproduce.
+[125:04 -> 125:07] And Google call up and see if I see the same latency,
+[125:07 -> 125:08] because I have to also see the same latency
+[125:08 -> 125:10] as you are seeing on cola.
+[125:10 -> 125:13] And if that's the case, I'll try to figure that out.
+[125:13 -> 125:16] I also assume that you picked your runtime on Google Colab,
+[125:16 -> 125:17] right?
+[125:17 -> 125:20] You picked a GP or TP runtime.
+[125:20 -> 125:22] I picked GPU.
+[125:23 -> 125:23] Yeah.
+[125:23 -> 125:24] Okay.
+[125:24 -> 125:25] I mean, GP or TP, yeah.
+[125:25 -> 125:27] They both should be fast enough.
+[125:27 -> 125:28] Okay.
+[125:28 -> 125:29] I'll try to reproduce first.
+[125:29 -> 125:32] And if I were to reproduce,
+[125:32 -> 125:37] then I'll try to figure out how can it be made faster.
+[125:37 -> 125:39] I haven't tried running GOLAMA on Cola,
+[125:39 -> 125:41] just because of those running the server
+[125:41 -> 125:43] and all those things, but I'll do it.
+[125:44 -> 125:45] Thank you.
+[125:45 -> 125:46] Yeah.
+[125:49 -> 125:50] You and?
+[125:52 -> 125:53] Hi, Ellie.
+[125:53 -> 125:55] So I have a question.
+[125:55 -> 125:58] What's the whole back to tree of thought?
+[125:58 -> 126:01] Can you explain again what is the max depth
+[126:01 -> 126:04] and being with relate to?
+[126:04 -> 126:07] Is it how we define the tree?
+[126:07 -> 126:11] So the next step is to how deep the tree is.
+[126:11 -> 126:15] And then being with is how many number of the child nodes
+[126:15 -> 126:18] we define the tree searching space.
+[126:18 -> 126:19] Yes, exactly.
+[126:19 -> 126:21] Those are the high parameters when we are,
+[126:22 -> 126:25] which basically specifies those, like the search algorithm.
+[126:25 -> 126:29] Like the depth is like for how many, like how deep
+[126:29 -> 126:33] we go and expand the partial dots.
+[126:33 -> 126:38] And then the beam width is like how many new charts
+[126:38 -> 126:41] be at each partial solution?
+[126:41 -> 126:42] Got it.
+[126:42 -> 126:48] And then the frontier is just we record the top k possible path.
+[126:48 -> 126:49] Yes.
+[126:49 -> 126:50] Yeah.
+[126:50 -> 126:51] Basically, in front here, you are just
+[126:51 -> 126:56] keeping all the partial solutions that you still have hope for.
+[126:56 -> 126:59] You drop the ones that you no longer have a hope for.
+[126:59 -> 127:01] So front here is just every partial solution
+[127:01 -> 127:05] that you want to still one search.
+[127:05 -> 127:12] And that depends on the score that you want to discard that path.
+[127:12 -> 127:14] Yes, yes. It can be based on a score.
+[127:14 -> 127:15] You can also have some threshold,
+[127:15 -> 127:20] so it never goes beyond a certain number of partial solutions.
+[127:20 -> 127:21] But it's mostly based on the score.
+[127:21 -> 127:23] So you can just keep at every time,
+[127:23 -> 127:26] you can just keep sorting and make sure that you keep the top k,
+[127:26 -> 127:28] top k scored paths,
+[127:28 -> 127:32] And then you just keep those in your frontier.
+[127:32 -> 127:32] Got it.
+[127:32 -> 127:35] Another question is more technical problems.
+[127:35 -> 127:38] So I'm seeing an issue in my VS code
+[127:38 -> 127:46] is when I'm trying to use the deep-seek R1A billion model,
+[127:46 -> 127:49] but it complains that it cannot find it.
+[127:49 -> 127:51] But even though I put a lot of models,
+[127:51 -> 127:54] I can see the already pulled model before.
+[127:54 -> 127:58] I don't know if you have any of this,
+[127:58 -> 127:59] But it's okay.
+[127:59 -> 128:01] That's interesting.
+[128:01 -> 128:04] Can you share the screenshot later in the channel?
+[128:04 -> 128:06] I can't look into it.
+[128:06 -> 128:08] I know it can be pretty sensitive about the naming.
+[128:08 -> 128:14] So if, please, I think the best is if you share the screenshot
+[128:14 -> 128:18] of what you are entering and then what the error is,
+[128:18 -> 128:21] I may be able to figure out.
+[128:21 -> 128:21] OK, thank you.
+[128:21 -> 128:24] I'll paste the screenshot.
+[128:24 -> 128:34] Yeah, but it's most likely just a naming or miss a spelling because if you are seeing a model here like a name here and you use the exact same name.
+[128:35 -> 128:43] It should typically work. I mean, I haven't seen in my case, I've never had issues, but yeah, please share and then I'll look into it.
+[128:44 -> 128:45] Okay, thank you.
+[128:45 -> 128:45] Yeah.
+[128:52 -> 128:53] Peter.
+[128:54 -> 129:04] Yes, thank you. You can hear me, right? Yes, yes. Can you pull up that? Yeah, yeah, this
+[129:04 -> 129:13] page. So is it safe to say that Tree of Thought is an improved version of the one just to
+[129:13 -> 129:18] the left because you're going to get higher quality output with the branching? Exactly,
+[129:18 -> 129:25] that's correct. And so it comes down to if you can handle the complexity and if you want to pay for
+[129:25 -> 129:32] the extra inference, this would always be a better option if you do that. That's a good point. It
+[129:32 -> 129:37] would always be a better option assuming that you are spending the same compute as you are spending
+[129:37 -> 129:40] on the previous version.
+[129:40 -> 129:41] Yeah.
+[129:41 -> 129:43] Yeah.
+[129:43 -> 129:49] And can you comment on caching strategies?
+[129:49 -> 129:51] So for in many business use cases,
+[129:51 -> 129:55] there would be similar invocations
+[129:55 -> 129:59] that could probably share a previously generated response.
+[129:59 -> 130:02] Do you have any thoughts on that?
+[130:02 -> 130:03] Sure.
+[130:03 -> 130:07] I don't know if have you ever, by any chance,
+[130:07 -> 130:10] same this page about caching.
+[130:10 -> 130:11] I haven't looked at it, but I love it.
+[130:11 -> 130:12] I'll go read it.
+[130:12 -> 130:14] Okay, this is going to be an amazing way
+[130:14 -> 130:18] just to get a sense of how caching works
+[130:18 -> 130:21] and what are the benefits that it can provide
+[130:21 -> 130:23] and how it's really implemented in practice.
+[130:23 -> 130:27] So it's a very like a detailed blog
+[130:27 -> 130:29] and it also explains KV cache block and so on.
+[130:29 -> 130:32] So I suggest you take a look at this.
+[130:32 -> 130:33] Thank you.
+[130:33 -> 130:34] Yeah.
+[130:34 -> 130:44] And one more question, is there an easy way, if I want to search for all the models in hugging
+[130:44 -> 130:49] face that support tools natively?
+[130:49 -> 130:50] Can I do that?
+[130:50 -> 130:51] That's a good question.
+[130:51 -> 130:55] Yes, I think I spend like 20 minutes of my time on figuring out if there is an easy
+[130:55 -> 130:56] way for this.
+[130:56 -> 130:59] I couldn't come to a conclusion yet.
+[130:59 -> 131:03] I'm planning to do more research on that and then I can share with you.
+[131:03 -> 131:06] So what I like about Ollama is that it's easy.
+[131:06 -> 131:09] It just gives you, I don't know if it's like how up to date
+[131:09 -> 131:13] they keep this UI, but at least it gives us
+[131:13 -> 131:15] some starting point and like these are the thinking models,
+[131:15 -> 131:17] these are the tools model and so on.
+[131:19 -> 131:21] In hugging face, I couldn't find an easy way.
+[131:21 -> 131:24] Again, I searched for some time yesterday,
+[131:24 -> 131:26] but I'll continue searching and figuring out
+[131:26 -> 131:27] what is the best way to,
+[131:27 -> 131:41] To basically the question is how can we tell which models on hugging face or other back ends are reasoning and which ones are not reasoning, right?
+[131:41 -> 131:47] And natively support the tool with the state of the country.
+[131:47 -> 131:56] Yeah, that's I couldn't find anything. It's a very messy way right now. And there are these newer models like Kimi models and all those newer models.
+[131:56 -> 131:58] all those newer models.
+[131:58 -> 132:02] The only way, at least for me,
+[132:02 -> 132:04] so I always go to their website and read the details
+[132:04 -> 132:07] and try to find if they are explicitly mentioning
+[132:07 -> 132:08] tool calling or not.
+[132:08 -> 132:10] The problem is that sometimes some companies
+[132:10 -> 132:13] or some labs, they release models
+[132:13 -> 132:15] and they do not also clarify if it's fine tune
+[132:15 -> 132:18] if it's like fine tune for tool calling or not.
+[132:18 -> 132:21] So that makes this entire thing more even more complex.
+[132:21 -> 132:23] I'll continue searching if I find something good
+[132:23 -> 132:25] I will share with you.
+[132:26 -> 132:43] Thank you so much for the informative session.
+[132:43 -> 132:51] I have a couple of questions maybe they are related but it's more from the architect perspective
+[132:51 -> 132:56] I'm asking, I'm trying to do my best to be hands on.
+[132:56 -> 132:58] My mind goes to the systemic thinking.
+[132:58 -> 133:01] So I hope you don't mind this question.
+[133:01 -> 133:06] So this is more what I perceived to this whole mechanism
+[133:06 -> 133:09] to scaffold your models, right?
+[133:09 -> 133:12] In a way, the tree of thoughts or all these are a way
+[133:12 -> 133:17] to scaffold your model, which is not very capable,
+[133:17 -> 133:18] like GPT-4 or something,
+[133:18 -> 133:23] but you are trying to scaffold all these instructions
+[133:23 -> 133:27] from so that the model yields better output.
+[133:27 -> 133:29] But then again, it adds complexity
+[133:29 -> 133:31] because you have to write all the tree of thoughts,
+[133:31 -> 133:34] for example, for a small model to make it better.
+[133:34 -> 133:38] So I want to ask you when is it better
+[133:38 -> 133:41] to invest this kind of engineering time
+[133:41 -> 133:43] in building such complex orchestration
+[133:43 -> 133:46] around the small open source model
+[133:46 -> 133:53] versus paying for a, you know, API calls for a more mature model like GPT 4.0,
+[133:53 -> 133:56] that may do the things right in the first time, man.
+[133:56 -> 133:58] Like a decision framework.
+[133:58 -> 133:59] Yeah.
+[133:59 -> 134:05] Um, you know, it's, it's still context dependent, right?
+[134:05 -> 134:10] So my own opinion about this, again, there are different opinions, you know,
+[134:10 -> 134:14] it's just personal opinion, but my own opinion always is that if we are,
+[134:14 -> 134:19] If we are a small startup, we should focus on building things as fast as possible.
+[134:19 -> 134:27] So it doesn't matter if we don't have the best search system out there to explore all different,
+[134:27 -> 134:32] like, you know, like go over all the search space that we have, pick the best response.
+[134:32 -> 134:39] That's not the goal of the first iteration. The first iteration is always to build something that works
+[134:39 -> 134:42] and it's as simple as possible.
+[134:42 -> 134:45] So basically the minimum, like the minimum,
+[134:45 -> 134:48] like, viable product kind of everything.
+[134:48 -> 134:50] So, and then once we have that,
+[134:50 -> 134:53] then we evaluate and see how good it is
+[134:53 -> 134:56] and how much better we want it to be.
+[134:56 -> 134:58] And then we move from there.
+[134:58 -> 135:01] Sometimes it's just as simple as switching a model
+[135:01 -> 135:02] based on them to a better element.
+[135:02 -> 135:04] Sometimes we may want to add complexity
+[135:04 -> 135:08] by adding like self consistency.
+[135:08 -> 135:10] Sometimes they may want to do a tree of thought.
+[135:10 -> 135:13] In practice, I think companies like OpenAI,
+[135:13 -> 135:14] they're not doing tree of thought
+[135:14 -> 135:19] because this is a silly way of going
+[135:20 -> 135:22] and looking into the search space.
+[135:22 -> 135:24] In practice, it's Monte Carlo,
+[135:24 -> 135:27] tree search and more advanced variants of it.
+[135:29 -> 135:30] So it all depends and it's like to me,
+[135:30 -> 135:31] it's like it should be a grad,
+[135:31 -> 135:34] it must be a gradual process.
+[135:34 -> 135:37] You cannot start, like if you have no chatbot
+[135:37 -> 135:41] or LLM as your product or service yet,
+[135:41 -> 135:44] you cannot start from building your best
+[135:44 -> 135:47] like Monte Carlo tree search system
+[135:47 -> 135:49] and then introduce this reasoning and thinking,
+[135:49 -> 135:52] that's not, to me, that's not the right strategy.
+[135:52 -> 135:54] To me, the right strategy is to start from here
+[135:56 -> 135:58] and see if it works.
+[135:58 -> 136:00] If it doesn't work, figure out why it doesn't work.
+[136:00 -> 136:03] Is it because the model is not good enough
+[136:03 -> 136:06] or do we really need to introduce chain of thought or not?
+[136:06 -> 136:10] Then we come to this step and then here.
+[136:10 -> 136:11] And then here.
+[136:11 -> 136:16] This is just my own philosophy of how to incrementally
+[136:16 -> 136:18] build something and incrementally improve it.
+[136:20 -> 136:22] I agree on this.
+[136:22 -> 136:23] Thank you so much for that answer.
+[136:23 -> 136:26] I think a follow up question on that is,
+[136:26 -> 136:30] like you mentioned, in a way orchestration, right?
+[136:30 -> 136:34] Like for example, can we build this kind of a smart router
+[136:34 -> 136:38] of functionality where it decides based on,
+[136:38 -> 136:41] instead of a one size fits all approach,
+[136:41 -> 136:45] when to use which technique, like self consistency versus.
+[136:45 -> 136:46] Yeah, yeah.
+[136:46 -> 136:49] So you can, and in general,
+[136:49 -> 136:51] routing mechanisms are very powerful.
+[136:51 -> 136:54] The next project has a routing component to it.
+[136:54 -> 136:56] So you would work on it this week.
+[136:56 -> 136:59] And it's not too complicated in general.
+[136:59 -> 137:01] I think a routing mechanism is not too different
+[137:01 -> 137:04] from what we've seen in the first couple of projects.
+[137:05 -> 137:08] But it's a very powerful method in general.
+[137:08 -> 137:11] So you would practice it in project five.
+[137:11 -> 137:13] Next week we would do a deep dive.
+[137:13 -> 137:15] And to answer your questions, yes, in general,
+[137:15 -> 137:20] you can anywhere that you feel that an LLM can help you decide.
+[137:20 -> 137:24] You can just use an LLM and just call it a routing system
+[137:24 -> 137:28] or a router, give it very detailed system instruction
+[137:28 -> 137:30] what you expected to do and then it would do it.
+[137:31 -> 137:34] Oh, I just one more thing to add.
+[137:34 -> 137:42] In practice, I haven't seen to use a router to decide between different inference-line techniques.
+[137:42 -> 137:46] I haven't seen that particular use case.
+[137:46 -> 137:47] It may work.
+[137:47 -> 137:48] It may even improve.
+[137:48 -> 137:49] I don't know.
+[137:49 -> 137:53] Yeah, just wanted to say I haven't seen it.
+[137:53 -> 137:55] But routing can be in general very powerful.
+[137:55 -> 137:59] You can just let an LLM to decide in certain cases what to do.
+[137:59 -> 138:01] you would see it in the next project.
+[138:02 -> 138:03] I see.
+[138:03 -> 138:04] Thank you so much.
+[138:04 -> 138:07] Last question, sorry, I will hand it over about performance.
+[138:07 -> 138:13] So like self consistency and the tree of thought, they introduce in my perspective,
+[138:13 -> 138:16] maybe if I use a powerful GPU, then maybe less,
+[138:16 -> 138:19] but they introduce massive latency, right?
+[138:19 -> 138:24] Because we are making almost at least a n number of sequential or parallel calls
+[138:24 -> 138:30] because we have to kind of every time check revise right the element doing so is it
+[138:30 -> 138:35] only suitable for asynchronous sort of bad jobs or we can use it for real-time
+[138:35 -> 138:39] user-facing application well it depends on how that's a good question it depends
+[138:39 -> 138:44] on how you define it I mean if you go to charge if you do you select thinking
+[138:44 -> 138:50] this is a thinking model the instant is a non-thinking model so when you type
+[138:50 -> 139:03] something, how to travel to moon, it would just start typing. Right? So it's immediate.
+[139:03 -> 139:12] You can call it real time. Now, if you switch to thinking, you ask the same question. You
+[139:12 -> 139:17] can argue it's not real time because I'm just sitting here and it's just thinking. Now,
+[139:17 -> 139:19] Open Air has a lot of good infrastructure.
+[139:19 -> 139:21] The thinking happens fast and they spend a lot of time
+[139:21 -> 139:24] optimization, but still it's been like 10 seconds,
+[139:24 -> 139:28] five seconds, 10 seconds now and I'm not seeing any output.
+[139:28 -> 139:29] So is it still a real time?
+[139:29 -> 139:34] And when I tried the pro yesterday, I used the pro
+[139:34 -> 139:37] to ask a question, to ask a couple of questions
+[139:37 -> 139:39] and each time it took around 15 minutes.
+[139:41 -> 139:43] And this time it took 24 seconds.
+[139:43 -> 139:44] So it is the nature of it.
+[139:44 -> 139:47] I mean, when you introduce thinking mechanism,
+[139:47 -> 139:50] So that simply means you are introducing more compute
+[139:50 -> 139:51] at the infinite time.
+[139:51 -> 139:56] So there is no choice but to wait for the compute computations
+[139:56 -> 140:00] to happen before you see the final response.
+[140:02 -> 140:03] Oh, right.
+[140:03 -> 140:04] Yeah.
+[140:04 -> 140:05] Thank you so much Ali.
+[140:05 -> 140:06] Yeah.
+[140:06 -> 140:08] I mean, they are introducing some async process.
+[140:08 -> 140:11] I think like if you ask pro something,
+[140:12 -> 140:14] and then you close your tab or laptop,
+[140:14 -> 140:18] And then I usually when I ask something from Pro,
+[140:18 -> 140:22] I know it takes a while, I just go and do something else.
+[140:22 -> 140:25] And then I receive a notification on my phone that it's done.
+[140:25 -> 140:30] So it is definitely implemented in an async way to.
+[140:30 -> 140:34] process the request and then just notify the user once it's over.
+[140:34 -> 140:37] That's necessary because as these questions,
+[140:37 -> 140:43] as they introduce more compute at inference time,
+[140:43 -> 140:44] it takes longer so there has to be
+[140:44 -> 140:47] a way for to get back to the user.
+[140:51 -> 140:54] Thank you.
+[140:54 -> 140:55] Thank you, Lee.
+[140:55 -> 140:57] I have a general question.
+[140:57 -> 140:59] It's a raw thoughts.
+[140:59 -> 141:04] I'll try to make an attempt to see if I can explain you.
+[141:04 -> 141:09] So far, what I mean at high level, my understanding
+[141:09 -> 141:15] is we have in this AI engineering journey, so far,
+[141:15 -> 141:19] what I have seen is we have code level where machine
+[141:19 -> 141:22] learning and model-related work.
+[141:22 -> 141:25] and there is tons of software engineering part
+[141:25 -> 141:30] where caching memory, filtering, thinking, tool calling,
+[141:30 -> 141:31] there are a lot of software,
+[141:31 -> 141:35] I mean, good old software engineering problems.
+[141:37 -> 141:41] And then on top of those, you can build,
+[141:41 -> 141:44] it's kind of, I don't know if that's called applied AI,
+[141:44 -> 141:46] but you can build applications
+[141:46 -> 141:50] without getting to know the details of it,
+[141:50 -> 141:54] You can call models and you can build applications.
+[141:54 -> 141:56] So my question, I have few questions.
+[141:56 -> 142:01] So one is, what do you see in these AI, big AI companies?
+[142:03 -> 142:06] The engineers are the same engineers
+[142:06 -> 142:10] who are dealing with machine learning model and all.
+[142:10 -> 142:12] They are the ones they are solving
+[142:12 -> 142:15] for software engineering part of it.
+[142:15 -> 142:18] I know a lot of times the answer is depends.
+[142:18 -> 142:20] but what do you see?
+[142:20 -> 142:25] And the second related question is you are an AI engineer
+[142:26 -> 142:29] like past one year or so, where do you spend your time?
+[142:29 -> 142:32] What kind of work in your roles?
+[142:33 -> 142:35] I have third question, but I'll pause it now.
+[142:35 -> 142:38] Okay, yeah, pause because I would forget anyway.
+[142:39 -> 142:41] So to answer your first,
+[142:41 -> 142:43] I think I already forget your first question.
+[142:43 -> 142:47] The first question is, where do you see engineers?
+[142:47 -> 142:52] I think it's the same engineer solving with the own model and machine learning and all those
+[142:52 -> 142:58] and solving the software engineering because we see that it's a combination of both.
+[142:58 -> 143:04] Yes, yes. So in practice, you are right. It also depends on the scale of the company.
+[143:05 -> 143:13] Bigger companies usually have these dedicated teams for certain parts of this entire engineering
+[143:13 -> 143:23] process, what I've seen that works in practice, at least in big companies, they, we have this,
+[143:23 -> 143:30] so there is this research site where people do research. Researchers, they don't care about,
+[143:30 -> 143:35] if a proposed idea is practical, it can be deployed in product or not. That's not what
+[143:35 -> 143:40] they care about. All they care about is that how can they just like advance this reasoning
+[143:40 -> 143:46] process or build a better CIR system. So that's one org or department let's say.
+[143:47 -> 143:53] The other is like machine learning or AI engineers. Machine learning or AI engineers,
+[143:53 -> 144:00] they are the ones who typically take care of data collection, data cleaning. After data collection
+[144:00 -> 144:10] and data cleaning, they care of model architecture, model training, evaluation. That's it, evaluation.
+[144:10 -> 144:14] And these are mostly what machine learning engineers or AI engineers do.
+[144:14 -> 144:18] Now, there is a group that is another group,
+[144:18 -> 144:22] typically, which is focused on getting the trained model
+[144:22 -> 144:25] and trained and evaluated model,
+[144:25 -> 144:27] and then use it to deploy.
+[144:27 -> 144:31] And then that group is more focused on infrastructure,
+[144:31 -> 144:33] efficiency, making sure that they can deploy,
+[144:33 -> 144:37] monitor, observe the model, and all those kind of things.
+[144:37 -> 144:42] So these are the boundaries that I've seen in practice.
+[144:43 -> 144:46] Again, smaller companies may merge some of these
+[144:47 -> 144:51] different engineering efforts,
+[144:51 -> 144:53] but in bigger companies usually these are separate.
+[144:55 -> 144:56] Got it, thank you.
+[144:56 -> 145:01] And other question is say,
+[145:01 -> 145:03] like we have different companies at different level.
+[145:03 -> 145:10] in non AI companies, we are trying to use these models and build some applications.
+[145:10 -> 145:18] So if we want to, I mean, after this course, I mean, in another one or two weeks, if we want
+[145:18 -> 145:26] to continue hands-on practice, apart from your project, are there any active open projects
+[145:26 -> 145:32] would you recommend where we can go take a look at it, what's going on, if we want to
+[145:32 -> 145:40] contribute, submit some peer and all to ongoing, I mean, hands-on practice until you get to a job
+[145:40 -> 145:45] where you are doing it day in day out. So do you have any recommendations?
+[145:46 -> 145:50] Okay, that's a very good question and I don't want to answer it right now because it's a good
+[145:50 -> 145:56] question. I want to do a little bit more research and also I want to also share my research in one
+[145:56 -> 146:03] of the channels because I think that that can be probably relevant to many others. So if you don't
+[146:03 -> 146:07] mind, can you please post this question and please make sure to post it in one of the channels,
+[146:07 -> 146:12] maybe general discussion. So first, I don't forget then I researched and then I would share
+[146:13 -> 146:18] my thoughts there. Okay. Yeah, I'll do that. And again, like I think you missed second question.
+[146:18 -> 146:24] If you don't mind, if you might share, which is like what do you do? I'm just curious.
+[146:24 -> 146:25] Yes.
+[146:25 -> 146:27] What do you in your role?
+[146:27 -> 146:30] Where do you spend time?
+[146:30 -> 146:35] I mean, my role over time, it was, I was transition more.
+[146:35 -> 146:39] Like I was an engineer and then over time, I got transitioned a little bit into a more
+[146:39 -> 146:41] like a leadership role.
+[146:41 -> 146:48] And that's not really, I still, I really enjoy when I actually do code and, you know, do
+[146:48 -> 146:50] some engineering work.
+[146:50 -> 146:58] These days it's a little bit less and more on figuring out what is next and new initiatives
+[146:58 -> 147:02] and working with others to make sure things happening.
+[147:02 -> 147:07] But I would say over the last two years probably I've been mostly focused on training larger
+[147:07 -> 147:12] scale image and video generation models.
+[147:12 -> 147:17] And yeah, I mean some of the releases on Firefly or some of those models are the models that
+[147:17 -> 147:20] I train at larger scale.
+[147:20 -> 147:22] So that was mostly what I was doing.
+[147:22 -> 147:27] And before that, I was mostly building search and recommendation systems at a scale.
+[147:27 -> 147:35] So a few years on search and recommendation systems, and then last four years or so, three or four
+[147:35 -> 147:41] years, it was mostly gen AI and training image and video generation model.
+[147:41 -> 147:42] Okay.
+[147:42 -> 147:43] Thank you.
+[147:43 -> 147:50] And one last follow up question just to see, like, since, yeah, so the question is, I mean,
+[147:50 -> 147:52] There is software engineering leadership.
+[147:52 -> 147:56] As engineering manager, like you lead
+[147:56 -> 147:58] the software engineers and all.
+[147:58 -> 148:03] Do you see any difference in software engineering leaders
+[148:03 -> 148:06] versus like engineering manager,
+[148:06 -> 148:10] engineering leaders leading AI engineers?
+[148:10 -> 148:15] I mean, do you have any thought or any guidance somebody?
+[148:15 -> 148:17] Like, do you see any difference?
+[148:17 -> 148:23] I don't know. I don't want to be biased.
+[148:23 -> 148:25] So that's why I cannot really share anything.
+[148:25 -> 148:30] I have seen examples, but I don't know if it would generalize what I've seen,
+[148:30 -> 148:31] but I can share what I've seen.
+[148:31 -> 148:35] It's not related to Adobe or Google that I was working at.
+[148:35 -> 148:38] It is general like what I've seen,
+[148:38 -> 148:40] like the trend or patterns that I've seen.
+[148:40 -> 148:45] What I've seen is that PMs and engineering managers that are not technical,
+[148:45 -> 148:49] but are in the AI, they are generally more
+[148:51 -> 148:56] like they, something I have to be careful of my wording.
+[148:56 -> 149:00] They generally, sometimes they overestimate
+[149:00 -> 149:05] what can be done with AI, and optimistic, which is good.
+[149:05 -> 149:10] I mean, whereas leaders or engineering managers
+[149:11 -> 149:14] more on the software side, they're typically more,
+[149:15 -> 149:20] more like how to word it properly.
+[149:20 -> 149:26] They're not as over estimating the AI capabilities.
+[149:26 -> 149:31] They're always consider using traditional software,
+[149:31 -> 149:33] as well as the AI if it helps.
+[149:33 -> 149:39] Whereas non-technical people who are working on AI,
+[149:39 -> 149:42] they are always more on the positive side of AI.
+[149:42 -> 149:47] and you're hoping that a lot of things can be achieved with AI.
+[149:48 -> 149:51] And sometimes they, I think they're good and bad in both.
+[149:51 -> 149:55] I think that probably somewhere in the middle
+[149:55 -> 149:57] is the best place to be.
+[149:57 -> 149:57] Yeah.
+[149:57 -> 149:58] Okay, thank you.
+[149:58 -> 150:00] That was the best thing I could share.
+[150:00 -> 150:01] Thank you.
+[150:01 -> 150:02] Yeah.
+[150:03 -> 150:04] Sonia?
+[150:05 -> 150:06] Yeah, yeah.
+[150:06 -> 150:07] So yeah, thank you.
+[150:07 -> 150:10] So like while you were here at this, you know,
+[150:10 -> 150:17] screen share in this tree of thought, like you said, there is a width, width, yeah,
+[150:17 -> 150:28] say two, but see each of them is not producing two children, right? Then is it, then, is it
+[150:28 -> 150:33] a maximum two or what is it?
+[150:33 -> 150:39] So yeah, I have to make some minor updates to the solution. You're right. In the generic
+[150:39 -> 150:44] one, we are using BIMVID to generate like two
+[150:44 -> 150:53] thoughts. But in practice with like theoretically means that the ratio of your
+[150:53 -> 151:00] expansions, which was the exact case that we implemented in the word ladder. We
+[151:00 -> 151:06] come up with like four, I think it was four,
+[151:06 -> 151:09] but yeah, we basically just come up with
+[151:09 -> 151:12] all possibilities to expand this node and then pick
+[151:12 -> 151:17] the top being with ones.
+[151:17 -> 151:19] So is that-
+[151:19 -> 151:22] So you mean like if we pick
+[151:22 -> 151:26] max four and pick the top one from it,
+[151:26 -> 151:27] is that what we are doing?
+[151:27 -> 151:32] If four are possible because in each depth,
+[151:32 -> 151:35] four may not be possible, right?
+[151:35 -> 151:37] It may not be possible, yeah.
+[151:37 -> 151:38] And which is fine.
+[151:38 -> 151:40] I mean, in this case, it's probably possible
+[151:40 -> 151:43] because from each estate, we go over all the neighbors.
+[151:43 -> 151:46] And typically, there are lots of neighbors.
+[151:46 -> 151:47] And then BIMWIT is where here,
+[151:47 -> 151:50] we just picked the top BIMWIT ones.
+[151:52 -> 151:54] But if it's less than BIMWIT,
+[151:54 -> 151:56] let's say there are just three candidates.
+[151:56 -> 151:58] is still fine, three candidates would be added.
+[151:58 -> 152:01] So being with this basically setting the max threshold.
+[152:01 -> 152:06] So for example, here in this example, let's say our width is four.
+[152:06 -> 152:08] So that's why here we are adding these four,
+[152:08 -> 152:10] we're considering adding these four solutions.
+[152:10 -> 152:13] But here it's just one.
+[152:13 -> 152:15] So what that means is that at this node,
+[152:15 -> 152:17] we were not able to expand more than one.
+[152:20 -> 152:22] Okay, so it means zero to four.
+[152:22 -> 152:23] Zero to four, yes.
+[152:23 -> 152:25] Right, okay.
+[152:25 -> 152:32] things. And then if you could go back to your solution and towards the top, that towards
+[152:32 -> 152:41] the top, please, all the way top, no, no, like starting, I remember in one of them, you
+[152:41 -> 152:48] added the question, the already yet draft where we were doing the draft, you added the
+[152:48 -> 152:59] draft and the original question also. So is that because so the thing is that when I when I put the same thing in chat GPT, it didn't
+[152:59 -> 153:11] give the solution. It gave me didn't have the question in it. So is it I mean you mean you didn't have the draft? No, it didn't have the original question in it.
+[153:11 -> 153:15] So your question is why here in the draft, we are also passing the original question.
+[153:15 -> 153:21] Yeah, yeah, like see at the second line, you say role user content question.
+[153:21 -> 153:27] So it happens under the hood. I mean, when in chat GPT, you go and ask a question, it
+[153:27 -> 153:36] would format your question as the user prompt. And the best way to see this is tick to can
+[153:36 -> 153:39] I mean, this is the real GPT, for example.
+[153:40 -> 153:44] So when you say you are a helpful assistant, what is your name?
+[153:45 -> 153:46] The model would see this.
+[153:47 -> 153:48] And what is this?
+[153:48 -> 153:50] This is the tokenized version of this.
+[153:51 -> 153:52] And what is this?
+[153:52 -> 153:54] This is the formatted layout.
+[153:55 -> 153:58] This is the formatted prompt, which is coming from these two components,
+[153:58 -> 153:59] user prompt and system prompt.
+[153:59 -> 154:03] And you can see the user is here.
+[154:03 -> 154:17] So you mean that each time we send it for a better draft, we should send the original question also.
+[154:17 -> 154:18] Is it?
+[154:18 -> 154:27] It depends on your design. I mean, in a simple chatbot conversation, it will always be part of the question.
+[154:27 -> 154:29] So here you say, what is your name?
+[154:29 -> 154:32] Then the model says something.
+[154:32 -> 154:35] My name is whatever.
+[154:35 -> 154:37] My name is Chat GPT.
+[154:37 -> 154:42] Then you ask, why Chat GPT?
+[154:42 -> 154:43] And then you are waiting for the model to answer.
+[154:43 -> 154:48] So now at this stage, the model would say this everything,
+[154:48 -> 154:51] including the question, the original question.
+[154:51 -> 154:53] What is your name?
+[154:53 -> 154:56] It is basically a way to maintain the conversation and history.
+[154:56 -> 154:58] Now this is a typical chatbot.
+[154:58 -> 154:59] In the examples that we had here,
+[154:59 -> 155:04] we had to also send question for the next draft.
+[155:04 -> 155:06] So because it just helps,
+[155:06 -> 155:11] if you see the lecture in sequential revision,
+[155:12 -> 155:17] in this stage, we are also sending the original question.
+[155:17 -> 155:18] Oh, we have more questions.
+[155:18 -> 155:20] So we are just implementing this.
+[155:21 -> 155:24] From dangerous points, okay, we got it.
+[155:24 -> 155:26] Yeah, all right. Yeah, that's all.
+[155:26 -> 155:28] Okay, awesome. Thanks.
+[155:30 -> 155:31] So, Manna.
+[155:33 -> 155:36] Hi, Ali. Thank you so much for your time and effort on this.
+[155:36 -> 155:39] It definitely makes it so much more easier to understand.
+[155:40 -> 155:42] I have a very general question.
+[155:42 -> 155:47] So every time you say something released the day off or yesterday,
+[155:47 -> 155:50] I'm like, Oh my gosh, whatever I learned is not useful anymore.
+[155:50 -> 155:55] So he has my question on that.
+[155:55 -> 155:58] How do you keep up with all the latest AI news?
+[155:58 -> 156:02] And so do you have like any daily podcast you listen to?
+[156:02 -> 156:05] Any website you check, like in particular,
+[156:05 -> 156:07] that actually assembles all this,
+[156:07 -> 156:09] like does all this research for us?
+[156:09 -> 156:12] Like I'm just trying to look for some spoon-reading here.
+[156:12 -> 156:13] So sure.
+[156:13 -> 156:13] Sure.
+[156:13 -> 156:14] I happy to share.
+[156:14 -> 156:16] I think there was a thread.
+[156:16 -> 156:20] I mean, so please just post this question and tag me.
+[156:20 -> 156:21] There was a thread that I previously shared,
+[156:21 -> 156:23] a list of places.
+[156:23 -> 156:24] I mean, obviously I cannot also keep up.
+[156:24 -> 156:27] I mean, this whole thing is evolving so fast
+[156:27 -> 156:29] or lots of things and it's not easy.
+[156:29 -> 156:31] I do have a bunch of places and resources
+[156:31 -> 156:36] that I try to keep an eye on generally and take a look.
+[156:37 -> 156:39] So that's one place.
+[156:39 -> 156:41] Some AI newsletters might be also good.
+[156:41 -> 156:44] The ones that collect news and share.
+[156:44 -> 156:46] I mean, one example is like, I think, super human
+[156:46 -> 156:51] and then TLDR, TLDR AI, I also key read the news there.
+[156:51 -> 156:56] So I have to also keep myself up to date to provide those.
+[156:56 -> 157:01] But TLDR AI is another place where you can perhaps get
+[157:01 -> 157:06] some relevant updates or news in the AI daily
+[157:06 -> 157:07] or some other newsletters.
+[157:07 -> 157:11] But in general, it might be good to have one newsletter
+[157:11 -> 157:16] for AI news and just keep an eye on other things.
+[157:16 -> 157:23] their like blogs or another place that I think I've shared before is papers with code.
+[157:26 -> 157:34] It basically has like daily and then weekly monthly. So you can't typically go to monthly and the ones that are, they have super high votes or
+[157:36 -> 157:36] stars.
+[157:37 -> 157:41] They are good ones to take a look and see what they're talking about.
+[157:42 -> 157:45] So, yeah, these are some of the.
+[157:46 -> 157:51] heuristics that I developed over the couple of years.
+[157:52 -> 157:53] Perfect, that makes more sense.
+[157:53 -> 157:56] Yeah, definitely helps me, thank you.
+[157:56 -> 157:56] Yeah.
+[158:00 -> 158:01] Robbie.
+[158:03 -> 158:05] Hey, can you hear me?
+[158:05 -> 158:06] Yes.
+[158:06 -> 158:08] Thanks for your time,
+[158:08 -> 158:09] and all the sessions.
+[158:09 -> 158:12] I have two probably quick questions.
+[158:12 -> 158:16] One is at when I'm working through this assignment, right?
+[158:16 -> 158:24] At times I see the output is chopped off, like sentences incomplete and all that.
+[158:24 -> 158:30] And if I change the prompt and all that, I get a different output obviously.
+[158:30 -> 158:37] But when such thing happens, like when the output is incomplete, the sentences is half,
+[158:37 -> 158:40] half, not even complete.
+[158:40 -> 158:46] Why does that happen? Is it because it runs out of token max token?
+[158:46 -> 158:49] Yeah, that's a hyper parameter.
+[158:49 -> 158:52] You specify like maximum number of tokens that you want the model to generate here.
+[158:52 -> 158:56] For example, I specified max new tokens to 128.
+[158:56 -> 158:59] If I set it to 20, right after 20,
+[158:59 -> 159:02] it would be stopped, the generation loop,
+[159:02 -> 159:05] and then it would look like as if it's incomplete.
+[159:05 -> 159:09] So depending on what backend or what algorithm you use,
+[159:09 -> 159:10] there is always a parameter,
+[159:10 -> 159:13] you should always expect a parameter
+[159:13 -> 159:16] about number of new tokens that you want the model to generate.
+[159:16 -> 159:19] And you should set it to something reasonable.
+[159:19 -> 159:21] Okay. All right.
+[159:21 -> 159:25] And even in LMM APIs, they always have something like that.
+[159:28 -> 159:29] So you can always look for that
+[159:29 -> 159:32] and pick what makes the most sense for your use case.
+[159:32 -> 159:33] All right.
+[159:33 -> 159:34] Okay, thanks.
+[159:34 -> 159:36] And my second question is that I was looking
+[159:36 -> 159:37] at the different models
+[159:37 -> 159:41] because I have an old machine, I can't run anything faster.
+[159:41 -> 159:42] It's all slow.
+[159:42 -> 159:47] So I noticed that there are some models like the Deepseak
+[159:47 -> 159:49] R1 7 billion, which has,
+[159:50 -> 159:55] the name has like Q4 underscore K underscore M.
+[159:59 -> 160:04] When some number and then Q4, K M,
+[160:05 -> 160:06] what does that mean?
+[160:07 -> 160:09] That's a good question.
+[160:09 -> 160:10] I think the-
+[160:10 -> 160:12] I can say to the exact name if you want,
+[160:12 -> 160:15] but it should be a type of basic model.
+[160:15 -> 160:18] Yeah. It also depends on who is hosting it.
+[160:18 -> 160:23] I mean, if they have their own notations and I think it's not a,
+[160:23 -> 160:24] generally it's not a big deal.
+[160:24 -> 160:27] I mean, there are just different ways to,
+[160:27 -> 160:29] there are just different ways to encode
+[160:29 -> 160:31] important information about the model in the,
+[160:31 -> 160:34] in the ID or its name.
+[160:34 -> 160:39] For example, here in this example, three refers to the version of the coin.
+[160:39 -> 160:44] Originally, they had coin and then they called it coin two, 2.5 and now three.
+[160:44 -> 160:47] VL is saying that it understands images and videos.
+[160:47 -> 160:49] It's a vision language model.
+[160:49 -> 160:53] Whereas the pure LLM model does not have this VL, it's just coin three.
+[160:53 -> 160:56] This says their number of parameters.
+[160:56 -> 161:00] Now, sometimes they have like Q, which probably refers to quantized,
+[161:00 -> 161:04] but you have to just probably it's best to check the documentation.
+[161:04 -> 161:06] But most of the times for Q,
+[161:06 -> 161:11] for Q, it refers to it quantized into a certain precision,
+[161:11 -> 161:12] things like that.
+[161:12 -> 161:13] I wouldn't quandary.
+[161:13 -> 161:17] So quantized means that in order to make the model more efficient,
+[161:17 -> 161:20] they are changing the parameters,
+[161:20 -> 161:22] like they are quantizing the,
+[161:22 -> 161:24] so they're different.
+[161:24 -> 161:27] I can share some resources for quantization.
+[161:27 -> 161:29] But basically it's just an effort to make
+[161:29 -> 161:35] model more efficient and by by increasing or changing the precision of the parameters.
+[161:36 -> 161:40] Okay, is more number of for quantiles is it better or?
+[161:41 -> 161:45] Generally when when it's quantized the model is going to be faster. Okay.
+[161:45 -> 161:50] But it's going to be less accurate. Now there is an entire research
+[161:51 -> 161:56] direction where they try to quantize the model and still maintain the, you know, accuracy.
+[161:56 -> 161:59] So it's a tradeoff.
+[161:59 -> 162:00] All right.
+[162:00 -> 162:01] Okay. Thank you.
+[162:01 -> 162:02] Yeah.
+[162:02 -> 162:05] Peter, go ahead.
+[162:05 -> 162:07] Yes. Hi.
+[162:07 -> 162:22] I'm wondering if you can comment on what do you think the valuable skill sets will be over the next 10 years for software engineers, given that this whole thing is changing so quickly, and standards are still being established.
+[162:22 -> 162:23] Yeah.
+[162:23 -> 162:35] Yeah, I don't know. It's 10 years is difficult. I mean, I cannot even think about like two years from now or three years from now.
+[162:35 -> 162:52] This whole thing is moving so fast and a lot of automation is happening across the board with AI. So it is difficult to say that it also depends on from what perspective, like who is asking that question.
+[162:52 -> 163:02] Is it like as a startup or potential startup founder or as a AI user or as an AI builder?
+[163:02 -> 163:04] I think the answer would be different.
+[163:04 -> 163:08] But in general, at least the pattern that I'm seeing, there is a lot of effort going on
+[163:08 -> 163:14] with combining bringing AI into robotics.
+[163:14 -> 163:21] So yeah, that is probably a pattern that I'm seeing more and more companies are investing
+[163:21 -> 163:26] into using AI, bringing that into robots.
+[163:26 -> 163:29] And these robots could be for different reasons.
+[163:29 -> 163:32] It could be for personal use cases, for other use cases.
+[163:32 -> 163:35] So that could be another direction.
+[163:35 -> 163:37] But again, it's very, very difficult
+[163:37 -> 163:43] to tell what is going to be the next direction or next best
+[163:43 -> 163:44] thing.
+[163:44 -> 163:46] Sorry, I don't think I can answer.
+[163:46 -> 163:49] I don't think I have a better answer than this.
+[163:51 -> 164:00] Yeah, but that's a good question. I think we should think about 10 years, probably it's
+[164:00 -> 164:06] impossible. I don't think 10 years ago, anybody would have correctly predicted today. But even
+[164:06 -> 164:10] two years, three years, I think it's a good question to think about. Yeah.
+[164:10 -> 164:11] Rahul?
+[164:11 -> 164:19] Hey, Ali, I don't know whether this is a little of the topic, but as we're building this agent,
+[164:19 -> 164:24] chat agent, what's the appropriate time to hand this over to the human agent?
+[164:24 -> 164:30] So we look at the responses, do we score them and see what's the confidence level and then
+[164:30 -> 164:35] if it is low confidence, then we hand it over or they just ask for a human agent.
+[164:35 -> 164:38] I don't think then everybody will start asking for a human agent if you don't do some basic
+[164:38 -> 164:39] validation.
+[164:39 -> 164:48] So in your experience, what could be the right trigger to hand handing it to a human agent?
+[164:48 -> 164:59] So the question is, to what extent should we just use chat bots to answer questions or
+[164:59 -> 165:06] agents to answer questions and at what point should we escalate it or bring it into a human?
+[165:06 -> 165:07] Yeah.
+[165:07 -> 165:14] And you can think about it if you want to answer it later, that's fine too, I can post
+[165:14 -> 165:15] it.
+[165:15 -> 165:22] I cannot answer this on the spot, but I think the best way is, again, all these things, the
+[165:22 -> 165:26] way I think about all these things is to start from evaluation, right?
+[165:26 -> 165:35] So you should do a lot of study in general, like how your agent is doing at different levels.
+[165:35 -> 165:41] Like is it always good in the first turn or the first two turns of the conversation at
+[165:41 -> 165:50] what the step in your data set or in your logs, the agent starts to fail or the users
+[165:50 -> 165:58] start to complain. So I think it's just mostly about that, doing a very detailed comprehensive
+[165:58 -> 166:05] monitoring and studying of how the agent is doing at each step in the conversation and
+[166:06 -> 166:11] also feedbacks from users. At what point the users no longer find the
+[166:11 -> 166:17] outputs of the agents useful. So then that probably gives us some idea about, you know, what is the
+[166:17 -> 166:25] right stage to just hand it over to a real person. But it also very, very context dependent.
+[166:25 -> 166:32] Okay. Okay. I think that's fair. That's fine. Thank you. Sandy?
+[166:33 -> 166:37] Hi, Ale. Thanks for the session. I think I have a simple question. So,
+[166:37 -> 166:43] So throughout the course, I think we have had a lot of hands-on sessions and everything.
+[166:43 -> 166:49] And there probably might come instances where we want to go back to the course content
+[166:49 -> 166:53] and go through and you might get questions later on.
+[166:53 -> 166:57] I noticed that there is a new cohort opening up next as well.
+[166:57 -> 167:03] But would we have a chance to ask you questions after this cohort session if we run
+[167:03 -> 167:10] do some queries or you want to know something deep about a specific topic or anything of that sort?
+[167:11 -> 167:17] Yeah, that's a great question and I think one purpose of the platform and the course that we
+[167:17 -> 167:22] had was more on the community part of it. So basically we all got connected and then
+[167:22 -> 167:28] they formed this community both in the portal and also on Discord and then the access would remain
+[167:28 -> 167:33] on the portal for Lifeline and same for Discord.
+[167:35 -> 167:37] So I definitely encourage everyone,
+[167:37 -> 167:40] not only to ask questions, but also to help me in each other,
+[167:40 -> 167:42] like answering questions, asking questions,
+[167:42 -> 167:43] sharing resources.
+[167:43 -> 167:45] And that includes me, I mean,
+[167:45 -> 167:47] as I see certain questions.
+[167:47 -> 167:50] Like I think after the cohort ends as,
+[167:50 -> 167:52] moving forward, we are just a group of friends
+[167:52 -> 167:56] and community that are, we are just in some groups
+[167:56 -> 168:00] and then we are there just to help and share with each other.
+[168:00 -> 168:03] So yeah, I think just if you have questions
+[168:03 -> 168:06] or if you or if there are questions that you can answer,
+[168:06 -> 168:09] I encourage you to write your question
+[168:09 -> 168:10] or answer the question.
+[168:16 -> 168:19] All right, so I think we covered all the questions.
+[168:19 -> 168:20] Thank you so much.
+[168:20 -> 168:23] And yeah, looking forward to next week,
+[168:23 -> 168:28] I hope you like the content for image and video generation.
+[168:28 -> 168:31] And then lastly, we would go over the project.
+[168:31 -> 168:33] Thank you, everyone.
+[168:33 -> 168:33] Bye.
