@@ -1,0 +1,2923 @@
+[00:00 -> 00:06] Yeah, hello everyone, welcome to week four. So it's great that we all of us made it this far and
+[00:07 -> 00:15] we've completed so far some fundamental techniques from related to AI engineers. And last week was
+[00:15 -> 00:24] basically agents and today we are going to go over the agents project. A few logistical things
+[00:24 -> 00:28] before I start, I have already released the project for.
+[00:28 -> 00:30] So you can find it here.
+[00:30 -> 00:33] It's basically building a very simplified version
+[00:33 -> 00:38] of per-pilexity, focusing on reasoning and thinking models,
+[00:38 -> 00:42] which is also the topic of the new week.
+[00:42 -> 00:43] Thinking and reasoning models,
+[00:43 -> 00:46] I think this should be also released by now.
+[00:49 -> 00:53] Yeah, so, and then we will upload the recording
+[00:53 -> 00:56] of the session after the meeting.
+[00:56 -> 01:01] So with that, we can start and go over the project
+[01:01 -> 01:03] and build it step by step.
+[01:03 -> 01:06] So this week, in this project, we are
+[01:06 -> 01:08] going to build and ask the web agent.
+[01:08 -> 01:11] And so ask the web agent, basically,
+[01:11 -> 01:13] the main focus of it is tool calling,
+[01:13 -> 01:16] because we learned about tool calling in the guided video.
+[01:16 -> 01:20] And now we want to see how can we really use what tool
+[01:20 -> 01:23] calling means, because it's lots of different types
+[01:23 -> 01:25] of different places that are models,
+[01:25 -> 01:28] their agent existent that are capable of using tools
+[01:28 -> 01:29] and calling tools.
+[01:29 -> 01:31] So this is gonna be the focus
+[01:31 -> 01:33] and we'll see how it really looks in practice.
+[01:35 -> 01:37] And as part of that, first,
+[01:37 -> 01:40] basically if you have then through the template
+[01:40 -> 01:42] and try to complete this,
+[01:42 -> 01:45] basically the structure of this project has two main phases.
+[01:45 -> 01:47] The first phase is that we implement
+[01:47 -> 01:49] tool calling from scratch.
+[01:49 -> 01:50] And that's intentional because we want to show that
+[01:50 -> 01:53] like tool calling is not something too complex.
+[01:53 -> 01:57] It's basically building an agent with tool calling
+[01:57 -> 02:01] is equal to and having an LLM and having a loop
+[02:01 -> 02:03] and having a set of functions, that's it.
+[02:04 -> 02:07] And that's mostly what we refer to as agents,
+[02:07 -> 02:08] like multi-step agents.
+[02:08 -> 02:12] Like the loop is taking care of the multi-step part.
+[02:12 -> 02:15] The agent itself is just an LLM and a bunch of tools.
+[02:15 -> 02:17] And in more advanced systems, it also has memory,
+[02:17 -> 02:21] but memory is just like keeping track of the chat history.
+[02:21 -> 02:23] So the first phase of this project
+[02:23 -> 02:25] is to build this entire thing from a scratch.
+[02:25 -> 02:29] So we see that it's not super complex.
+[02:29 -> 02:32] And then the second phase is to the abstraction
+[02:32 -> 02:34] where basically we now relies on line chain library
+[02:34 -> 02:37] or some other tools to get this done
+[02:37 -> 02:40] without having to implement all of those like formatting,
+[02:40 -> 02:43] getting a schema from functions and so on by ourselves.
+[02:43 -> 02:49] So just to give an high-level idea.
+[02:49 -> 02:56] So all right, so for the environment, we have this.
+[02:56 -> 02:58] And then there is this environment, YAML.
+[02:58 -> 02:59] One thing I would like to note that,
+[02:59 -> 03:03] and it's already updated in the Git repo,
+[03:03 -> 03:08] is this .doc.doc.go is basically now we upgraded it
+[03:08 -> 03:10] to newer versions.
+[03:10 -> 03:12] So if you clone it again or look at the repo,
+[03:12 -> 03:16] it's already updated and it was one of the PRs from some folks.
+[03:19 -> 03:23] So that's the only change, I would say.
+[03:23 -> 03:25] And regarding Langchain, they just released
+[03:25 -> 03:29] the new version, Langchain version, Langchain version one.
+[03:29 -> 03:31] For now we'll intentionally keep this
+[03:31 -> 03:33] because as long as this version works,
+[03:33 -> 03:35] it basically allows us to,
+[03:36 -> 03:39] it basically allows us to focus on the core material
+[03:39 -> 03:42] without having to worry about the dependency
+[03:42 -> 03:55] conflicts. So that's it regarding the dependencies and functions. So we'll just keep these things
+[03:55 -> 03:59] for now. The newer versions might introduce more also uncertainty, so it's not well tested yet.
+[04:01 -> 04:07] Okay, so let's back to our project. This line runs the creates the Conda environment and then
+[04:07 -> 04:08] then we need to activate it.
+[04:08 -> 04:11] I have already ran this before this session,
+[04:11 -> 04:13] so we don't have to wait.
+[04:13 -> 04:15] Let me open my terminal quickly.
+[04:19 -> 04:21] Unda and list.
+[04:21 -> 04:24] I have these environments and then I can activate it.
+[04:26 -> 04:27] Web agent.
+[04:31 -> 04:32] Yep.
+[04:34 -> 04:35] Great.
+[04:35 -> 04:36] So we have Web agent now.
+[04:36 -> 04:39] if I do pip show the dgs, for instance,
+[04:39 -> 04:43] it should show the right function
+[04:43 -> 04:45] that we have specified in the environment.
+[04:45 -> 04:48] So, okay, so it seems good.
+[04:48 -> 04:49] I'm gonna minimize this.
+[04:49 -> 04:53] So we see the screen more.
+[04:53 -> 04:55] And also here I need to select the kernel
+[04:55 -> 04:57] before we start web agent.
+[05:01 -> 05:02] Perfect.
+[05:02 -> 05:04] So now we have the environment set up
+[05:04 -> 05:05] and everything good.
+[05:06 -> 05:09] We'll start again, we'll continue with Olama
+[05:09 -> 05:11] because it's already very good for prototypes.
+[05:11 -> 05:13] We'll start with Gemma3 1 billion
+[05:13 -> 05:18] and just so you know, this model is not gonna work as good
+[05:18 -> 05:19] and that's part of the project.
+[05:19 -> 05:21] We'll start with this, we'll understand
+[05:21 -> 05:24] what are the shortcomings and then we switch to other models.
+[05:24 -> 05:26] But for now, let's assume that we want to use
+[05:26 -> 05:29] very lightweight model like Gemma3 1 billion model
+[05:30 -> 05:31] and then we'll switch to other models.
+[05:31 -> 05:33] So I've already pulled this.
+[05:33 -> 05:38] Let me also run Olama list.
+[05:42 -> 05:45] So first I have to run the server.
+[05:45 -> 05:49] I'll open a new terminal here, Olama server.
+[05:51 -> 05:54] All right, my Olama server is now up and running.
+[05:54 -> 05:55] And now here I can first see
+[05:55 -> 05:58] if I have pulled this particular model,
+[05:58 -> 06:01] gm-31 billion and it's here.
+[06:01 -> 06:01] Great.
+[06:01 -> 06:04] So I have already pulled the model,
+[06:04 -> 06:07] so I don't need to really pull it again.
+[06:07 -> 06:10] And now we can get into the core part of tool calling.
+[06:12 -> 06:15] So tool calling basically as we saw in the lecture,
+[06:15 -> 06:19] it's all about writing some functions
+[06:19 -> 06:23] and then introducing those functions to the element.
+[06:23 -> 06:24] So that's the core of it.
+[06:24 -> 06:26] This is, if you want to implement this from scratch,
+[06:26 -> 06:28] This is the logic.
+[06:28 -> 06:29] Now, there are some frameworks and libraries
+[06:29 -> 06:32] that have implemented this and perhaps more advanced
+[06:32 -> 06:34] and more production ready, which we will switch to,
+[06:34 -> 06:38] but at its core, it's just a single LLM, a set of functions,
+[06:38 -> 06:40] and then we introduce those functions to the LLM
+[06:40 -> 06:42] through the system prompt.
+[06:42 -> 06:44] And as we are introducing, it's very important
+[06:44 -> 06:47] to have a very structured format.
+[06:47 -> 06:49] And in the system prompt, we push the LLM
+[06:49 -> 06:52] to follow a various structured format.
+[06:52 -> 06:54] And the reason for that is because later we want to parse
+[06:54 -> 06:55] the output of LLM.
+[06:55 -> 06:57] So if it's not following a certain format,
+[06:57 -> 07:02] we would run into issues when we want to parse it.
+[07:03 -> 07:04] So that's a high-level logic.
+[07:04 -> 07:08] We'll start with a very like dummy function,
+[07:08 -> 07:12] like getCurrentBetter, and then we'll start from there.
+[07:13 -> 07:17] So let me, perfect.
+[07:17 -> 07:18] So let's start.
+[07:18 -> 07:22] So here we want to write a simple getCurrentBetter function.
+[07:22 -> 07:23] And this is super simple.
+[07:23 -> 07:25] So I'm gonna just write it fast.
+[07:25 -> 07:35] yet current weather and then the inputs are a city and let's say unit and then the unit can be
+[07:35 -> 07:44] by default let's say Celsius and that's it and now for implementation of this function
+[07:44 -> 07:53] we have two options now we can either use a real weather API to send the request it's city or whatever
+[07:53 -> 07:54] where they're expecting.
+[07:56 -> 07:58] In many cases they require latitude-longitude,
+[07:58 -> 08:01] but it depends on the API that you would use.
+[08:01 -> 08:02] So that's one path.
+[08:02 -> 08:07] You just rely on some real, better API.
+[08:07 -> 08:11] And for this project, we can just keep it simple intentionally
+[08:11 -> 08:14] and just implement something, a static,
+[08:15 -> 08:17] but in practice it can be a real API.
+[08:17 -> 08:19] So for now I'll just do as simple as,
+[08:19 -> 08:25] It is even the degree time is something constant.
+[08:26 -> 08:31] Then here, I need to basically add the unit.
+[08:31 -> 08:42] Let me do unit 0 just to get the first letter.
+[08:42 -> 08:47] So these are just like formatting the output.
+[08:48 -> 08:51] In practice, we are not gonna do this.
+[08:51 -> 08:53] We are gonna use a real API.
+[08:53 -> 08:56] And I would say sunny in steady.
+[08:57 -> 08:59] So it's gonna always return the same thing.
+[08:59 -> 09:04] And let me test it, get current weather San Diego,
+[09:07 -> 09:08] for instance.
+[09:10 -> 09:12] And that's it.
+[09:12 -> 09:25] So the function works, the dummy function works, it just says that in San Diego this is the better.
+[09:25 -> 09:30] So this looks good. Now let's go to the second part. Now we have one function.
+[09:30 -> 09:36] Now we want to introduce this function to the LLM and then ask the LLM to use it whenever it's needed.
+[09:36 -> 09:40] So here I need to, is the introduction part,
+[09:40 -> 09:42] which is going to happen through the system prompt.
+[09:42 -> 09:46] So I need a system prompt where I introduce this function.
+[09:46 -> 09:50] So let me write something, system prompt.
+[09:50 -> 09:55] I have this from before, just to save time.
+[09:58 -> 10:00] So in the system prompt,
+[10:00 -> 10:02] I'm saying you are an assistant that can call tools.
+[10:02 -> 10:06] This is the first part of giving some context to the L&M,
+[10:06 -> 10:11] that, hey, you have access to some tools and you can use them.
+[10:11 -> 10:15] You can basically produce your intention to use them
+[10:15 -> 10:18] because at the end of the day, the LLM by itself
+[10:18 -> 10:18] is not gonna use tools,
+[10:18 -> 10:21] it's gonna just produce tokens one by one.
+[10:22 -> 10:25] And then here is a, when the user asks something requiring
+[10:25 -> 10:29] fresh data, respond only with a JSON-like or like a dictionary.
+[10:29 -> 10:31] And then this is the very particular format
+[10:31 -> 10:33] that we are asking the LLM to follow.
+[10:33 -> 10:35] This is very important
+[10:35 -> 10:40] Because if somehow the LLM mess up this part,
+[10:41 -> 10:43] it's gonna be difficult to,
+[10:45 -> 10:48] yeah, it's gonna be difficult to parse it.
+[10:48 -> 10:50] So let's start with this and let's hope
+[10:50 -> 10:51] that the LLM would follow.
+[10:52 -> 10:55] So whenever the LLM wants to, again,
+[10:55 -> 10:57] just to make sure we are clear,
+[10:57 -> 10:59] whenever the LLM wants to use a tool,
+[10:59 -> 11:01] it would output something like this.
+[11:01 -> 11:04] It would output this particular token,
+[11:04 -> 11:09] then name, and here is the part where it would replace it with the actual function name that
+[11:09 -> 11:15] we would introduce to it at some point, and then the arguments for that function. So this
+[11:15 -> 11:21] is the format that we want to follow. So, okay, so we provided the high-level context to the
+[11:21 -> 11:29] system prompt. Next is when, now we need to introduce this getCurrentWether. Now, one way
+[11:29 -> 11:35] is just to add here. So basically we like continue this and just introduce it just to keep things
+[11:36 -> 11:41] cleaner. Here I would create another string calling it toola spec.
+[11:43 -> 11:51] And then I'm going to just teach basically include whatever is important about using this get weather
+[11:51 -> 11:57] function. I also have this from before so I'm going to just paste it and here we can say a list
+[11:57 -> 12:01] of tools. We can't describe a list of tools. Right now we have only one tool. So we can say
+[12:01 -> 12:08] you can call exactly one tool and then we just keep adding them. Name get current weather,
+[12:09 -> 12:13] description return the current weather for a city and then arguments which is a city and a unit.
+[12:16 -> 12:19] And we also clarify this, you know, optional, it's Celsius.
+[12:21 -> 12:27] So here we specify our tool and in practice we have more tools. We almost always have
+[12:27 -> 12:34] more than one tool. So we can just do name and more functions like web search or anything else that
+[12:34 -> 12:39] we want and we name our functions and then we write a description and the arguments. It can be as
+[12:39 -> 12:48] simple as this. And then finally we can have a sample user question. User question equal,
+[12:48 -> 12:53] what is the weather in San Diego today.
+[12:54 -> 12:56] So we have created our prompts.
+[12:58 -> 13:00] Now let me run this.
+[13:01 -> 13:02] All right.
+[13:02 -> 13:06] Now the next part is now we want to start using the model,
+[13:07 -> 13:11] sending some requests with these prompts to an LLM.
+[13:11 -> 13:13] And then we see actually,
+[13:13 -> 13:15] and then we see if the LLM can
+[13:18 -> 13:21] realize that from this user question,
+[13:21 -> 13:23] it may need to use a function,
+[13:23 -> 13:24] and then it calls this function.
+[13:24 -> 13:27] Also, let's see if it includes
+[13:27 -> 13:29] the right city in its argument,
+[13:29 -> 13:31] which is San Diego here.
+[13:31 -> 13:35] We have this here,
+[13:35 -> 13:36] we create the client,
+[13:36 -> 13:38] which is based on the Olama server,
+[13:38 -> 13:41] which is already launched here.
+[13:41 -> 13:44] Now, we can just implement,
+[13:44 -> 13:45] and the implementation of this part is easy
+[13:45 -> 13:47] because we can just rely on the
+[13:47 -> 13:49] Black Tech client that we've created,
+[13:49 -> 13:52] we send the request to the chat completions API
+[13:52 -> 13:54] and get the response back.
+[13:54 -> 13:56] So let's write the code.
+[13:58 -> 14:00] Let's first figure out which model we want to use.
+[14:00 -> 14:03] Again, we'll start with Gemma3 1 billion.
+[14:03 -> 14:05] It's not gonna work in,
+[14:05 -> 14:08] like it's likely that it's not gonna work,
+[14:08 -> 14:09] and I'll explain why,
+[14:09 -> 14:12] and then we'll switch to something that's gonna work.
+[14:12 -> 14:14] But for now, let's just stick to the instructions
+[14:14 -> 14:16] and it starts from Gemma 31 billion.
+[14:16 -> 14:20] So here I write response equal client chat competition
+[14:25 -> 14:28] that create and here we are creating our request
+[14:28 -> 14:30] and then sending it to the model.
+[14:30 -> 14:32] So first we pass the model.
+[14:35 -> 14:37] So we are saying that we are gonna use the Gemma 31 billion
+[14:37 -> 14:39] model and then we need to create our messages.
+[14:39 -> 14:45] And here we can just follow the same format.
+[14:45 -> 14:49] This message is everywhere if you basically search.
+[14:51 -> 14:53] You would see how the format would look like.
+[14:53 -> 14:59] Probably it can be as simple as just messages LLM.
+[14:59 -> 15:01] I've never searched this.
+[15:01 -> 15:05] I don't know if it's going to be here, but.
+[15:09 -> 15:22] So something like this, like we specify the role and the content.
+[15:22 -> 15:25] So we're just gonna follow this.
+[15:25 -> 15:38] So we say for the system message, the role is system and then the content is here the content
+[15:38 -> 15:41] this system prompt that we've created.
+[15:41 -> 15:44] And then we'll also append the tool
+[15:44 -> 15:46] spec to the system prompt so that all of it
+[15:46 -> 15:48] looks like as a system prompt.
+[15:48 -> 15:50] We'll just separate them here, just it's cleaner.
+[15:50 -> 15:52] So later when we want to add a new tool,
+[15:52 -> 15:54] we can just add it this part.
+[15:54 -> 15:58] We don't have to change system prompt.
+[15:58 -> 16:01] But here, when we want to send it, we can just append them.
+[16:01 -> 16:03] And we can just add some new lines first,
+[16:03 -> 16:06] and then the tool spec.
+[16:08 -> 16:12] So this is the system message.
+[16:12 -> 16:14] We also need to send the actual question.
+[16:14 -> 16:22] So roll user, content, user, question.
+[16:22 -> 16:24] This is the message.
+[16:24 -> 16:25] We can also set the temperature.
+[16:25 -> 16:29] I believe there is a default value,
+[16:29 -> 16:36] temperature equal, but for now we can just keep it very low,
+[16:36 -> 16:39] just to keep everything very consistent and reliable.
+[16:39 -> 16:41] And finally, let's extract.
+[16:41 -> 16:42] Let's not extract.
+[16:42 -> 16:46] Let's first run this and see if it works.
+[16:46 -> 16:49] It is running, and it's taking a while, like three seconds.
+[16:49 -> 16:52] So it's basically going through all those transformations
+[16:52 -> 16:55] within this layer, within the model.
+[16:55 -> 16:59] And then if we come to Olama Terminal,
+[16:59 -> 17:03] it sent a 200 code.
+[17:03 -> 17:07] So it was successful.
+[17:07 -> 17:10] And now if we print response here,
+[17:14 -> 17:15] we'll basically get the response
+[17:15 -> 17:19] but in the chat completion object,
+[17:19 -> 17:20] if we want the actual response,
+[17:20 -> 17:25] we have to extract the part that has the actual content.
+[17:28 -> 17:32] So this is typically done by extracting the choice.
+[17:32 -> 17:34] It's basically a list and then a choice,
+[17:34 -> 17:37] and then within the choice message.
+[17:37 -> 17:40] And then within the message context.
+[17:40 -> 17:42] Content.
+[17:42 -> 17:44] And this is basically the output of the model.
+[17:44 -> 17:47] So just to keep things easier to read,
+[17:47 -> 17:52] let's just let me actually put this here to be cleaner.
+[17:52 -> 17:57] Raw equal response.choices0.message.com.
+[18:02 -> 18:15] content. And then let's print it. And then just a new line model output another new line.
+[18:15 -> 18:25] And then it's gonna rerun again because now I've put this in the same cell. So let it rerun
+[18:25 -> 18:35] again. Perfect. So, Gemma3 1 billion worked in this particular example. It is actually returning
+[18:35 -> 18:41] this set of tokens. From the LLM's perspective, these are just a set of tokens. But the model
+[18:41 -> 18:45] correctly identified the tools that we introduced and it realized that from this particular user
+[18:45 -> 18:50] question, this is the tool that it has to use. So, it's just saying that it's also following
+[18:50 -> 18:55] the exact same format that we specified. So, it says that the name is getCarnedVider and
+[18:55 -> 18:58] and the arcs are city San Diego, which is correct,
+[18:58 -> 18:59] and the unit Celsius.
+[19:00 -> 19:01] Now,
+[19:05 -> 19:07] now let's just make one or two changes
+[19:07 -> 19:10] to see if it would still work.
+[19:10 -> 19:12] Let's change this to Boston, for instance,
+[19:12 -> 19:14] and then let's see if it works with another example,
+[19:14 -> 19:15] like another city.
+[19:17 -> 19:19] It should work because one billion is good enough
+[19:19 -> 19:21] to figure out these simple things.
+[19:21 -> 19:23] It's also still following the format
+[19:23 -> 19:25] that we would specify, which is great.
+[19:25 -> 19:29] Now let's say, what is the weather in Boston today
+[19:29 -> 19:30] in Fahrenheit?
+[19:30 -> 19:33] Now, Fahrenheit, it's difficult to dispel,
+[19:33 -> 19:35] so you just copy paste.
+[19:38 -> 19:40] Let's see if the arguments would be correct here.
+[19:41 -> 19:43] All right, so it seems that for this simple example,
+[19:43 -> 19:46] Gemma 31 billion is good enough.
+[19:46 -> 19:49] Now we'll just keep it as is and move to the next cell.
+[19:49 -> 19:54] Now, what do we need to do here?
+[19:54 -> 19:58] At this point, the model just output at this sequence of text.
+[19:58 -> 20:06] What we need to do is we need to go and look at the model output and parse the part where
+[20:06 -> 20:11] it's starting to follow this format, starting with tool call.
+[20:11 -> 20:15] So, we are going to just do that.
+[20:15 -> 20:21] And it requires some using a regular expressions and we are not going to focus on that.
+[20:21 -> 20:30] So I just write it, it is intuitive, but if you are interested, you can go and take a look
+[20:30 -> 20:33] at the regular expression library and some tutorials there.
+[20:33 -> 20:40] So it basically explains how to use this library to specify some regular expressions so that
+[20:40 -> 20:43] you can extract from text.
+[20:43 -> 20:44] I'm not going to focus on that.
+[20:44 -> 20:48] This is not related to our work.
+[20:48 -> 20:51] So we specify the pattern that we are interested to extract.
+[20:51 -> 20:56] And then the pattern basically is whenever there is a tool call.
+[20:56 -> 21:05] And then the rest is basically just a set of this.
+[21:05 -> 21:07] And then you close it.
+[21:07 -> 21:12] So let's see if this is pattern.
+[21:14 -> 21:16] Okay, so let me also delete this.
+[21:16 -> 21:19] So we have the pattern, now we want to match it
+[21:19 -> 21:21] and see if a match is going to be found.
+[21:21 -> 21:24] So now we rely on this regular expression
+[21:24 -> 21:27] and then we say search, we provide the pattern,
+[21:27 -> 21:31] we provide the text, it's called raw
+[21:32 -> 21:34] and then we also provide,
+[21:34 -> 21:38] Again, you can search these things later.
+[21:38 -> 21:40] These are not related to AI.
+[21:40 -> 21:45] So this is we create the match and now let's create match.
+[21:46 -> 21:50] So again, match is just a regular expression object.
+[21:50 -> 21:52] If you want to use it, we have to extract
+[21:52 -> 21:56] the part that we want which is called match.
+[21:56 -> 21:59] Then here is basically extracting the part from
+[21:59 -> 22:02] the raw that matches this regular expression.
+[22:02 -> 22:07] Now, here we can have an if a statement
+[22:08 -> 22:13] or before this, let's just extract the part that we want.
+[22:15 -> 22:18] We can do JSON that loads because it's a string.
+[22:18 -> 22:22] So we want a dictionary.
+[22:22 -> 22:25] And then here we say match.group1.
+[22:25 -> 22:27] group one,
+[22:30 -> 22:32] in all
+[22:39 -> 22:45] the search pattern raw tags and then here we have
+[22:49 -> 22:54] JSON dot loads match dot group one
+[22:55 -> 23:01] Perfect. So now we have this object and this object is,
+[23:01 -> 23:05] let me print the type also,
+[23:06 -> 23:09] is a dictionary. So this is awesome.
+[23:09 -> 23:14] So far we introduced our tools to the LLM.
+[23:14 -> 23:16] We sent a request to the LLM.
+[23:16 -> 23:21] The LLM we're able to figure out that it requires to call the tool,
+[23:21 -> 23:23] it sends some output and the output was this.
+[23:23 -> 23:36] Now we have written a piece of code that extracts this output in a very nice dictionary format called JSON.
+[23:36 -> 23:41] And then basically called JSON has access to whatever we need to call the actual function.
+[23:44 -> 23:48] It's not fully ready yet. It's just a single object which has the name and arcs.
+[23:48 -> 23:49] We need to still extract those.
+[23:49 -> 23:54] So the rest of this code would just extract those arguments and then the name so that we can just
+[23:54 -> 24:06] easily call the function. So let's first extract the function name, the name. So fname then arks
+[24:07 -> 24:17] call json.get. I'll use that get so that if the arcs are empty, we can get some default values.
+[24:17 -> 24:19] and default values can be just an empty dictionary.
+[24:23 -> 24:25] So I think we are good now, let me print both.
+[24:27 -> 24:31] All right, f name is the function name and the arguments are correct.
+[24:32 -> 24:34] City value unit value.
+[24:35 -> 24:40] Now, I need to call the function.
+[24:40 -> 24:51] So, again, I'm not going to go into, these are just some minor Python or like regular
+[24:51 -> 24:52] expression and stuff.
+[24:52 -> 24:54] So we are not going to go into the details.
+[24:54 -> 24:58] But basically, the intuition here is that we are going to call the function that we extracted
+[24:58 -> 25:00] here and get the output.
+[25:00 -> 25:09] So result equal function name, and then I'm going to send the arguments.
+[25:09 -> 25:13] And since the arguments is the dictionary, I'm just going to follow this Python notation.
+[25:13 -> 25:17] And then here if I print result, great.
+[25:17 -> 25:23] So now the result is coming from the function that we've previously written.
+[25:23 -> 25:25] Right now it's a static in practice.
+[25:25 -> 25:27] It can be a real area.
+[25:27 -> 25:28] Great.
+[25:28 -> 25:30] So here we are done.
+[25:30 -> 25:35] We parsed and we were able to get the output of the function.
+[25:35 -> 25:45] to keep things cleaner, it's always best to have like this if else a statement. So if
+[25:45 -> 25:56] there is no match, we have a fallback mechanism. So here we can just print like no tool called
+[25:56 -> 26:03] detected and then here we can print result result.
+[26:05 -> 26:08] So let me read on this again.
+[26:08 -> 26:10] Great. So we have a result.
+[26:10 -> 26:16] Now, this is basically how we introduce functions to LLMs and then use it.
+[26:16 -> 26:20] This is even any other library or framework that we later see or use,
+[26:20 -> 26:24] it's basically a similar implementation like this.
+[26:24 -> 26:26] It's just more advanced with more details.
+[26:27 -> 26:33] Now, one problem with this part is that we had to do a lot of these things manually.
+[26:33 -> 26:36] For example, let's say now we want to use a new tool called web search.
+[26:36 -> 26:41] We have to write a new function and then here we have to go to this tool spec
+[26:41 -> 26:47] and manually we add a new name and function and then manually create a description
+[26:47 -> 26:51] and also manually create this argument. So it's going to be a lot of work.
+[26:51 -> 26:59] work. Ideally, we should able to extract all of this, like name and important stuff, like
+[26:59 -> 27:04] anything that is important to know from a function. We should be able to automatically extract
+[27:04 -> 27:12] this just by looking at this function. Now, this function is not great because a lot of
+[27:12 -> 27:16] these things are not available. For example, there is no description or there is not, there
+[27:16 -> 27:18] There's no types.
+[27:20 -> 27:22] So if we want to just automate this process,
+[27:22 -> 27:27] we have to like agree on something.
+[27:27 -> 27:30] And that basically is to follow a various standard format,
+[27:30 -> 27:33] make sure that the arguments are typed,
+[27:33 -> 27:34] and also we always have a Docker string
+[27:34 -> 27:36] to specify what this function does.
+[27:36 -> 27:40] So let me update this function and then say,
+[27:40 -> 27:44] CT is STR, unit is also STR,
+[27:44 -> 27:45] and then we can say,
+[27:45 -> 27:50] get getting the current better for a given city.
+[27:51 -> 27:54] Something like this, and I'm gonna rerun this.
+[27:54 -> 27:55] It's basically the same function,
+[27:55 -> 27:57] I haven't touched the logic,
+[27:57 -> 27:59] I just added more information to it.
+[27:59 -> 28:03] So that moving forward, we follow this format
+[28:03 -> 28:05] when we add new functions,
+[28:05 -> 28:08] and then we can automate the extraction
+[28:08 -> 28:12] of this useful information from those functions.
+[28:12 -> 28:14] And that's the focus of the next cell here.
+[28:15 -> 28:20] Here, we want to standardize this process.
+[28:20 -> 28:25] So again, there are two parts when we are writing this code.
+[28:25 -> 28:27] One is very specific like to Python.
+[28:27 -> 28:30] So as long as things are clear and intuitive,
+[28:30 -> 28:33] you can later search the library and see
+[28:33 -> 28:34] what are the functionalities or methods.
+[28:34 -> 28:37] The things that are related to the actual AI part,
+[28:37 -> 28:39] we are going to go deeper into it.
+[28:39 -> 28:43] So this part, we are going to write this function once,
+[28:43 -> 28:50] And its job is to expect a function as input and extract the information about that function
+[28:50 -> 28:55] as its output and return it. The good thing with this is that once we have it,
+[28:55 -> 28:59] we can just run it on various functions and get the schema that we want.
+[29:01 -> 29:11] And this tooler schema is now our new tooler spec. It's just automated. We don't have to write this anymore.
+[29:13 -> 29:21] All right, so let's,
+[29:21 -> 29:27] okay, so it's clear that what we want to do here.
+[29:27 -> 29:39] We want to use this function and then rely on some libraries that by Python that are provided like inspect to extract the name and go get string and some other useful information from this function.
+[29:43 -> 30:03] So let's first get this, let me comment this, return this, or actually, let me just, or actually,
+[30:03 -> 30:04] that's good.
+[30:04 -> 30:05] Let me, all right.
+[30:05 -> 30:09] So far, I'm just getting a signature of this function and returning just to see what it
+[30:09 -> 30:12] outputs.
+[30:12 -> 30:16] It is a signature object and it has the city type,
+[30:16 -> 30:17] you need to type.
+[30:17 -> 30:18] So this is perfect.
+[30:18 -> 30:21] It is what we want.
+[30:23 -> 30:28] Now, the next thing is we create the name that we want
+[30:31 -> 30:33] and also the arguments.
+[30:33 -> 30:36] And for this, I have a code, let me just copy paste it.
+[30:42 -> 30:52] Just to look at the prop.
+[30:52 -> 30:59] the props, let's see how it looks like. So now a props is let me also print the type.
+[31:03 -> 31:05] This game.
+[31:22 -> 31:29] Anyway, it's a, oh, so print tool type tool scheme.
+[31:29 -> 31:42] It is a dictionary. It is a dictionary, and then the keys are the arguments, and then the
+[31:42 -> 31:48] description is basically the, like the argument city, this is basically coming from this, the
+[31:48 -> 31:51] the way that we are formatting the description.
+[31:51 -> 31:52] And then the type is the string.
+[31:52 -> 31:57] This is also automatically obtained from the signature
+[31:57 -> 31:59] that we've had.
+[31:59 -> 32:03] So begin the signature, and here we are just formatting it
+[32:03 -> 32:04] so that it looks nice.
+[32:04 -> 32:07] For each argument, it has a description,
+[32:07 -> 32:08] and then it has a type.
+[32:09 -> 32:10] Now we have this.
+[32:10 -> 32:15] The next thing we want is we built the final tool aspect
+[32:16 -> 32:18] that we had again here.
+[32:18 -> 32:22] So I keep going here so we know at what each step what is going on.
+[32:22 -> 32:25] So the next part in the function is we are going to build something like this, something
+[32:25 -> 32:31] very nice with name and the other important information.
+[32:31 -> 32:36] So far this part was only for the extracting the arguments.
+[32:36 -> 32:45] Now we can say to schema, schema equal, it is a dictionary.
+[32:45 -> 32:47] Now the name.
+[32:47 -> 32:55] name is very simple. We can get the name from this function itself. Then we have description,
+[32:55 -> 33:06] this description. So for the description, we are going to rely on the docker string that
+[33:06 -> 33:22] that we wrote. So that is also provided by the function as well. So let me do fn.doc.
+[33:22 -> 33:28] So here basically we also write this in case something is empty so it doesn't break. And
+[33:28 -> 33:35] then a bunch of formatting stuff to split based on new lines so that it looks good. These
+[33:35 -> 33:38] These are minor.
+[33:38 -> 33:44] And let's just stop here and return to the schema to see how it looks like.
+[33:44 -> 33:46] Okay.
+[33:46 -> 33:51] Description is correct, getting the current weather for a given city.
+[33:51 -> 33:53] This is the exact same description we had.
+[33:53 -> 33:55] And the name is also correct.
+[33:55 -> 33:59] The next part is just add the parameters.
+[33:59 -> 34:01] Parameters.
+[34:01 -> 34:06] And parameters is also a dictionary.
+[34:08 -> 34:10] And then we say the type.
+[34:17 -> 34:19] These are just minor and it can be different
+[34:19 -> 34:21] from application to application.
+[34:21 -> 34:23] Some of these might not even be necessary like this one.
+[34:23 -> 34:26] I'm just putting them so that just to show
+[34:26 -> 34:28] that we can add whatever we want here,
+[34:28 -> 34:29] it's basically gonna be part of the system
+[34:29 -> 34:31] from that end of the day.
+[34:31 -> 34:33] And then proper teas.
+[34:37 -> 34:41] Here is props that we already extracted.
+[34:43 -> 34:44] And then again, there can be more things
+[34:44 -> 34:47] like what is required, what is not required
+[34:47 -> 34:52] from the function signature and so on.
+[34:52 -> 34:54] So these are all additional things.
+[34:54 -> 34:57] We don't have to have it in this simple implementation,
+[34:57 -> 35:00] but I'll just write it for future references.
+[35:05 -> 35:06] So I'll just say,
+[35:09 -> 35:12] inspect those that are required and find those.
+[35:12 -> 35:15] Is in sec.mT.
+[35:20 -> 35:22] Let's see what it outputs.
+[35:22 -> 35:23] Great.
+[35:23 -> 35:27] So we sent a function, getCarnWeather to this 2S schema,
+[35:27 -> 35:31] and it's returned a dictionary like this.
+[35:31 -> 35:33] It has description name parameters, properties,
+[35:33 -> 35:37] city, description, argument, city type, string, unit.
+[35:37 -> 35:39] This is all an LLM need to know
+[35:39 -> 35:41] to effectively use their tools.
+[35:44 -> 35:47] I'm gonna delete this to keep things nice
+[35:47 -> 35:49] and then here, rejoin it again.
+[35:49 -> 35:53] All right, so we are done with this Twiskima.
+[35:53 -> 35:55] Now, the next thing we want to do
+[35:55 -> 35:58] is we want to now repeat what we did before,
+[35:58 -> 36:00] send a request to our Gemma3.
+[36:00 -> 36:05] But now using this automated standard way of tool calling.
+[36:06 -> 36:08] So we have this, here we are gonna,
+[36:13 -> 36:15] again, we're gonna create our messages.
+[36:16 -> 36:21] And for messages, we have one role system.
+[36:25 -> 36:31] content system prompt,
+[36:35 -> 36:51] roll, user, content, user query, user question,
+[36:51 -> 36:55] And, or actually let's not reuse the same example.
+[36:55 -> 36:56] Let's just write something here.
+[36:57 -> 37:02] Is how is the weather in Seattle?
+[37:04 -> 37:06] So we have this question.
+[37:06 -> 37:08] Now we also need to add the tool,
+[37:08 -> 37:10] available tools.
+[37:10 -> 37:12] And this time we are not gonna use the tool spec.
+[37:12 -> 37:14] We are gonna use the tool schema function.
+[37:14 -> 37:16] And for this I'm gonna create a new one,
+[37:17 -> 37:19] a new dictionary in the messages.
+[37:19 -> 37:22] And this is also, I'm gonna assign the system role.
+[37:22 -> 37:25] And the content now is going to be
+[37:29 -> 37:30] basically the output of this guy,
+[37:30 -> 37:33] but we need to just convert it to a string.
+[37:33 -> 37:38] So here I'm gonna do, we have the tool schema,
+[37:42 -> 37:45] and then I'm gonna just do JSON.doupl.
+[37:45 -> 37:50] And this is just to have a nice string here.
+[37:54 -> 37:56] I think now everything is good.
+[37:56 -> 37:58] Let me print the messages.
+[38:03 -> 38:04] All right.
+[38:04 -> 38:08] So we have a valid message with two system and one user.
+[38:08 -> 38:11] The query is how is the weather in Seattle and then the contents are,
+[38:11 -> 38:13] contents are, this is the actual system prompt,
+[38:13 -> 38:17] and this is the where we are introducing our tools.
+[38:19 -> 38:20] And remember, here it's in a list,
+[38:20 -> 38:22] and the reason is that we are,
+[38:22 -> 38:24] ideally we are gonna have more than one tool.
+[38:24 -> 38:26] In this case, we are having only one,
+[38:26 -> 38:29] but let's say you have like 10 functions,
+[38:29 -> 38:31] like we can have functions,
+[38:32 -> 38:35] functions equal, we can have lots of names here,
+[38:36 -> 38:40] and then here you can just loop over all those functions
+[38:40 -> 38:42] and get their tools schema in a list.
+[38:42 -> 38:45] And then just pass this list here.
+[38:45 -> 38:48] So again, just to make this look nicer,
+[38:48 -> 38:49] I'm gonna,
+[38:53 -> 38:57] I'm gonna do functions equal a list.
+[38:57 -> 38:59] And for now we have one function only,
+[38:59 -> 39:01] but you can easily add more functions here.
+[39:01 -> 39:04] And then I'm going to go over all these functions.
+[39:04 -> 39:11] And then, we'll schema here.
+[39:11 -> 39:24] And then I keep appending this to the schema.append.
+[39:24 -> 39:34] This is just a more generic implementation that you can easily just keep adding more functions
+[39:34 -> 39:39] and it would automatically just extract the description and everything and put them as
+[39:39 -> 39:43] any sequence of items in this list, tool scheme.
+[39:43 -> 39:50] So if I print this tool scheme, now it's a list, a list, but it only has one item.
+[39:50 -> 39:52] All right.
+[39:52 -> 39:55] And then if we do that, then here we no longer need to make it a list.
+[39:55 -> 39:56] It's already a list.
+[39:58 -> 39:59] Great.
+[40:00 -> 40:06] So we have the messages and now the next thing is to send it to our JAMA model.
+[40:08 -> 40:11] JAMA 3, 1 billion.
+[40:11 -> 40:16] And then I'll name it Ratu to be different.
+[40:18 -> 40:22] client.chat.com positions.create.
+[40:24 -> 40:26] First we'll send the model,
+[40:26 -> 40:28] then we'll send the messages.
+[40:30 -> 40:33] And then temp temperature,
+[40:34 -> 40:37] like two or something more creative.
+[40:37 -> 40:48] And then let's print the output raw2.choices of 0.massage.content.
+[40:48 -> 40:54] Let's see if this works. We are basically sending this message, which looks nice to the
+[40:54 -> 41:00] and let's see if the geometry one billion would be still able to generate a tool calling output.
+[41:12 -> 41:18] Okay, so this is what it's outputting. It's outputting that tool call name getCarinBetter.
+[41:18 -> 41:26] better arguments type object properties steady type a string description argument
+[41:26 -> 41:34] city unit type a string description so it's it's not good it is not good just
+[41:34 -> 41:39] because like it we created this in a different way so that's why previously
+[41:39 -> 41:45] it was working now it's not working and as you add more functions it may even
+[41:45 -> 41:52] fail more. Just because the model is very small and is not capable. It has only one billion parameters.
+[41:52 -> 41:56] It's not also trained with tool calling in mind, so it's not the best model for tool calling. So
+[41:56 -> 42:01] it can easily get confused and generate things that are not parsable. This is not good for us,
+[42:01 -> 42:09] because we cannot parse it. Now, if we decrease this to something more reliable and rerun it,
+[42:09 -> 42:12] I still suspect that it will get it right.
+[42:15 -> 42:17] Yeah, it's still not ideal.
+[42:17 -> 42:18] Now let's do this.
+[42:18 -> 42:20] Let's go to a better model.
+[42:21 -> 42:26] So here, or actually, where we are, we are here.
+[42:28 -> 42:33] So let me write a new model here,
+[42:33 -> 42:38] and then let's see what models do we have.
+[42:39 -> 42:46] So this time I'm going to use this llama 3.2 3 billion.
+[42:46 -> 42:50] So I'm going to increase the number of parameters like two more billion parameters now.
+[42:50 -> 42:55] So let's just switch to this and if, and we see if it makes any difference.
+[43:00 -> 43:03] Then I'll comment this and then I will rerun this.
+[43:03 -> 43:10] Hopefully it's going to get it right.
+[43:10 -> 43:23] Great. So this one is correct. It's just saying a tool call named get current weather and the argument is that the arts are CD Seattle unit.
+[43:23 -> 43:32] This part, it's getting it incorrect. But still it's much, much better. So as you switch to better bigger models, these issues would go away.
+[43:32 -> 43:44] go away. If you are curious, I can also try even a bigger model, Lama to 7 billion. Lama
+[43:44 -> 43:53] to 7 billion. Remember, Lama to is older. So this model came up like this. But this older
+[43:53 -> 44:01] model has about two times or more parameters. So let's see if this model can get it right.
+[44:01 -> 44:05] I don't even know if my machine can handle this.
+[44:11 -> 44:14] Okay, this one is getting it right.
+[44:14 -> 44:16] So again, number of parameters is very important.
+[44:16 -> 44:20] In practice, we rarely use like 1B or 3B,
+[44:20 -> 44:22] even 3B billion models.
+[44:22 -> 44:24] They are good for day-to-day conversations.
+[44:24 -> 44:27] As you build more advanced agent systems,
+[44:27 -> 44:30] you may want to consider moving beyond 1 billion for sure.
+[44:30 -> 44:36] 3 billion or 7 billion. And again, this is an older model. So if it switched to
+[44:36 -> 44:41] Loma3, but bigger than 3 billion, it would even be better than this and can handle more complex
+[44:41 -> 44:57] scenarios. Great. So let's now... Okay, what to do next? Now we have this tool calling. Let's just...
+[44:57 -> 45:01] Okay, so now let's make this more complex.
+[45:01 -> 45:03] Let's switch back to llama 3.2.
+[45:03 -> 45:07] And then here let's do how is the weather in Seattle,
+[45:07 -> 45:12] we change it to like is Boston,
+[45:12 -> 45:16] warmer today or Seattle.
+[45:16 -> 45:21] Now this is more complex front because now the model needs to understand this.
+[45:21 -> 45:24] And then in order to answer this question,
+[45:24 -> 45:28] The model should realize that it requires two different toolcalls.
+[45:29 -> 45:33] One is not enough. It needs to send a tool call to get the weather from Boston,
+[45:33 -> 45:36] and also another tool call to get the weather from Seattle.
+[45:36 -> 45:39] Now this is where really bigger and bigger models shine.
+[45:40 -> 45:49] So let's try this and run it with this 3 billion model and see if it can get it right by outputting
+[45:49 -> 45:51] two different toolcalls.
+[45:54 -> 45:56] So we have one tool call here,
+[45:56 -> 45:57] get current better, CD Boston,
+[45:57 -> 46:00] unit is still not ideal,
+[46:00 -> 46:03] and then the second tool with Seattle.
+[46:03 -> 46:05] So awesome.
+[46:05 -> 46:08] It knows that it requires two function calls.
+[46:08 -> 46:11] Now the older model probably cannot,
+[46:11 -> 46:13] and it's going to mess up again.
+[46:14 -> 46:20] Okay. So it's still in its old format output.
+[46:20 -> 46:21] So this is not good.
+[46:21 -> 46:25] This is good, we'll just continue using it.
+[46:25 -> 46:28] Great. So this is basically,
+[46:28 -> 46:31] we are wrapping up the first phase of this project.
+[46:31 -> 46:34] We saw that how we can automate and
+[46:34 -> 46:39] a standardize is like two schema function.
+[46:39 -> 46:42] So we standardize the writing a function and
+[46:42 -> 46:46] automatically extracting important information from it with a single function.
+[46:46 -> 46:50] And also having just a simple loop here to go over all these tools and extract
+[46:50 -> 46:53] their definition and names.
+[46:53 -> 46:55] This is just a tool schema and the tool schema
+[46:55 -> 46:57] would be part of the system prompt.
+[46:57 -> 47:02] That's it. Most frameworks just do something very similar.
+[47:02 -> 47:07] They automatically create a system prompt and a tool schema,
+[47:07 -> 47:12] and then they just use it as the system prompt and call the LNN.
+[47:12 -> 47:14] Now, if you are building an agent,
+[47:14 -> 47:18] you also need a loop because it doesn't end here.
+[47:18 -> 47:20] Basically, at this point, we have the tool call.
+[47:20 -> 47:29] We need to now extract this, call the output, send this output back to the LLM,
+[47:29 -> 47:32] and then the LLM will just continue generating it again.
+[47:32 -> 47:37] For example, in this case, with this question, we are not done yet.
+[47:37 -> 47:42] The model output that I want to do to calls, at this point, we are going to parse it,
+[47:42 -> 47:47] and we are going to parse it with a similar implementation like this.
+[47:47 -> 47:52] Then we're gonna send this to the function here.
+[47:52 -> 47:53] We get the outputs.
+[47:53 -> 47:57] Once we have two outputs, it is whatever in Seattle
+[47:57 -> 47:59] and it is whatever in San Diego.
+[47:59 -> 48:02] We would send those back to the LLM.
+[48:02 -> 48:04] Basically, we would add those to the context here,
+[48:06 -> 48:10] like role context or whatever.
+[48:10 -> 48:13] We would add this and send it back to the LLM again.
+[48:13 -> 48:15] So that the LLM can process the outputs
+[48:15 -> 48:18] of those function calls and answer this question,
+[48:18 -> 48:21] whether it's warmer in Boston or Seattle.
+[48:22 -> 48:24] We are not gonna implement this
+[48:24 -> 48:26] because we have already implemented the parsing
+[48:26 -> 48:29] and then the rest of it, which is just a loop,
+[48:29 -> 48:32] it's just a loop, so it should be pretty straightforward.
+[48:32 -> 48:34] And in practice, we are not gonna use it.
+[48:34 -> 48:37] We are gonna just rely on more reliable libraries anyway.
+[48:37 -> 48:40] So that was just for understanding that
+[48:40 -> 48:43] how this whole function calling tool calling is implemented.
+[48:43 -> 48:48] Great. So now let's switch to
+[48:48 -> 48:51] a land chain for tool calling.
+[48:51 -> 48:58] So before that, let me see if I wanted to also share anything else.
+[48:59 -> 49:01] All right. I guess no.
+[49:01 -> 49:04] But one thing that can be interesting to try is also
+[49:04 -> 49:06] these Quen or series of Quen models.
+[49:06 -> 49:09] They also work quite well and quite reliable.
+[49:09 -> 49:12] So if you are building something or you are thinking about using some of these in
+[49:12 -> 49:14] your projects, I suggest you consider
+[49:14 -> 49:17] Quen family model as well as other models.
+[49:17 -> 49:19] It works quite well.
+[49:19 -> 49:24] Great. We have everything.
+[49:24 -> 49:27] So let's start the second phase of the project,
+[49:27 -> 49:30] which is now we switch to the Lanchain,
+[49:30 -> 49:34] and we'll benefit from the automation of
+[49:34 -> 49:36] all these things that we've implemented.
+[49:36 -> 49:39] So we no longer really need to manually build this.
+[49:39 -> 49:43] We no longer need to manually write this to a schema.
+[49:43 -> 49:45] It's already handled by, let's say,
+[49:45 -> 49:47] line chain that we are using.
+[49:47 -> 49:51] All we need to implement is just our functions,
+[49:51 -> 49:54] like get current weather.
+[49:54 -> 49:57] All we need to implement is just our functions,
+[49:57 -> 50:00] if it's get current weather or any other function.
+[50:00 -> 50:07] We also need to consider certain constraints that are provided by the line chain library.
+[50:08 -> 50:11] For example, they expect, we'll see in a bit,
+[50:11 -> 50:14] but they'll expect one input, not multiple arguments.
+[50:14 -> 50:19] So in this case, we cannot really easily introduce this
+[50:19 -> 50:20] to the Langchain as a tool.
+[50:20 -> 50:21] It would complain.
+[50:21 -> 50:22] So we'll see in a minute.
+[50:24 -> 50:27] All right, so let me minimize this.
+[50:29 -> 50:31] Then we go to the Langchain for it.
+[50:34 -> 50:36] And then we start implementing this.
+[50:37 -> 50:49] So, we'll have the getCurrentBetter here.
+[50:49 -> 50:53] This is earlier, we have implementations.
+[50:53 -> 50:55] Now we have this function.
+[50:55 -> 51:01] In order to introduce it as a tool, it's as simple as this.
+[51:01 -> 51:04] We import this tool from Langchain.Tools,
+[51:04 -> 51:06] and then we add this decorator here.
+[51:06 -> 51:08] A tool.
+[51:08 -> 51:11] So here, basically, it's just a function,
+[51:11 -> 51:13] and here we are just telling Langchain.Hey,
+[51:13 -> 51:17] this is one of the functions that we want you to use as a tool.
+[51:17 -> 51:22] So what happens under the hood is that Langchain knows that it adds this function to its list of functions for tool calling,
+[51:22 -> 51:25] then it would extract all those information that is required,
+[51:25 -> 51:28] and then include those in the tool scheme.
+[51:28 -> 51:30] So it's as simple as this.
+[51:30 -> 51:35] Instead of writing our tool schema, we just add this right before our functions.
+[51:35 -> 51:40] And this is one way we can specify, we can register tools to launch.
+[51:40 -> 51:44] There are also other ways. But this is just a very straightforward way.
+[51:44 -> 51:49] Now again, this is not going to work, we'll start with this, but it's going to fail and we will fix it.
+[51:49 -> 51:52] The reason it's not going to work is that it's there are two arguments here.
+[51:52 -> 51:57] So let's just continue with this.
+[51:58 -> 52:00] And now let's go to the next cell
+[52:01 -> 52:04] and then use the Lanchain framework
+[52:04 -> 52:08] to repeat the same thing that we did before.
+[52:08 -> 52:13] So first, let's start from this very small 1B model.
+[52:13 -> 52:16] And one thing before I continue implementation,
+[52:16 -> 52:20] now that we are switching this to this Lanchain tool calling
+[52:20 -> 52:23] and framework and perhaps we're gonna use React soon.
+[52:26 -> 52:29] We no longer need to write also those parsing
+[52:29 -> 52:30] and what we did before.
+[52:30 -> 52:35] We don't need to parse their output by ourselves.
+[52:35 -> 52:38] Lanching would just do it automatically.
+[52:39 -> 52:41] So that's another thing I wanted to share,
+[52:41 -> 52:43] but let's just continue and then we'll learn more
+[52:43 -> 52:44] as we implement.
+[52:44 -> 52:47] So here I'm gonna use on rely on chat, Ollama.
+[52:50 -> 52:53] and then model, I'm going to send a model,
+[52:53 -> 52:57] and then temperature, just something very small for now.
+[52:57 -> 53:00] Great. So I have an element now.
+[53:00 -> 53:04] Now, I need to register my tools and
+[53:04 -> 53:09] just send it as an input.
+[53:09 -> 53:13] So here I'll say get current better is a tool.
+[53:13 -> 53:15] At this point, everything should be fine.
+[53:15 -> 53:18] If I print tools, it should work.
+[53:18 -> 53:21] Yeah, tools is basically just a list of function.
+[53:21 -> 53:25] It's nothing complicated.
+[53:25 -> 53:29] Then if I print LLM, LLM is also a chat or lama object.
+[53:29 -> 53:32] So it's just a chat or lama object with this model and this temperature.
+[53:32 -> 53:35] So as of now, we are just creating the instances.
+[53:35 -> 53:38] Now, the next thing is create this agent.
+[53:38 -> 53:44] And again, just so you have intuition in your mind,
+[53:44 -> 53:49] Whenever we talk about agents, it's just a loop over LLM,
+[53:49 -> 53:50] if we want to put it simply.
+[53:52 -> 53:57] So basically what it expects as input is an LLM and the tools,
+[53:57 -> 53:59] and then it will just loop over it
+[53:59 -> 54:00] for some number of iterations.
+[54:02 -> 54:04] So initialize agent,
+[54:05 -> 54:09] and then we'll pass the tools, we'll pass the LLM,
+[54:09 -> 54:14] will pass the framework for this agent.
+[54:14 -> 54:17] So we learned about different frameworks and different ways
+[54:17 -> 54:22] to follow that for loop and also how to extract
+[54:22 -> 54:24] the important description from functions.
+[54:24 -> 54:27] There are different ways you can one can do this.
+[54:27 -> 54:33] So if I search Langchain Agent type,
+[54:33 -> 54:35] and some of these are also deprecated.
+[54:35 -> 54:36] So in newer versions,
+[54:36 -> 54:38] there are different ways to implement this.
+[54:38 -> 54:42] like there is a create agent method, I think.
+[54:42 -> 54:46] But that is not going to change the learning.
+[54:46 -> 54:47] Under the hood, it's the same.
+[54:47 -> 54:52] It's just different ways of implementing these and defining these.
+[54:52 -> 54:55] So here, one type is zero-shot, react description.
+[54:55 -> 55:00] So it's going to rely on the react framework that we learned.
+[55:00 -> 55:03] And then it's also going to rely on some description
+[55:03 -> 55:06] to understand the meaning of tools.
+[55:06 -> 55:07] There are also other types.
+[55:07 -> 55:11] For example, it can be obtained from the
+[55:11 -> 55:15] assuming that the docker strings are available.
+[55:15 -> 55:18] It can also get the description of functions
+[55:18 -> 55:20] from the docker store.
+[55:20 -> 55:22] And there are also other types.
+[55:22 -> 55:23] Like if you are interested, you can go over these
+[55:23 -> 55:25] and play around with these different things.
+[55:25 -> 55:28] For now, we'll just stick to the first one.
+[55:28 -> 55:30] Zero shot react description.
+[55:30 -> 55:32] Let me copy it here.
+[55:32 -> 55:34] And then I'll say agent equal
+[55:36 -> 55:44] agent type.disco. And then, and verbose, I'll set it to true so that we can see what
+[55:44 -> 55:49] is going on and how the loop looks like. So here we've created our agent. If I print
+[55:49 -> 55:57] an agent, again, it's just an instance. It's,
+[55:57 -> 56:05] And tools.
+[56:05 -> 56:12] Is it because of this function object has no.
+[56:12 -> 56:15] Oh, okay.
+[56:15 -> 56:20] So this is the error that I was referring to.
+[56:20 -> 56:26] It is basically while it's trying to create this agent with whatever it needs, like tools
+[56:26 -> 56:33] LLM and then the type and like other arguments, it is complaining and it's saying that the tools,
+[56:34 -> 56:42] the way that it's implemented, it expects one single argument as its input. So this is not going to
+[56:42 -> 56:50] work. Even though we registered it, it's not going to work. So here we have to rely on a trick to fix this.
+[56:50 -> 56:53] So we can write the wrapper.
+[56:53 -> 56:56] You can write get weather.
+[56:56 -> 57:00] And then here we can say, hey, there is a single city.
+[57:02 -> 57:05] And then the output is also STR.
+[57:06 -> 57:10] And then here we'll just call this.
+[57:12 -> 57:14] I'll go over questions there.
+[57:14 -> 57:16] Perhaps you may have some questions at the end about
+[57:16 -> 57:18] like what is the point of them having this unit
+[57:18 -> 57:19] and how can we influence it
+[57:19 -> 57:21] if this get weather has a CD.
+[57:21 -> 57:23] So I can go over those later.
+[57:23 -> 57:28] But for now, let's just get rid of the failures.
+[57:28 -> 57:31] So then we run this CD,
+[57:31 -> 57:36] and then we'll just rely on the default value for the unit.
+[57:37 -> 57:40] And then it can be as simple as return this, I think.
+[57:40 -> 57:42] And now we instead of registering this function,
+[57:42 -> 57:44] we can register this function as tool,
+[57:44 -> 57:49] because this is a properly defined function,
+[57:49 -> 57:52] which aligns with land change expectations.
+[57:52 -> 57:54] Now, let me rerun this.
+[57:55 -> 57:57] It is failing again.
+[58:00 -> 58:04] It is complaining that it requires a Docker string.
+[58:04 -> 58:05] And this is again, very important.
+[58:05 -> 58:09] This is part of the standard does mechanism
+[58:09 -> 58:12] that we are algorithm.
+[58:12 -> 58:13] So let me rerun this again.
+[58:13 -> 58:15] Okay, now there is no error this time.
+[58:15 -> 58:18] I think it is not important to have all these
+[58:18 -> 58:21] for this function if it's not registered as a tool.
+[58:22 -> 58:25] Yes, basically all line chain sees at the end of the day
+[58:25 -> 58:26] is just this get better.
+[58:26 -> 58:28] And as long as get better is properly typed
+[58:28 -> 58:29] and has a docker string, we are good.
+[58:32 -> 58:36] All right, so this is good.
+[58:36 -> 58:38] Now let's see if it's failing again.
+[58:38 -> 58:39] It's failing again.
+[58:41 -> 58:45] It is failing because I forgot to update this.
+[58:45 -> 58:47] Our tool is now get better.
+[58:47 -> 58:52] Okay, it's not failing anymore.
+[58:52 -> 58:56] And then if I print agent, it's just an agent object.
+[58:56 -> 58:58] It's an agent executor object.
+[58:58 -> 59:05] And you can see more details here, like all the default values and everything if you're
+[59:05 -> 59:09] interested.
+[59:09 -> 59:12] And you see we haven't touched system front part.
+[59:12 -> 59:19] not even concerned about it when we created this agent. We only created an LLM and tools,
+[59:19 -> 59:23] but you see here that there is a template and it says, answer the following question that's best
+[59:23 -> 59:29] you can. You have access to the following tools and then you'll see the tools. So it's awesome. It's
+[59:29 -> 59:35] exactly what we did, but everything is now automated. Now we have the agent. The rest of it is super
+[59:35 -> 59:42] simple. We just need to run it. So send the query to this agent and let the agent just loop over
+[59:42 -> 59:48] the LLM and continue the conversation and once the LLM feels confident and outputs the final answer,
+[59:48 -> 59:53] it will just write it. So Langchain has this in-book.
+[59:55 -> 60:10] So we can write in-book input. Do I need an umbrella in Seattle today?
+[60:10 -> 60:17] So if I run this, it should go in a loop, but I suspect that it's going to work.
+[60:17 -> 60:21] It's very likely that it would fail and we'll see why.
+[60:21 -> 60:25] So let me run it.
+[60:25 -> 60:27] Okay, this is not the failure that I was referring to.
+[60:27 -> 60:32] So this is just a syntax.
+[60:32 -> 60:35] It's basically expecting a dictionary.
+[60:35 -> 60:38] Okay.
+[60:38 -> 60:44] So now it's entering the agent executor chain.
+[60:44 -> 60:46] And by chain, it means basically it's just
+[60:46 -> 60:48] going over that loop.
+[60:48 -> 60:50] And let's see what the error is.
+[60:50 -> 60:55] It says an output parsing error argument.
+[60:55 -> 61:01] Basically, the output that the JAMA 31 billion model produced
+[61:01 -> 61:05] was not adhering to the proper format.
+[61:12 -> 61:16] And this is easily fixable if we just,
+[61:16 -> 61:19] probably I hope if we just switch to a better,
+[61:20 -> 61:22] more powerful model.
+[61:22 -> 61:24] We already saw that in the previous example
+[61:24 -> 61:26] that this model is not good enough,
+[61:26 -> 61:31] it's not necessarily following to calling instructions.
+[61:31 -> 61:36] So let's just switch to our llama 3.2 3 degree model
+[61:37 -> 61:38] and see what happens.
+[61:44 -> 61:52] Great. So, I mean, at least there was some progress here. It failed again. But there was
+[61:52 -> 61:57] a progress. The thought was that to determine if it's raining in Seattle, I should get the
+[61:57 -> 62:03] current better. These are basically the tokens that are produced by this LAMA 3.2 model. So
+[62:03 -> 62:10] far, it's thinking in the right track. And then right after this, it produces this set
+[62:10 -> 62:18] of like get better Seattle. At this point, the agent probably stopped interacting with
+[62:18 -> 62:25] LLM, parsed it, and then sent it to the function and got the response from the function. And
+[62:25 -> 62:31] our function, remember, always was static, so it always returns this. As soon as it gets
+[62:31 -> 62:37] this response back, the agent coordinated this effort and then put this in front of observations,
+[62:37 -> 62:38] because that was the React framework.
+[62:38 -> 62:41] Basically, you, the model thing,
+[62:41 -> 62:42] then produces some actions,
+[62:42 -> 62:44] then you send those actions to the tools,
+[62:44 -> 62:45] you get the response,
+[62:45 -> 62:47] and then the response from those actions
+[62:47 -> 62:48] are called observations.
+[62:48 -> 62:51] And then that is also included as part of the context
+[62:51 -> 62:53] to the, as part of the context,
+[62:53 -> 62:54] and sent back to the element.
+[62:54 -> 62:58] So this is exactly what this agent is doing.
+[62:58 -> 62:59] It's just following the React.
+[62:59 -> 63:02] It includes this as part of the context,
+[63:02 -> 63:03] then it goes to the thought.
+[63:03 -> 63:04] But it fails again.
+[63:04 -> 63:08] I think it's still because there is some parsing error.
+[63:08 -> 63:11] So again, the model is not good enough.
+[63:12 -> 63:15] Let's see if this is gonna work.
+[63:16 -> 63:18] Lama to seven billion.
+[63:26 -> 63:27] I hope it works.
+[63:27 -> 63:29] I don't have a backup plan if it doesn't work.
+[63:29 -> 63:33] This model used to work.
+[63:33 -> 63:35] Let's see if it also works this time.
+[63:35 -> 64:01] So, all right.
+[64:01 -> 64:05] So I actually have a backup plan.
+[64:05 -> 64:09] Now I'm thinking I can use Gemma3.
+[64:09 -> 64:11] I mean, these are some of the things that happens
+[64:11 -> 64:13] in when you're doing it like.
+[64:13 -> 64:16] Let's see if the Gemma3, Gemma3, I think by default,
+[64:16 -> 64:18] it's using a bigger model.
+[64:20 -> 64:21] And I have it.
+[64:24 -> 64:26] Basically, it's the Gemma3 latest.
+[64:26 -> 64:28] So the model is more powerful.
+[64:28 -> 64:33] Yeah, anyway, before analyzing the model, let's see if it works.
+[64:33 -> 64:43] Even if it doesn't work, that's fine.
+[64:43 -> 64:45] It's just a model thing.
+[64:45 -> 64:47] As you switch to better models, it would work.
+[64:47 -> 64:48] Okay, this worked.
+[64:48 -> 64:50] So, great.
+[64:50 -> 64:53] So, basically the model is producing these tokens.
+[64:53 -> 64:57] I need to find out the better in Seattle to determine if I need an umbrella, then it says
+[64:57 -> 65:01] action get weather input Seattle, it correctly,
+[65:01 -> 65:04] basically the model is correctly parsing it,
+[65:04 -> 65:06] which is awesome.
+[65:06 -> 65:08] It means that the LLM was good enough
+[65:08 -> 65:10] to follow the right format.
+[65:10 -> 65:13] The observation is here, then the thought here,
+[65:13 -> 65:16] I now know the weather in Seattle is signing,
+[65:16 -> 65:18] so I don't need an umbrella, final answer,
+[65:18 -> 65:21] no, you don't need an umbrella in Seattle today.
+[65:21 -> 65:22] One more thing I want to point out
+[65:22 -> 65:25] is that this is a very important point.
+[65:25 -> 65:28] Depending on what framework you are using,
+[65:28 -> 65:31] it may require certain structure output from the LLM.
+[65:31 -> 65:33] For example, if you are using Langchain,
+[65:33 -> 65:36] Langchain, I think it always looks for final answer,
+[65:36 -> 65:37] this format.
+[65:37 -> 65:41] So if the format that the LLM is producing
+[65:41 -> 65:43] is not following this certain format,
+[65:44 -> 65:46] it may fail again with a parsing error,
+[65:46 -> 65:48] or it may have this forever loop,
+[65:48 -> 65:50] or it may just not produce the right answer.
+[65:51 -> 65:54] And same goes for the action.
+[65:54 -> 65:59] So I think in Olama, there are basically these tabs.
+[66:01 -> 66:02] So if you select tools,
+[66:02 -> 66:04] these are the models that are following a certain way
+[66:04 -> 66:06] of calling tools, which is good.
+[66:08 -> 66:10] And Lama 3.2 also was one of those which we used,
+[66:10 -> 66:12] but it failed.
+[66:12 -> 66:14] So it's just because the size of the model.
+[66:15 -> 66:16] Great.
+[66:16 -> 66:18] And then you can play around with more models.
+[66:18 -> 66:20] Again, I strongly suggest if you are just curious
+[66:20 -> 66:23] or interested, suggest Quinn family,
+[66:23 -> 66:25] They are really good.
+[66:28 -> 66:31] All right, so let's get back.
+[66:31 -> 66:32] Great, we have something here.
+[66:32 -> 66:36] Let's do the more complex one which we had before.
+[66:38 -> 66:40] Do I need,
+[66:42 -> 66:43] is Boston,
+[66:45 -> 66:47] Varmir today for
+[66:48 -> 66:49] Seattle?
+[66:53 -> 66:56] Or actually let's do Bay Area today, it's very cold.
+[66:56 -> 66:58] So as soon as the answer should be Boston.
+[67:05 -> 67:07] Okay, Boston is 57.
+[67:10 -> 67:14] Okay, so anyway, so we know these numbers now.
+[67:14 -> 67:16] Let's see if the model get it right.
+[67:16 -> 67:18] It's not gonna get it right by the way,
+[67:18 -> 67:20] because we are not using the real API.
+[67:20 -> 67:23] But let's see what happens if we say which one is warmer.
+[67:23 -> 67:27] The answer is because the function is returning a static
+[67:27 -> 67:31] degrees, so the answer should be both are,
+[67:31 -> 67:34] I don't know, none of these should be warmer than the other.
+[67:34 -> 67:37] Let's see if it gets it right.
+[67:50 -> 67:54] Great. So it says they are the same.
+[67:54 -> 67:58] All right. So I think we are done with this part.
+[67:58 -> 68:04] And the next part is just the UI, a fancy UI.
+[68:04 -> 68:06] That's I always have.
+[68:06 -> 68:08] Again, the purpose of the UIs are not,
+[68:08 -> 68:11] it's just, I usually put them at the very end,
+[68:11 -> 68:12] and it doesn't take a lot of time.
+[68:12 -> 68:15] It's just for us to see how it really looks in a real UI.
+[68:15 -> 68:18] So the UIs are not perfect.
+[68:18 -> 68:20] The code is not like production ready.
+[68:20 -> 68:24] It's just something that I put together to see if everything would work.
+[68:27 -> 68:29] So this is not the UI yet.
+[68:29 -> 68:31] I was mistaken.
+[68:31 -> 68:32] The UI is the next part.
+[68:32 -> 68:36] So here is basically now we want to make it more real.
+[68:36 -> 68:39] So far, we were relying on a simple function, get better,
+[68:39 -> 68:42] and it was even a dummy implementation.
+[68:42 -> 68:43] It was a static.
+[68:43 -> 68:48] Now we want to add web search, like a real web search,
+[68:48 -> 68:50] following like similar to Perplexity.
+[68:50 -> 68:53] Perplexity is a lot more complex and lots of advanced features.
+[68:53 -> 68:57] Our aim is not to build something
+[68:57 -> 68:59] exactly similar to Perplexity.
+[68:59 -> 69:01] We just wanna show that how easy it would be
+[69:01 -> 69:05] to add a web search tool to what we just built so far
+[69:05 -> 69:09] and make it like a Perplexity style search engine
+[69:09 -> 69:13] so that people can just go to your UI, put some question
+[69:13 -> 69:16] and then under the hood, the agent, executor,
+[69:16 -> 69:21] would interact with the LLM and the web search tool.
+[69:21 -> 69:23] The LLM would say what to search for,
+[69:23 -> 69:27] the agent would coordinate and search the web with those queries,
+[69:27 -> 69:29] and then get the response back,
+[69:29 -> 69:30] put it in a React framework,
+[69:30 -> 69:33] and just continue this conversation until LLM feel
+[69:33 -> 69:36] confident about the response and then produce the response.
+[69:36 -> 69:39] This is what we are going to focus on here,
+[69:39 -> 69:42] which is quite a straightforward.
+[69:42 -> 69:45] Now that we have the event through all the code so far.
+[69:45 -> 69:49] So let's do this. Let's write a,
+[69:49 -> 69:53] let's remove this.
+[69:53 -> 69:59] And let's write a function, search web, query,
+[69:59 -> 70:05] str. This is basically, we are going to write a function that searches the web using
+[70:05 -> 70:09] DDGS library.
+[70:09 -> 70:16] So for searching a web, we can have a function where it expects the query.
+[70:16 -> 70:25] And then here we can also specify max results and say, just return 10 results by default.
+[70:25 -> 70:28] And then the output is going to be a string.
+[70:28 -> 70:30] Now we need a docker string.
+[70:30 -> 70:33] Return the top.
+[70:33 -> 70:37] Like max results.
+[70:37 -> 70:53] web results for query as a single formatted string uses.doc.com's
+[70:55 -> 71:04] API. So great. So this is this. Then we'll create a list to just store the results.
+[71:04 -> 71:07] And then rest of it is just, again, it's not super important.
+[71:07 -> 71:08] I just search it.
+[71:08 -> 71:10] I just search their API to know how to use it.
+[71:10 -> 71:11] You can do the same.
+[71:14 -> 71:17] It's just not related to any AI.
+[71:17 -> 71:19] It's just a web search.
+[71:19 -> 71:32] So here we do for R in dgs.txt, send a query max result equal max result.
+[71:32 -> 71:33] This is missing.
+[71:34 -> 71:39] And then we'll just append to the result.
+[71:46 -> 71:49] Then here we can also properly do some formatting.
+[71:49 -> 71:52] Let me copy paste the formatting.
+[71:52 -> 72:05] All right, so this is a function that it just relies on this.
+[72:05 -> 72:12] That goes package and then searches the web with this query and just keeps track of the
+[72:12 -> 72:14] top 10 results and just return those.
+[72:14 -> 72:17] It's quite simple.
+[72:17 -> 72:21] So we have this, but again, it has two arguments as input.
+[72:21 -> 72:25] So it's not possible to register this as a tool with Langchang.
+[72:25 -> 72:30] So I'll do web search here with a single query.
+[72:33 -> 72:45] And then I'll write search event for query and return
+[72:45 -> 73:00] concise results, and then return search web with the query.
+[73:00 -> 73:04] I'm going to talk about how to then influence the second arguments.
+[73:04 -> 73:11] But for now, let's just have this wrapper to bypass the line
+[73:11 -> 73:14] chain's constraint.
+[73:14 -> 73:16] and then this needs to be registered as two.
+[73:16 -> 73:17] So that's it.
+[73:17 -> 73:20] With this simple change, now everything else from the code
+[73:20 -> 73:22] is very similar to what we had before.
+[73:22 -> 73:25] Now we have suddenly something that is really powerful.
+[73:25 -> 73:28] It is actually processing the query, searching the web,
+[73:28 -> 73:30] getting the results, processing those results,
+[73:30 -> 73:34] and coming up with a very good final answer for the user.
+[73:35 -> 73:38] So that's probably it.
+[73:38 -> 73:43] This part is gonna be super simple and also repetitive.
+[73:43 -> 73:50] So model equal, this time we'll just do the Gemma theory,
+[73:50 -> 73:54] the rest would probably end up with parsing issues.
+[73:54 -> 73:59] Chat, Ollama here, model, equal, model, temperature,
+[73:59 -> 74:03] for now we'll just keep it low just to be more reliable.
+[74:04 -> 74:08] But again, it also, one thing to note is that it really depends on what you are building.
+[74:08 -> 74:10] If you are building something very factual based,
+[74:10 -> 74:13] If you want to build a system where you rely,
+[74:13 -> 74:16] take user square rely on some actual search results
+[74:16 -> 74:18] from the web, return those.
+[74:18 -> 74:20] It's always good to have a low temperature,
+[74:20 -> 74:22] so it has more certainty.
+[74:22 -> 74:25] But sometimes it may build some more fantasy things.
+[74:25 -> 74:27] Like it doesn't have to necessarily be factual.
+[74:27 -> 74:30] It can be more creative, like for brainstorming
+[74:30 -> 74:33] or creative writing or things like that.
+[74:33 -> 74:36] For those cases, it's always good to try something like more,
+[74:36 -> 74:39] but also expect some unusual outputs as well.
+[74:39 -> 74:42] In our use cases, we just keep it very low.
+[74:42 -> 74:44] Great. So now tools,
+[74:44 -> 74:48] this time instead of get better is web search.
+[74:48 -> 74:53] Great. And agent is as before,
+[74:53 -> 74:56] initialize agent. So again,
+[74:56 -> 74:57] we are using the older version of
+[74:57 -> 74:59] Langchain which is fine.
+[74:59 -> 75:01] It's not going to change their learning experience.
+[75:01 -> 75:03] It's basically initialized agent,
+[75:03 -> 75:05] but I think the more recent one is basically
+[75:05 -> 75:10] create as this create agent
+[75:10 -> 75:15] blank chain. Yes, create react agent.
+[75:15 -> 75:19] This is basically not deprecated from what I know,
+[75:19 -> 75:20] at least as of right now.
+[75:20 -> 75:23] This is just a different way to create this create
+[75:23 -> 75:26] react agent and then you can pass the LLM and tools.
+[75:26 -> 75:27] So it's basically the same,
+[75:27 -> 75:31] it's just a different signature now.
+[75:31 -> 75:34] So we have initialize agent,
+[75:34 -> 75:44] Then we pass as before LLM tools, LLM agent equal agent type dot zero shot react description.
+[75:46 -> 75:49] Where was true so we know what's going on.
+[75:50 -> 75:53] And that's it. Now let's run this.
+[75:54 -> 75:57] If search is not defined, let me run this first.
+[75:59 -> 76:01] And now run this.
+[76:01 -> 76:11] But anyway, some of these imports are just in case you want to use other libraries.
+[76:11 -> 76:15] So not all of these are necessarily needed.
+[76:15 -> 76:18] In this case, we are just using the chat Olamo.
+[76:18 -> 76:22] Anyway, so we have the agent now.
+[76:22 -> 76:26] Now this is just to use it.
+[76:26 -> 76:33] So we can say agent.inwoke.
+[76:33 -> 76:36] And this time we are going to put it in a dictionary.
+[76:36 -> 76:40] Input is OK.
+[76:40 -> 76:47] So for the input, we can now ask that question that we had before.
+[76:47 -> 76:51] But this time it is going to probably search the bit.
+[76:51 -> 76:53] Is Boston warmer today or Bay Area?
+[76:56 -> 77:03] Let's see what happens.
+[77:03 -> 77:09] Remember, this time the agent does not have access to get current better.
+[77:09 -> 77:13] It only has access to web search.
+[77:13 -> 77:16] I need to find out the current temperature in Boston and the area to compare them, web
+[77:16 -> 77:21] search, input, current, temperature, Boston.
+[77:21 -> 77:23] The results is not defined.
+[77:23 -> 77:28] Okay, it's a bug in my code, I think.
+[77:33 -> 77:35] Okay, I keep.
+[77:35 -> 77:41] All right, so results with me, rerun this and rerun this again.
+[77:41 -> 77:48] And rerun this. Hopefully it's going to work and say Bay Area is barmer.
+[77:48 -> 77:55] So you see this is the loop and this is why we call it agent.
+[77:55 -> 77:57] It's just the loop.
+[77:57 -> 78:01] And then the react part is basically following this particular format,
+[78:01 -> 78:03] thinking, action, observation.
+[78:03 -> 78:06] So after it search the web for current temperature Boston,
+[78:06 -> 78:09] it obtained all these top 10 results.
+[78:09 -> 78:12] And then it put it into the observation.
+[78:12 -> 78:14] It send it back to the LLM.
+[78:14 -> 78:17] And LLM continues the producing tokens again.
+[78:18 -> 78:24] From this is the context. This is going to be the context and then it would continue thinking again
+[78:24 -> 78:28] So now it says I now have the current temperature for Boston from multiple sources
+[78:28 -> 78:30] I need to find the current temperature for the Bay Area
+[78:30 -> 78:34] Which is awesome and then here it searches Bay Area great
+[78:35 -> 78:39] Now then it says this and then finish chain and then the final output is
+[78:40 -> 78:42] This is the input the output is Boston is warmer today
+[78:42 -> 78:51] I don't know. I mean, it's basically relying on these sources. So if the sources are not
+[78:51 -> 78:56] super accurate, it's not gonna. So everything is right. It's just the problem is that the
+[78:56 -> 79:02] sources are not necessarily sharing the right context. So that's why the context engineering
+[79:02 -> 79:08] becomes more and more important. A lot of time is on top of these. I mean, that's what is
+[79:08 -> 79:12] different from what we are building and like a system like perpilexity.
+[79:12 -> 79:16] They add a lot of additional components to verify if these are correct or not.
+[79:16 -> 79:22] For example, it says like this part, this link says seven day forecast, which is not ideal.
+[79:22 -> 79:27] I mean, we are talking about today.
+[79:27 -> 79:29] So these are some of the things that should ideally be fixed.
+[79:29 -> 79:33] Also if we switch to better, bigger models, they would also figure out that these are less
+[79:33 -> 79:34] relevant.
+[79:34 -> 79:41] But again, this was just for demonstration to say that now the model can do web search,
+[79:41 -> 79:44] and the results are more accurate based on the context that it retrieves.
+[79:44 -> 79:47] Great.
+[79:47 -> 79:49] So now this is working.
+[79:49 -> 79:50] Okay.
+[79:50 -> 79:53] Now back to our UI.
+[79:53 -> 79:59] So let's do the UI and then wrap up the session.
+[79:59 -> 80:05] There was one mistake in the documentation of this part six in the project that I released
+[80:05 -> 80:07] initially.
+[80:07 -> 80:11] It's fixed now, but there was one mistake I apologize.
+[80:11 -> 80:17] Basically here, instead of saying that navigate to the backend folder and run this, the instruction
+[80:17 -> 80:19] was saying that navigate to the front folder.
+[80:19 -> 80:23] And front folder has no app file.
+[80:23 -> 80:28] Basically front end, there is no app, it's just the node files.
+[80:28 -> 80:30] And back end is where the app.py is there.
+[80:30 -> 80:33] So there was a mistake here.
+[80:33 -> 80:34] It's fixed now.
+[80:34 -> 80:39] So let's just follow this instruction now and run a minimal UI.
+[80:39 -> 80:41] The code is exactly the same.
+[80:41 -> 80:42] It's just to show it in a UI.
+[80:42 -> 80:45] The code is what we wrote here.
+[80:45 -> 80:48] And just to show you, if you open the app, this is the back end app.
+[80:48 -> 80:51] This is the search web.
+[80:51 -> 80:54] This is the tool that we are registering.
+[80:54 -> 80:58] It's basically we put everything in a single app.py file.
+[80:58 -> 81:00] And then here we create the LLM.
+[81:00 -> 81:02] Right now the LLM is relying on Lama3
+[81:02 -> 81:04] but the latest version which is more powerful.
+[81:06 -> 81:08] And then tools is just a web search.
+[81:08 -> 81:09] I suggest if you are interested,
+[81:09 -> 81:12] you can just playing around with writing your own tools
+[81:12 -> 81:16] and just adding here and see if the quality
+[81:16 -> 81:18] of your system improves or not.
+[81:18 -> 81:20] But for now it's just a web search.
+[81:20 -> 81:22] And then for the deployment,
+[81:22 -> 81:24] are just using a fast API.
+[81:24 -> 81:27] Fast API is really good for just building prototypes
+[81:27 -> 81:30] and running them locally.
+[81:30 -> 81:33] I've also seen some companies use fast API
+[81:33 -> 81:36] to deploy systems in production systems.
+[81:37 -> 81:41] I cannot recommend it.
+[81:41 -> 81:44] I don't know if it's really production ready
+[81:44 -> 81:45] or if it's good idea or not.
+[81:45 -> 81:47] I'm just sharing what I observe.
+[81:47 -> 81:50] But definitely it's good for local developments.
+[81:50 -> 81:54] It is basically another alternative to like a simple
+[81:54 -> 81:56] stream lead, which we saw last time.
+[81:56 -> 81:59] And then the rest of it is just fast API related stuff.
+[81:59 -> 82:01] I'm not gonna go over those.
+[82:01 -> 82:03] And here we see that agent.invoke,
+[82:03 -> 82:07] the request question, the question that is coming
+[82:07 -> 82:09] from the UI from the user.
+[82:11 -> 82:14] So the code is not, it's simple.
+[82:14 -> 82:17] Now let's just follow the instructions here
+[82:17 -> 82:19] and see if the UI would work.
+[82:20 -> 82:23] All right, so open a terminal.
+[82:23 -> 82:25] So we have all of our server running here.
+[82:25 -> 82:29] So and these are all the requests that was sent so far.
+[82:29 -> 82:31] So all of our server is good.
+[82:31 -> 82:33] Now let's open a second terminal.
+[82:36 -> 82:39] Let's activate web agent.
+[82:41 -> 82:42] Now let's go to,
+[82:44 -> 82:45] so I've already installed,
+[82:45 -> 82:47] so I'm gonna skip this.
+[82:47 -> 82:49] I have npm installed.
+[82:49 -> 82:51] So I'm going to go to the backend folder,
+[82:51 -> 82:53] and then I'm gonna run this.
+[82:53 -> 82:56] To run this, I'm just gonna copy paste.
+[83:04 -> 83:06] Great, it seems there are no errors.
+[83:06 -> 83:08] So backend is running now,
+[83:08 -> 83:11] meaning that this guy is now listening for requests.
+[83:12 -> 83:15] Now the next part is the front end,
+[83:15 -> 83:17] which it says, open a third terminal.
+[83:19 -> 83:26] Now this time we navigate to frontend and then we do npm run there.
+[83:26 -> 83:35] This is the local URL.
+[83:35 -> 83:42] So now let's see our URL if it's up and looks good.
+[83:42 -> 83:43] Great.
+[83:43 -> 83:47] So now we can ask questions.
+[83:47 -> 83:51] We can say what are the current
+[83:53 -> 83:55] sport events?
+[83:56 -> 83:58] What are the sport, it doesn't even matter,
+[83:58 -> 84:02] the sport events this weekend in Boston.
+[84:04 -> 84:07] Let me send it and see if it works.
+[84:09 -> 84:12] So at is as it's thinking.
+[84:12 -> 84:15] So these are all the reasons that this is not what we built
+[84:15 -> 84:15] is very simplified.
+[84:15 -> 84:18] It's not as efficient, it's slow.
+[84:18 -> 84:20] In other platforms like Perpilexity,
+[84:20 -> 84:23] they spend a lot of time, they use more machines,
+[84:23 -> 84:25] they use more powerful GPUs to process this.
+[84:25 -> 84:27] So it's going to be much, much, much faster
+[84:27 -> 84:28] than what we have.
+[84:28 -> 84:30] Right now I'm just running everything locally.
+[84:31 -> 84:35] And while this is running, if you go to the llama,
+[84:35 -> 84:37] you see that it keeps sending,
+[84:38 -> 84:41] receiving requests and sending answers back.
+[84:41 -> 84:43] And if we go to the back end,
+[84:43 -> 84:46] we'll see the actual loop that is going on.
+[84:46 -> 84:48] So it was started from here.
+[84:50 -> 84:53] So basically the model started with let's get it started.
+[84:53 -> 84:55] And then thought and then actions
+[84:55 -> 84:57] and a bunch of observations, thought actions, observation.
+[84:57 -> 84:59] So it's still ongoing.
+[85:00 -> 85:03] Let's just stay here so we get surprised.
+[85:03 -> 85:05] Well actually while we're waiting,
+[85:05 -> 85:06] let me explain the,
+[85:06 -> 85:11] Let me minimize this.
+[85:11 -> 85:13] Hopefully it's not going to fail.
+[85:13 -> 85:16] Let me explain why here we are having,
+[85:16 -> 85:19] how can we influence this?
+[85:19 -> 85:23] There are two ways that we can basically have
+[85:23 -> 85:25] a functionality with multiple arguments and then use
+[85:25 -> 85:29] this wrapper function with one argument to influence this.
+[85:29 -> 85:35] The simplest way is to let me go to the current better example.
+[85:36 -> 85:43] Get coin better.
+[86:06 -> 86:11] I cannot.
+[86:11 -> 86:20] We changed this, didn't we?
+[86:20 -> 86:23] Okay.
+[86:23 -> 86:28] So let's say we want to influence this.
+[86:28 -> 86:36] The trick is to change this instead of writing this wrapper to accept a CD like the same argument.
+[86:36 -> 86:39] we can change it to accept a query.
+[86:39 -> 86:41] And this query is just on a string.
+[86:41 -> 86:42] And then it can follow a certain format.
+[86:42 -> 86:45] For example, we always know that the query
+[86:45 -> 86:48] is like this city unit.
+[86:48 -> 86:53] So for example, it's always like Boston, like Celsius.
+[86:58 -> 87:01] If we know that this query is following a certain format,
+[87:01 -> 87:02] we can parse it here.
+[87:02 -> 87:10] and extract, correct,
+[87:10 -> 87:20] or to send to get the current weather.
+[87:20 -> 87:24] This is basically the simplest trick,
+[87:24 -> 87:29] because we have full control over how we are sending this to the get weather.
+[87:29 -> 87:34] We can say always follow this particular format of putting city,
+[87:34 -> 87:37] and then right after that the unit.
+[87:37 -> 87:43] So the rest of it, we just be handled by the land chain.
+[87:43 -> 87:47] All we need to do is we need to make sure that this description and
+[87:47 -> 87:52] the docker string is correct and it's specifying what is the format that we are expecting or
+[87:52 -> 87:53] we are assuming for this query.
+[87:53 -> 87:57] The rest of it and then we can just write the code for parsing here.
+[87:57 -> 88:03] the parsing code goes here. And then here you can just send the city and unit based on how it's parsed.
+[88:04 -> 88:10] So this is mostly how we influence the if we have functions with more arguments.
+[88:12 -> 88:20] So that's it. Let's now go back to our UI. Great. So it works and it says the support events this
+[88:20 -> 88:27] we can include Boston Red Sox games at Fenway Park. Other sports events such as basketball football
+[88:27 -> 88:29] and how key games may be happening around the city,
+[88:29 -> 88:31] check the links provided and so on.
+[88:31 -> 88:34] So it is working and it seems that the latest
+[88:34 -> 88:37] llama was good enough to get through this loop.
+[88:38 -> 88:42] So yeah, that was mostly it for this session.
+[88:42 -> 88:46] I think we can take questions now.
+[88:46 -> 88:48] And before questions I've already shared,
+[88:48 -> 88:50] we have released the content.
+[88:50 -> 88:52] We also released a new project,
+[88:52 -> 88:55] the project for which the focus is now
+[88:55 -> 88:57] to build a deep research capability.
+[88:58 -> 89:00] I expect the projects would become easier
+[89:00 -> 89:03] and easier moving forward now that you know
+[89:03 -> 89:05] all these foundations and how to use like Olama
+[89:05 -> 89:08] and all these different frameworks.
+[89:08 -> 89:11] So moving forward, the focus would be just to learn
+[89:11 -> 89:13] the like fundamentals, how deep research would work
+[89:13 -> 89:15] and what are the components, the rest of it,
+[89:15 -> 89:18] the coding part is just putting all these pieces together
+[89:18 -> 89:21] like a puzzle to build it.
+[89:21 -> 89:23] And what else?
+[89:23 -> 89:29] And so, yeah, I think I have covered everything,
+[89:29 -> 89:31] and the UI also worked.
+[89:31 -> 89:34] And one more thing, I mean, the reason that for this UI,
+[89:34 -> 89:36] we are not using a streamlet.
+[89:36 -> 89:39] I just wanted to expose everyone to different ways
+[89:39 -> 89:42] that these things can be implemented in practice.
+[89:42 -> 89:44] This time we followed React just to show you
+[89:44 -> 89:48] a different way of how the project structure can look like,
+[89:48 -> 89:51] like this back-end and how we run this.
+[89:51 -> 89:54] But it's less related to the AI, like core concept.
+[89:54 -> 89:57] It was just too, it was just for fun,
+[89:57 -> 89:59] just to get different variations of UI.
+[90:00 -> 90:03] Great, so let's start with taking questions.
+[90:07 -> 90:08] So, Neo.
+[90:11 -> 90:14] Yes, hi, Ali.
+[90:14 -> 90:18] So, that loop you mentioned, right?
+[90:18 -> 90:19] that it a couple of times.
+[90:19 -> 90:24] So I was not, I'm not clear that where is that loop thing
+[90:24 -> 90:25] happening?
+[90:25 -> 90:28] Like, is that thought observation?
+[90:28 -> 90:31] Is that what you mean or something else?
+[90:31 -> 90:32] This loop, right?
+[90:32 -> 90:35] I don't know. You mentioned loop.
+[90:35 -> 90:35] Oh, yeah.
+[90:35 -> 90:35] Yeah.
+[90:35 -> 90:39] Some other things also.
+[90:39 -> 90:42] So basically agent, multi-step agent, it's multi-step.
+[90:42 -> 90:44] So at its core, it's a loop.
+[90:44 -> 90:48] And for example, React is saying that,
+[90:48 -> 90:52] hey, we have three parts in one run.
+[90:52 -> 90:56] We have the thought, which is just what LLM is producing
+[90:56 -> 91:01] as it's like thinking about the query.
+[91:01 -> 91:06] Then if it decides that it needs to call some actions,
+[91:06 -> 91:07] it would put them in the action part.
+[91:09 -> 91:14] And then after action, this whole loop has to be paused
+[91:14 -> 91:18] so that that piece of software that if you might have seen in the lecture
+[91:18 -> 91:23] goes and send your request, send the LLM's request to that,
+[91:23 -> 91:26] whatever the tool is, send it there, get the response back.
+[91:26 -> 91:28] The response is called observation.
+[91:28 -> 91:34] So basically the agent or that software just creates this, puts it in the context,
+[91:34 -> 91:38] and now sends this entire thing back to the LLM.
+[91:38 -> 91:39] So this is the loop.
+[91:39 -> 91:42] This is basically the loop that is being taken care of
+[91:42 -> 91:43] by Langshane internally.
+[91:44 -> 91:48] So we don't have to even write it.
+[91:49 -> 91:51] The better way to understand this,
+[91:51 -> 91:53] so here we implemented this,
+[91:53 -> 91:56] our own standardize tool from scratch.
+[91:56 -> 91:58] And you remember here, we also send it to the model
+[91:58 -> 91:59] to get the tool cut.
+[92:00 -> 92:02] It's going to be something like this,
+[92:02 -> 92:04] for I in range something,
+[92:04 -> 92:07] like K in practice, we'll just continue
+[92:07 -> 92:10] until the maximum number of iterations is reached
+[92:10 -> 92:13] or the LLM outputs final answer.
+[92:13 -> 92:16] But basically there is a loop like here,
+[92:16 -> 92:21] then LLM dot invoke context,
+[92:26 -> 92:28] dot equal like this,
+[92:31 -> 92:32] or dot and action.
+[92:34 -> 92:35] This is the loop that I'm writing for you.
+[92:35 -> 92:36] This is just a very simple.
+[92:36 -> 92:40] file pseudocode of the loop that we don't have to worry about because it's
+[92:40 -> 92:43] being handled by the Lanchion. But basically we send the context to the
+[92:43 -> 92:48] LLM, we get the taught and action, then here we parse the action and send it to
+[92:48 -> 92:56] the model, run functions with action that was desired by the LLM, or if it's a set
+[92:56 -> 93:01] of actions, we can just go over them one by one. And then we call this
+[93:01 -> 93:15] observation and then context equal context plus observation. And that's it. So this is
+[93:15 -> 93:18] is basically the loop, very simple pseudo code of the loop.
+[93:27 -> 93:29] I think you are mute.
+[93:31 -> 93:33] Oh, maybe you cannot.
+[93:33 -> 93:35] If you want to raise your hand, then I can.
+[93:35 -> 93:47] Yeah. Yeah. So this is the loop then. Sorry, you know, because I got muted. I was looking
+[93:47 -> 93:52] with that thought action observation thing that is happening. This is a loop that you mentioned.
+[93:52 -> 93:56] Yes. This is a very simple loop. Yes. And we don't have to implement it. The land chain
+[93:56 -> 94:02] has it. Okay, you got it. And once once we start using
+[94:02 -> 94:09] Lang chain, are we also using, you know, system prompt with the
+[94:10 -> 94:14] with all that information we don't we don't because we are
+[94:14 -> 94:17] specifying basically, hey, we are saying, hey, agent that I want
+[94:17 -> 94:21] from you is zero shot react description. And there is a fixed
+[94:21 -> 94:24] system prompt that Lang chain internally hard coded for this
+[94:24 -> 94:32] kind of agent. So we went through it in the lecture. So if you print, if you print this
+[94:32 -> 94:35] agent, you would see the template.
+[94:35 -> 94:41] I see. So, okay, once then once we start using this land chain, we are not having this
+[94:41 -> 94:47] specific system prompt because the zero shot react has something in built. Yes, exactly.
+[94:47 -> 94:48] Okay.
+[94:48 -> 94:50] you need to provide this actual query.
+[94:55 -> 95:04] Okay, and like in the beginning, you know, we had this tool call, tool call in system prompt.
+[95:05 -> 95:15] In the system prompt, we specify. So, yeah, somewhere, yeah, here, like system prompt,
+[95:15 -> 95:19] at the top, you know, we have this tool call.
+[95:19 -> 95:23] So then it was later on printing something,
+[95:23 -> 95:28] right, print response that message zero later on.
+[95:28 -> 95:30] So that's basically the output of the LLM.
+[95:30 -> 95:32] So here is just a system prompt, right?
+[95:32 -> 95:34] We are just including the system prompt sending it
+[95:34 -> 95:37] to the LLM hoping that the LLM would follow it.
+[95:38 -> 95:40] The response that we saw here is basically
+[95:40 -> 95:42] we extract the actual content which is raw.
+[95:42 -> 95:44] And when we look at the raw,
+[95:44 -> 95:48] are hoping that it's following the system prompt in this case it's following.
+[95:48 -> 95:58] Okay, so this format that tool call in this out port, it is coming from system prompt, right?
+[95:58 -> 96:01] Just speaking from that, right?
+[96:01 -> 96:03] And something, could you repeat?
+[96:03 -> 96:06] You said it is very important, you mentioned.
+[96:06 -> 96:11] It's very, yeah, yeah, it's very important to specify this structure because if you want
+[96:11 -> 96:13] to implement from scratch, right?
+[96:13 -> 96:15] Because after the LLM outputs this,
+[96:15 -> 96:17] you want to parse it, right?
+[96:17 -> 96:18] LLM has no idea.
+[96:18 -> 96:21] LLM will just keep outputting this piece of text, right?
+[96:21 -> 96:24] What you want to do is ideally you want to pause
+[96:24 -> 96:27] this generation whenever there is a tool called token,
+[96:27 -> 96:29] and then you extract all these arguments
+[96:29 -> 96:30] and then actually calling those tools.
+[96:30 -> 96:32] So it's very important, you specify
+[96:32 -> 96:35] a very, very specific structure,
+[96:35 -> 96:37] and then it's also very important that the LLM you choose
+[96:37 -> 96:40] is capable and good enough to follow that structure.
+[96:40 -> 96:42] Otherwise you won't be able to parse it.
+[96:43 -> 96:43] Okay.
+[96:44 -> 96:44] Okay.
+[96:44 -> 96:51] And so now that we have land chains, so kind of we don't need to pay so much attention to that,
+[96:51 -> 96:56] all that other code that we are writing, right?
+[96:56 -> 96:57] We just have this land chain.
+[96:57 -> 96:58] That's true.
+[96:58 -> 97:03] This is more for building your family, you know, like knowing that land chain is not doing
+[97:03 -> 97:05] something like it's not doing magic.
+[97:05 -> 97:07] It's basically just a system prompt.
+[97:07 -> 97:09] And then it's just looping over functions.
+[97:09 -> 97:10] That's it.
+[97:12 -> 97:15] Okay, then this again, this looping over function that you say is the same
+[97:15 -> 97:16] thought action thing, right?
+[97:16 -> 97:21] No, no, no, no, that this is this is basically converting these
+[97:21 -> 97:23] bank these functions into a schema sign, including those.
+[97:24 -> 97:26] So we had this here.
+[97:27 -> 97:29] So see, we had a list of functions.
+[97:29 -> 97:30] In this case, it's a simple.
+[97:30 -> 97:34] So we have one function, but basically, Lang Chen, you just provide a list of
+[97:34 -> 97:35] functions to it.
+[97:35 -> 97:38] And then it looks over all those functions, extract their descriptions, and
+[97:38 -> 97:41] then include that as part of its system prompt.
+[97:44 -> 97:48] And then it follows that react loop during the generation.
+[97:48 -> 97:51] This part is more for when it's building its system prompt.
+[97:52 -> 97:54] Okay, so here what we wrote that, okay,
+[97:54 -> 97:57] this is how we get the schema,
+[97:57 -> 98:00] Lang chain or any other library
+[98:00 -> 98:02] is doing the same thing under the hood?
+[98:02 -> 98:05] It's doing the exact same thing under the hood,
+[98:05 -> 98:07] but we only need to specify or register it.
+[98:07 -> 98:09] You just add this decorator here.
+[98:11 -> 98:12] Yeah.
+[98:14 -> 98:15] Just another thing that, you know,
+[98:15 -> 98:17] for example, a library like,
+[98:17 -> 98:20] like, you know, we talked about this MCP servers,
+[98:20 -> 98:23] like say Slack will expose.
+[98:23 -> 98:27] So, you know, in that MCP server,
+[98:27 -> 98:31] there could be like hundreds or thousands of methods.
+[98:31 -> 98:35] So do we read that, you know,
+[98:35 -> 98:40] when we have the MCP client and we have this slacks MCP server,
+[98:40 -> 98:42] do we go through the documentation that, okay,
+[98:42 -> 98:45] these are the thousand or 10,000 methods
+[98:45 -> 98:49] and then use this week, write code for this one method,
+[98:49 -> 98:51] all that, do we do that?
+[98:51 -> 98:53] In practice, there has to be a way.
+[98:53 -> 98:55] So because otherwise, LLM won't know, right?
+[98:55 -> 99:00] It depends now on how is it a standard test.
+[99:00 -> 99:02] I mean, MCP has its own protocol, right?
+[99:02 -> 99:03] But at the end of the day,
+[99:03 -> 99:04] even if you're relying on MCP,
+[99:04 -> 99:06] would end up with the servers.json.
+[99:07 -> 99:11] Right? And for the servers.json, typically there can be also some
+[99:12 -> 99:16] like some descriptions or input output. So at the end of the day, there has to be a
+[99:16 -> 99:23] way to inform LLM that, hey, these are the functions and these are roughly the
+[99:23 -> 99:27] description of those functions. If we don't provide those, the LLM may try to
+[99:27 -> 99:31] guess from the names. So yeah.
+[99:31 -> 99:41] Oh, so in that way, then then what you're saying is like, like, we have to go through
+[99:41 -> 99:46] that documentation and in that that JSON file, we will be like, Oh, this question comes, so
+[99:46 -> 99:53] use this method, so 1000 say 1000 methods method code we would be mentioning.
+[99:53 -> 99:58] Yeah, but typically it's very easy. I mean, if it depends on like if you are using those
+[99:58 -> 100:01] as a user or as an AI builder.
+[100:01 -> 100:03] I mean, as an AI builder, if you want to build your own tools,
+[100:03 -> 100:06] you have to just implement those as those,
+[100:06 -> 100:08] add all those descriptions and everything.
+[100:08 -> 100:10] As an AI user, you can just go to MCP server
+[100:10 -> 100:13] and see what you have to add to your JSON file and just add it.
+[100:13 -> 100:16] And then your MCP client will just take care of it.
+[100:16 -> 100:18] You don't have to even worry about this.
+[100:18 -> 100:23] I'm trying to find if there are some examples here, but...
+[100:23 -> 100:28] So yeah, I mean, typically there are like descriptions, you know, so you don't really
+[100:28 -> 100:29] need to do anything.
+[100:29 -> 100:34] You can just, as soon as you know the MCP server that is up and you want to use it, you
+[100:34 -> 100:37] can just add it to your JSON file.
+[100:37 -> 100:43] So we don't, so then we don't need to go into the method like this, like this, get this
+[100:43 -> 100:46] method, get this method like that?
+[100:46 -> 100:57] No, I mean, let's say you like an MCP server and some companies are like creating some MCP server and making make it available to public.
+[100:57 -> 101:09] You can just go there and see what you have to add to your like JSON file and you can just add it. You don't have to do more. So that's why it's very powerful.
+[101:09 -> 101:14] Then after that it will internally figure out which method to call
+[101:14 -> 101:15] for that in some way.
+[101:15 -> 101:18] Yes, but yes, but again, it depends on if you are looking at this as
+[101:18 -> 101:22] AI user or as an AI builder because that's an AI user you don't have to worry.
+[101:22 -> 101:25] But if you are building something and relying on some emphasis,
+[101:25 -> 101:28] so you may need to do some custom changes, right?
+[101:28 -> 101:31] So in that case, you need to go to the code and make those custom changes.
+[101:32 -> 101:33] Oh, okay.
+[101:33 -> 101:34] Yeah.
+[101:34 -> 101:35] Okay.
+[101:35 -> 101:36] Yeah.
+[101:36 -> 101:40] I don't know why in that UI I posted it also.
+[101:40 -> 101:48] When I that that localos 5173 when I type something in it,
+[101:48 -> 101:50] it doesn't type anything.
+[101:50 -> 101:53] I don't have it running now. It's all planned.
+[101:53 -> 101:55] So I have also uploaded the solution.
+[101:55 -> 101:58] So maybe if you can also follow to Save that works.
+[101:58 -> 102:00] Okay, great. Thank you.
+[102:00 -> 102:01] Thank you.
+[102:01 -> 102:02] Sure.
+[102:02 -> 102:03] Rahul.
+[102:04 -> 102:05] Thanks, Ali.
+[102:05 -> 102:08] I just have a couple of questions in the similar lines.
+[102:08 -> 102:13] We don't have any examples of registering the MCP servers,
+[102:13 -> 102:17] but I'm assuming the method would be for registration as a tool,
+[102:17 -> 102:20] would be the same or the thing.
+[102:20 -> 102:22] Typically, it's the same. Again,
+[102:22 -> 102:25] it depends on the client host.
+[102:25 -> 102:27] I can share some resources after this.
+[102:27 -> 102:30] Please, I can share some resources.
+[102:30 -> 102:33] It's typically very simple because if
+[102:33 -> 102:37] everyone's is following MCP, then it's just a bunch of,
+[102:37 -> 102:40] there is not really much AI engineering work involved.
+[102:40 -> 102:41] It's just following that.
+[102:41 -> 102:45] I think Anthropic has also released a very good quick guides to
+[102:45 -> 102:51] set up your MCP on Cloud client.
+[102:51 -> 102:53] So, yeah, I can share some of those.
+[102:53 -> 102:56] Okay. Then just one follow-up.
+[102:56 -> 103:03] Whenever the owners of the NCP servers are making changes to what tools are available,
+[103:03 -> 103:11] do you have to re-register those tools? Or would the AI agent will automatically pick it up?
+[103:12 -> 103:16] I mean it depends on the change. I mean if the change is basically they are changing the signature
+[103:16 -> 103:25] or the like the input arguments. It is not here. But if they are changing things like that then
+[103:25 -> 103:30] it would fail because your system would no longer be able to successfully send requests to that server
+[103:30 -> 103:36] and get the response back. If it is basically if it's backward compatible, yes, if it's not
+[103:36 -> 103:43] compatible, then no. Okay, if you share that, we'll take a look. Just second one, on that,
+[103:44 -> 103:49] last time I asked you about this software code, which is go through the loop that you discuss,
+[103:49 -> 103:56] and then you said this is already being implemented by a line chain, which makes sense. But in real
+[103:56 -> 104:01] do you think any companies needing to implement their own
+[104:01 -> 104:04] looping logic on their own or do you think they will almost
+[104:04 -> 104:08] always rely on something like Langchin?
+[104:08 -> 104:12] Yeah, that's a good question. Most advanced labs, as far as I know, are having
+[104:12 -> 104:16] their own implementation and that's because they're using some very advanced
+[104:16 -> 104:20] techniques that are not also, many of those may not publicly available.
+[104:20 -> 104:23] I mean, most advanced labs these days are fairly closed
+[104:23 -> 104:30] so we don't know what's going on. But I believe that they're having their own implementation,
+[104:30 -> 104:34] they're not even following React. A lot of times they're just introducing additional compute
+[104:35 -> 104:41] for Infantecine so that they also add verifiers to keep fixing whatever are errors and then
+[104:41 -> 104:46] so they're not necessarily following React. So what they're having is typically not even implemented
+[104:46 -> 104:53] anywhere. But if this is for most advanced labs, but if it's a smaller startup that is
+[104:53 -> 104:57] is focused on building an application on top of what is available,
+[104:57 -> 105:01] then most of those are just relying on what is out there like launching.
+[105:01 -> 105:05] They don't implement this loop by themselves.
+[105:05 -> 105:07] When you said advanced labs,
+[105:07 -> 105:10] but what do you think about the customers who are making use of
+[105:10 -> 105:12] these tools to build the custom applications,
+[105:12 -> 105:14] whether it's chatbot or whether it's something else?
+[105:14 -> 105:18] Do you think they would likely use or build this custom software?
+[105:18 -> 105:21] Do you think they would use it out of the box?
+[105:21 -> 105:24] Can you elaborate?
+[105:24 -> 105:29] Well, like a company implementing say chatbot for its customers.
+[105:29 -> 105:36] Would they likely to use something like Leng chain or depend on Leng chain who have implemented
+[105:36 -> 105:40] this reaction or do you think they can also explore the possibility of implementing that
+[105:40 -> 105:42] logic on their own?
+[105:42 -> 105:43] I mean, they can.
+[105:43 -> 105:46] I mean, again, it's not a big deal implementing these things.
+[105:46 -> 105:51] A lot of times I've seen startups, they're just relying on what is already out there.
+[105:51 -> 105:54] if they don't have a very custom use case.
+[105:54 -> 105:56] For example, if they are just following React,
+[105:56 -> 105:59] or they just want to collect information from web
+[105:59 -> 106:02] and just compress them and answer user's question,
+[106:02 -> 106:03] there is no point to make it,
+[106:03 -> 106:06] there is no custom use case.
+[106:06 -> 106:07] So they just rely on it.
+[106:07 -> 106:09] But if there is a startup or they're building something
+[106:09 -> 106:13] very unique, like a medical kind of answering questions
+[106:13 -> 106:16] or things like that, which requires more adaptations
+[106:16 -> 106:19] and custom modifications,
+[106:19 -> 106:22] then it's very likely that they implement their own.
+[106:23 -> 106:24] Okay, thanks.
+[106:25 -> 106:26] Yeah.
+[106:29 -> 106:30] You see it?
+[106:32 -> 106:33] Oh, highly.
+[106:33 -> 106:37] I hope you're enjoying the weather today as predicted by your agent.
+[106:38 -> 106:40] Yep, it's raining from that morning.
+[106:42 -> 106:46] Yeah, but I just have like, yeah, I am also in BEDA.
+[106:46 -> 106:48] So I can understand the feeling.
+[106:49 -> 106:54] My first question would be because like when you are doing these tests, we see that different
+[106:54 -> 107:01] LLM models are behaving incorrectly, either they are failing or they are producing the wrong results.
+[107:01 -> 107:08] But I have seen some attempts online, I did not like dig deeper, is that some folks are trying to
+[107:09 -> 107:14] send the prompt to multiple models at the same time and then try to collect the most accurate
+[107:14 -> 107:19] results before returning it back to the client.
+[107:19 -> 107:21] So what exact techniques, I mean, any idea
+[107:21 -> 107:23] of like what text text there might be using,
+[107:23 -> 107:26] probably perplexity is also doing it.
+[107:26 -> 107:29] I think part of that question would be like,
+[107:29 -> 107:33] maybe depending on what the question is by the end user,
+[107:33 -> 107:36] they pick and choose, okay, which models are perfectly suited
+[107:36 -> 107:39] to these kind of questions, and then they collect the results
+[107:39 -> 107:40] and choose the best.
+[107:40 -> 107:45] Yeah, that's an excellent question.
+[107:45 -> 107:48] And that's basically the content of the guided learning
+[107:48 -> 107:50] that was just released today.
+[107:50 -> 107:51] We go over all different techniques
+[107:51 -> 107:54] that you can potentially increase the inference time budget.
+[107:54 -> 107:56] And increasing inference time budget
+[107:56 -> 107:59] also includes that sending your request to multiple elements
+[107:59 -> 108:02] and then getting the responses back
+[108:02 -> 108:04] and then figuring out which ones are the best
+[108:04 -> 108:06] and to only keep those and discard everything else.
+[108:06 -> 108:13] This is just one very simple naive way of using your additional compute budget at
+[108:13 -> 108:17] inference time, but there are also more advanced or smarter techniques.
+[108:17 -> 108:20] So those are covered in the new guided learning.
+[108:20 -> 108:24] Um, and then there was another part of your question.
+[108:24 -> 108:26] What was the other part of your question?
+[108:28 -> 108:34] Uh, yeah, I mean, choosing the best response of like how to validate what is the best
+[108:34 -> 108:36] response and, uh, yeah,
+[108:36 -> 108:40] So yeah, that fully covered in the new guided learning.
+[108:40 -> 108:44] So I think it would be covered there.
+[108:44 -> 108:46] Yeah, but it is possible.
+[108:46 -> 108:53] Just to answer your questions, you can just run multiple models in a very smart or like algorithmic way
+[108:53 -> 108:59] and then get the best responses back and use those or continue from there to generate more tokens.
+[109:00 -> 109:05] Yeah, that's good to know that some of it you are covering because like we're very curious that,
+[109:05 -> 109:11] know, the company's life or plastic because when we like, listen to their interviews, they
+[109:11 -> 109:15] sound like they're doing a lot of engineering. So we're really curious that end of the day
+[109:15 -> 109:21] that they're using, you know, these multiple models and what kind of fine tuning or, you know,
+[109:22 -> 109:28] so we're like curious into that sort of and he's kind of very sure about where they're heading to,
+[109:28 -> 109:34] looks like they're doing a lot of advancements. So, is it, to want to like understand, you know,
+[109:35 -> 109:41] these things are constantly evolving and you just want to keep up to date with what's going on in this
+[109:41 -> 109:48] space. Yeah, they are constantly evolving. I mean, generally what happens is that like they're
+[109:48 -> 109:54] every day there are papers. But over time, it usually becomes clear which of those papers are
+[109:54 -> 110:01] more fundamental and are proving to work well at scale, again in advanced labs. So most of the
+[110:01 -> 110:05] the topics that are covered in the next upcoming
+[110:05 -> 110:11] guided learning, basically focuses on all those already proven to work well techniques,
+[110:11 -> 110:15] both for training time and inference time.
+[110:15 -> 110:19] And all of this basically goes back to this Monte Carlo's research technique.
+[110:19 -> 110:25] I'm not finding a good
+[110:25 -> 110:29] URL here, but this might be useful to take a look.
+[110:29 -> 110:37] But basically just the idea is to increase your inference time compute and then this would give you a lot of improvement in terms of quality.
+[110:38 -> 110:43] Okay. Thanks, Ali. I'll just quickly move on to the next question.
+[110:43 -> 110:51] There's this explain about the land gender day. How is it different from the land graph and what is the problem that land graph solves?
+[110:51 -> 110:55] And are you going to cover that like later on? I'm not sure.
+[110:55 -> 110:58] So Langruff, we are not going to cover it.
+[110:58 -> 111:04] I can ask you a question from Chad Japiti to see if it also confirms my answer,
+[111:04 -> 111:08] but I'm going to first answer and then I'm going to ask Chad Japiti.
+[111:08 -> 111:15] Langruff is more for people at least before the new releases.
+[111:15 -> 111:20] It was more for like, if you are focused less, if you are not a developer,
+[111:20 -> 111:23] If you want to basically build your agents more through
+[111:23 -> 111:28] simple UI work and you have less familiarity with decoding,
+[111:28 -> 111:30] then Langgraph might be a better choice.
+[111:30 -> 111:32] And then Langchain was more for giving you actual
+[111:32 -> 111:35] implementations and codes and then you can just,
+[111:35 -> 111:36] it gives you more flexibility,
+[111:36 -> 111:39] but it requires more also expertise to use it.
+[111:39 -> 111:41] But just to make sure I'm correct.
+[111:42 -> 111:44] Then to use Langchain.
+[111:45 -> 111:49] And then to use Langgraph.
+[111:49 -> 112:05] I think there is not much, there is not.
+[112:05 -> 112:08] I think it's mostly what I just shared.
+[112:08 -> 112:12] Use Langchane when you need linear or lightly branch at pipeline.
+[112:12 -> 112:15] Use Langraff when you need a stateful multi step.
+[112:15 -> 112:18] Uh, mental, Langchain is a library of building blocks.
+[112:19 -> 112:22] Langgraph is an execution engineer for graphs.
+[112:22 -> 112:24] You define nodes as p-o functions.
+[112:24 -> 112:29] So basically it's more, um, when Langchain is better fit.
+[112:31 -> 112:33] I mean, when Langgraph is a.
+[112:33 -> 112:49] Okay, so I was not fully correct.
+[112:49 -> 112:54] But basically you can just refer to this I I'm not in a, I don't feel confident enough to
+[112:54 -> 112:59] answer this question but I have to read more.
+[112:59 -> 113:04] I'll take a look.
+[113:04 -> 113:09] My last question is about probably a follower from the previous question where the previous
+[113:09 -> 113:17] participant is like this Lang Chang, you also mentioned that it's not like built for production
+[113:17 -> 113:23] scale, maybe for enterprises, maybe for a small company, it is fine.
+[113:23 -> 113:29] I also hear that Lang Chang is not something that we basically implement in production
+[113:29 -> 113:31] enterprise-grade solutions.
+[113:31 -> 113:38] So is it any open source or proprietary frameworks
+[113:40 -> 113:44] that we usually lean towards for the serious implementation
+[113:44 -> 113:48] with the enterprise level implementations?
+[113:48 -> 113:48] Yeah, that's a great question.
+[113:48 -> 113:50] I think there was a thread that I have listed,
+[113:50 -> 113:53] a couple of potential frameworks that you can start looking
+[113:53 -> 113:54] into.
+[113:54 -> 113:58] I can pin you there and then you can look into it.
+[113:58 -> 114:01] So yeah, I mean, Lang chain, as you mentioned,
+[114:01 -> 114:04] some smaller companies are using them.
+[114:04 -> 114:06] Also maybe some of them are using for production,
+[114:06 -> 114:08] but they're also more efficient advanced libraries
+[114:08 -> 114:11] that are implemented and optimized for production.
+[114:11 -> 114:14] I am going to tag you in the thread.
+[114:15 -> 114:16] Yeah, thank you Lee.
+[114:16 -> 114:17] That's it, honestly.
+[114:17 -> 114:18] Yeah, sure.
+[114:21 -> 114:22] What, Viva?
+[114:23 -> 114:24] Hey, thanks Ali.
+[114:26 -> 114:27] So I have two questions.
+[114:27 -> 114:34] first one is in your example, right? If we have asked what's the weather, just this question,
+[114:34 -> 114:41] didn't specify which city or something, how does it ask the follow, will it ask a follow-up question
+[114:41 -> 114:49] to complete the task? That's a very good question.
+[114:49 -> 114:54] I just, the answer is I don't know.
+[114:54 -> 114:59] I think chat GPT also, okay, chat GPT for sure it asks,
+[115:00 -> 115:01] how is the weather is not a good example
+[115:01 -> 115:03] because it already knows my location,
+[115:03 -> 115:07] but let's say what are, yeah.
+[115:07 -> 115:10] Can you, do you have any other example in mind?
+[115:10 -> 115:13] It is not related to, first I wanna make sure
+[115:13 -> 115:15] if chat GPT asks that follow up questions,
+[115:15 -> 115:19] and then we can go and test it on our own JAMA model.
+[115:21 -> 115:25] Maybe what is the refund policy?
+[115:27 -> 115:30] Refund is also not good because it probably assumes
+[115:30 -> 115:32] that I'm asking about charge Bt.
+[115:33 -> 115:36] Yeah, anyway, so let me just go to here.
+[115:36 -> 115:38] Yeah, for example, if you can ask,
+[115:38 -> 115:40] like my car is not starting, that's it.
+[115:40 -> 115:44] So you should have asked what make and model kind of thing.
+[115:45 -> 115:55] So I see in the chat traffic outside, I think that's a good example.
+[115:55 -> 115:58] But it already knows my location.
+[115:58 -> 116:02] But anyway, so let's narrow down where your core.
+[116:02 -> 116:05] Okay, it seems that it's also making some assumptions and answering it.
+[116:05 -> 116:08] So it's very likely that our model would also do the same.
+[116:08 -> 116:13] So what, you know, probably what chat repeated does is always ask for a lot of questions.
+[116:13 -> 116:16] that's different mechanisms, you can implement this.
+[116:16 -> 116:18] But by default, it's not really,
+[116:18 -> 116:20] it's just a start answering it.
+[116:20 -> 116:26] Okay. So in short, which layer at what step do we need to
+[116:26 -> 116:31] build that functionality for it to ask this follow-up question before going to answer?
+[116:31 -> 116:33] In the reinforcement learning part.
+[116:33 -> 116:35] In the reinforcement learning part,
+[116:35 -> 116:42] you can also upvote the attempts that are also suggesting some alternatives.
+[116:42 -> 116:44] Again, this is one way. There might be multiple ways.
+[116:44 -> 116:48] You can always have a very light model, lightweight model,
+[116:48 -> 116:50] that right after this generation is complete.
+[116:50 -> 116:54] It takes everything here and then asks one or two follow-up questions.
+[116:54 -> 116:57] But the other way is basically you train your model on a data like this.
+[116:57 -> 117:01] So there are questions, answers, and a relevant follow-up question.
+[117:01 -> 117:04] And then during the reinforcement learning, you will just upload those.
+[117:04 -> 117:09] So the model becomes more likely to generate some relevant follow-up questions whenever needed.
+[117:09 -> 117:11] It just happens during training.
+[117:12 -> 117:21] Okay. I'm thinking it can be done at a small level as part of the examples that we provide
+[117:21 -> 117:32] in the context. So if our chatbot is very purpose-built for a particular domain, necessary pair or
+[117:32 -> 117:36] something, we could have put much many more questions and answers in the context itself
+[117:36 -> 117:42] so that it only goes through that and then interpret the questions based on the context
+[117:42 -> 117:44] roughly before it can process those.
+[117:44 -> 117:45] Yeah, yeah.
+[117:45 -> 117:48] Those are all interesting things or modifications and additions
+[117:48 -> 117:51] that you can always try, and it's nice.
+[117:51 -> 117:53] Again, the core, you have access to the core.
+[117:53 -> 117:55] So here you have the full flexibility to do whatever you want.
+[117:55 -> 117:58] You can also always include the chat history,
+[117:58 -> 118:00] or you can also have a very lightweight model,
+[118:00 -> 118:03] like Gemma 31 billion or even 270 million.
+[118:03 -> 118:05] And then whenever there is a response,
+[118:05 -> 118:07] like after this is Boston, Barbara, today, or Bayer,
+[118:07 -> 118:11] you can just send it back to separately and independently
+[118:11 -> 118:14] send it to this lightweight model and ask this model to
+[118:14 -> 118:16] generate some relevant or follow-up questions.
+[118:16 -> 118:21] And you just also append that as the final output and then show it to the user.
+[118:21 -> 118:24] Got it. Thank you.
+[118:24 -> 118:26] Next question will be regarding the tools.
+[118:26 -> 118:29] So let's say I have an external API,
+[118:29 -> 118:31] so it has multiple endpoints.
+[118:31 -> 118:37] So one endpoint will not give you all the information that
+[118:37 -> 118:43] agent that LLM can use to answer the question. So it has to call the API in a hierarchical way
+[118:43 -> 118:51] one after another to get the more information out of it. How does LLM know that it has to make
+[118:52 -> 118:58] this next API with these parameters to get further information?
+[119:01 -> 119:06] So basically the LLM at any point, it basically has a context and then its goal is just to continue
+[119:07 -> 119:09] adding more tokens to the end of it.
+[119:09 -> 119:12] Based on that context, if the model is trained good,
+[119:12 -> 119:14] it should know at what point is it
+[119:14 -> 119:18] necessary to use one of the tools that are already in its context.
+[119:19 -> 119:23] The model, the LLM itself is just a next token predictor.
+[119:23 -> 119:25] It always has a certain context,
+[119:25 -> 119:26] including all the past conversations,
+[119:26 -> 119:28] all available tools,
+[119:28 -> 119:30] all the observations and anything like that,
+[119:30 -> 119:32] and then it just starts to continue the prediction.
+[119:32 -> 119:34] As part of this continuing,
+[119:34 -> 119:37] like continue the next token prediction.
+[119:37 -> 119:39] As part of this continuation, it always
+[119:39 -> 119:46] knows that when is the right time to ask for a tool calling,
+[119:46 -> 119:49] and what are the right arguments?
+[119:49 -> 119:50] Assuming that the LLM is good enough.
+[119:50 -> 119:53] If it's not good enough, like this one that we just saw,
+[119:53 -> 119:55] whenever the context become more complex,
+[119:55 -> 119:59] it would just not be as effective.
+[119:59 -> 119:59] Right.
+[119:59 -> 120:02] And then as of like at the same point of time,
+[120:02 -> 120:04] it has to have access to all the documentation
+[120:04 -> 120:06] so that it knows which API for what purpose.
+[120:06 -> 120:09] Those are also part of the context.
+[120:09 -> 120:10] So at the end, everything, I mean,
+[120:10 -> 120:13] the model has only one thing, context.
+[120:13 -> 120:14] It doesn't have anything else.
+[120:14 -> 120:16] And this context is just a sequence of tokens.
+[120:16 -> 120:17] That's it.
+[120:17 -> 120:20] This is all the LLM would see at any given point.
+[120:25 -> 120:27] Yeah, thank you.
+[120:27 -> 120:27] Yeah, yeah.
+[120:30 -> 120:31] Niharika.
+[120:32 -> 120:43] Hello. Hey, hi, Ellie. Yeah. Thank you for today's session. I have a question on the same line.
+[120:43 -> 120:49] So when we say that all these models are frozen, right, they're understanding tokens, everything
+[120:49 -> 120:57] is frozen, then how it is thinking here, you know, I see that in this code, we are using
+[120:57 -> 121:06] an agent where we are passing to Sellem agent type. Is this something outside of the model,
+[121:06 -> 121:14] this agent is making LLM2, you know, think and understand and then respond. Is this what is going on?
+[121:14 -> 121:19] Exactly. So the agent, let me find the good one.
+[121:19 -> 121:30] with one. Yeah, it's fine. The agent is this guy. This is the agent. It's just coordinating.
+[121:30 -> 121:36] It's just sitting in between the LLM and a bunch of tools. And it's just coordinates everything.
+[121:36 -> 121:44] It talks with LLM and ask LLM to generate tokens one by one. Whenever the LLM produces a tool
+[121:44 -> 121:46] calling a desire to call the tool.
+[121:46 -> 121:49] The software would pause its interaction with the LLM.
+[121:49 -> 121:52] It would parse and find this thing with all the arguments
+[121:52 -> 121:53] and tools.
+[121:53 -> 121:55] It would go to the proper function, send it,
+[121:55 -> 121:57] get the response back.
+[121:57 -> 121:58] And then once it has the response back,
+[121:58 -> 122:01] it would update the context of this LLM by adding this
+[122:01 -> 122:03] as an observation.
+[122:03 -> 122:05] And then just send it back to the LLM again
+[122:05 -> 122:07] and continue the generation.
+[122:07 -> 122:09] As soon as the LLM outputs something,
+[122:09 -> 122:13] that shows that it's over like a final answer is something.
+[122:13 -> 122:15] The software would recognize that moment
+[122:15 -> 122:17] and then it would stop talking with LLM
+[122:17 -> 122:19] and then it would just send the output,
+[122:19 -> 122:20] the final output to the user.
+[122:22 -> 122:24] Now when we are following a React format,
+[122:24 -> 122:26] it's still the same software.
+[122:26 -> 122:29] It would just put everything in a loop.
+[122:29 -> 122:31] Talk with the LLM, get the tool calling,
+[122:31 -> 122:33] call this, get the observations,
+[122:33 -> 122:37] and then it goes to the next iteration in the loop
+[122:37 -> 122:39] and sends it back to the LLM.
+[122:39 -> 122:40] It would just keep doing it
+[122:40 -> 122:43] until the final answer is there.
+[122:46 -> 122:49] So, in this case then software is something
+[122:49 -> 122:52] which is making LLM to respond to the question.
+[122:52 -> 122:56] So software is something which is adding a context
+[122:56 -> 122:58] and providing all that context.
+[122:58 -> 123:01] Then what is that, that is different coming up
+[123:01 -> 123:04] with each and every model, every now and then
+[123:04 -> 123:06] there is some new model is coming up, right?
+[123:06 -> 123:10] So how models are getting smarter
+[123:10 -> 123:13] when software is doing most of the work here?
+[123:13 -> 123:18] Well, just to clarify,
+[123:18 -> 123:21] the software is not really doing the important work here.
+[123:21 -> 123:24] The software is doing the coordination work.
+[123:24 -> 123:27] And that's why it's typically very, very simple.
+[123:27 -> 123:29] The important work like the
+[123:28 -> 123:34] very important work, like the actual brain of the system is still the LLM. If at any point
+[123:34 -> 123:40] the LLM cannot correctly process its context window and generate the next logins, then the
+[123:40 -> 123:46] whole system would fail. So the fact that every once in a while you hear that companies
+[123:46 -> 123:53] are coming up with better LLMs that can think better, can decide which tools to use better.
+[123:53 -> 123:57] Basically this green box is going to be replaced with something more powerful. And this is very
+[123:57 -> 124:01] important you saw in our project like everything was right the agent the code
+[124:01 -> 124:06] everything was good the agent right for loop everything look good just by using
+[124:06 -> 124:17] a very smaller model this entire thing failed. So yeah okay and so is there any
+[124:17 -> 124:22] recommended models to be used with Langchin because in the example you showed
+[124:22 -> 124:26] that it's expecting some final answer or something right where it has to stop
+[124:26 -> 124:35] stop that loop. So how do we know, what are the recommended models to be used with the
+[124:35 -> 124:36] Lang chain?
+[124:36 -> 124:40] Yeah. So I think the ones that you can for the tool calling and react framework, you can
+[124:40 -> 124:45] also rely on the tools here and you see all the models that are following that. But in
+[124:45 -> 124:49] general, you can also test some other models. This may not be comprehensive.
+[124:49 -> 124:53] So is this like for the agent type?
+[124:53 -> 124:55] Yeah, you mentioned agent type also, right?
+[124:55 -> 124:59] Like we are using one of the agent types.
+[124:59 -> 125:01] Yeah, we are using the,
+[125:01 -> 125:03] so that agent type is more just a specifying,
+[125:03 -> 125:04] like the React framework,
+[125:04 -> 125:09] like think, like taught action observation.
+[125:09 -> 125:11] So it's just putting the,
+[125:11 -> 125:13] it's baked in the system prompt.
+[125:13 -> 125:15] This part is basically the models behavior.
+[125:15 -> 125:17] These are the models that are trained for tool calling.
+[125:17 -> 125:18] And you can say, I mean,
+[125:18 -> 125:21] it goes all the way up to like 400 billion parameters.
+[125:21 -> 125:24] So these models can be quite, quite powerful,
+[125:24 -> 125:26] assuming that you have machine to run them.
+[125:26 -> 125:29] I suggest you start with this and just pick the biggest model
+[125:29 -> 125:32] that your machine can afford.
+[125:32 -> 125:35] In my case, I was able to run the latest gem theory
+[125:35 -> 125:42] and Lama 2 or Lama 3, but these models are latest
+[125:42 -> 125:45] are like I think at most, it was just a few,
+[125:48 -> 125:54] It's just a few gigabytes at the end of the day.
+[125:54 -> 125:58] So it's not really, it's not for sure it's not over 10 billion parameters.
+[125:58 -> 126:01] But these teams should be worked quite well.
+[126:01 -> 126:05] Both the Gemma theory and the Lama 3 worked quite well.
+[126:05 -> 126:07] And both are approximately the same size.
+[126:07 -> 126:10] Lama theory is bigger, 4.7 gigabytes.
+[126:10 -> 126:13] So probably it has more parameters.
+[126:13 -> 126:14] Okay.
+[126:14 -> 126:15] Okay, got it.
+[126:15 -> 126:18] And I have one more basic question.
+[126:18 -> 126:21] So you are also using roles, right?
+[126:21 -> 126:23] So one is system role, one is user role.
+[126:23 -> 126:26] So is this like something that model understand,
+[126:26 -> 126:31] like these roles and are there more roles that we can pass?
+[126:32 -> 126:34] No, there is not the system understands
+[126:34 -> 126:35] and there is not more roles.
+[126:35 -> 126:37] It's a system prompt.
+[126:37 -> 126:40] Some models are also trained with developer prompt,
+[126:40 -> 126:44] but almost all models like chat models are trained
+[126:44 -> 126:48] and they understand system prompt and user prompt.
+[126:48 -> 126:50] For example, here in the tick to organize verify,
+[126:50 -> 126:52] select like GBT4,
+[126:52 -> 126:55] you would see there is a system prompt, user prompt,
+[126:55 -> 126:56] and assistant.
+[126:56 -> 127:00] Assistant basically is the response of the edit,
+[127:00 -> 127:02] so that you can maintain a chat history.
+[127:02 -> 127:03] So,
+[127:05 -> 127:07] basically system prompt is your helpful assistant,
+[127:07 -> 127:10] and the user prompt is your name.
+[127:11 -> 127:12] And then under the hood,
+[127:12 -> 127:16] these two would be translated to formatted like this.
+[127:16 -> 127:18] So these are very special tokens.
+[127:18 -> 127:20] So the model understands and distinguish
+[127:20 -> 127:22] between system prompt and user prompt.
+[127:22 -> 127:23] And then at the end of the day,
+[127:23 -> 127:26] the model would see is not even this list.
+[127:26 -> 127:28] But the model since it's trained
+[127:28 -> 127:30] on this kind of formatted inputs,
+[127:30 -> 127:32] it already knows what is system prompt,
+[127:32 -> 127:35] what is user prompt and what is like assistant.
+[127:38 -> 127:39] And one more question.
+[127:39 -> 127:44] So a system prompt is something which will always be in the memory,
+[127:44 -> 127:47] and user prompt is something which is always dynamic, right?
+[127:49 -> 127:54] So is typically fixed, but you still can change it if you want.
+[127:54 -> 127:56] I mean, it just depends on your implementation.
+[127:56 -> 128:00] It's expected to be something more static and less dynamic.
+[128:01 -> 128:03] And the user prompt, yes, it would always be the,
+[128:03 -> 128:06] whatever the most recent or more request from the user is.
+[128:06 -> 128:11] But again, I've seen examples where you have to change the system prompt also in every run.
+[128:11 -> 128:13] It's not really recom.
+[128:13 -> 128:17] I mean, you can do it if there is a custom need.
+[128:17 -> 128:24] But most use cases, the system prompt is usually static and it's not changing frequently.
+[128:24 -> 128:28] Then how it is helping?
+[128:28 -> 128:29] If it is changing frequently,
+[128:29 -> 128:36] how system prompt is helping with all this execution of queries?
+[128:36 -> 128:40] Basically, system prompt, you can think of it as just additional context.
+[128:40 -> 128:45] I mean, it's not going to interfere or create any conflicts with the entire process.
+[128:45 -> 128:50] It's just a part of some additional context that you want the model to be always aware of.
+[128:50 -> 128:54] For example, in your system prompt, you can always include your name is Gemma,
+[128:54 -> 128:57] like the model, your AI system, something like that.
+[128:57 -> 129:00] So basically, anytime this model would interact with the users,
+[129:00 -> 129:05] it has access to this part of the initial context that you are giving it manually.
+[129:05 -> 129:07] So it can just answer better.
+[129:08 -> 129:14] And in case let's say today we went with an example of weather API, right?
+[129:14 -> 129:16] Just getting a weather call.
+[129:16 -> 129:20] Likewise, if we have like hundreds or thousands of multiple APIs,
+[129:22 -> 129:26] like would that be an efficient system prompt, right?
+[129:26 -> 129:32] If we add all these schemas for those many functions, right?
+[129:32 -> 129:36] thousands of functions, will that be efficient?
+[129:36 -> 129:38] That's a good question.
+[129:38 -> 129:43] It is in general, there is a context window that the LLM can process.
+[129:43 -> 129:46] So once you go beyond that context window,
+[129:46 -> 129:47] the LLM would not be effective anymore.
+[129:47 -> 129:52] So at any given point, you want to make sure that your context window is within that,
+[129:52 -> 129:54] your context is within the range of context window,
+[129:54 -> 129:56] that the LLM can support.
+[129:56 -> 130:00] And right now, I think it's in a range of thousands of tokens,
+[130:00 -> 130:02] hundreds of thousands of tokens.
+[130:02 -> 130:05] Now, you're right, one concern with adding lots of tools
+[130:05 -> 130:09] is that you are basically occupying part of this context
+[130:09 -> 130:12] budget, but just including all those tools.
+[130:13 -> 130:15] And there is a trade-off.
+[130:15 -> 130:18] It depends, I mean, if you have like hundreds of,
+[130:18 -> 130:20] like tens of thousands of tools,
+[130:20 -> 130:22] then you may run into issues
+[130:22 -> 130:24] because your context window is limited.
+[130:26 -> 130:28] So there are also some advanced mechanisms
+[130:28 -> 130:31] there you can selectively pick the relevant functions
+[130:31 -> 130:34] and just include those in your context window.
+[130:34 -> 130:37] But yeah, that's a valid point and concern
+[130:37 -> 130:39] that you are bringing up.
+[130:42 -> 130:48] So in production scenario, how do we go about it?
+[130:48 -> 130:50] Because then there is a lot of conditional logic involved.
+[130:50 -> 130:57] If you want to limit the tools at runtime,
+[130:57 -> 131:00] then you're adding that conditional logic
+[131:00 -> 131:02] and that will delay your responses, right?
+[131:04 -> 131:06] So I'm just trying to understand.
+[131:06 -> 131:09] Typically the bottleneck of these systems
+[131:09 -> 131:14] are not the additional logic or retrieval part that you have.
+[131:14 -> 131:17] Typically the bottleneck is still the generation part,
+[131:17 -> 131:19] which is the part that you're interacting with the elements
+[131:19 -> 131:22] because those are the parts where requires
+[131:22 -> 131:25] to have billions of parameters and transformations.
+[131:25 -> 131:28] In production systems, in a case like this,
+[131:28 -> 131:32] if you have hundreds of tools or thousands of tools,
+[131:32 -> 131:34] the best way is to have an additional retrieval component
+[131:34 -> 131:38] similar to what we saw in the RAG lecture.
+[131:38 -> 131:41] We have an additional retrieval based on what the users'
+[131:41 -> 131:43] question and the current existing context is.
+[131:43 -> 131:46] It goes, and out of those hundred functions,
+[131:46 -> 131:50] it tries to retrieve the most top 10 relevant functions,
+[131:50 -> 131:53] and then it would only include those
+[131:53 -> 131:55] in the context of the LLM.
+[131:55 -> 131:59] And then once it's included, then it would send the context to the to the LMS.
+[131:59 -> 132:03] So at that in that particular iteration, the LMS would only see 10 functions available,
+[132:03 -> 132:05] not thousands of function available.
+[132:05 -> 132:09] So we are going to save more of that context in the context window.
+[132:09 -> 132:15] So the LMS get more, we basically can include more important information in the context,
+[132:15 -> 132:18] like previous chat history, previous interactions and so on.
+[132:19 -> 132:20] Okay, got it.
+[132:20 -> 132:27] And is that like, is that a format that we have to follow like all these function definitions
+[132:27 -> 132:35] and all that we are passing or we can just you know train or add that just the function
+[132:35 -> 132:42] name in the system prompt so that whenever the software is calling LLML, LLM can just give
+[132:42 -> 132:47] the name of the function and rest of the things those inputs whatever required will be with
+[132:47 -> 132:49] the software itself, right?
+[132:49 -> 132:52] And then we can make calls accordingly.
+[132:52 -> 132:55] I mean, I'm not just getting that understanding,
+[132:55 -> 132:59] like, why do we have to provide a function signature
+[132:59 -> 133:00] to the system from you?
+[133:00 -> 133:01] You don't have to.
+[133:01 -> 133:05] It's going to be taken care of by the by the line chain.
+[133:05 -> 133:08] So basically, each time you retrieve most relevant functions,
+[133:08 -> 133:09] you can just include it in this list
+[133:09 -> 133:12] and reinitialize your agent and make sure
+[133:12 -> 133:15] that you also keep track of the context
+[133:15 -> 133:17] and then send the context there.
+[133:17 -> 133:21] Also, Langchin may also allow you to modify the tools dynamically.
+[133:21 -> 133:26] So basically, in each iteration, you may be able to also update the tools.
+[133:26 -> 133:29] But if not, you can just keep track of the context and initialize your agent again.
+[133:30 -> 133:34] Okay, but you also mentioned that Langchin, we don't use for production scenarios, right?
+[133:34 -> 133:40] Then we have to rely on the manual payoff.
+[133:40 -> 133:45] No, I mean, also other frameworks, they would also give you flexibility to modify many of these.
+[133:45 -> 133:48] It's just more efficient and optimized implementation for production.
+[133:48 -> 133:53] It doesn't mean that they're not going to give you access to many of these low-level details.
+[133:54 -> 133:59] OK, so are there any recommended frameworks like Langchain for production scenarios?
+[134:00 -> 134:01] Yeah, I there was a threat.
+[134:01 -> 134:04] I can I can also please post your question.
+[134:04 -> 134:05] I would share the threat.
+[134:05 -> 134:08] I've already shared I think a few examples.
+[134:08 -> 134:09] OK, sure.
+[134:09 -> 134:10] Thanks a lot, Ali.
+[134:10 -> 134:11] I'm done with my questions.
+[134:11 -> 134:12] Thank you so much.
+[134:12 -> 134:13] Yeah, sure.
+[134:15 -> 134:18] Deepan, with her.
+[134:18 -> 134:26] Hi, Ali. Thank you for today's session. I had three questions, actually. One of the
+[134:26 -> 134:33] first thing I wanted to ask is, I know we were working in a local setup, but how do actually
+[134:33 -> 134:39] in a real scenario, how do streaming token works? Like when you type something in GPT,
+[134:39 -> 134:44] as it seems like someone is typing back, as an LLM is always predicting one token at a
+[134:44 -> 134:56] So how is the response being sent back is like when we go to any of these GPT or like any of these UI where they are LMM sending back response.
+[134:56 -> 135:08] Oh, it's the same basically you saw the UI that we created basically this whole loop continues and once the LMM basically outputs the last token, this dot here.
+[135:08 -> 135:16] here. So but usually we will see right Boston is warmer today. That's how the tokens are
+[135:16 -> 135:21] stream at runtime, right? So does it? Yeah, yeah, yeah, it can be a stream. I mean, it
+[135:21 -> 135:25] doesn't so basically that's more a UI and a streaming thing. I mean, okay, so if you think
+[135:25 -> 135:32] of it simply, first everything should be generated. And as soon as it's over, this can
+[135:32 -> 135:37] be shown to the user. Now there is this streaming capability which like JADGPT and all other chat
+[135:37 -> 135:40] but so relying on and that is basically as long.
+[135:40 -> 135:42] So as the model is producing tokens,
+[135:42 -> 135:44] it's being shown to the user,
+[135:44 -> 135:46] assuming that it's not a thinking model.
+[135:46 -> 135:48] Thinking model, we would go over it this week.
+[135:48 -> 135:51] So let's assume that it's not thinking model.
+[135:51 -> 135:53] So as long as it's just generating tokens,
+[135:53 -> 135:55] it's being shown to the user in the UI.
+[135:56 -> 135:57] Okay, okay.
+[135:57 -> 135:59] So it's nothing to do with like,
+[135:59 -> 136:02] it's just based on the UI,
+[136:02 -> 136:03] it's nothing to do with the model's output.
+[136:03 -> 136:05] No, no, no, the model, I mean, actually,
+[136:05 -> 136:10] I mean, historically, I mean, the reason that I think Chad GPT was just showing those token
+[136:10 -> 136:13] by token because it's interesting.
+[136:13 -> 136:18] I think it was because just the model was producing tokens one by one.
+[136:18 -> 136:23] So then in the very first release of Chad GPT, they also decided to just show those tokens
+[136:23 -> 136:27] one by one as it's being produced.
+[136:27 -> 136:31] But yeah, it's not going to change any logic or the logic is still the same.
+[136:31 -> 136:32] Okay, okay.
+[136:32 -> 136:36] And I had another question about the latency, basically,
+[136:36 -> 136:39] right, most of the example that we saw,
+[136:39 -> 136:42] we were looking at like 10 seconds plus latency.
+[136:42 -> 136:45] So, I mean, not talking about concurrency
+[136:45 -> 136:48] or like multi-node support and all of that.
+[136:48 -> 136:49] Like even for a single response,
+[136:49 -> 136:52] if you are hosting one model, like say,
+[136:52 -> 136:55] Gemma3, that's a pretty small model.
+[136:55 -> 136:58] I think all the weights will hold in one GPU.
+[136:58 -> 137:00] How do you make this faster?
+[137:00 -> 137:02] the inference.
+[137:02 -> 137:04] So I mean, the reason that it's slow right now
+[137:04 -> 137:07] is because I don't have GPU on my machine.
+[137:07 -> 137:12] So as soon as you switch to a GPU, like H100,
+[137:12 -> 137:15] it's going to be much, much, much, much faster.
+[137:16 -> 137:17] And then the rest of it is just scaling.
+[137:17 -> 137:19] I mean, when you have more requests,
+[137:19 -> 137:20] you want to increase the throughput.
+[137:20 -> 137:21] So you typically need more GPUs
+[137:21 -> 137:24] and then you want a low-dylancer
+[137:24 -> 137:29] to just balance the requests coming to different GPUs.
+[137:29 -> 137:32] and then each GPU is basically taking care of certain requests.
+[137:32 -> 137:37] But for a single request and a given model like Gemma,
+[137:38 -> 137:41] if it's on GPU, you can also try it on Google Colab
+[137:41 -> 137:42] for the simpler models.
+[137:42 -> 137:45] And you would see how much faster they are.
+[137:45 -> 137:48] And also if they are thinking model or it's agent,
+[137:48 -> 137:49] it would take a longer anyway
+[137:49 -> 137:51] because there is this loop
+[137:51 -> 137:54] and the model is basically doing some research online.
+[137:56 -> 137:57] So that's why for example,
+[137:57 -> 138:08] If you select deep research, it would typically take a while to complete, like 20 minutes or
+[138:08 -> 138:09] more.
+[138:09 -> 138:11] That's because it's just searching.
+[138:11 -> 138:16] It's not about the, the bottleneck is no longer the actual LLM generation.
+[138:16 -> 138:22] The bottleneck is just to, just the back and forth between web search, getting the results,
+[138:22 -> 138:26] collecting them, sending back to the LLM and the LLM is also thinking.
+[138:26 -> 138:27] So you just take longer.
+[138:29 -> 138:30] Okay, okay.
+[138:30 -> 138:32] And I had one last question,
+[138:32 -> 138:35] which was when you do the system setup
+[138:35 -> 138:38] or the system prompt that you wrote, the initial prompt,
+[138:38 -> 138:40] as we have more and more tools,
+[138:40 -> 138:44] how do we manage the context size?
+[138:44 -> 138:48] And like a follow up, similar follow up is,
+[138:48 -> 138:52] if there are multiple people searching for same thing,
+[138:52 -> 138:55] do we cache context or do you do in real system,
+[138:55 -> 138:57] to the cache contexts?
+[138:57 -> 138:58] Yeah, yeah, that's a great question.
+[138:58 -> 139:00] I mean, if there are lots of tools,
+[139:01 -> 139:04] one way is basically just to add a retrieval component,
+[139:04 -> 139:05] like a very separate component.
+[139:05 -> 139:09] So instead of every time including all the tools
+[139:09 -> 139:10] in your system prompt of the LMA,
+[139:10 -> 139:12] this retrieval based on the correct context
+[139:12 -> 139:15] can figure out which tools are most relevant,
+[139:15 -> 139:17] like top 10 or top 20 tools.
+[139:17 -> 139:21] And then it can only include those 20 top 20 tools
+[139:21 -> 139:22] in the system prompt.
+[139:22 -> 139:26] for the next iteration in the loop,
+[139:26 -> 139:28] then it's sending it to the LLLM.
+[139:28 -> 139:31] So that's how typically it can be handled.
+[139:31 -> 139:33] If you have like thousands or tens of thousands of tools,
+[139:33 -> 139:36] you don't want to include all of those in the context.
+[139:36 -> 139:38] So you can have a separate retrieval component.
+[139:41 -> 139:42] Does it make sense?
+[139:43 -> 139:46] Yeah, and just to follow up on the caching part,
+[139:46 -> 139:50] like how does that work or do you,
+[139:50 -> 139:52] in real world system if people are
+[139:52 -> 139:55] say searching for same thing, is that based on context
+[139:55 -> 139:57] cached or how to.
+[139:57 -> 139:59] Yeah, basically in practice in production systems,
+[139:59 -> 140:02] you always want to also rely on caching.
+[140:02 -> 140:04] Basically the way it works is that every time you send,
+[140:04 -> 140:08] you have this context or some context
+[140:08 -> 140:10] and you want to send it to the LLM.
+[140:10 -> 140:12] The LLM and the system, let's think of it,
+[140:12 -> 140:15] is internally keeping a cache of most common
+[140:15 -> 140:18] or most frequently seen context.
+[140:18 -> 140:22] So if part of this context, it's already seen before,
+[140:22 -> 140:26] it doesn't have to compute like all those key value
+[140:26 -> 140:27] and queries again.
+[140:27 -> 140:30] It can just go to the cache and just replace it with the cache.
+[140:30 -> 140:32] So it's going to be faster.
+[140:32 -> 140:35] And almost all the use cases that I've seen in production,
+[140:35 -> 140:38] there is always caching mechanism.
+[140:38 -> 140:40] And also it's going to be cheaper if you are using some APS
+[140:40 -> 140:43] because typically the price that they charge
+[140:43 -> 140:47] for menu enabled caching is less.
+[140:47 -> 140:49] And that's because there is less computation going on.
+[140:49 -> 140:51] You are caching some computation,
+[140:51 -> 140:53] so you don't have to keep computing whenever
+[140:53 -> 140:55] there is a very similar context.
+[140:57 -> 140:59] So when we say similar context,
+[140:59 -> 141:00] avoiding may be different,
+[141:00 -> 141:02] how does the LLM identify?
+[141:02 -> 141:05] These are all XYZ are all same context.
+[141:07 -> 141:09] Like the word, right?
+[141:09 -> 141:12] The weather is, whether is it hot today
+[141:12 -> 141:14] or what is the weather today?
+[141:14 -> 141:17] probably like they are all similar questions.
+[141:17 -> 141:19] Yeah.
+[141:19 -> 141:21] So this page, it goes into the detail
+[141:21 -> 141:24] and it's very good read if you're interested
+[141:24 -> 141:25] to know how this caching can work.
+[141:25 -> 141:27] I suggest you take a look.
+[141:27 -> 141:30] It's a little bit technical, but if you're interested,
+[141:30 -> 141:31] this can be very helpful.
+[141:31 -> 141:34] Just search VLLM prefix caching.
+[141:35 -> 141:36] Got it.
+[141:36 -> 141:37] Okay.
+[141:37 -> 141:38] Thank you.
+[141:38 -> 141:39] That's all my questions.
+[141:39 -> 141:40] Thank you.
+[141:40 -> 141:41] Of course, yeah.
+[141:41 -> 141:49] Hey, thanks, Ali for today's session.
+[141:49 -> 141:56] My question is more related to the application of these agents in the real world scenarios,
+[141:56 -> 141:57] right?
+[141:57 -> 142:05] Like, for example, we have analytical platforms or applications where we are constantly training
+[142:05 -> 142:10] the models and then we are constantly predicting on some sort of data, right?
+[142:10 -> 142:21] So do you have any documentation around where these agents have already been deployed to
+[142:21 -> 142:28] make our lives easier when it comes to the analytical applications?
+[142:28 -> 142:31] I mean about the analytical applications, I'm not sure.
+[142:31 -> 142:37] But I mean some of the obvious use cases that we are seeing this is for example the deep
+[142:37 -> 142:38] research.
+[142:38 -> 142:42] I think both anthropic and opener and also other,
+[142:42 -> 142:45] I think, Google and Grok also are
+[142:45 -> 142:46] offering this deep research
+[142:46 -> 142:49] and deep research is basically a multi-agent system.
+[142:51 -> 142:54] And also agent mode, which is also combining deep research
+[142:54 -> 142:57] with like the GUI.
+[142:57 -> 143:00] So these are some examples like real use cases
+[143:00 -> 143:03] and also this notebook LM, I think,
+[143:03 -> 143:05] I don't know if that's using an agent.
+[143:05 -> 143:07] But yeah, some examples that I can think of
+[143:07 -> 143:14] is this or some other like AI based agents like, you know,
+[143:14 -> 143:18] travel trip like planners for, you know, trips and things like that.
+[143:19 -> 143:21] So those are some examples that are coming to my mind.
+[143:21 -> 143:24] I don't know about the analytical use cases.
+[143:25 -> 143:28] Oh, no problem.
+[143:28 -> 143:28] Yeah.
+[143:28 -> 143:29] Thank you.
+[143:29 -> 143:30] That was my question.
+[143:30 -> 143:31] Okay.
+[143:33 -> 143:33] Can we?
+[143:33 -> 143:43] Thank you. Good question. Can you go to that MCP part of your lecture where you were explaining
+[143:43 -> 143:54] prior to MCP? It was N times M then with MCP it is N plus M. So that was not clear to me
+[143:54 -> 144:01] because I'm thinking that still different companies will need to make their own individual MCP
+[144:01 -> 144:04] client to access different resources.
+[144:04 -> 144:08] So I'm just thinking still it is N times M.
+[144:08 -> 144:09] Okay.
+[144:09 -> 144:12] So this N times M, is this part clear before MCP?
+[144:12 -> 144:13] Yes.
+[144:13 -> 144:14] Does it make sense?
+[144:14 -> 144:15] Yes.
+[144:15 -> 144:16] Okay.
+[144:16 -> 144:28] So now after MCP, basically the company needs to create this server once, right?
+[144:28 -> 144:36] So in order to build this, let's say, N servers,
+[144:36 -> 144:41] there are N different implementations needed, right?
+[144:41 -> 144:44] So yes, a company basically creates this server once
+[144:44 -> 144:48] and just exposes it to the world.
+[144:48 -> 144:54] And now, every time, so my cursor was in the wrong place.
+[144:54 -> 144:57] So here, these companies are creating these ones.
+[144:57 -> 145:02] So if there are like n companies, we have n integrations
+[145:02 -> 145:03] as of now.
+[145:03 -> 145:06] Now each time a company wants to use a tool,
+[145:06 -> 145:11] there is basically one.
+[145:12 -> 145:15] So basically it doesn't have to really,
+[145:15 -> 145:17] so let me go here.
+[145:17 -> 145:22] So let's say now, so if you think of this as Slack, right?
+[145:22 -> 145:25] Now all these n companies, if they want to a Slack before MCP,
+[145:25 -> 145:26] they have to have their own integration.
+[145:26 -> 145:29] So for a single Slack, there would be
+[145:31 -> 145:34] n different integrations, right?
+[145:36 -> 145:37] Yeah.
+[145:37 -> 145:39] Now in this case, there is no integration.
+[145:40 -> 145:42] They can just use this server
+[145:42 -> 145:44] and just include it in their JSON files.
+[145:44 -> 145:48] So now all these n companies, if they want to use a Slack,
+[145:48 -> 145:51] they don't have to do anything, right?
+[145:51 -> 145:56] They can just add it to their JSON file.
+[145:56 -> 145:59] So they don't need to create, I mean,
+[145:59 -> 146:03] each company needs to create their own MCP client, right?
+[146:04 -> 146:07] MCP client, yes, but basically they don't need to have
+[146:07 -> 146:11] also MCP server because it's already there.
+[146:11 -> 146:14] But here they also need to, here basically they need
+[146:14 -> 146:17] to also make sure that they have a function,
+[146:17 -> 146:22] like a manual function that interacts with a Slack API
+[146:22 -> 146:24] and provides answer.
+[146:24 -> 146:32] It was like Slack was exposing API and each company creating their own functions to call
+[146:32 -> 146:33] those API.
+[146:33 -> 146:37] Instead of this now, each company are exposing their MCP server.
+[146:37 -> 146:42] Each company needs to create their MCP client to interact with the MCP server.
+[146:42 -> 146:47] My understanding is MCP server is replacing that API.
+[146:47 -> 146:48] Exactly.
+[146:48 -> 146:51] MCP server is replacing that API.
+[146:51 -> 146:56] And basically, the more important part is also a standardizing, this whole process.
+[146:56 -> 147:04] So now all these companies are basically having the exact same way of interacting with S-Lank.
+[147:04 -> 147:10] Maybe, again, still I'm stuck there, that still each company needs to create NCP client.
+[147:10 -> 147:20] Maybe it has simplified instead of writing core to consume different APIs.
+[147:20 -> 147:23] the core for client is very straightforward.
+[147:23 -> 147:25] Maybe that's true.
+[147:25 -> 147:28] That's another way of thinking about this.
+[147:28 -> 147:31] So basically the whole point is that now we don't have all those like N2,
+[147:31 -> 147:37] like Nm, basically I think the most important part is the,
+[147:39 -> 147:42] this whole MCP is not perfect.
+[147:42 -> 147:45] It's basically a way to simplify things a little bit,
+[147:45 -> 147:47] I would say, and also allowing companies to expose
+[147:47 -> 147:53] their APIs without exposing some functionalities to the world.
+[147:53 -> 147:58] And it basically allows also companies to share and rely a lot
+[147:58 -> 148:02] on this kind of collective way of creating these MCP servers.
+[148:02 -> 148:03] But still, it's not perfect.
+[148:03 -> 148:06] I mean, as we are standardizing, it's
+[148:06 -> 148:09] basically introducing more concepts like MCP, MCP client,
+[148:09 -> 148:11] MCP server, MCP host.
+[148:11 -> 148:14] So there is definitely additional work.
+[148:14 -> 148:18] But basically, it seems that it's working.
+[148:18 -> 148:21] Like the net seems to be positive.
+[148:21 -> 148:22] Thank you.
+[148:22 -> 148:24] I think one follow up question on this is.
+[148:24 -> 148:28] And by the way, just to add, the client, yes,
+[148:28 -> 148:29] you have to create it, right?
+[148:29 -> 148:34] But I think you don't have to create it many, many times,
+[148:34 -> 148:36] let's say company one.
+[148:36 -> 148:38] They still need to create a client.
+[148:38 -> 148:38] You're right.
+[148:38 -> 148:42] But how many clients do they need to create?
+[148:42 -> 148:50] I mean, that so so basically m times n versus n plus n. So my understanding is still each
+[148:50 -> 148:58] company company wants needs to create slack mcp client company to needs to create. So the
+[148:58 -> 149:06] way I'm understanding is it's still m times n. It's not yeah, that is where my confusion
+[149:06 -> 149:14] is I understand how it might be simplifying, but that part m times n versus m plus n is not clear.
+[149:15 -> 149:26] Let me see if Chachi P
+[149:26 -> 149:28] it wants to use all these tools, right?
+[149:28 -> 149:30] It only needs one client.
+[149:31 -> 149:35] Okay, so now we have N companies, we need N clients.
+[149:36 -> 149:41] Also we have M different companies like for servers.
+[149:44 -> 149:48] So they also need one integration per each.
+[149:48 -> 149:52] So in total, if you count all the client effort,
+[149:52 -> 149:56] like MCP client efforts and MCP server efforts,
+[149:56 -> 149:58] basically it's going to be M plus N.
+[149:59 -> 150:02] So this is where M plus N is coming,
+[150:02 -> 150:05] but it doesn't mean that there is not additional overhead.
+[150:05 -> 150:07] I mean, yes, companies have to set up names
+[150:07 -> 150:08] and all those things,
+[150:08 -> 150:11] but basically the integrations are going from N times N
+[150:11 -> 150:12] to M plus N.
+[150:13 -> 150:15] So you need only one client,
+[150:15 -> 150:19] and then you can interact with multiple MCP server.
+[150:19 -> 150:20] Yes.
+[150:20 -> 150:21] Okay, go at it now.
+[150:22 -> 150:27] And basically here, if you go to this model context protocol SDK,
+[150:27 -> 150:30] you would see this, the fact that you need one client.
+[150:30 -> 150:33] So, yeah.
+[150:33 -> 150:37] And here is a pseudocor, and it's most likely corrected coming from the website.
+[150:37 -> 150:39] So once you have the client,
+[150:39 -> 150:42] you can just connect it to your server.
+[150:42 -> 150:46] And then for each tool, you can just print them,
+[150:46 -> 150:47] and then finally you call it.
+[150:47 -> 150:51] So client has multiple tools.
+[150:51 -> 150:53] So you have one client.
+[150:53 -> 150:55] Got it.
+[150:55 -> 151:03] Maybe is this, I think somebody has asked, maybe is this the reason that it is so straightforward, you have not included NCB part in the project?
+[151:03 -> 151:12] Yeah, it is very straightforward. I also searched this. I mean, you can, I mean, once you know the concept, the rest of it is just the, the signature and notations, like how to use it.
+[151:12 -> 151:18] It's, it's, it's not really a big deal. I think the important part is just to understand what's going on. What is it?
+[151:18 -> 151:18] And it keeps changing.
+[151:18 -> 151:20] I mean, over the last year, I've seen many,
+[151:20 -> 151:23] many different frameworks and then each of them
+[151:23 -> 151:25] are evolving super fast and just defining
+[151:25 -> 151:26] different ways to use it.
+[151:26 -> 151:30] I think OpenAI is also not having an MCP library,
+[151:30 -> 151:32] which you can use, but basically it's super simple.
+[151:32 -> 151:34] You just load your tools and then once you have tools,
+[151:34 -> 151:37] you can just create React agent as before
+[151:37 -> 151:38] and pass the tools.
+[151:38 -> 151:41] So if you read this, you should, you would understand
+[151:41 -> 151:43] everything about this, except this MCP part,
+[151:43 -> 151:46] which is super straightforward, like load MCP tools
+[151:46 -> 151:49] and then you get the MCP to us and just initialize them.
+[151:51 -> 151:54] So this is Langchain MCP, what did you search for?
+[151:57 -> 151:58] I don't remember.
+[151:58 -> 151:59] Okay.
+[151:59 -> 152:00] Yeah, I'll search for it.
+[152:00 -> 152:02] Just one last question.
+[152:04 -> 152:06] Langchain and Olama,
+[152:06 -> 152:10] is it like, do they provide similar kind of capability?
+[152:10 -> 152:14] Or Langchain is kind of provides more than Olam?
+[152:14 -> 152:19] Langshan is basically providing all the agentic, common agentic capabilities that you may want.
+[152:19 -> 152:24] For example, relying on React. I mean, Ollama has no idea about React as far as I know.
+[152:24 -> 152:31] So Langshan is more for using all these different techniques in the whole agent, like agent ecosystem,
+[152:32 -> 152:37] and it gives you those capabilities. Ollama is just an open source framework so that you can load
+[152:37 -> 152:42] LLMs and call them. It's only about LLMs. Thank you.
+[152:47 -> 152:47] Cassie?
+[152:54 -> 152:57] Thanks for the session today. Can you give me? Yes, yes.
+[152:58 -> 153:07] Yeah, so I was... The session really you explained about the agent is like,
+[153:07 -> 153:11] If you're looping through the LLM's
+[153:11 -> 153:17] that's what is called agent is my is that understanding correct like or is there a different definition of an agent?
+[153:19 -> 153:22] Can you repeat your the definition that you have for agents?
+[153:22 -> 153:26] So agent is basically you're looping an LLM basically.
+[153:28 -> 153:34] Yeah, you're looping an LLM and giving access to it with tools and potentially memory and memory is
+[153:34 -> 153:36] It can be your past conversations,
+[153:36 -> 153:38] it can be retrieved from some retrieval system,
+[153:38 -> 153:39] it can be anything.
+[153:41 -> 153:41] Okay.
+[153:42 -> 153:47] So basically even now also like LMM is the core of all the things
+[153:47 -> 153:48] it seems like without LMM.
+[153:50 -> 153:53] Also at LMM I think we are doing some API calls.
+[153:54 -> 153:57] Is there any API calls we can do or are there any restricted
+[153:57 -> 154:00] API calls or we can write our own APIs?
+[154:00 -> 154:07] Can you just use case I don't know I'm just thinking about how can we leverage
+[154:07 -> 154:13] out outside of LLM what are things out there? So your question is if you can write your own
+[154:13 -> 154:18] API for an LLM? Yeah, outside of LLM.
+[154:18 -> 154:25] and interacting with the near limb or...
+[154:21 -> 154:23] you use to show some of the APIs, I think.
+[154:23 -> 154:27] Yeah, so I think that the standard is relying on some,
+[154:27 -> 154:30] what is out there and very popular one is the open
+[154:30 -> 154:32] AI chat completion.
+[154:34 -> 154:36] If your question is if you can write it
+[154:36 -> 154:38] or have a custom implementation, yes, but
+[154:41 -> 154:43] I don't know if it's going to be as good or as reliable,
+[154:43 -> 154:45] but if there is a very custom use case,
+[154:45 -> 154:49] then yes, it should be doable to implement something.
+[154:49 -> 154:54] but still you need the infrastructure to either you need
+[154:54 -> 154:56] to manually download the models.
+[154:58 -> 155:00] Basically you just need to take care of everything
+[155:00 -> 155:05] if that's how you're gonna implement like an open AI
+[155:05 -> 155:06] kind of client.
+[155:07 -> 155:10] Okay, so otherwise we have to use whatever
+[155:10 -> 155:14] the different API is only like open AI.
+[155:14 -> 155:15] Yeah, I mean this is pretty common.
+[155:15 -> 155:18] I mean from what I've seen it's like very common to use
+[155:18 -> 155:21] is I API just to send requests and get responses back.
+[155:23 -> 155:24] And the other part, if I like,
+[155:24 -> 155:26] like a couple of questions, sorry about it.
+[155:26 -> 155:29] This might be very basic, but you're picking the tools
+[155:29 -> 155:33] like for the weather system, you're picking up a tool.
+[155:35 -> 155:38] So is that also is relied on LLM?
+[155:38 -> 155:39] Like, you pick up a tool for me,
+[155:39 -> 155:43] or how does that, who determines that basically?
+[155:44 -> 155:46] So you are asking when we, when,
+[155:46 -> 155:49] how LLM determines which tool to use?
+[155:49 -> 155:50] Yeah.
+[155:50 -> 155:55] Oh, it's coming from its own brain or own capabilities
+[155:55 -> 155:57] because everything is now put into a context.
+[155:57 -> 155:59] We send this context to the LLM.
+[155:59 -> 156:01] Now LLM processes everything,
+[156:01 -> 156:03] all these tokens in the context.
+[156:03 -> 156:05] And then it determines what next
+[156:05 -> 156:06] to answer user's question.
+[156:08 -> 156:08] And as part of it,
+[156:08 -> 156:10] I'm just thinking about what is next.
+[156:10 -> 156:11] It would just produce some tokens,
+[156:11 -> 156:13] but now it would decide which of the tools
+[156:13 -> 156:16] that are mentioned about in its context
+[156:16 -> 156:18] or good candidates to be used.
+[156:20 -> 156:23] Okay, so where do we add value like in this agent system,
+[156:23 -> 156:26] this system prompt, tool specs, user questions,
+[156:26 -> 156:31] these are all fixed sets or where do like we as a user
+[156:31 -> 156:32] or a company is supposed working on
+[156:32 -> 156:37] can develop or needs to add more context
+[156:37 -> 156:39] to reach the goal like.
+[156:41 -> 156:43] You can just keep adding, basically you can just maintain
+[156:43 -> 156:44] the chat history.
+[156:44 -> 156:46] And then it starts with system prompt,
+[156:46 -> 156:47] tools, aspect, user question.
+[156:47 -> 156:49] And every time the LLM outputs something,
+[156:49 -> 156:51] you can just append it to your chat history.
+[156:51 -> 156:53] And this chat history always goes in every time
+[156:53 -> 156:55] you send a request to the LLM.
+[156:55 -> 156:57] So the LLM would see the entire chat history.
+[156:59 -> 157:00] Okay, and so that's the basic implementation
+[157:00 -> 157:02] what we are doing, we are doing with the agent,
+[157:02 -> 157:04] nothing much outside of that.
+[157:04 -> 157:08] Yeah, basically the Langshan is doing that automatically.
+[157:08 -> 157:12] It's basically, so we see the loop here.
+[157:12 -> 157:19] It's done. So again, the software or Langchain creates this as a context or conversation history
+[157:19 -> 157:24] or whatever we call it. It would send it back again to the LLM. So the LLM again outputs
+[157:24 -> 157:29] this and then the Langchain get the observations and then the Langchain would just construct
+[157:29 -> 157:35] this new context and send it back to the LLM to get the new thought.
+[157:35 -> 157:39] And Langchain is the only framework we have or do we have any kind of other frameworks?
+[157:39 -> 157:40] No, there are other frameworks.
+[157:40 -> 157:41] There was a threat.
+[157:41 -> 157:44] I can also reshare it again in the portal
+[157:44 -> 157:47] about some other possibilities of frameworks
+[157:47 -> 157:48] that are available.
+[157:52 -> 157:54] Thank you so much.
+[157:54 -> 157:54] Yeah.
+[157:57 -> 157:58] PPS.
+[158:01 -> 158:02] Hi, Ali.
+[158:02 -> 158:03] Thank you for today's session.
+[158:03 -> 158:05] My question is to,
+[158:05 -> 158:12] In addition to what you mentioned earlier about big company are usually building these
+[158:12 -> 158:18] from scratch instead of using name training like the startup.
+[158:18 -> 158:25] So for example, could you go back to the system problem and the two-spec session?
+[158:25 -> 158:32] Let's say for example, there are three tools available.
+[158:32 -> 158:40] available, like get current weather, get current traffic, and get a event. What is
+[158:40 -> 158:45] the standard or the best practice to do the tools back? Do you typically follow
+[158:45 -> 158:51] this format? And then, like I said, we have get current weather in this format.
+[158:51 -> 158:57] And then in the next slide, you put name, get current traffic and then description
+[158:57 -> 159:08] arguments or we usually separate them to whether to spec, traffic to spec and then throw it to the
+[159:08 -> 159:16] LOM. What is the best practice to do this? So it doesn't matter how you organize it, you can have
+[159:16 -> 159:21] multiple aspects but at the end of the day everything has to be a singular string
+[159:21 -> 159:25] passed to the LOM because at the end we are going to just put everything into the context window,
+[159:25 -> 159:27] right and context window is just a sequence of
+[159:27 -> 159:30] Oh, just so we can here
+[159:31 -> 159:36] Yeah, after a standardizing this here you saw that we have one function, but basically everything is now
+[159:37 -> 159:38] converted
+[159:38 -> 159:44] To a string and then we append it to the tool schema and then tool schema we just it's at least but you make it just a string
+[159:44 -> 159:46] um here
+[159:46 -> 159:51] So at the end of the day, everything is just a string which explains all these tools
+[159:51 -> 159:54] You see, okay.
+[159:54 -> 159:57] And the error is smart enough to figure out.
+[159:57 -> 160:00] Let's say the user question is,
+[160:00 -> 160:03] find me the outdoor event for today.
+[160:03 -> 160:05] So you will trigger these all three tools,
+[160:05 -> 160:08] and then we just fold it there.
+[160:08 -> 160:12] And then it should be, okay, that's excellent.
+[160:12 -> 160:13] I can try it.
+[160:13 -> 160:14] Okay, thank you.
+[160:16 -> 160:17] Ria?
+[160:18 -> 160:21] Hi Ali, can you hear me?
+[160:21 -> 160:22] Yes, yes, I can.
+[160:22 -> 160:23] Okay, cool. Thank you.
+[160:23 -> 160:25] Thank you so much for walking through the project.
+[160:25 -> 160:28] So I have a quick question related to the evaluation.
+[160:28 -> 160:33] Very curious about how the evaluation is usually,
+[160:33 -> 160:35] how do people do the evaluation?
+[160:35 -> 160:38] So I have like a, for example, I have a very simple example.
+[160:38 -> 160:41] Let's say I'm building an education planner system.
+[160:41 -> 160:44] And what I'm giving to the system is providing
+[160:44 -> 160:47] the performance scores of a student on different subjects
+[160:47 -> 160:50] and also tell the system what the student wants to achieve
+[160:50 -> 160:54] at the goal and then let the system to parse
+[160:54 -> 160:57] and generate a report on how the student is doing,
+[160:57 -> 161:00] what is the weakest part, where the strongest part
+[161:00 -> 161:04] and then produce a study education plan
+[161:04 -> 161:06] to improve the student study to achieve the goal.
+[161:06 -> 161:08] So let's say this is a system,
+[161:08 -> 161:11] then how can I effectively and efficiently educate
+[161:11 -> 161:15] to evaluate the results the system produced is expected,
+[161:15 -> 161:18] is accurate because there are like a multiple steps
+[161:18 -> 161:19] within the system.
+[161:19 -> 161:24] So I think it's very, it's hard to evaluate step by step.
+[161:29 -> 161:30] That's a great question, Ria.
+[161:30 -> 161:31] Thank you.
+[161:31 -> 161:32] It is very difficult.
+[161:32 -> 161:35] I remember I've read several papers
+[161:35 -> 161:38] that basically the topic of the papers is that why it's
+[161:38 -> 161:41] difficult to evaluate multi-step and in general agents.
+[161:41 -> 161:44] And I think there was one topic
+[161:44 -> 161:54] about why multi-agent systems are not moving fast and it's very difficult.
+[161:54 -> 161:56] I can share the link, I don't remember what was the link,
+[161:56 -> 162:02] but basically the whole idea is that it's very difficult to evaluate these systems,
+[162:02 -> 162:04] because you no longer know what the issue is.
+[162:04 -> 162:07] You don't know if it's because the model is not,
+[162:07 -> 162:13] if the LLM is not good enough in picking tools or the LLM is not just capable or
+[162:13 -> 162:16] the LLM is not doing good when the context is very long,
+[162:16 -> 162:20] or it's not good at following instructions or it's not safe.
+[162:20 -> 162:25] So it's very, and when you switch to multi-agent systems,
+[162:25 -> 162:28] it becomes even more difficult because now you have multiple agents,
+[162:28 -> 162:29] and you really don't know.
+[162:29 -> 162:32] And if at some point these agents,
+[162:32 -> 162:35] these LLM identify some tool calls,
+[162:35 -> 162:39] and then it's a bad decision,
+[162:39 -> 162:41] then the errors would accumulate in future loops,
+[162:41 -> 162:46] because now everything goes back into the context window and then there's some irrelevant information in the context window.
+[162:46 -> 162:47] It becomes worse and worse.
+[162:49 -> 162:55] I try to find those couple of articles and papers about evaluation of multi-step and multi-agent systems and share,
+[162:55 -> 162:57] but it's a difficult topic.
+[162:57 -> 163:02] I don't think there is a conclusion yet about how to systematically evaluate these systems.
+[163:02 -> 163:08] The best way is just to in isolation evaluate the LLM in different capabilities.
+[163:08 -> 163:12] like how good the LLM is in picking right tools, how good the LLM is in thinking, how
+[163:12 -> 163:18] good LLM is to be safe, or how good LLM is to re-collect or re-remembering from a context
+[163:18 -> 163:24] window like the memories. That's the best answer that I can share, but I'll try to find
+[163:24 -> 163:28] some papers that I've read about the evaluation of such systems and share.
+[163:28 -> 163:37] Alright, so yeah, thanks for the question.
+[163:37 -> 163:39] Next, Sonia.
+[163:39 -> 163:43] Yeah, thank you, Ali.
+[163:43 -> 163:47] So I've been hearing a lot, you know, people keep saying and even you, this context window,
+[163:47 -> 163:53] could you, could you just go, I want to clarify what my understanding is that what do you mean
+[163:53 -> 163:56] by it?
+[163:56 -> 163:58] So context window, when you train your LLM,
+[163:58 -> 164:03] you are training on a fixed sequence sizes.
+[164:04 -> 164:06] So that is called context window.
+[164:06 -> 164:08] So when you train a model during training,
+[164:08 -> 164:09] you're training the model on your data set.
+[164:09 -> 164:14] So when you are having a fixed size like 4,096, for instance,
+[164:14 -> 164:17] that is called your context length or context window.
+[164:17 -> 164:22] The model can handle inputs that are at most 4,096
+[164:22 -> 164:27] if it's trained on that context window during training.
+[164:27 -> 164:29] So that's what we refer to context window.
+[164:29 -> 164:36] I think these days, many of these models are right now at 100,000 tokens,
+[164:36 -> 164:37] then they're training their model.
+[164:37 -> 164:43] So they can effectively handle very long inputs or context.
+[164:43 -> 164:47] But yeah, basically that's what the definition of context window is.
+[164:47 -> 164:50] Okay, so that means that in that context,
+[164:50 -> 164:57] And I know in the first project, we had that text or character, or there was the third one,
+[164:57 -> 164:58] how you make tokens.
+[164:58 -> 165:06] So from that, we scheme one of those, we come up with tokens and then there's a system prompt
+[165:06 -> 165:14] and then the user question and this tool spec, all this and maybe chat history together,
+[165:14 -> 165:16] go into context window, right?
+[165:16 -> 165:17] That's all.
+[165:17 -> 165:23] Yes, all of those basically form your context and the context is what it what goes into the LLM.
+[165:23 -> 165:30] Yeah, because there was another thing I think in last lecture we had that that K you remember K
+[165:30 -> 165:36] parameters that was the context it is coming from that embedding embedded space that was another
+[165:36 -> 165:41] context right? Yeah, basically that is also I mean retrieval when you retrieve relevant items
+[165:41 -> 165:44] those relevant items also become part of your context.
+[165:44 -> 165:52] When it, basically context is one that is fed, that is fed into, that's the question together
+[165:52 -> 165:56] that is sent to the LLM to give me an answer.
+[165:56 -> 166:01] Yes, yes. Okay, okay, got it. Thank you.
+[166:01 -> 166:04] Wasuki?
+[166:04 -> 166:12] Thanks for time. I'll be very quick, right? Because it's, I know a lot of people are waiting.
+[166:12 -> 166:23] So in your example now when you're at the get weather, right? There were a list of websites
+[166:23 -> 166:30] that opened up, right? So like, you know, it is, it had AccuWeather, it had National Weather
+[166:30 -> 166:40] service blow up. So internally, how do there are two questions here? One is, can I use top K,
+[166:40 -> 166:48] I know you use temperature, what can I do to influence the model to kind of bias it towards
+[166:49 -> 166:53] to have a bias towards certain, because I know that's the better source of truth.
+[166:53 -> 167:00] right? Like let's say in this example I don't want to use like let's say whether today right I
+[167:00 -> 167:08] want to use AccuWeather right. How can I tune like my the model right that is one question.
+[167:08 -> 167:16] Second question is I'm assuming that like when during the tool spec this is also going through a
+[167:16 -> 167:23] transformer like a transformer logic wherein ultimately what tool it calls is actually based on
+[167:23 -> 167:25] on a probability distribution.
+[167:25 -> 167:26] That's correct.
+[167:26 -> 167:27] I might write in the living class.
+[167:27 -> 167:28] Yes.
+[167:28 -> 167:29] For the second part, yes.
+[167:29 -> 167:30] Exactly.
+[167:30 -> 167:35] So everything, like all the past conversations and tool calls,
+[167:35 -> 167:39] observations, everything forms an input sequence.
+[167:39 -> 167:40] Then it's tokenized.
+[167:40 -> 167:41] So the model see all these tokens,
+[167:41 -> 167:43] and then it produces the next token.
+[167:43 -> 167:45] And there is a probability distribution
+[167:45 -> 167:46] for this next token.
+[167:46 -> 167:49] So if the model determines that it's time to call a tool,
+[167:49 -> 167:52] there would be high probability for that particular token.
+[167:52 -> 167:54] So yes, your understanding is correct
+[167:54 -> 167:57] for your second question.
+[167:57 -> 167:59] For the first part, like how to influence
+[167:59 -> 168:00] and how to do these things,
+[168:00 -> 168:02] I never had a use case like that,
+[168:02 -> 168:05] what I can see, it can be very useful.
+[168:05 -> 168:08] So what I'm sharing is just my personal thoughts
+[168:08 -> 168:10] that are coming into my mind right now.
+[168:10 -> 168:12] I mean, one way is you can have a separate table
+[168:12 -> 168:15] or separate definitions that say,
+[168:15 -> 168:19] hey, just in plain English, right?
+[168:19 -> 168:20] You can say, hey, these are the resources
+[168:20 -> 168:24] I'm looking for, for example, put more weight
+[168:24 -> 168:32] on credible resources or like reliable schools, blog posts,
+[168:32 -> 168:34] or things like that.
+[168:34 -> 168:36] And then that can be also part of your system.
+[168:36 -> 168:38] So that's one way.
+[168:38 -> 168:42] The other way is that once you have this observation
+[168:42 -> 168:46] in your loop, before sending it, before putting it,
+[168:46 -> 168:48] adding it to your context and sending back to the LLLM,
+[168:48 -> 168:52] you can send this part only to a different lightweight LNN
+[168:52 -> 168:56] with a proper system so that it can reorder this.
+[168:56 -> 168:58] And then after it's reordered.
+[168:58 -> 169:01] Sorry, would that mean like in the loop,
+[169:01 -> 169:04] would I get a hook to get back the observation?
+[169:06 -> 169:08] With Langchain?
+[169:08 -> 169:09] Yeah, any model, right?
+[169:09 -> 169:13] Let's say because with Langchain, it is a loop of events
+[169:13 -> 169:15] and I look for a final response, right?
+[169:15 -> 169:16] For that question.
+[169:16 -> 169:23] But what if I want to get a hook to the observation and then break its chain of thought and say,
+[169:23 -> 169:28] like, okay, now this observation, you're giving me this observation, let me tell you,
+[169:28 -> 169:31] let me direct it to something else. Is that possible?
+[169:31 -> 169:41] So it depends on what is your definition of you. Are you as like, as an AI user or as a developer
+[169:41 -> 169:46] of the app. As a developer, you can look into this because it's just at the end of the day, it's just a
+[169:46 -> 169:53] loop. At this point, you are pausing your interaction with the LLEM and then you are getting these
+[169:53 -> 169:58] observations coming from DDGS. Now, you have full flexibility to do whatever you want before
+[169:59 -> 170:03] continuing this. As they are you there? Probably no, because you're just,
+[170:05 -> 170:09] you can just look at this. I mean, like me when I asked the question from Chad Jipitian in
+[170:09 -> 170:13] thinking I have no influence over its thinking process.
+[170:13 -> 170:14] But as a developer, yes.
+[170:14 -> 170:18] But again, the second route is just to use a separate light-based model.
+[170:18 -> 170:22] You pass this to it, you ask it to re-rank based on your preferences.
+[170:22 -> 170:25] Then you keep top two, top three results,
+[170:25 -> 170:29] and then send it back to then include those results in your context.
+[170:29 -> 170:32] Okay. Perfect. Thanks, Ali.
+[170:32 -> 170:34] That's all my questions. Thank you so much.
+[170:34 -> 170:36] Awesome, thanks.
+[170:36 -> 170:39] Deep.
+[170:39 -> 170:49] So, like when I use agent.info with React, I'm getting this kind of like invalid format missing action input after action.
+[170:49 -> 170:58] So, I look for the solution and it's a list that we need to specify certain system prompts, like more information in the system prompts.
+[170:58 -> 171:03] So do you have any recommendation on that, like what should we use?
+[171:03 -> 171:08] Which part you are getting this?
+[171:08 -> 171:14] So basically let's say once we initialize the agent and then we try to do, when we try to
+[171:14 -> 171:18] keep the user prompt to the agent, like through agent.
+[171:18 -> 171:24] So let's say when the agent starts thinking about the response in the observation,
+[171:24 -> 171:27] observation if you look for basically the next action.
+[171:27 -> 171:30] Right. So that's when I get the other days in
+[171:30 -> 171:34] valid format missing input, missing action in
+[171:34 -> 171:35] good after action, basically.
+[171:35 -> 171:39] Okay. So now the question is why that's happening?
+[171:40 -> 171:42] Yeah, I mean, like I look for those solutions
+[171:42 -> 171:46] online like through LMS and this district that like
+[171:46 -> 171:49] you should provide more contextual information in
+[171:49 -> 171:52] the system from so that way it can look for what should
+[171:52 -> 171:57] what it should expect for the next action easily.
+[171:57 -> 172:02] So my question is, what are solutions for this matter?
+[172:02 -> 172:04] For this particular one, I don't know.
+[172:04 -> 172:06] I think it's best if you can post it.
+[172:06 -> 172:09] So if others also have faced similar things, they can also respond.
+[172:09 -> 172:12] My suggestion is, first is that the solution is really.
+[172:12 -> 172:16] So I suggest first you follow that to see if you also get the same error
+[172:16 -> 172:17] if you follow the solution.
+[172:17 -> 172:20] And then you compare and see what the differences are.
+[172:20 -> 172:27] But my intuition is that it's the model issue.
+[172:27 -> 172:28] So I don't know which model you are using,
+[172:28 -> 172:33] but if you switch to something a stronger,
+[172:33 -> 172:37] more powerful, better model at tool calling,
+[172:37 -> 172:38] this may go away. But again,
+[172:38 -> 172:40] the solution is released.
+[172:40 -> 172:44] I first suggest you start with that and see if you face
+[172:44 -> 172:45] the same issue or not.
+[172:45 -> 172:49] If not, probably then you can compare and see what the difference is off.
+[172:49 -> 172:54] I can also think that it was your question in the portal so that others if they also have
+[172:54 -> 172:56] face similar issue they may be able to comment.
+[172:56 -> 172:57] Makes sense.
+[172:57 -> 172:58] Yeah, sure.
+[172:58 -> 172:59] I like that.
+[172:59 -> 173:08] And basically, when I got this error, I thought that it could be ready to specific API I'm using
+[173:08 -> 173:10] from the line chain or something.
+[173:10 -> 173:13] But now that you are mentioning that it could be ready to do the model.
+[173:13 -> 173:20] Okay, so I'll probably be friend most like I was using Gemma 3 billion parameters model.
+[173:20 -> 173:21] Oh, no.
+[173:21 -> 173:22] Yeah.
+[173:22 -> 173:23] So yeah, I suggest you change that.
+[173:23 -> 173:27] I mean, in the first set we saw this, this is, it's not ideal.
+[173:27 -> 173:30] So I suggest first you change that and see if it helps.
+[173:30 -> 173:31] Perfect.
+[173:31 -> 173:32] Perfect.
+[173:32 -> 173:35] I'll try an area because I thought like it's something really to the APIs or the tools I'm
+[173:35 -> 173:36] using.
+[173:36 -> 173:37] So, okay.
+[173:37 -> 173:38] Yeah.
+[173:38 -> 173:42] I mean, it might be, but probably it's best if you first try a better model.
+[173:42 -> 173:44] Thank you.
+[173:44 -> 173:45] Thank you.
+[173:45 -> 173:46] Thank you.
+[173:46 -> 173:47] Thank you.
+[173:47 -> 173:48] Thank you.
+[173:48 -> 173:49] Thank you.
+[173:49 -> 173:50] Thank you.
+[173:50 -> 173:51] Thank you.
+[173:51 -> 173:52] Thank you.
+[173:52 -> 173:53] Thank you.
+[173:53 -> 173:54] Thank you.
+[173:54 -> 173:57] Thank you for today's insightful session.
+[173:57 -> 173:58] I appreciate it.
+[173:58 -> 174:01] So, basically I have two questions.
+[174:01 -> 174:11] One which is more regarding about the what should be my data strategy and the agent routing strategy for the for a specific of hybrid data.
+[174:11 -> 174:18] meaning let's say if I'm developing an invoice processing system where users
+[174:18 -> 174:24] upload their PDF in voices. Now the PDF invoices has a structured data which is
+[174:24 -> 174:29] like the tables, amount and all the information and the unstructured contact
+[174:29 -> 174:34] bit of like what was the descriptions. Few things like description, memos and
+[174:34 -> 174:39] and why was that specific trip was or invoice was.
+[174:39 -> 174:43] Now, there are two end goal that I am trying to achieve.
+[174:43 -> 174:52] One, my users can ask a quantitative query, for example, like how much did the spent was
+[174:52 -> 174:56] done something something that in maybe in last three months.
+[174:56 -> 174:59] So, in this case, I am planning to build a database tool.
+[174:59 -> 175:04] So, if this type of quantitative query will come, it will go to my database tool.
+[175:04 -> 175:12] database tool will be able to handle it. Then the next type of query that I am trying to
+[175:12 -> 175:19] build is which is more like a quality tip. For example, why did this specific type of
+[175:19 -> 175:27] expenses was occurred or summarized the purpose of last specific trips? For that, I need the
+[175:27 -> 175:31] basically I need to then augment or retrieve that information from my database that I have
+[175:31 -> 175:39] already placed. Now the question one, what should be my optimal embedding strategy in this case?
+[175:39 -> 175:47] Like should I embed only the specific unstructured field like memo or reason of that trip? Or should
+[175:47 -> 175:54] I embed the entire past PDF? I hope it's with Lendy but maybe I'm just trying to give you the
+[175:54 -> 175:57] context so that you can answer me a bit better. Sure, yeah, yeah. And I can share my thoughts.
+[175:57 -> 176:02] I mean, it may not, it's difficult to say, and most of these things you have to experiment
+[176:02 -> 176:03] to see what works best.
+[176:03 -> 176:05] So that's the first thing.
+[176:05 -> 176:10] So what I'm sharing is that it may not be necessarily the best way to move forward with
+[176:10 -> 176:11] this.
+[176:11 -> 176:17] But I would say when you want to decide what to embed, basically you want to embed what
+[176:17 -> 176:21] is going to, what you want to influence your retrieval.
+[176:21 -> 176:27] So for example, if there is a core part of the content that you have and you want those
+[176:27 -> 176:34] to be like to be the center of this whole retrieval, then you just need to embed those. If you want
+[176:34 -> 176:40] to take into account everything in the content, then you can embed the entire thing. Another thing
+[176:40 -> 176:47] you also want to note is that the tradeoff, I mean as you are embedding the like bigger chunks of data,
+[176:49 -> 176:55] you lose the granularity. So things are not fine-grained anymore. So that's another thing. So
+[176:55 -> 176:59] There is typically a balance and there is no right or wrong solution and there is no
+[177:01 -> 177:06] single solution. So you just need to try different things and see what works well.
+[177:06 -> 177:11] So that is basically shows the importance of having a proper eval system because if you don't
+[177:11 -> 177:15] have eval system, you try different things so you don't know what works better or worse.
+[177:15 -> 177:21] So these days a lot of companies I know are focusing on first building an evaluation framework
+[177:21 -> 177:24] and then once they have that, then they can play around with these different settings.
+[177:25 -> 177:34] I see, I see. So, you mean to say if I understand correctly because the specific stats about the
+[177:34 -> 177:40] trips I can collect already from my which is like a database tool and then I can just only
+[177:40 -> 177:49] embed the specific part which influence all obviously augment that specific data for summarization
+[177:49 -> 177:55] purpose I understand. So, in that case I think the numbers and all does not make sense for
+[177:55 -> 178:00] that is good. Now the second question is let us say I have created these two tools one which
+[178:00 -> 178:06] is regarding the database tool which is retrieving all the information whatever user is asking
+[178:06 -> 178:14] from the database and other tool which is like a bit of a hybrid bit of a rag in which which is
+[178:15 -> 178:21] for a summarization related question. Now the question is how I would write how I would route
+[178:21 -> 178:26] the user query that it should go to that if this is specific tool which is
+[178:26 -> 178:30] related to more quantitative information and which this is specific
+[178:30 -> 178:35] query would go to the React system which is a bit of a more two different tool so
+[178:35 -> 178:38] how am I how am I going to route the query?
+[178:38 -> 178:42] That's a good question. The best way is also including the system prompt and
+[178:42 -> 178:47] letting the LLM to decide like same or a different LLM. Actually in project 5 we
+[178:47 -> 178:50] build something similar to that so we have a router and then the router
+[178:50 -> 178:57] decides which model to send their request to. So that would also clarify a lot. But basically
+[178:57 -> 179:06] again, the idea is just to have a system prompt for that, explain it when to send requests to what,
+[179:07 -> 179:12] and then let the LLM decide. Or it can be a separate step is lightweight LLM decides which
+[179:12 -> 179:16] component to route to and then you can route to manually. We have something very similar in Project
+[179:16 -> 179:23] I asked awesome. So here you mean router is also a light bit LLM. Is this if I'm understanding
+[179:23 -> 179:28] correctly? Okay. All right. All right. Thank you. So these are the questions. So thank you.
+[179:28 -> 179:31] Thank you for answering.
+[179:31 -> 179:38] I'm going to do a little bit of this.
+[179:38 -> 179:42] Pressure.
+[179:42 -> 179:47] Pressure to your end mute.
+[179:47 -> 179:50] Can you hear me?
+[179:50 -> 179:53] Yes, yes.
+[179:53 -> 179:59] Yes, yes I can.
+[179:59 -> 180:07] Yeah, only the question is the same diagram same screen show which you have right now on
+[180:07 -> 180:18] call is basically if I have like multiple teams who are creating the tools right, which are
+[180:18 -> 180:21] which are working as a separate department, right.
+[180:21 -> 180:25] But the agent is the one who knows
+[180:25 -> 180:29] what are these different tools being created.
+[180:29 -> 180:37] And as an AI user, right,
+[180:37 -> 180:44] how we will make sure that the change is done on these tools
+[180:44 -> 180:51] are going to be incorporated before we release in production because the
+[180:51 -> 180:55] production release for each tool will happen separately right because it's a
+[180:55 -> 181:02] different use. Agents should have some way to make sure that before it's released
+[181:02 -> 181:07] to protection the user is not impacted right.
+[181:09 -> 181:13] I can make sure I understand your question so you're saying that when there are
+[181:13 -> 181:21] changes to the tools, how can we make sure that it reflects on the agent side? So the agent
+[181:21 -> 181:23] nodes, no, no, the change.
+[181:23 -> 181:31] Okay. In this example, agent.info does not know what are the tools being changed underneath,
+[181:31 -> 181:34] right? So get whether it changes its parameter input.
+[181:34 -> 181:41] Yeah. So basically, if I get, I think now I get your question. So if there is a change
+[181:41 -> 181:45] in the tools, you have to modify it, modify your agent.
+[181:45 -> 181:49] And basically, what is happening under the hood
+[181:49 -> 181:51] is not something fundamentally different.
+[181:51 -> 181:52] It's just updating.
+[181:52 -> 181:54] It's going to update the system prompt,
+[181:54 -> 181:56] which has the specs of the tools.
+[181:59 -> 182:00] That's it.
+[182:00 -> 182:03] So basically, when you have updated tools,
+[182:03 -> 182:06] you need to either update, I don't know if the
+[182:06 -> 182:09] Langchain agent allows you to update, you can search it.
+[182:09 -> 182:13] But either you can update or you can initialize agent again
+[182:13 -> 182:14] with your new tools.
+[182:14 -> 182:19] And now this agent becomes aware of all the changes.
+[182:19 -> 182:19] OK.
+[182:19 -> 182:23] And if you go to the diagram which you're
+[182:23 -> 182:28] showing for the software and the L&M's,
+[182:28 -> 182:32] in that particular diagram, how will we
+[182:32 -> 182:36] make sure that the software which
+[182:36 -> 182:39] has this particular function, right?
+[182:39 -> 182:42] And we will have multiple tools,
+[182:42 -> 182:44] which are functions actually.
+[182:45 -> 182:50] How we will make sure that LLM has the sequence incorporated
+[182:54 -> 182:58] with the new tools added to the software?
+[183:00 -> 183:03] So again, when you have new tools or updated tools,
+[183:03 -> 183:05] let's say you reinitialize your agent.
+[183:05 -> 183:09] So basically now this software knows about all the new tools
+[183:09 -> 183:11] and all the descriptions.
+[183:11 -> 183:13] So now as it was searched to interact.
+[183:13 -> 183:14] Go to the LLM, right?
+[183:14 -> 183:18] So LLM should know that I am expecting
+[183:18 -> 183:20] this particular sequence of operation
+[183:20 -> 183:23] in this new defined sequence.
+[183:23 -> 183:27] How will it make sure, how will educate LLM
+[183:27 -> 183:29] to go in new sequence?
+[183:29 -> 183:31] Oh, because the new sequence is now part
+[183:31 -> 183:32] of the system front here.
+[183:32 -> 183:35] or so I have to change my system prompt.
+[183:35 -> 183:39] Yes. So basically, as you initialize your agent,
+[183:39 -> 183:41] you are giving it new tools.
+[183:41 -> 183:44] The agent or the software would extract the descriptions
+[183:44 -> 183:46] and construct a new system prompt.
+[183:46 -> 183:49] And now the system prompt would be always part of the context
+[183:49 -> 183:50] as it's interacting with this LLM.
+[183:52 -> 183:53] I'm coming from the software diagram.
+[183:53 -> 183:57] So basically, how will you write your unit test
+[183:57 -> 183:59] before you release into production?
+[183:59 -> 184:02] How you can write this?
+[184:02 -> 184:06] No, how will you write your unit test, right?
+[184:06 -> 184:07] Basically?
+[184:07 -> 184:08] Oh, unit test.
+[184:08 -> 184:09] Yeah.
+[184:09 -> 184:15] There is a whole different paradigm for unit testing and AI applications.
+[184:15 -> 184:18] I think I was reading an article about different ways.
+[184:18 -> 184:21] I'll try to find it and share it with you.
+[184:21 -> 184:29] But basically unit tests generally in the AI world, they just have to keep stuck.
+[184:29 -> 184:36] It is different from traditional software engineering unit test, because there is a different definition.
+[184:36 -> 184:44] I mean, now you need to make sure, for example, one unit test is make sure that your system, your prompt, is not going to exceed the LMS context.
+[184:44 -> 184:50] So these are all different things that are slightly different from traditional unit test writing.
+[184:50 -> 184:53] So I'll try to find that and share it with you. Please, please.
+[184:53 -> 184:56] Yeah, pin me. So I don't forget.
+[184:56 -> 184:58] Okay, thank you.
+[184:58 -> 184:59] Yeah.
+[184:59 -> 185:02] All right, I think there is no more question.
+[185:02 -> 185:05] So we can end the session. Thank you, everyone. I hope you,
+[185:05 -> 185:10] you find it useful and also I hope you enjoy the next week,
+[185:10 -> 185:13] which is about reasoning and thinking, LMS. Yep.
