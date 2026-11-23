@@ -1,0 +1,7717 @@
+[
+  {
+    "start": 0.0,
+    "end": 6.56,
+    "text": "Hello everyone, I just want to welcome. Thanks for joining this cohort. It's amazing to have all of you."
+  },
+  {
+    "start": 8.72,
+    "end": 14.0,
+    "text": "It's so exciting. I was trying to read every single introduction in the intro channel,"
+  },
+  {
+    "start": 14.0,
+    "end": 18.96,
+    "text": "and then I realized that we have lots of people coming from different backgrounds and very diverse"
+  },
+  {
+    "start": 18.96,
+    "end": 25.68,
+    "text": "expertise. So I'm sure there would be a great learning opportunity for all of us to learn from"
+  },
+  {
+    "start": 25.68,
+    "end": 34.56,
+    "text": "each other and we built long lasting relationships. So as we officially start the cohort, I want to"
+  },
+  {
+    "start": 35.2,
+    "end": 42.56,
+    "text": "welcome everyone. Thanks for joining this cohort. And the purpose of this talk is mostly on logistics"
+  },
+  {
+    "start": 42.56,
+    "end": 49.76,
+    "text": "and how the course works, what you should expect some of the tips for success in the short term and"
+  },
+  {
+    "start": 49.76,
+    "end": 51.2,
+    "text": "and long term."
+  },
+  {
+    "start": 51.2,
+    "end": 55.6,
+    "text": "And then at the same time, we would also demo the course portal,"
+  },
+  {
+    "start": 55.6,
+    "end": 59.48,
+    "text": "and we'll see some of the materials that they are released."
+  },
+  {
+    "start": 59.48,
+    "end": 61.88,
+    "text": "So that's it."
+  },
+  {
+    "start": 61.88,
+    "end": 63.52,
+    "text": "And also, if you have any questions,"
+  },
+  {
+    "start": 63.52,
+    "end": 64.8,
+    "text": "feel free to post in the chat."
+  },
+  {
+    "start": 64.8,
+    "end": 69.68,
+    "text": "We'll try to take questions after each section of this talk."
+  },
+  {
+    "start": 69.68,
+    "end": 73.0,
+    "text": "And then we'll answer questions."
+  },
+  {
+    "start": 73.0,
+    "end": 75.6,
+    "text": "So let's start."
+  },
+  {
+    "start": 75.6,
+    "end": 76.6,
+    "text": "Who are we?"
+  },
+  {
+    "start": 76.6,
+    "end": 78.0,
+    "text": "My name is Ali."
+  },
+  {
+    "start": 78.0,
+    "end": 82.04,
+    "text": "I will be the instructor for this course."
+  },
+  {
+    "start": 82.04,
+    "end": 85.08,
+    "text": "I can share a little bit background about myself and my"
+  },
+  {
+    "start": 85.08,
+    "end": 87.8,
+    "text": "carrier."
+  },
+  {
+    "start": 87.8,
+    "end": 89.0,
+    "text": "I had a startup, Confo."
+  },
+  {
+    "start": 89.0,
+    "end": 90.08,
+    "text": "It was acquired."
+  },
+  {
+    "start": 90.08,
+    "end": 92.32,
+    "text": "Then I joined Google."
+  },
+  {
+    "start": 92.32,
+    "end": 96.52,
+    "text": "In the Google Maps team there, I was trying to use machine"
+  },
+  {
+    "start": 96.52,
+    "end": 100.84,
+    "text": "learning and build technologies, ML-based features to improve"
+  },
+  {
+    "start": 100.84,
+    "end": 103.2,
+    "text": "the quality of the Google Maps."
+  },
+  {
+    "start": 103.2,
+    "end": 104.96,
+    "text": "And after Google, I joined Adobe."
+  },
+  {
+    "start": 104.96,
+    "end": 108.84,
+    "text": "And I've been at Adobe for the last, I think, six, seven years."
+  },
+  {
+    "start": 108.84,
+    "end": 112.08,
+    "text": "And for the first few years, I've been working on building"
+  },
+  {
+    "start": 112.08,
+    "end": 114.04,
+    "text": "search and recommendation systems."
+  },
+  {
+    "start": 114.04,
+    "end": 115.96,
+    "text": "And then over the last couple of years,"
+  },
+  {
+    "start": 115.96,
+    "end": 118.16,
+    "text": "I've been part of the Firefly team."
+  },
+  {
+    "start": 118.16,
+    "end": 123.24,
+    "text": "I've been a core tech lead in Firefly team."
+  },
+  {
+    "start": 123.24,
+    "end": 124.84,
+    "text": "And as you may know, Firefly and Adobe"
+  },
+  {
+    "start": 124.84,
+    "end": 128.04,
+    "text": "is basically trying to use generative AI technologies"
+  },
+  {
+    "start": 128.04,
+    "end": 129.92,
+    "text": "and bring those into Adobe's products."
+  },
+  {
+    "start": 129.92,
+    "end": 132.92,
+    "text": "So everything around like text to image,"
+  },
+  {
+    "start": 132.92,
+    "end": 134.66,
+    "text": "text-to-video and their applications,"
+  },
+  {
+    "start": 134.66,
+    "end": 137.92,
+    "text": "like image editing, video editing, and those kind of features."
+  },
+  {
+    "start": 140.28,
+    "end": 142.44,
+    "text": "So that's my carrier."
+  },
+  {
+    "start": 142.44,
+    "end": 145.96,
+    "text": "And we also wrote two books with my wonderful co-authors."
+  },
+  {
+    "start": 145.96,
+    "end": 149.52,
+    "text": "We have Machine Learning System Design interview book"
+  },
+  {
+    "start": 149.52,
+    "end": 152.44,
+    "text": "with Alex from Bite Bite Go."
+  },
+  {
+    "start": 152.44,
+    "end": 156.12,
+    "text": "We also launched Generative AI System Design interview"
+  },
+  {
+    "start": 156.12,
+    "end": 160.24,
+    "text": "with my co-author How from currently working at OpenAI."
+  },
+  {
+    "start": 160.24,
+    "end": 163.4,
+    "text": "And we've also received a lot of great feedback"
+  },
+  {
+    "start": 163.4,
+    "end": 166.48,
+    "text": "for the books."
+  },
+  {
+    "start": 166.48,
+    "end": 168.6,
+    "text": "Aside from that, I also teach at the Stanford"
+  },
+  {
+    "start": 168.6,
+    "end": 170.08,
+    "text": "in their extension programs."
+  },
+  {
+    "start": 170.08,
+    "end": 178.24,
+    "text": "I do project deep dives and similar to this format of our course,"
+  },
+  {
+    "start": 178.24,
+    "end": 181.8,
+    "text": "deep dives, question answering, and all those things"
+  },
+  {
+    "start": 181.8,
+    "end": 186.76,
+    "text": "in two different courses in CS224 and CS221."
+  },
+  {
+    "start": 186.76,
+    "end": 188.8,
+    "text": "One is machine learning with graphs."
+  },
+  {
+    "start": 188.8,
+    "end": 191.68,
+    "text": "and the other is AI principles."
+  },
+  {
+    "start": 191.68,
+    "end": 194.44,
+    "text": "So that's mostly about this,"
+  },
+  {
+    "start": 194.44,
+    "end": 196.52,
+    "text": "and we created this course together with"
+  },
+  {
+    "start": 196.52,
+    "end": 200.48,
+    "text": "Bite, Bite Go and Alex hoping to bridge the gap in the AI"
+  },
+  {
+    "start": 200.48,
+    "end": 205.48,
+    "text": "and make it more available and easier for people to learn AI."
+  },
+  {
+    "start": 208.68,
+    "end": 211.28,
+    "text": "And this is our agenda for today."
+  },
+  {
+    "start": 211.28,
+    "end": 214.6,
+    "text": "We are going to focus on four different topics."
+  },
+  {
+    "start": 214.6,
+    "end": 217.28,
+    "text": "The first topic is our approach to AI engineering."
+  },
+  {
+    "start": 218.8,
+    "end": 222.32,
+    "text": "In our approach to AI engineering is basically why we created this course."
+  },
+  {
+    "start": 222.32,
+    "end": 226.9,
+    "text": "What are some of the values and principles that we had in mind and we created this course"
+  },
+  {
+    "start": 226.9,
+    "end": 229.4,
+    "text": "and why the course we think would be valuable?"
+  },
+  {
+    "start": 231.22,
+    "end": 235.84,
+    "text": "Then we would talk about course logistics, like some of the things that you should expect"
+  },
+  {
+    "start": 236.68,
+    "end": 240.96,
+    "text": "throughout the course during the week and you know how to get support, things like that."
+  },
+  {
+    "start": 242.06,
+    "end": 247.84,
+    "text": "Then we'll briefly go over the six weeks journey and some of the topics that we would cover and learn"
+  },
+  {
+    "start": 247.84,
+    "end": 250.52,
+    "text": "and also the projects that we would build."
+  },
+  {
+    "start": 250.52,
+    "end": 254.64,
+    "text": "As part of this, we would also show a demo of the course portal,"
+  },
+  {
+    "start": 254.64,
+    "end": 257.02,
+    "text": "so we can go over those as well."
+  },
+  {
+    "start": 257.02,
+    "end": 260.96,
+    "text": "And finally, I would share some tips for success,"
+  },
+  {
+    "start": 260.96,
+    "end": 264.2,
+    "text": "and that includes both short-term success and long-term success,"
+  },
+  {
+    "start": 264.2,
+    "end": 269.04,
+    "text": "as well as some of the required commitments and course policies."
+  },
+  {
+    "start": 271.44,
+    "end": 275.56,
+    "text": "So, let's start our approach to AI engineering."
+  },
+  {
+    "start": 275.56,
+    "end": 282.96,
+    "text": "I've received a lot of messages from people over the years and they were trying to get into"
+  },
+  {
+    "start": 282.96,
+    "end": 287.8,
+    "text": "the AI from different backgrounds or their software engineers, they were hoping to switch"
+  },
+  {
+    "start": 287.8,
+    "end": 295.4,
+    "text": "to AI or even they have, they are an AI engineers but they want to improve their skills and learn"
+  },
+  {
+    "start": 295.4,
+    "end": 298.08,
+    "text": "different features, how to build them."
+  },
+  {
+    "start": 298.08,
+    "end": 303.88,
+    "text": "So when we created this course, and then we heard about a lot of those requests from people,"
+  },
+  {
+    "start": 303.88,
+    "end": 307.76,
+    "text": "learn that there is a gap in learning."
+  },
+  {
+    "start": 307.76,
+    "end": 310.92,
+    "text": "There are a couple of things that are not"
+  },
+  {
+    "start": 310.92,
+    "end": 316.2,
+    "text": "easily available outside in external courses."
+  },
+  {
+    "start": 316.2,
+    "end": 318.56,
+    "text": "One aspect was learn by doing."
+  },
+  {
+    "start": 318.56,
+    "end": 320.96,
+    "text": "Each I'm going to talk about this in the next slide."
+  },
+  {
+    "start": 320.96,
+    "end": 324.92,
+    "text": "The other value was learn the right depth,"
+  },
+  {
+    "start": 324.92,
+    "end": 328.92,
+    "text": "and finally learn in a community."
+  },
+  {
+    "start": 328.92,
+    "end": 334.12,
+    "text": "So the first one is learn by doing."
+  },
+  {
+    "start": 334.12,
+    "end": 336.62,
+    "text": "A lot of people are doing passive learning."
+  },
+  {
+    "start": 336.62,
+    "end": 338.88,
+    "text": "And again, I've been receiving messages that,"
+  },
+  {
+    "start": 338.88,
+    "end": 341.42,
+    "text": "hey, we are watching tutorials, we are reading papers,"
+  },
+  {
+    "start": 341.42,
+    "end": 345.92,
+    "text": "but we are not really feeling confident or comfortable to build AI systems."
+  },
+  {
+    "start": 345.92,
+    "end": 348.72,
+    "text": "We don't know how they are really built in practice."
+  },
+  {
+    "start": 348.72,
+    "end": 354.84,
+    "text": "So we realize that passive learning is not the approach for building AI systems,"
+  },
+  {
+    "start": 354.84,
+    "end": 357.76,
+    "text": "and perhaps it needs to be followed by an active learning."
+  },
+  {
+    "start": 357.76,
+    "end": 361.92,
+    "text": "And by active learning, what we mean is that we try to build AI systems."
+  },
+  {
+    "start": 361.92,
+    "end": 368.4,
+    "text": "So it comes after learning. So first we still need to learn by watching tutorials and reading papers or whatever."
+  },
+  {
+    "start": 368.4,
+    "end": 380.56,
+    "text": "But then after that, we have to try to build something. And during this building process, we would basically figure out what are different pieces, different components,"
+  },
+  {
+    "start": 380.56,
+    "end": 386.96,
+    "text": "how they can be built, and how they can be put together to create some AI feature."
+  },
+  {
+    "start": 386.96,
+    "end": 394.76,
+    "text": "And during that process, there would be a lot of implementations and errors and then iterations to fix those."
+  },
+  {
+    "start": 394.76,
+    "end": 401.46,
+    "text": "So we think that the real understanding would happen during the active learning, not only passive learning."
+  },
+  {
+    "start": 401.46,
+    "end": 410.16,
+    "text": "So when we created this course, we designed it such that it's focused on building some real prototypes that are popular out there."
+  },
+  {
+    "start": 410.16,
+    "end": 415.76,
+    "text": "For example, features like deep research or features like, you know, perpetuity."
+  },
+  {
+    "start": 415.76,
+    "end": 426.02,
+    "text": "So, that was our first principle where we design this course, learn by doing."
+  },
+  {
+    "start": 426.02,
+    "end": 431.3,
+    "text": "The next principle that we had is to learn the right depth."
+  },
+  {
+    "start": 431.3,
+    "end": 435.0,
+    "text": "As you know, there are lots of resources and courses out there."
+  },
+  {
+    "start": 435.0,
+    "end": 440.02,
+    "text": "Again, one of the complaints that I was hearing a lot from people was that they find it very"
+  },
+  {
+    "start": 440.02,
+    "end": 444.38,
+    "text": "difficult to find the right course to learn the right material."
+  },
+  {
+    "start": 444.38,
+    "end": 448.82,
+    "text": "either they're one of most of the courses outside or one of the two extremes."
+  },
+  {
+    "start": 448.82,
+    "end": 453.18,
+    "text": "Are there either they are Mathebi or very shallow?"
+  },
+  {
+    "start": 453.18,
+    "end": 460.26,
+    "text": "Mathebi ones are the ones that are that have lots of details and too much theories."
+  },
+  {
+    "start": 460.26,
+    "end": 463.1,
+    "text": "And many of those theories or details are not always practical."
+  },
+  {
+    "start": 463.1,
+    "end": 469.42,
+    "text": "I mean they are really good content if somebody is a researcher or they want to continue research"
+  },
+  {
+    "start": 469.42,
+    "end": 475.54,
+    "text": "or in academia, but they're not necessarily useful for building an AI tool."
+  },
+  {
+    "start": 475.54,
+    "end": 481.14,
+    "text": "They're just simply too much details or too much theories."
+  },
+  {
+    "start": 481.14,
+    "end": 487.98,
+    "text": "And again, this includes some good courses from credible institutions, like I've been"
+  },
+  {
+    "start": 487.98,
+    "end": 493.58,
+    "text": "going through a course available on YouTube from a very good school."
+  },
+  {
+    "start": 493.58,
+    "end": 495.14,
+    "text": "And it was also very, very good."
+  },
+  {
+    "start": 495.14,
+    "end": 496.14,
+    "text": "I learned a lot."
+  },
+  {
+    "start": 496.14,
+    "end": 499.78,
+    "text": "But the problem was that many of the things that it was shared throughout the course,"
+  },
+  {
+    "start": 499.78,
+    "end": 502.38,
+    "text": "the course was like 40 hours or something like that."
+  },
+  {
+    "start": 502.88,
+    "end": 504.86,
+    "text": "A lot of those were not really used in practice."
+  },
+  {
+    "start": 504.86,
+    "end": 510.78,
+    "text": "It was not even practical to deploy at that scale or support those or use those ideas."
+  },
+  {
+    "start": 511.62,
+    "end": 512.62,
+    "text": "So this is one extreme."
+  },
+  {
+    "start": 513.08,
+    "end": 518.14,
+    "text": "And then the other extreme is basically courses that are too shallow or not only courses,"
+  },
+  {
+    "start": 518.14,
+    "end": 521.5,
+    "text": "anything like YouTube videos, any content that is too shallow."
+  },
+  {
+    "start": 522.54,
+    "end": 525.3,
+    "text": "And they are typically missing a lot of important details."
+  },
+  {
+    "start": 525.3,
+    "end": 528.9,
+    "text": "and they are more for making you an AI user,"
+  },
+  {
+    "start": 528.9,
+    "end": 531.1,
+    "text": "not really an AI builder."
+  },
+  {
+    "start": 531.1,
+    "end": 534.38,
+    "text": "So basically after you go through these shallow content,"
+  },
+  {
+    "start": 534.38,
+    "end": 537.42,
+    "text": "you would know, for instance, how to use an API"
+  },
+  {
+    "start": 537.42,
+    "end": 540.1,
+    "text": "and call it and get a response from an LLM,"
+  },
+  {
+    "start": 540.1,
+    "end": 542.98,
+    "text": "but you would not know what are the internals of LLMs,"
+  },
+  {
+    "start": 542.98,
+    "end": 545.18,
+    "text": "how they work, how can you pick some of those"
+  },
+  {
+    "start": 545.18,
+    "end": 546.7,
+    "text": "and mix them and build something new"
+  },
+  {
+    "start": 546.7,
+    "end": 550.46,
+    "text": "or customize it to make it like chatbot"
+  },
+  {
+    "start": 550.46,
+    "end": 552.74,
+    "text": "for a certain use case."
+  },
+  {
+    "start": 552.74,
+    "end": 554.12,
+    "text": "So we aim here."
+  },
+  {
+    "start": 554.12,
+    "end": 556.48,
+    "text": "We try to, when we were designing this course"
+  },
+  {
+    "start": 556.48,
+    "end": 559.12,
+    "text": "and creating the content, we were aiming to"
+  },
+  {
+    "start": 559.12,
+    "end": 561.2,
+    "text": "sit in between these two extremes."
+  },
+  {
+    "start": 561.2,
+    "end": 565.0,
+    "text": "We started from creating something very comprehensive,"
+  },
+  {
+    "start": 565.0,
+    "end": 568.72,
+    "text": "anything that can be important and necessary"
+  },
+  {
+    "start": 568.72,
+    "end": 572.16,
+    "text": "for an AI engineer to know and build different features."
+  },
+  {
+    "start": 572.16,
+    "end": 574.96,
+    "text": "And then we tried to remove unnecessary details,"
+  },
+  {
+    "start": 574.96,
+    "end": 577.28,
+    "text": "anything that is not going to directly help"
+  },
+  {
+    "start": 577.28,
+    "end": 580.16,
+    "text": "to build something or they are not really used in practice."
+  },
+  {
+    "start": 580.16,
+    "end": 585.16,
+    "text": "And then we reached somewhere here."
+  },
+  {
+    "start": 585.16,
+    "end": 596.16,
+    "text": "And we think that this is going to be very important and very valuable because it allows people to do not overspend their time on learning things that are not really matter."
+  },
+  {
+    "start": 596.16,
+    "end": 603.16,
+    "text": "So that was the second principle that we had in mind when we designed this course."
+  },
+  {
+    "start": 603.16,
+    "end": 608.16,
+    "text": "And then finally, we had the last value in mind,"
+  },
+  {
+    "start": 610.96,
+    "end": 613.8,
+    "text": "and that was learning in a community."
+  },
+  {
+    "start": 613.8,
+    "end": 617.56,
+    "text": "And I think that this is probably the most important value"
+  },
+  {
+    "start": 617.56,
+    "end": 619.84,
+    "text": "compared to other two."
+  },
+  {
+    "start": 619.84,
+    "end": 621.64,
+    "text": "So let me talk about that briefly."
+  },
+  {
+    "start": 621.64,
+    "end": 624.08,
+    "text": "Learning alone is generally very difficult."
+  },
+  {
+    "start": 624.08,
+    "end": 626.64,
+    "text": "It can be slow."
+  },
+  {
+    "start": 626.64,
+    "end": 631.64,
+    "text": "It is usually discouraging, and also it's easy to get stuck."
+  },
+  {
+    "start": 631.64,
+    "end": 635.2,
+    "text": "Now these days with AI tools or chatbots,"
+  },
+  {
+    "start": 635.2,
+    "end": 637.56,
+    "text": "you may be able to unblock yourself using AI"
+  },
+  {
+    "start": 637.56,
+    "end": 639.04,
+    "text": "if you get a stock."
+  },
+  {
+    "start": 639.04,
+    "end": 641.2,
+    "text": "But still, there are a lot of situations"
+  },
+  {
+    "start": 641.2,
+    "end": 646.2,
+    "text": "where we really need feedback or inputs from real humans."
+  },
+  {
+    "start": 648.32,
+    "end": 651.68,
+    "text": "For example, when we try to build a startup,"
+  },
+  {
+    "start": 651.68,
+    "end": 654.08,
+    "text": "we are thinking about different ideas,"
+  },
+  {
+    "start": 654.08,
+    "end": 656.12,
+    "text": "or we have a system we want to get feedback,"
+  },
+  {
+    "start": 656.12,
+    "end": 659.8,
+    "text": "those are all the situations where if you are learning alone"
+  },
+  {
+    "start": 659.8,
+    "end": 661.2,
+    "text": "or building alone,"
+  },
+  {
+    "start": 661.2,
+    "end": 664.2,
+    "text": "we may easily get a stock."
+  },
+  {
+    "start": 664.2,
+    "end": 669.94,
+    "text": "So we focused on learning with peers in a community."
+  },
+  {
+    "start": 669.94,
+    "end": 672.28,
+    "text": "So it has lots of benefits."
+  },
+  {
+    "start": 672.28,
+    "end": 674.64,
+    "text": "We can collaborate with each other on projects."
+  },
+  {
+    "start": 674.64,
+    "end": 677.68,
+    "text": "We can build, we can learn from each other"
+  },
+  {
+    "start": 677.68,
+    "end": 679.68,
+    "text": "during the collaboration."
+  },
+  {
+    "start": 679.68,
+    "end": 681.96,
+    "text": "We can give and receive constructive feedback"
+  },
+  {
+    "start": 681.96,
+    "end": 683.6,
+    "text": "when we are in a community."
+  },
+  {
+    "start": 683.6,
+    "end": 686.68,
+    "text": "So it's great."
+  },
+  {
+    "start": 686.68,
+    "end": 689.44,
+    "text": "I mean, our community is now over, I think, 400 people."
+  },
+  {
+    "start": 689.44,
+    "end": 692.44,
+    "text": "So I'm sure there would be a lot of good things"
+  },
+  {
+    "start": 692.44,
+    "end": 693.76,
+    "text": "that we can learn from each other."
+  },
+  {
+    "start": 693.76,
+    "end": 697.64,
+    "text": "And part of that would be giving and receiving feedback."
+  },
+  {
+    "start": 697.64,
+    "end": 701.72,
+    "text": "So this is another advantage of this journey,"
+  },
+  {
+    "start": 701.72,
+    "end": 704.76,
+    "text": "where we will be learning in a community."
+  },
+  {
+    "start": 704.76,
+    "end": 709.24,
+    "text": "And finally, we will build lasting connections."
+  },
+  {
+    "start": 709.24,
+    "end": 711.16,
+    "text": "So I'm sure, again, many of the connections"
+  },
+  {
+    "start": 711.16,
+    "end": 713.8,
+    "text": "that would be formed in this journey,"
+  },
+  {
+    "start": 713.8,
+    "end": 717.64,
+    "text": "it would last beyond this course."
+  },
+  {
+    "start": 717.64,
+    "end": 720.8,
+    "text": "And hopefully there would be a lot of great things coming out"
+  },
+  {
+    "start": 720.8,
+    "end": 725.2,
+    "text": "of the forming connections, great ideas, great products,"
+  },
+  {
+    "start": 725.2,
+    "end": 728.12,
+    "text": "great services."
+  },
+  {
+    "start": 728.12,
+    "end": 731.04,
+    "text": "So that's the first topic I'll pass here"
+  },
+  {
+    "start": 731.04,
+    "end": 734.52,
+    "text": "to take some questions from the chat."
+  },
+  {
+    "start": 734.52,
+    "end": 736.24,
+    "text": "Please write if you have questions."
+  },
+  {
+    "start": 736.24,
+    "end": 739.0,
+    "text": "Otherwise, I will continue with the course logistics."
+  },
+  {
+    "start": 743.48,
+    "end": 745.6,
+    "text": "Yeah, Ali, one question."
+  },
+  {
+    "start": 745.6,
+    "end": 748.2,
+    "text": "do we get the content and all those details"
+  },
+  {
+    "start": 748.2,
+    "end": 750.52,
+    "text": "through our community link itself,"
+  },
+  {
+    "start": 750.52,
+    "end": 754.36,
+    "text": "or is it a separate place where we get the offer?"
+  },
+  {
+    "start": 755.32,
+    "end": 759.48,
+    "text": "Yes, everything would be available in the course platform,"
+  },
+  {
+    "start": 759.48,
+    "end": 761.84,
+    "text": "including the material that we would release,"
+  },
+  {
+    "start": 761.84,
+    "end": 764.76,
+    "text": "the git link, it would be there."
+  },
+  {
+    "start": 764.76,
+    "end": 768.96,
+    "text": "Also, the live sessions would be recorded,"
+  },
+  {
+    "start": 768.96,
+    "end": 771.04,
+    "text": "and we would provide the recorded links"
+  },
+  {
+    "start": 771.04,
+    "end": 772.68,
+    "text": "in the course platform as well."
+  },
+  {
+    "start": 774.0,
+    "end": 774.84,
+    "text": "Thank you."
+  },
+  {
+    "start": 775.6,
+    "end": 776.44,
+    "text": "Sure."
+  },
+  {
+    "start": 778.2,
+    "end": 781.68,
+    "text": "Two questions, maybe more regarding the logistics side"
+  },
+  {
+    "start": 781.68,
+    "end": 782.68,
+    "text": "of things."
+  },
+  {
+    "start": 782.68,
+    "end": 786.08,
+    "text": "One was like, so you said that we found like the sweet"
+  },
+  {
+    "start": 786.08,
+    "end": 789.36,
+    "text": "middle spot, but if let's say in terms of learning,"
+  },
+  {
+    "start": 789.36,
+    "end": 791.2,
+    "text": "but let's say if someone wants to delve a little deeper"
+  },
+  {
+    "start": 791.2,
+    "end": 794.96,
+    "text": "on the theoretical aspect, do we get link resources?"
+  },
+  {
+    "start": 794.96,
+    "end": 797.96,
+    "text": "Yes, that's a great question."
+  },
+  {
+    "start": 798.96,
+    "end": 800.12,
+    "text": "Yes, yes."
+  },
+  {
+    "start": 800.12,
+    "end": 802.52,
+    "text": "So as part of the material, we are trying to just"
+  },
+  {
+    "start": 802.52,
+    "end": 806.16,
+    "text": "practice balance, right, and not sharing, oversharing,"
+  },
+  {
+    "start": 806.16,
+    "end": 807.56,
+    "text": "you know, unnecessary details."
+  },
+  {
+    "start": 807.56,
+    "end": 810.96,
+    "text": "But whenever there is good opportunity for learning,"
+  },
+  {
+    "start": 810.96,
+    "end": 813.56,
+    "text": "if people are interested, they would provide links"
+  },
+  {
+    "start": 813.56,
+    "end": 816.84,
+    "text": "to external resources or technical papers."
+  },
+  {
+    "start": 816.84,
+    "end": 819.88,
+    "text": "So you would find a lot of places where we are sharing"
+  },
+  {
+    "start": 819.88,
+    "end": 820.96,
+    "text": "just a bunch of links."
+  },
+  {
+    "start": 820.96,
+    "end": 822.68,
+    "text": "Even week one is now released."
+  },
+  {
+    "start": 822.68,
+    "end": 825.4,
+    "text": "So you can see there are a bunch of links put out there."
+  },
+  {
+    "start": 825.4,
+    "end": 830.36,
+    "text": "And as you watch the material, also you would see links."
+  },
+  {
+    "start": 830.36,
+    "end": 833.04,
+    "text": "So you know which link to go and read"
+  },
+  {
+    "start": 833.04,
+    "end": 834.74,
+    "text": "if you are interested to learn deeper"
+  },
+  {
+    "start": 834.74,
+    "end": 837.44,
+    "text": "or in a greater detail about a certain topic."
+  },
+  {
+    "start": 839.2,
+    "end": 840.64,
+    "text": "Makes sense."
+  },
+  {
+    "start": 840.64,
+    "end": 842.64,
+    "text": "And then you said that there's gonna be,"
+  },
+  {
+    "start": 842.64,
+    "end": 844.84,
+    "text": "one thing that we get from the victim"
+  },
+  {
+    "start": 844.84,
+    "end": 847.12,
+    "text": "that is giving and receiving feedback."
+  },
+  {
+    "start": 847.12,
+    "end": 849.04,
+    "text": "So what's like, how does that work"
+  },
+  {
+    "start": 849.04,
+    "end": 851.0,
+    "text": "and what the logistics is that?"
+  },
+  {
+    "start": 851.0,
+    "end": 853.16,
+    "text": "Sure, I'm going to briefly talk about"
+  },
+  {
+    "start": 853.16,
+    "end": 855.6,
+    "text": "how to get support in the course logistics."
+  },
+  {
+    "start": 855.6,
+    "end": 857.24,
+    "text": "But basically the general idea is that"
+  },
+  {
+    "start": 857.24,
+    "end": 859.36,
+    "text": "we have those channels and general discussion"
+  },
+  {
+    "start": 859.36,
+    "end": 861.84,
+    "text": "is a great place to just do anything."
+  },
+  {
+    "start": 861.84,
+    "end": 865.16,
+    "text": "I mean, just post your questions, brainstorm."
+  },
+  {
+    "start": 866.16,
+    "end": 867.92,
+    "text": "And we really encourage everyone"
+  },
+  {
+    "start": 867.92,
+    "end": 871.08,
+    "text": "to also share helpful resources if they have anything."
+  },
+  {
+    "start": 871.08,
+    "end": 872.72,
+    "text": "Like if you come up, if you watch a video"
+  },
+  {
+    "start": 872.72,
+    "end": 875.68,
+    "text": "and you think it could be beneficial for the community,"
+  },
+  {
+    "start": 875.68,
+    "end": 876.8,
+    "text": "please share it."
+  },
+  {
+    "start": 876.8,
+    "end": 878.4,
+    "text": "So the hope is that we learn a lot"
+  },
+  {
+    "start": 878.4,
+    "end": 880.96,
+    "text": "and we share a lot in those channels."
+  },
+  {
+    "start": 880.96,
+    "end": 883.32,
+    "text": "And same goes for the getting feedback."
+  },
+  {
+    "start": 884.68,
+    "end": 885.52,
+    "text": "Awesome, thanks."
+  },
+  {
+    "start": 885.52,
+    "end": 886.76,
+    "text": "Aside from that, aside from that,"
+  },
+  {
+    "start": 886.76,
+    "end": 887.8,
+    "text": "we have also office hours."
+  },
+  {
+    "start": 887.8,
+    "end": 890.84,
+    "text": "again, I'm going to talk about that shortly in this talk."
+  },
+  {
+    "start": 890.84,
+    "end": 893.68,
+    "text": "And there basically you can get, again,"
+  },
+  {
+    "start": 893.68,
+    "end": 895.28,
+    "text": "feedback from me and other people."
+  },
+  {
+    "start": 898.88,
+    "end": 900.88,
+    "text": "I have a question about office hours."
+  },
+  {
+    "start": 900.88,
+    "end": 904.28,
+    "text": "Do we need to prepare and announce in advance the subjects"
+  },
+  {
+    "start": 904.28,
+    "end": 908.92,
+    "text": "that we want to discuss, or we can just come there?"
+  },
+  {
+    "start": 908.92,
+    "end": 912.68,
+    "text": "So we try to keep this very flexible."
+  },
+  {
+    "start": 912.68,
+    "end": 915.08,
+    "text": "So we don't have a lot of strict rules."
+  },
+  {
+    "start": 915.08,
+    "end": 917.16,
+    "text": "If you post your questions beforehand,"
+  },
+  {
+    "start": 917.16,
+    "end": 923.32,
+    "text": "can definitely go through them, prepare them, prepare if I need preparation and then answer."
+  },
+  {
+    "start": 923.32,
+    "end": 926.6,
+    "text": "But you can always, you know, you are always welcome to ask your questions"
+  },
+  {
+    "start": 927.56,
+    "end": 935.24,
+    "text": "live. I try to answer most of them. If they are relevant to the course and the material,"
+  },
+  {
+    "start": 935.24,
+    "end": 940.36,
+    "text": "I would definitely be able to answer. If they are outside, I try my best to answer. But again,"
+  },
+  {
+    "start": 940.92,
+    "end": 946.68,
+    "text": "if I don't have expertise, I would just come back to you. But if you have something that may require"
+  },
+  {
+    "start": 947.16,
+    "end": 952.84,
+    "text": "me preparation or do some researching, please post them ahead of time and give me some time"
+  },
+  {
+    "start": 952.84,
+    "end": 954.64,
+    "text": "to prepare for that."
+  },
+  {
+    "start": 954.64,
+    "end": 956.34,
+    "text": "That sounds great."
+  },
+  {
+    "start": 956.34,
+    "end": 965.12,
+    "text": "And posting, I assume that there is a capability in the portal that we can use for posting, right?"
+  },
+  {
+    "start": 965.12,
+    "end": 969.88,
+    "text": "Sorry, can we repeat again?"
+  },
+  {
+    "start": 966.43,
+    "end": 973.39,
+    "text": "I mean the question was if we have questions, why do we post them? I assume that in the portal"
+  },
+  {
+    "start": 973.39,
+    "end": 978.35,
+    "text": "there is a place where we can do that. Yes, yes, I'm going to demo it soon."
+  },
+  {
+    "start": 980.11,
+    "end": 981.95,
+    "text": "Wait, thank you so much. Of course."
+  },
+  {
+    "start": 985.15,
+    "end": 991.31,
+    "text": "Hey Ali, I had one question. So we are looking into the middle ground between"
+  },
+  {
+    "start": 991.31,
+    "end": 995.79,
+    "text": "math, heavy and shallow learning of AI."
+  },
+  {
+    "start": 995.79,
+    "end": 1000.63,
+    "text": "So will we also look into inference and deployment strategies"
+  },
+  {
+    "start": 1000.63,
+    "end": 1002.51,
+    "text": "for the AI models?"
+  },
+  {
+    "start": 1002.51,
+    "end": 1005.23,
+    "text": "Or would it be just something that we will learn"
+  },
+  {
+    "start": 1005.23,
+    "end": 1007.71,
+    "text": "at a very upper level and it is our responsibility"
+  },
+  {
+    "start": 1007.71,
+    "end": 1010.31,
+    "text": "to actually implement those kind of techniques?"
+  },
+  {
+    "start": 1011.75,
+    "end": 1014.39,
+    "text": "Okay, so that's also a great question."
+  },
+  {
+    "start": 1014.39,
+    "end": 1016.71,
+    "text": "So we would definitely talk about the inference time."
+  },
+  {
+    "start": 1016.71,
+    "end": 1019.75,
+    "text": "I mean, that's part of the AI, both in the material,"
+  },
+  {
+    "start": 1019.75,
+    "end": 1025.59,
+    "text": "during their learning process and also as we built during the project deep dives."
+  },
+  {
+    "start": 1026.47,
+    "end": 1031.35,
+    "text": "So because it's important, I mean, it's part of the AI system to know how to inference,"
+  },
+  {
+    "start": 1031.35,
+    "end": 1036.63,
+    "text": "whether it's an image generation, video generation, diffusion model, or it's LLM or it's a reasoning model."
+  },
+  {
+    "start": 1036.63,
+    "end": 1042.47,
+    "text": "So that we would go over. Also, we would go over inference optimizations, whenever it's relevant."
+  },
+  {
+    "start": 1042.47,
+    "end": 1048.15,
+    "text": "For example, in image and video generation, it's important to optimize at inference time."
+  },
+  {
+    "start": 1048.15,
+    "end": 1051.11,
+    "text": "Otherwise, it's not going to be practical."
+  },
+  {
+    "start": 1051.11,
+    "end": 1053.31,
+    "text": "I mean, in practice, there are lots of optimizations"
+  },
+  {
+    "start": 1053.31,
+    "end": 1057.15,
+    "text": "happens on top of text-to-video models at inference time."
+  },
+  {
+    "start": 1057.15,
+    "end": 1060.87,
+    "text": "So those things we would go over in the material."
+  },
+  {
+    "start": 1060.87,
+    "end": 1064.75,
+    "text": "For the deployment, we are not focused on the deployment,"
+  },
+  {
+    "start": 1064.75,
+    "end": 1067.63,
+    "text": "because it's basically agnostic to AI."
+  },
+  {
+    "start": 1067.63,
+    "end": 1070.71,
+    "text": "And just the same deployment that"
+  },
+  {
+    "start": 1070.71,
+    "end": 1074.39,
+    "text": "it applies to the software engineering,"
+  },
+  {
+    "start": 1074.39,
+    "end": 1077.19,
+    "text": "in most of the cases, it also applies to AI."
+  },
+  {
+    "start": 1077.19,
+    "end": 1080.55,
+    "text": "So deployment is not our main focus in this course."
+  },
+  {
+    "start": 1081.59,
+    "end": 1084.79,
+    "text": "Okay, so we'll not be dealing with infrastructure at all."
+  },
+  {
+    "start": 1084.79,
+    "end": 1088.39,
+    "text": "We'll be dealing more with the more or less the system and optimization side."
+  },
+  {
+    "start": 1089.11,
+    "end": 1093.91,
+    "text": "Exactly. I mean, the whole focus would be on the systems, like how to build"
+  },
+  {
+    "start": 1093.91,
+    "end": 1096.95,
+    "text": "some of those systems, what are different pieces, how those pieces can be built,"
+  },
+  {
+    "start": 1096.95,
+    "end": 1102.55,
+    "text": "and how to put together all those pieces to create this entire system, like in minimal lives,"
+  },
+  {
+    "start": 1102.55,
+    "end": 1108.55,
+    "text": "as well as the some information and the learning objectives of the video."
+  },
+  {
+    "start": 1108.55,
+    "end": 1115.55,
+    "text": "And also the video is coming with a canvas like so if you want to also access the canvas it's here."
+  },
+  {
+    "start": 1115.55,
+    "end": 1122.55,
+    "text": "And all the links that is mentioned in the video. So for any of the links it's just placed here for the convenience."
+  },
+  {
+    "start": 1122.55,
+    "end": 1131.55,
+    "text": "And project one is also when you click you would see the overview and learning objectives"
+  },
+  {
+    "start": 1131.55,
+    "end": 1135.11,
+    "text": "and the time commitment instructions and everything."
+  },
+  {
+    "start": 1135.11,
+    "end": 1137.57,
+    "text": "Then also the link to the key triple."
+  },
+  {
+    "start": 1137.57,
+    "end": 1142.07,
+    "text": "If you just click on it, you would see the actual project."
+  },
+  {
+    "start": 1145.83,
+    "end": 1150.01,
+    "text": "That's about the course portal."
+  },
+  {
+    "start": 1150.01,
+    "end": 1152.71,
+    "text": "I assume you've already completed this,"
+  },
+  {
+    "start": 1152.71,
+    "end": 1156.43,
+    "text": "but this is where you start and make sure you have access to"
+  },
+  {
+    "start": 1156.43,
+    "end": 1158.97,
+    "text": "everything and the community guidelines."
+  },
+  {
+    "start": 1158.97,
+    "end": 1166.41,
+    "text": "if you need help you can also email us at any time. So that's about the course portal."
+  },
+  {
+    "start": 1167.85,
+    "end": 1169.53,
+    "text": "Let me re-share this fight."
+  },
+  {
+    "start": 1172.41,
+    "end": 1180.33,
+    "text": "I have a quick question if I can. Sure. Okay so I'm really good at theoretical concepts but never"
+  },
+  {
+    "start": 1180.33,
+    "end": 1186.17,
+    "text": "had a hands-on experience on this coding. So do you like you showed me"
+  },
+  {
+    "start": 1186.17,
+    "end": 1191.17,
+    "text": "you know, some coding, so do you provide step by step,"
+  },
+  {
+    "start": 1193.01,
+    "end": 1197.93,
+    "text": "how to set up whatever the interface that I need to work with?"
+  },
+  {
+    "start": 1199.25,
+    "end": 1200.09,
+    "text": "Yes, yes."
+  },
+  {
+    "start": 1200.09,
+    "end": 1201.21,
+    "text": "So basically for each project,"
+  },
+  {
+    "start": 1201.21,
+    "end": 1203.47,
+    "text": "there is a clear instructions on how to set up"
+  },
+  {
+    "start": 1203.47,
+    "end": 1206.49,
+    "text": "or some of the projects are on Google Colab,"
+  },
+  {
+    "start": 1206.49,
+    "end": 1208.55,
+    "text": "so you don't need to do any requirements,"
+  },
+  {
+    "start": 1208.55,
+    "end": 1210.09,
+    "text": "so you can just run it."
+  },
+  {
+    "start": 1210.09,
+    "end": 1212.01,
+    "text": "And the project itself is a notebook"
+  },
+  {
+    "start": 1212.01,
+    "end": 1214.97,
+    "text": "with different cells, and each cell is basically providing"
+  },
+  {
+    "start": 1214.97,
+    "end": 1217.05,
+    "text": "and explanation of what we are trying to achieve"
+  },
+  {
+    "start": 1217.05,
+    "end": 1219.25,
+    "text": "and what are the steps and here is the code."
+  },
+  {
+    "start": 1219.25,
+    "end": 1222.09,
+    "text": "And then some parts is obviously your code here section"
+  },
+  {
+    "start": 1222.09,
+    "end": 1223.77,
+    "text": "which you are expected to work on."
+  },
+  {
+    "start": 1224.77,
+    "end": 1229.29,
+    "text": "But then after that, we would during the deep dive, yes,"
+  },
+  {
+    "start": 1229.29,
+    "end": 1232.01,
+    "text": "we would go over every single cell"
+  },
+  {
+    "start": 1232.01,
+    "end": 1234.09,
+    "text": "and complete it and provide explanation."
+  },
+  {
+    "start": 1235.65,
+    "end": 1238.85,
+    "text": "Okay, so part of this course, will I be able to,"
+  },
+  {
+    "start": 1238.85,
+    "end": 1240.77,
+    "text": "okay, once I complete the course,"
+  },
+  {
+    "start": 1240.77,
+    "end": 1245.25,
+    "text": "Will I be able to build production grade LLM or agents,"
+  },
+  {
+    "start": 1245.25,
+    "end": 1247.61,
+    "text": "including like scalability, observation,"
+  },
+  {
+    "start": 1247.61,
+    "end": 1249.73,
+    "text": "observability, those kind of things,"
+  },
+  {
+    "start": 1249.73,
+    "end": 1251.65,
+    "text": "including those aspects?"
+  },
+  {
+    "start": 1252.77,
+    "end": 1256.09,
+    "text": "Again, so we are not going to focus on deployment"
+  },
+  {
+    "start": 1256.09,
+    "end": 1259.73,
+    "text": "and observations, but part of the material talks"
+  },
+  {
+    "start": 1259.73,
+    "end": 1261.37,
+    "text": "about evaluation mechanisms."
+  },
+  {
+    "start": 1263.05,
+    "end": 1264.49,
+    "text": "Understood, okay, so you'll be covering"
+  },
+  {
+    "start": 1264.49,
+    "end": 1266.41,
+    "text": "like best practices for deploying."
+  },
+  {
+    "start": 1266.41,
+    "end": 1273.21,
+    "text": "We are going to cover optimizations and necessary for deployment."
+  },
+  {
+    "start": 1273.21,
+    "end": 1275.05,
+    "text": "Okay, thank you."
+  },
+  {
+    "start": 1275.05,
+    "end": 1281.45,
+    "text": "All right, so finally, the last section is tips for success."
+  },
+  {
+    "start": 1281.45,
+    "end": 1286.49,
+    "text": "So here I'm going to focus on commitments and course policies,"
+  },
+  {
+    "start": 1286.49,
+    "end": 1290.69,
+    "text": "and finally some of the ways you can make the most out of"
+  },
+  {
+    "start": 1290.69,
+    "end": 1295.57,
+    "text": "the course to succeed in the short term and also build for the long term."
+  },
+  {
+    "start": 1295.57,
+    "end": 1299.77,
+    "text": "The time commitment is four to six hours per week."
+  },
+  {
+    "start": 1299.77,
+    "end": 1304.63,
+    "text": "This includes watching the pre-recorded guided learnings,"
+  },
+  {
+    "start": 1304.63,
+    "end": 1307.05,
+    "text": "spending some time on the project template to"
+  },
+  {
+    "start": 1307.05,
+    "end": 1310.21,
+    "text": "complete it and attending the live sessions,"
+  },
+  {
+    "start": 1310.21,
+    "end": 1313.57,
+    "text": "or watching the pre-recorded live sessions."
+  },
+  {
+    "start": 1313.57,
+    "end": 1317.37,
+    "text": "The attendance is optional in all our sessions."
+  },
+  {
+    "start": 1317.37,
+    "end": 1321.41,
+    "text": "All live sessions will be recorded and they will be made available."
+  },
+  {
+    "start": 1321.41,
+    "end": 1324.57,
+    "text": "Then deliverables are for projects,"
+  },
+  {
+    "start": 1324.57,
+    "end": 1326.45,
+    "text": "there is no submission process,"
+  },
+  {
+    "start": 1326.45,
+    "end": 1329.01,
+    "text": "so no delivery is required."
+  },
+  {
+    "start": 1329.01,
+    "end": 1332.17,
+    "text": "It's just for you to practice and reinforcement the learnings."
+  },
+  {
+    "start": 1332.17,
+    "end": 1334.91,
+    "text": "Then we would do the deep dive."
+  },
+  {
+    "start": 1334.91,
+    "end": 1336.09,
+    "text": "They are also optional."
+  },
+  {
+    "start": 1336.09,
+    "end": 1338.31,
+    "text": "If you don't get a chance to work on the projects,"
+  },
+  {
+    "start": 1338.31,
+    "end": 1340.69,
+    "text": "we would do the deep dive anyway."
+  },
+  {
+    "start": 1340.69,
+    "end": 1343.85,
+    "text": "Capstone, as I mentioned, is optional."
+  },
+  {
+    "start": 1343.85,
+    "end": 1346.33,
+    "text": "These are the commitments."
+  },
+  {
+    "start": 1346.33,
+    "end": 1349.55,
+    "text": "The course policies is we all come from"
+  },
+  {
+    "start": 1349.55,
+    "end": 1354.53,
+    "text": "different backgrounds and different levels of familiarity with AI."
+  },
+  {
+    "start": 1354.53,
+    "end": 1365.73,
+    "text": "So the goal is to just be all respect each other and help each other and lift each other up to learn more and feel safe in asking questions, even simple questions."
+  },
+  {
+    "start": 1366.93,
+    "end": 1371.53,
+    "text": "The second thing is AI use is permitted for the capstone."
+  },
+  {
+    "start": 1371.93,
+    "end": 1384.43,
+    "text": "For the project's weekly projects, it's not, I mean, you can still use AI, but it's not really going to, if you ask AI about the projects to complete those portions of the code that you are expected to work on,"
+  },
+  {
+    "start": 1384.43,
+    "end": 1387.99,
+    "text": "It's very likely that AI chat box would be able to complete them correctly."
+  },
+  {
+    "start": 1387.99,
+    "end": 1391.03,
+    "text": "But I would discourage that because, again,"
+  },
+  {
+    "start": 1391.03,
+    "end": 1394.87,
+    "text": "those portions are designed so that you learn how to implement things"
+  },
+  {
+    "start": 1394.87,
+    "end": 1397.39,
+    "text": "if you are interested in the implementation part."
+  },
+  {
+    "start": 1397.39,
+    "end": 1401.95,
+    "text": "So I discourage using AI for projects, weekly projects,"
+  },
+  {
+    "start": 1401.95,
+    "end": 1406.63,
+    "text": "but feel free to use AI in any form for your capstone project."
+  },
+  {
+    "start": 1406.63,
+    "end": 1410.49,
+    "text": "I also encourage everyone to ask questions in public chat channels."
+  },
+  {
+    "start": 1410.49,
+    "end": 1417.29,
+    "text": "one of the main benefits of these courses to learn from each other and engage and answer"
+  },
+  {
+    "start": 1417.29,
+    "end": 1423.37,
+    "text": "to each other's questions. So asking in public channels can be beneficial for others because"
+  },
+  {
+    "start": 1423.37,
+    "end": 1428.73,
+    "text": "other people may have the same question and it helps them to also learn more from people's questions."
+  },
+  {
+    "start": 1433.37,
+    "end": 1438.81,
+    "text": "And for succeeding in the short term, again feel free to ask questions even if they are simple,"
+  },
+  {
+    "start": 1438.81,
+    "end": 1443.81,
+    "text": "Just post them, me or someone would answer your question."
+  },
+  {
+    "start": 1444.01,
+    "end": 1446.69,
+    "text": "And it's going to be helpful and you can unblock yourself"
+  },
+  {
+    "start": 1446.69,
+    "end": 1449.41,
+    "text": "as soon as you have a question or you feel blocked"
+  },
+  {
+    "start": 1449.41,
+    "end": 1452.25,
+    "text": "on something about the course material."
+  },
+  {
+    "start": 1452.25,
+    "end": 1457.17,
+    "text": "Also please engage and answer other people's questions."
+  },
+  {
+    "start": 1457.17,
+    "end": 1459.13,
+    "text": "Your peers provide feedback."
+  },
+  {
+    "start": 1459.13,
+    "end": 1462.01,
+    "text": "It would be really helpful for everyone."
+  },
+  {
+    "start": 1463.89,
+    "end": 1467.57,
+    "text": "Third is the step-by-step learning process."
+  },
+  {
+    "start": 1467.57,
+    "end": 1474.13,
+    "text": "The course is design sequential and it's expected to each week is building on top of the previous weeks."
+  },
+  {
+    "start": 1475.13,
+    "end": 1488.45,
+    "text": "And I think the main thing of this point is not to just discourage and continue learning each step and completing the learnings and material and then switching to the next."
+  },
+  {
+    "start": 1488.45,
+    "end": 1492.45,
+    "text": "The hope is that by the end of the five, six weeks,"
+  },
+  {
+    "start": 1492.45,
+    "end": 1495.41,
+    "text": "you should know how some of"
+  },
+  {
+    "start": 1495.41,
+    "end": 1499.89,
+    "text": "the very popular AI features out there are built,"
+  },
+  {
+    "start": 1499.89,
+    "end": 1503.21,
+    "text": "by just following this step-by-step process."
+  },
+  {
+    "start": 1503.21,
+    "end": 1506.33,
+    "text": "Also, please use the resources available."
+  },
+  {
+    "start": 1506.33,
+    "end": 1508.33,
+    "text": "There is a great community already formed,"
+  },
+  {
+    "start": 1508.33,
+    "end": 1512.01,
+    "text": "so ask questions, make connections,"
+  },
+  {
+    "start": 1512.01,
+    "end": 1514.33,
+    "text": "get feedback from me and others,"
+  },
+  {
+    "start": 1514.33,
+    "end": 1516.17,
+    "text": "and also collaborate."
+  },
+  {
+    "start": 1516.17,
+    "end": 1520.41,
+    "text": "Some collaborations can be really great and life-changing,"
+  },
+  {
+    "start": 1520.41,
+    "end": 1524.29,
+    "text": "so you would be also very valuable to collaborate on"
+  },
+  {
+    "start": 1524.29,
+    "end": 1528.41,
+    "text": "some projects or some assignments or event they cap some project."
+  },
+  {
+    "start": 1533.33,
+    "end": 1536.33,
+    "text": "Build for the long-term."
+  },
+  {
+    "start": 1536.33,
+    "end": 1541.61,
+    "text": "These three key things that I want to share,"
+  },
+  {
+    "start": 1541.61,
+    "end": 1545.57,
+    "text": "which I think would help a lot with the long-term success."
+  },
+  {
+    "start": 1545.57,
+    "end": 1548.97,
+    "text": "The first one is building connections and connecting with peers,"
+  },
+  {
+    "start": 1548.97,
+    "end": 1551.57,
+    "text": "because it's going to last beyond the course,"
+  },
+  {
+    "start": 1551.57,
+    "end": 1556.93,
+    "text": "and hopefully there would be great ideas or startups or services"
+  },
+  {
+    "start": 1556.93,
+    "end": 1560.21,
+    "text": "at some point coming out of these connections."
+  },
+  {
+    "start": 1560.21,
+    "end": 1562.89,
+    "text": "The next thing is persistent."
+  },
+  {
+    "start": 1562.89,
+    "end": 1568.49,
+    "text": "It's going to be any learning journey can be difficult,"
+  },
+  {
+    "start": 1568.49,
+    "end": 1574.29,
+    "text": "and sometimes there are failures or you may get stuck,"
+  },
+  {
+    "start": 1574.29,
+    "end": 1578.61,
+    "text": "but just use the resources available to you on block yourself"
+  },
+  {
+    "start": 1578.61,
+    "end": 1582.05,
+    "text": "and just progress comes from persistence."
+  },
+  {
+    "start": 1582.05,
+    "end": 1589.01,
+    "text": "So just iterate and practice and learn from failures and ask questions."
+  },
+  {
+    "start": 1589.01,
+    "end": 1591.55,
+    "text": "So it's going to pay off in the long run."
+  },
+  {
+    "start": 1591.55,
+    "end": 1597.69,
+    "text": "Finally, I would also suggest to think big and treat this journey as more than just a course."
+  },
+  {
+    "start": 1597.69,
+    "end": 1600.53,
+    "text": "It can be a launchpad for bigger ideas."
+  },
+  {
+    "start": 1600.53,
+    "end": 1605.89,
+    "text": "the capstone project doesn't have to be something related only to this course."
+  },
+  {
+    "start": 1605.89,
+    "end": 1612.21,
+    "text": "It can be something that you've always wanted to work on or build and just think big."
+  },
+  {
+    "start": 1614.61,
+    "end": 1622.37,
+    "text": "And by the end of this cohort, these are some of the achievements. We would complete five AI"
+  },
+  {
+    "start": 1622.37,
+    "end": 1628.45,
+    "text": "prototypes plus the capstone project which you can showcase or extend after the course."
+  },
+  {
+    "start": 1628.45,
+    "end": 1635.89,
+    "text": "You would learn and have prototyping skills because a lot of projects are basically designed"
+  },
+  {
+    "start": 1635.89,
+    "end": 1642.15,
+    "text": "such that we use whatever is out there, all the tools, libraries, open source models, so"
+  },
+  {
+    "start": 1642.15,
+    "end": 1648.57,
+    "text": "we can quickly move from ideas to actual prototype."
+  },
+  {
+    "start": 1648.57,
+    "end": 1650.09,
+    "text": "The third one is confidence."
+  },
+  {
+    "start": 1650.09,
+    "end": 1654.97,
+    "text": "As we are prototyping these AI systems, we would build confidence because now we know how"
+  },
+  {
+    "start": 1654.97,
+    "end": 1658.17,
+    "text": "some of these systems are going to work."
+  },
+  {
+    "start": 1658.17,
+    "end": 1662.29,
+    "text": "This is very important because a lot of times I see people that are going through passive"
+  },
+  {
+    "start": 1662.29,
+    "end": 1663.81,
+    "text": "learning and just learn tutorials."
+  },
+  {
+    "start": 1663.81,
+    "end": 1668.73,
+    "text": "They don't feel confident to talk about how real AI systems are built."
+  },
+  {
+    "start": 1668.73,
+    "end": 1675.01,
+    "text": "But as we get into the internals and we try to build them, I'm sure we are going to gain"
+  },
+  {
+    "start": 1675.01,
+    "end": 1682.61,
+    "text": "a lot of confidence to know how the systems work and prototype them."
+  },
+  {
+    "start": 1682.61,
+    "end": 1689.53,
+    "text": "And finally, you will have access to the community of peers, mentors, and collaborators to stay"
+  },
+  {
+    "start": 1689.53,
+    "end": 1695.93,
+    "text": "connected beyond the cohort."
+  },
+  {
+    "start": 1695.93,
+    "end": 1698.09,
+    "text": "And I think this is my last slide."
+  },
+  {
+    "start": 1698.09,
+    "end": 1700.33,
+    "text": "So let's build together."
+  },
+  {
+    "start": 1700.33,
+    "end": 1703.85,
+    "text": "Please support each other."
+  },
+  {
+    "start": 1703.85,
+    "end": 1709.41,
+    "text": "It would be really helpful if we all help each other, share good resources, and lift each"
+  },
+  {
+    "start": 1709.41,
+    "end": 1710.93,
+    "text": "other up."
+  },
+  {
+    "start": 1710.93,
+    "end": 1718.05,
+    "text": "also give us feedback. Our goal was to create something that is more effective for people to learn"
+  },
+  {
+    "start": 1718.05,
+    "end": 1726.05,
+    "text": "AI or interested to become AI engineers. We tried to figure out some of the existing issues or challenges"
+  },
+  {
+    "start": 1726.05,
+    "end": 1733.49,
+    "text": "and fix those, but I'm sure as this is our first experience, there would be lots of places where we"
+  },
+  {
+    "start": 1733.49,
+    "end": 1740.61,
+    "text": "can improve. So please give us feedback and let us just improve ourselves as we move forward."
+  },
+  {
+    "start": 1740.93,
+    "end": 1745.49,
+    "text": "Finally, please feel free to share your journey,"
+  },
+  {
+    "start": 1745.49,
+    "end": 1747.01,
+    "text": "your learnings with others,"
+  },
+  {
+    "start": 1747.01,
+    "end": 1750.21,
+    "text": "other people on your friends or social media,"
+  },
+  {
+    "start": 1750.21,
+    "end": 1754.61,
+    "text": "if you think some learning can be helpful also for others."
+  },
+  {
+    "start": 1756.37,
+    "end": 1760.57,
+    "text": "Quick three questions I listed here,"
+  },
+  {
+    "start": 1760.57,
+    "end": 1761.97,
+    "text": "but if you have more questions,"
+  },
+  {
+    "start": 1761.97,
+    "end": 1765.45,
+    "text": "you are more than welcome to post them and on channels."
+  },
+  {
+    "start": 1765.45,
+    "end": 1767.41,
+    "text": "So the three questions here is,"
+  },
+  {
+    "start": 1767.41,
+    "end": 1769.25,
+    "text": "do I need to be a pro at coding?"
+  },
+  {
+    "start": 1769.25,
+    "end": 1773.81,
+    "text": "Again, the answer is no because the main focus of all the projects is to understand the workflows"
+  },
+  {
+    "start": 1773.81,
+    "end": 1777.97,
+    "text": "and what are the different components and how to connect them. In almost all the projects,"
+  },
+  {
+    "start": 1777.97,
+    "end": 1783.89,
+    "text": "we try to just use what is up there, all the tools and external libraries to just build something."
+  },
+  {
+    "start": 1783.89,
+    "end": 1791.65,
+    "text": "So, and the main purpose, the main learning purpose is to just understand what are the pieces,"
+  },
+  {
+    "start": 1791.65,
+    "end": 1796.61,
+    "text": "not how those pieces should be implemented or low-level details. So, no,"
+  },
+  {
+    "start": 1796.61,
+    "end": 1802.45,
+    "text": "I believe there is no requirement to be pro at coding,"
+  },
+  {
+    "start": 1802.45,
+    "end": 1807.65,
+    "text": "unless you are interested in implementing some of those or doing some low-level coding."
+  },
+  {
+    "start": 1807.65,
+    "end": 1809.79,
+    "text": "What if I fall behind?"
+  },
+  {
+    "start": 1809.79,
+    "end": 1813.01,
+    "text": "You can watch the recordings and also ask questions."
+  },
+  {
+    "start": 1813.01,
+    "end": 1815.33,
+    "text": "Finally, how do I get help?"
+  },
+  {
+    "start": 1815.33,
+    "end": 1819.81,
+    "text": "We have office hours and also we have chat channels in the course platform."
+  },
+  {
+    "start": 1819.81,
+    "end": 1825.33,
+    "text": "Feel free to post any questions there and we'll try to answer as soon as possible."
+  },
+  {
+    "start": 1825.33,
+    "end": 1828.69,
+    "text": "So that's my last slide."
+  },
+  {
+    "start": 1830.45,
+    "end": 1833.65,
+    "text": "I think I can take a few more questions."
+  },
+  {
+    "start": 1835.81,
+    "end": 1840.53,
+    "text": "Yeah, Ali, I would like to ask something."
+  },
+  {
+    "start": 1841.17,
+    "end": 1850.69,
+    "text": "So like, you know, you said that when we will do deep dive of previous session in the next session,"
+  },
+  {
+    "start": 1850.69,
+    "end": 1861.89,
+    "text": "right? Yeah, so and we will go over the project at that time. So is it, will it be more like a"
+  },
+  {
+    "start": 1861.89,
+    "end": 1873.09,
+    "text": "pair programming session? Let us know that we can do, we will have time to do same or what like"
+  },
+  {
+    "start": 1873.09,
+    "end": 1881.49,
+    "text": "fix our what we missed or improvements or we could not do fix it along with you like"
+  },
+  {
+    "start": 1882.37,
+    "end": 1889.33,
+    "text": "or you know whatever like you have done like during this deep dive session you"
+  },
+  {
+    "start": 1889.33,
+    "end": 1895.57,
+    "text": "you did everything you would do something and will you be sharing with us in some way like"
+  },
+  {
+    "start": 1895.57,
+    "end": 1903.41,
+    "text": "through GitHub and then we can, we have time to incorporate it or it's like, or we just take notes or"
+  },
+  {
+    "start": 1904.05,
+    "end": 1912.05,
+    "text": "go by recording. So anything you would like to share there? Sure. So basically the beginning of"
+  },
+  {
+    "start": 1912.05,
+    "end": 1917.89,
+    "text": "the week, a project is released and it's a project template. So you get one whole week to go over it,"
+  },
+  {
+    "start": 1918.93,
+    "end": 1925.49,
+    "text": "work on it and also ask questions from me if you have any confusions or concerns as you try to"
+  },
+  {
+    "start": 1925.49,
+    "end": 1927.25,
+    "text": "to implement those."
+  },
+  {
+    "start": 1927.25,
+    "end": 1928.97,
+    "text": "And then the beginning of next week,"
+  },
+  {
+    "start": 1928.97,
+    "end": 1932.29,
+    "text": "we will do a project deep dive and walkthrough."
+  },
+  {
+    "start": 1932.29,
+    "end": 1933.13,
+    "text": "So."
+  },
+  {
+    "start": 1932.85,
+    "end": 1940.13,
+    "text": "The format is I'm going to go over the project a step by step, explain each line and also for the"
+  },
+  {
+    "start": 1940.13,
+    "end": 1945.73,
+    "text": "lines that were previously you were expected to implement, we would write and implement those"
+  },
+  {
+    "start": 1945.73,
+    "end": 1952.37,
+    "text": "sections and we would run it and make sure it's going to work. So that's basically going to be the format."
+  },
+  {
+    "start": 1955.57,
+    "end": 1959.97,
+    "text": "So I'll just have just three quick questions. I've been waiting for a long time."
+  },
+  {
+    "start": 1959.97,
+    "end": 1962.97,
+    "text": "maybe some of this audience or one is like,"
+  },
+  {
+    "start": 1962.97,
+    "end": 1965.69,
+    "text": "are you going to cover some kind of fine tuning"
+  },
+  {
+    "start": 1965.69,
+    "end": 1966.83,
+    "text": "on Extingular Model?"
+  },
+  {
+    "start": 1968.21,
+    "end": 1971.45,
+    "text": "So we would cover extensively training and fine tuning"
+  },
+  {
+    "start": 1971.45,
+    "end": 1973.17,
+    "text": "in the learning material."
+  },
+  {
+    "start": 1973.17,
+    "end": 1975.17,
+    "text": "In the building, because of the infrastructure"
+  },
+  {
+    "start": 1975.17,
+    "end": 1981.01,
+    "text": "and cost related costs,"
+  },
+  {
+    "start": 1982.05,
+    "end": 1984.17,
+    "text": "we just use open source models."
+  },
+  {
+    "start": 1985.69,
+    "end": 1987.53,
+    "text": "Okay, so regarding open source models,"
+  },
+  {
+    "start": 1987.53,
+    "end": 1989.81,
+    "text": "like which are the model that we will be using"
+  },
+  {
+    "start": 1989.81,
+    "end": 1991.61,
+    "text": "for this cohort."
+  },
+  {
+    "start": 1991.61,
+    "end": 1995.17,
+    "text": "So in the first few projects, we would start from all their"
+  },
+  {
+    "start": 1995.17,
+    "end": 1997.13,
+    "text": "simpler ones for their learning purposes."
+  },
+  {
+    "start": 1997.13,
+    "end": 1998.61,
+    "text": "We would, for example, in the project one,"
+  },
+  {
+    "start": 1998.61,
+    "end": 2002.21,
+    "text": "we would start with GPT to just to inspect these layers."
+  },
+  {
+    "start": 2002.21,
+    "end": 2005.33,
+    "text": "But later down the road, we would switch to also some variants"
+  },
+  {
+    "start": 2005.33,
+    "end": 2006.25,
+    "text": "of LAMA."
+  },
+  {
+    "start": 2006.25,
+    "end": 2011.89,
+    "text": "And I believe we would also use a few other lightweight models."
+  },
+  {
+    "start": 2011.89,
+    "end": 2015.05,
+    "text": "But the idea is, again, instructions"
+  },
+  {
+    "start": 2015.05,
+    "end": 2016.69,
+    "text": "are provided in the project."
+  },
+  {
+    "start": 2016.69,
+    "end": 2019.05,
+    "text": "You can always switch to different models"
+  },
+  {
+    "start": 2019.05,
+    "end": 2020.93,
+    "text": "and experiment with different models."
+  },
+  {
+    "start": 2020.93,
+    "end": 2025.29,
+    "text": "So as long as the model is lightweight enough to be loaded."
+  },
+  {
+    "start": 2025.29,
+    "end": 2028.41,
+    "text": "One of the libraries that we are using is Olama,"
+  },
+  {
+    "start": 2028.41,
+    "end": 2030.09,
+    "text": "and then there are basically,"
+  },
+  {
+    "start": 2030.09,
+    "end": 2033.01,
+    "text": "there are lots of documentations on which models you can use"
+  },
+  {
+    "start": 2033.01,
+    "end": 2035.13,
+    "text": "and load to experiment with."
+  },
+  {
+    "start": 2036.89,
+    "end": 2041.89,
+    "text": "So, and like Alilite, are we planning to use like Langrave"
+  },
+  {
+    "start": 2041.89,
+    "end": 2046.21,
+    "text": "and A2A protocol as part of the learning?"
+  },
+  {
+    "start": 2046.21,
+    "end": 2051.21,
+    "text": "So we'll go over Langchain in one of the projects."
+  },
+  {
+    "start": 2054.29,
+    "end": 2057.29,
+    "text": "Eight, eight to eight, we are not going to go over it"
+  },
+  {
+    "start": 2057.29,
+    "end": 2060.29,
+    "text": "just because those systems can be very complicated."
+  },
+  {
+    "start": 2060.29,
+    "end": 2062.45,
+    "text": "If we want to set up the eight way"
+  },
+  {
+    "start": 2062.45,
+    "end": 2064.89,
+    "text": "and having multiple agents,"
+  },
+  {
+    "start": 2064.89,
+    "end": 2067.57,
+    "text": "but Langchain definitely is."
+  },
+  {
+    "start": 2068.57,
+    "end": 2069.85,
+    "text": "Yeah, just the last question."
+  },
+  {
+    "start": 2069.85,
+    "end": 2070.69,
+    "text": "Thank you so much."
+  },
+  {
+    "start": 2070.69,
+    "end": 2073.41,
+    "text": "It's like after this course, are you planning any,"
+  },
+  {
+    "start": 2073.41,
+    "end": 2076.89,
+    "text": "like the next course, like more advanced or something like that."
+  },
+  {
+    "start": 2076.89,
+    "end": 2080.25,
+    "text": "I mean, it's too ugly to ask it, but it's just in case."
+  },
+  {
+    "start": 2080.25,
+    "end": 2082.09,
+    "text": "Yes, it's probably too early."
+  },
+  {
+    "start": 2082.09,
+    "end": 2083.01,
+    "text": "We are still learning."
+  },
+  {
+    "start": 2083.01,
+    "end": 2086.33,
+    "text": "But one thing is the plan to do is,"
+  },
+  {
+    "start": 2086.33,
+    "end": 2087.97,
+    "text": "because this field is evolving fast,"
+  },
+  {
+    "start": 2087.97,
+    "end": 2093.57,
+    "text": "and we'll try to keep all the materials up to date"
+  },
+  {
+    "start": 2093.57,
+    "end": 2095.65,
+    "text": "and update them whenever necessary."
+  },
+  {
+    "start": 2095.65,
+    "end": 2098.81,
+    "text": "And we'll make sure to also provide those as well,"
+  },
+  {
+    "start": 2098.81,
+    "end": 2099.81,
+    "text": "even after the cohort."
+  },
+  {
+    "start": 2099.81,
+    "end": 2103.01,
+    "text": "So whenever we update anything or add new materials,"
+  },
+  {
+    "start": 2103.01,
+    "end": 2104.93,
+    "text": "to make sure to also provide them."
+  },
+  {
+    "start": 2106.73,
+    "end": 2109.81,
+    "text": "Yeah, actually really excited, of course."
+  },
+  {
+    "start": 2109.81,
+    "end": 2113.93,
+    "text": "So I'm also going to answer some questions from chat."
+  },
+  {
+    "start": 2124.45,
+    "end": 2126.09,
+    "text": "One question."
+  },
+  {
+    "start": 2127.09,
+    "end": 2129.81,
+    "text": "There are these hands for long one."
+  },
+  {
+    "start": 2129.81,
+    "end": 2133.09,
+    "text": "So maybe let's dance, like have also."
+  },
+  {
+    "start": 2133.09,
+    "end": 2134.53,
+    "text": "Of course, of course, sure."
+  },
+  {
+    "start": 2134.53,
+    "end": 2138.17,
+    "text": "Let me just go over a few questions in the chat"
+  },
+  {
+    "start": 2138.17,
+    "end": 2140.33,
+    "text": "and then also the race dance."
+  },
+  {
+    "start": 2143.77,
+    "end": 2147.69,
+    "text": "OK, so notebook is still isn't found after granting GitHub."
+  },
+  {
+    "start": 2147.69,
+    "end": 2152.37,
+    "text": "So those please post all the access issues after this session"
+  },
+  {
+    "start": 2152.37,
+    "end": 2155.85,
+    "text": "and will fix those."
+  },
+  {
+    "start": 2155.85,
+    "end": 2159.37,
+    "text": "like not book access and things like that."
+  },
+  {
+    "start": 2165.09,
+    "end": 2168.45,
+    "text": "So I put in this cohort too big to manage"
+  },
+  {
+    "start": 2168.45,
+    "end": 2170.17,
+    "text": "and answer questions to everyone."
+  },
+  {
+    "start": 2171.85,
+    "end": 2176.85,
+    "text": "So we'll just gonna answer all questions posted"
+  },
+  {
+    "start": 2178.33,
+    "end": 2179.97,
+    "text": "in the course platform."
+  },
+  {
+    "start": 2179.97,
+    "end": 2182.69,
+    "text": "So yeah, that I can guarantee."
+  },
+  {
+    "start": 2185.85,
+    "end": 2197.77,
+    "text": "So, let's go to people raising hand."
+  },
+  {
+    "start": 2197.77,
+    "end": 2201.09,
+    "text": "Tree, do you want to go ahead?"
+  },
+  {
+    "start": 2201.09,
+    "end": 2203.17,
+    "text": "Oh, well, tremendous."
+  },
+  {
+    "start": 2203.17,
+    "end": 2204.73,
+    "text": "I've been waiting for this."
+  },
+  {
+    "start": 2204.73,
+    "end": 2205.73,
+    "text": "Thank you, Aye."
+  },
+  {
+    "start": 2205.73,
+    "end": 2212.73,
+    "text": "Okay, so I come into this window expectation of what it should not be, but should you improve"
+  },
+  {
+    "start": 2212.73,
+    "end": 2214.49,
+    "text": "the content of the course in the future,"
+  },
+  {
+    "start": 2214.49,
+    "end": 2219.49,
+    "text": "do we still have maintained access to the improved contents?"
+  },
+  {
+    "start": 2219.49,
+    "end": 2221.17,
+    "text": "Yes, you would have."
+  },
+  {
+    "start": 2221.17,
+    "end": 2227.49,
+    "text": "We would improve the content as it evolves or something becomes more relevant,"
+  },
+  {
+    "start": 2227.49,
+    "end": 2229.89,
+    "text": "and you would have access to new ones."
+  },
+  {
+    "start": 2229.89,
+    "end": 2231.65,
+    "text": "Tremendous. Thank you."
+  },
+  {
+    "start": 2231.65,
+    "end": 2234.89,
+    "text": "Of course. Peter, do you want to go next?"
+  },
+  {
+    "start": 2234.89,
+    "end": 2236.69,
+    "text": "Thank you very much."
+  },
+  {
+    "start": 2236.69,
+    "end": 2238.69,
+    "text": "I know it has not been promised,"
+  },
+  {
+    "start": 2238.69,
+    "end": 2250.69,
+    "text": "But could we consider having some kind of shareable certificate that one can put on LinkedIn in search for jobs as a result of this? Any thoughts on that? Thank you."
+  },
+  {
+    "start": 2250.69,
+    "end": 2262.69,
+    "text": "Right. Thanks for the question. We can provide proof of completion, a certificate for proof of completion. And I assume that would also work for the use case."
+  },
+  {
+    "start": 2262.69,
+    "end": 2266.69,
+    "text": "But yes, we can provide that."
+  },
+  {
+    "start": 2266.69,
+    "end": 2267.69,
+    "text": "Rachin?"
+  },
+  {
+    "start": 2267.69,
+    "end": 2271.49,
+    "text": "Ali, two questions."
+  },
+  {
+    "start": 2271.49,
+    "end": 2277.13,
+    "text": "There was one good question in the chat in terms of the security aspect of setting the"
+  },
+  {
+    "start": 2277.13,
+    "end": 2280.49,
+    "text": "agents using of the LLMs."
+  },
+  {
+    "start": 2280.49,
+    "end": 2285.97,
+    "text": "Can you talk about that not now but necessarily at some point in time during these five, six"
+  },
+  {
+    "start": 2285.97,
+    "end": 2286.97,
+    "text": "weeks?"
+  },
+  {
+    "start": 2286.97,
+    "end": 2287.97,
+    "text": "Of course."
+  },
+  {
+    "start": 2287.97,
+    "end": 2292.21,
+    "text": "And the second question was, you said you're not going to cover agent to agent, but I think"
+  },
+  {
+    "start": 2292.21,
+    "end": 2295.89,
+    "text": "it would be good to get a perspective on when you should."
+  },
+  {
+    "start": 2295.89,
+    "end": 2299.01,
+    "text": "ensure set up the agent version versus just using a single agent,"
+  },
+  {
+    "start": 2299.01,
+    "end": 2301.41,
+    "text": "I think that perspective would be really handy."
+  },
+  {
+    "start": 2301.41,
+    "end": 2302.41,
+    "text": "Thank you."
+  },
+  {
+    "start": 2302.41,
+    "end": 2303.97,
+    "text": "Sure. Thanks for the suggestion."
+  },
+  {
+    "start": 2303.97,
+    "end": 2306.21,
+    "text": "I totally agree."
+  },
+  {
+    "start": 2306.21,
+    "end": 2310.77,
+    "text": "We cover A2A in general in the guided learning."
+  },
+  {
+    "start": 2310.77,
+    "end": 2312.85,
+    "text": "We are not having it in the project,"
+  },
+  {
+    "start": 2312.85,
+    "end": 2315.29,
+    "text": "but that's a very good suggestion."
+  },
+  {
+    "start": 2315.29,
+    "end": 2322.21,
+    "text": "I would work on and we would consider adding something relevant for A2A at some point."
+  },
+  {
+    "start": 2322.21,
+    "end": 2323.73,
+    "text": "For your first question,"
+  },
+  {
+    "start": 2323.73,
+    "end": 2328.21,
+    "text": "security, I would get back to you on that. I can share some resources and also think more about"
+  },
+  {
+    "start": 2329.17,
+    "end": 2334.45,
+    "text": "security aspect of some of these systems. Yeah, especially for the enterprise"
+  },
+  {
+    "start": 2334.45,
+    "end": 2339.57,
+    "text": "great application, the security as you know is going to be very critical. Of course, sure."
+  },
+  {
+    "start": 2341.09,
+    "end": 2350.53,
+    "text": "Omkar? Yeah, Lee. Thanks for taking my question. I have a question about the infrastructure sites."
+  },
+  {
+    "start": 2350.53,
+    "end": 2353.83,
+    "text": "I am particularly interested in learning"
+  },
+  {
+    "start": 2353.83,
+    "end": 2358.95,
+    "text": "how inference and training happens at scale."
+  },
+  {
+    "start": 2358.95,
+    "end": 2363.23,
+    "text": "I have secured hardware for running a Kubernetes cluster"
+  },
+  {
+    "start": 2363.23,
+    "end": 2368.23,
+    "text": "and running a ray on it to simulate GPU workloads."
+  },
+  {
+    "start": 2369.03,
+    "end": 2370.99,
+    "text": "I understand that this is not going to be covered"
+  },
+  {
+    "start": 2370.99,
+    "end": 2373.03,
+    "text": "in this course, but I was hoping that"
+  },
+  {
+    "start": 2373.03,
+    "end": 2376.11,
+    "text": "because this is related,"
+  },
+  {
+    "start": 2376.11,
+    "end": 2378.39,
+    "text": "could you be providing resources for folks"
+  },
+  {
+    "start": 2378.39,
+    "end": 2380.43,
+    "text": "who are interested in this sort of thing?"
+  },
+  {
+    "start": 2380.43,
+    "end": 2385.23,
+    "text": "And same goes for fine tuning and other such things that are"
+  },
+  {
+    "start": 2385.23,
+    "end": 2388.31,
+    "text": "tangential but aren't going to be covered."
+  },
+  {
+    "start": 2388.31,
+    "end": 2388.83,
+    "text": "Thanks."
+  },
+  {
+    "start": 2388.83,
+    "end": 2389.83,
+    "text": "Sure, definitely."
+  },
+  {
+    "start": 2389.83,
+    "end": 2394.15,
+    "text": "I can share definitely training and fine tuning resources."
+  },
+  {
+    "start": 2394.15,
+    "end": 2398.07,
+    "text": "And also if I come to like deployment or good things,"
+  },
+  {
+    "start": 2398.07,
+    "end": 2399.63,
+    "text": "good resources, I would share."
+  },
+  {
+    "start": 2399.63,
+    "end": 2402.19,
+    "text": "I also ask everyone else, I know there are some people"
+  },
+  {
+    "start": 2402.19,
+    "end": 2404.27,
+    "text": "like spriting deployment in this group."
+  },
+  {
+    "start": 2404.27,
+    "end": 2406.55,
+    "text": "So please share also good resources."
+  },
+  {
+    "start": 2406.55,
+    "end": 2410.07,
+    "text": "So we all learn from it."
+  },
+  {
+    "start": 2410.07,
+    "end": 2411.35,
+    "text": "Debbie, can you go next?"
+  },
+  {
+    "start": 2412.71,
+    "end": 2419.39,
+    "text": "Hi, these are actually two suggestions around the office hours."
+  },
+  {
+    "start": 2419.67,
+    "end": 2422.63,
+    "text": "One is, can you potentially have two of them?"
+  },
+  {
+    "start": 2422.67,
+    "end": 2430.03,
+    "text": "One that support just because of the size of the group, maybe one that supports the UK timing."
+  },
+  {
+    "start": 2431.19,
+    "end": 2432.35,
+    "text": "That's one."
+  },
+  {
+    "start": 2432.39,
+    "end": 2438.11,
+    "text": "And the second suggestion is how you'll manage those office hours."
+  },
+  {
+    "start": 2438.11,
+    "end": 2456.11,
+    "text": "maybe you could first ask people to post in the chat and then on the portal first and then only the more in-depth questions go into the chat so they kind of get advanced into the office hours."
+  },
+  {
+    "start": 2456.11,
+    "end": 2459.11,
+    "text": "They're just suggestions, but thank you."
+  },
+  {
+    "start": 2459.11,
+    "end": 2461.99,
+    "text": "Oh, of course, those are great suggestions, David."
+  },
+  {
+    "start": 2461.99,
+    "end": 2462.99,
+    "text": "Thank you so much."
+  },
+  {
+    "start": 2462.99,
+    "end": 2466.91,
+    "text": "For the office hour, yes, let us figure out,"
+  },
+  {
+    "start": 2466.91,
+    "end": 2468.83,
+    "text": "and then we would announce it."
+  },
+  {
+    "start": 2468.83,
+    "end": 2471.59,
+    "text": "And I think that's, you're right."
+  },
+  {
+    "start": 2471.59,
+    "end": 2473.47,
+    "text": "That is a great suggestion."
+  },
+  {
+    "start": 2473.47,
+    "end": 2475.67,
+    "text": "And regarding the second one, of course,"
+  },
+  {
+    "start": 2475.67,
+    "end": 2480.67,
+    "text": "we would, I think we would come with a strategy"
+  },
+  {
+    "start": 2481.55,
+    "end": 2483.31,
+    "text": "and we would also post it in the announcement"
+  },
+  {
+    "start": 2483.31,
+    "end": 2485.07,
+    "text": "in terms of questions."
+  },
+  {
+    "start": 2485.07,
+    "end": 2486.47,
+    "text": "Just because of the group size,"
+  },
+  {
+    "start": 2486.47,
+    "end": 2491.47,
+    "text": "we would also introduce like priorities."
+  },
+  {
+    "start": 2491.47,
+    "end": 2495.55,
+    "text": "So, and we will ask people to post their questions ahead"
+  },
+  {
+    "start": 2495.55,
+    "end": 2498.03,
+    "text": "if they can and those will get prioritized."
+  },
+  {
+    "start": 2498.03,
+    "end": 2500.35,
+    "text": "And then after that people that have questions"
+  },
+  {
+    "start": 2500.35,
+    "end": 2502.71,
+    "text": "and they can post in the chat or race hands."
+  },
+  {
+    "start": 2502.71,
+    "end": 2503.51,
+    "text": "But thank you, Debbie."
+  },
+  {
+    "start": 2503.51,
+    "end": 2504.83,
+    "text": "Those are great suggestions."
+  },
+  {
+    "start": 2506.43,
+    "end": 2507.27,
+    "text": "Prasad."
+  },
+  {
+    "start": 2509.75,
+    "end": 2510.59,
+    "text": "Thanks, Ali."
+  },
+  {
+    "start": 2510.59,
+    "end": 2511.87,
+    "text": "A couple of questions."
+  },
+  {
+    "start": 2511.87,
+    "end": 2516.87,
+    "text": "I'm going through some online learning through,"
+  },
+  {
+    "start": 2517.07,
+    "end": 2521.87,
+    "text": "seeing some new technologies like MCPs,"
+  },
+  {
+    "start": 2521.87,
+    "end": 2523.95,
+    "text": "that model context protocol,"
+  },
+  {
+    "start": 2524.95,
+    "end": 2526.49,
+    "text": "planner services,"
+  },
+  {
+    "start": 2526.49,
+    "end": 2528.59,
+    "text": "like an I saw some React planner,"
+  },
+  {
+    "start": 2528.59,
+    "end": 2531.03,
+    "text": "sequential planner, something,"
+  },
+  {
+    "start": 2531.03,
+    "end": 2533.75,
+    "text": "and also the internal models."
+  },
+  {
+    "start": 2533.75,
+    "end": 2536.95,
+    "text": "So when I talk to my friends in the industry,"
+  },
+  {
+    "start": 2536.95,
+    "end": 2541.43,
+    "text": "they are most like working on training internal models"
+  },
+  {
+    "start": 2541.43,
+    "end": 2546.11,
+    "text": "or smaller models rather than going many of the tasks"
+  },
+  {
+    "start": 2546.11,
+    "end": 2548.31,
+    "text": "going to LLMs."
+  },
+  {
+    "start": 2548.31,
+    "end": 2551.35,
+    "text": "So do you have any things included regarding that"
+  },
+  {
+    "start": 2551.35,
+    "end": 2553.03,
+    "text": "in the course or is there any,"
+  },
+  {
+    "start": 2553.03,
+    "end": 2556.47,
+    "text": "if not any plans to include that so that it is,"
+  },
+  {
+    "start": 2556.47,
+    "end": 2558.51,
+    "text": "it will helps a lot."
+  },
+  {
+    "start": 2561.63,
+    "end": 2563.47,
+    "text": "Can you elaborate a little bit more"
+  },
+  {
+    "start": 2563.47,
+    "end": 2567.71,
+    "text": "on the content that you have in mind?"
+  },
+  {
+    "start": 2567.71,
+    "end": 2572.15,
+    "text": "So, model context protocol MCPs."
+  },
+  {
+    "start": 2572.15,
+    "end": 2580.51,
+    "text": "Yeah, so MCP are covering it in the guided learnings, and we are covering it in detail."
+  },
+  {
+    "start": 2580.51,
+    "end": 2585.03,
+    "text": "And then, A to A protocol, we would, we also covered it in the guided learning."
+  },
+  {
+    "start": 2585.03,
+    "end": 2590.75,
+    "text": "It's not in the projects, and I would consider the best place that we can also introduce A"
+  },
+  {
+    "start": 2590.75,
+    "end": 2593.95,
+    "text": "to B as at some point to the projects."
+  },
+  {
+    "start": 2593.95,
+    "end": 2594.95,
+    "text": "Okay."
+  },
+  {
+    "start": 2594.95,
+    "end": 2599.95,
+    "text": "Is there anything under the panel services?"
+  },
+  {
+    "start": 2599.95,
+    "end": 2606.95,
+    "text": "For that, let me think and I can share with you later."
+  },
+  {
+    "start": 2606.95,
+    "end": 2608.95,
+    "text": "Sure. Thank you so much. I appreciate it."
+  },
+  {
+    "start": 2608.95,
+    "end": 2611.95,
+    "text": "Of course."
+  },
+  {
+    "start": 2611.95,
+    "end": 2619.95,
+    "text": "Garo."
+  },
+  {
+    "start": 2619.95,
+    "end": 2622.33,
+    "text": "Do you want to go next?"
+  },
+  {
+    "start": 2624.23,
+    "end": 2625.65,
+    "text": "Are you able to hear me?"
+  },
+  {
+    "start": 2625.65,
+    "end": 2626.93,
+    "text": "Yes, I can hear you."
+  },
+  {
+    "start": 2628.23,
+    "end": 2632.31,
+    "text": "So I have question related to a capstone project."
+  },
+  {
+    "start": 2632.31,
+    "end": 2635.53,
+    "text": "Basically when we build the capstone project,"
+  },
+  {
+    "start": 2635.53,
+    "end": 2640.43,
+    "text": "we might be using some kind of like resources GPU and other things,"
+  },
+  {
+    "start": 2640.43,
+    "end": 2642.87,
+    "text": "and maybe we wanted to try those."
+  },
+  {
+    "start": 2642.87,
+    "end": 2647.77,
+    "text": "So during that time, like if we want to try on local or try on our own,"
+  },
+  {
+    "start": 2647.77,
+    "end": 2654.25,
+    "text": "Will there be some kind of resources provided like GPU hours or something as part of this"
+  },
+  {
+    "start": 2654.25,
+    "end": 2661.05,
+    "text": "or kind of like sandboxing provided by the platform or do we need to use the same platform"
+  },
+  {
+    "start": 2661.05,
+    "end": 2666.81,
+    "text": "what we have as like LLM playgrounds here? No, I mean you don't have to use the same platform."
+  },
+  {
+    "start": 2666.81,
+    "end": 2673.37,
+    "text": "Basically, you have full flexibility to use any kind of coding or any kind of APIs."
+  },
+  {
+    "start": 2673.37,
+    "end": 2678.49,
+    "text": "I know there are many providers which provide free access to certain models."
+  },
+  {
+    "start": 2678.49,
+    "end": 2686.49,
+    "text": "So you can just use any of those and you can also base your project on top of Google Colab to get access to GPU if that's required."
+  },
+  {
+    "start": 2686.49,
+    "end": 2695.69,
+    "text": "So those are all the options available. We are not providing any specific credits for a particular provider as part of this course,"
+  },
+  {
+    "start": 2695.69,
+    "end": 2700.49,
+    "text": "but you are free to use any available resources out there for the Capstone."
+  },
+  {
+    "start": 2700.49,
+    "end": 2709.37,
+    "text": "Okay, so if there is any kind of collaboration or anything kind of free credits will be available,"
+  },
+  {
+    "start": 2709.37,
+    "end": 2716.41,
+    "text": "will that be shared somewhere like or is there any plans to bring those kind of free credits"
+  },
+  {
+    "start": 2716.41,
+    "end": 2719.05,
+    "text": "to use for some hands on?"
+  },
+  {
+    "start": 2719.05,
+    "end": 2726.89,
+    "text": "Sure, I mean, if at some point we decide to share or introduce like credits or subscriptions,"
+  },
+  {
+    "start": 2726.89,
+    "end": 2729.05,
+    "text": "we would share, but at this point,"
+  },
+  {
+    "start": 2729.05,
+    "end": 2732.97,
+    "text": "we are not offering subscriptions to GPUs"
+  },
+  {
+    "start": 2732.97,
+    "end": 2735.21,
+    "text": "or certain infrastructure."
+  },
+  {
+    "start": 2735.21,
+    "end": 2739.09,
+    "text": "But what I was referring to was there are lots of external"
+  },
+  {
+    "start": 2739.09,
+    "end": 2744.09,
+    "text": "resources available, like free API calls that you can use"
+  },
+  {
+    "start": 2744.09,
+    "end": 2748.37,
+    "text": "or for GPU, you can base your project on Google Colab."
+  },
+  {
+    "start": 2748.37,
+    "end": 2749.77,
+    "text": "So that's what I was referring to."
+  },
+  {
+    "start": 2749.77,
+    "end": 2754.29,
+    "text": "But if at some point we decide to also add certain credits"
+  },
+  {
+    "start": 2754.29,
+    "end": 2756.73,
+    "text": "for GPUs we would share with you."
+  },
+  {
+    "start": 2757.93,
+    "end": 2758.85,
+    "text": "Sure, thank you."
+  },
+  {
+    "start": 2759.85,
+    "end": 2760.69,
+    "text": "Sure."
+  },
+  {
+    "start": 2760.69,
+    "end": 2762.73,
+    "text": "Ali, I'm sorry to interrupt here,"
+  },
+  {
+    "start": 2762.73,
+    "end": 2766.89,
+    "text": "but I have a suggestion which I think can make our lives easier here."
+  },
+  {
+    "start": 2768.09,
+    "end": 2772.61,
+    "text": "Is it possible for you to sign up for AWS Academy from your end"
+  },
+  {
+    "start": 2772.61,
+    "end": 2775.97,
+    "text": "and onboard us to that AWS Academy"
+  },
+  {
+    "start": 2775.97,
+    "end": 2778.81,
+    "text": "because I was in uni recently"
+  },
+  {
+    "start": 2778.81,
+    "end": 2783.65,
+    "text": "and for each course, each student can get up to $50"
+  },
+  {
+    "start": 2783.65,
+    "end": 2790.53,
+    "text": "AWS credits if there is an official AWS Academy cohort that is created and this I don't think"
+  },
+  {
+    "start": 2790.53,
+    "end": 2794.61,
+    "text": "it would cost you anything either but I'm not sure what we're looking into."
+  },
+  {
+    "start": 2794.61,
+    "end": 2801.57,
+    "text": "Okay, thanks. Thanks, Sanghar. We're looking to it. I can do some research and look into it."
+  },
+  {
+    "start": 2801.57,
+    "end": 2804.45,
+    "text": "Yeah, but thanks for the suggestion. Thank you."
+  },
+  {
+    "start": 2805.41,
+    "end": 2807.09,
+    "text": "Sonia, do you want to go next?"
+  },
+  {
+    "start": 2807.09,
+    "end": 2816.45,
+    "text": "Yes, I thank you. So I think the question if we will have we should ask in the group chat, right?"
+  },
+  {
+    "start": 2816.45,
+    "end": 2826.85,
+    "text": "Not individually you, right? Yes, I mean if you that's always better and I encourage that it has"
+  },
+  {
+    "start": 2826.85,
+    "end": 2832.85,
+    "text": "just give a prioritize to post your questions in public channels because it's going to benefit"
+  },
+  {
+    "start": 2832.85,
+    "end": 2836.05,
+    "text": "others and also others can share more inputs or resources."
+  },
+  {
+    "start": 2836.05,
+    "end": 2842.45,
+    "text": "But if you have something that is not relevant or just a certain question that you prefer to ask"
+  },
+  {
+    "start": 2843.25,
+    "end": 2846.53,
+    "text": "directly, you can also message me directly."
+  },
+  {
+    "start": 2847.65,
+    "end": 2856.61,
+    "text": "Just one more thing that we will be working on this project assignment of each week plus the"
+  },
+  {
+    "start": 2856.61,
+    "end": 2859.45,
+    "text": "a capstone project also, right?"
+  },
+  {
+    "start": 2859.45,
+    "end": 2864.33,
+    "text": "To be able to demo on the sixth week, right?"
+  },
+  {
+    "start": 2864.33,
+    "end": 2865.29,
+    "text": "Yes."
+  },
+  {
+    "start": 2865.29,
+    "end": 2866.69,
+    "text": "OK."
+  },
+  {
+    "start": 2866.69,
+    "end": 2869.61,
+    "text": "Projects are template, and they are designed just for you"
+  },
+  {
+    "start": 2869.61,
+    "end": 2871.85,
+    "text": "to understand how some of your learnings can be"
+  },
+  {
+    "start": 2871.85,
+    "end": 2873.21,
+    "text": "applied in practice."
+  },
+  {
+    "start": 2873.21,
+    "end": 2875.17,
+    "text": "And it's, again, optional."
+  },
+  {
+    "start": 2875.17,
+    "end": 2878.09,
+    "text": "It's more for just preparation or a pre-read kind of a thing"
+  },
+  {
+    "start": 2878.09,
+    "end": 2880.73,
+    "text": "before the deep dive that we would do."
+  },
+  {
+    "start": 2880.73,
+    "end": 2881.69,
+    "text": "And capstone, yes."
+  },
+  {
+    "start": 2881.69,
+    "end": 2884.17,
+    "text": "Capstone, you can start working on it."
+  },
+  {
+    "start": 2884.17,
+    "end": 2886.53,
+    "text": "Capstone is also optional, but you can start working on it"
+  },
+  {
+    "start": 2886.53,
+    "end": 2890.33,
+    "text": "from today and their last days, the demo day."
+  },
+  {
+    "start": 2890.33,
+    "end": 2891.33,
+    "text": "Yeah."
+  },
+  {
+    "start": 2891.33,
+    "end": 2894.53,
+    "text": "And I saw somebody had asked in the chat, I was reading."
+  },
+  {
+    "start": 2894.53,
+    "end": 2897.97,
+    "text": "So those project templates that when we will fill it in"
+  },
+  {
+    "start": 2897.97,
+    "end": 2899.33,
+    "text": "with our work."
+  },
+  {
+    "start": 2899.28,
+    "end": 2907.48,
+    "text": "Can we push it to our personal GitHub account to have a record or to show it to"
+  },
+  {
+    "start": 2907.48,
+    "end": 2911.88,
+    "text": "a future employer or something like that?"
+  },
+  {
+    "start": 2911.88,
+    "end": 2914.38,
+    "text": "Or it's proprietary?"
+  },
+  {
+    "start": 2914.38,
+    "end": 2921.58,
+    "text": "So, the projects, so basically you pull them and then once you're completed,"
+  },
+  {
+    "start": 2921.58,
+    "end": 2923.68,
+    "text": "you push to your personal account?"
+  },
+  {
+    "start": 2923.68,
+    "end": 2932.9,
+    "text": "Yeah, so to have, so that we don't lose that work, you know, once we complete this training"
+  },
+  {
+    "start": 2932.9,
+    "end": 2939.68,
+    "text": "and later on if we want to share it, like if I'm looking for work to share it with an employer,"
+  },
+  {
+    "start": 2939.68,
+    "end": 2942.4,
+    "text": "if I can share it, is it possible?"
+  },
+  {
+    "start": 2942.4,
+    "end": 2947.64,
+    "text": "I mean, sure, yes, that would be, yes, that is possible."
+  },
+  {
+    "start": 2947.64,
+    "end": 2950.48,
+    "text": "Okay, God, thank you, appreciate that."
+  },
+  {
+    "start": 2950.48,
+    "end": 2952.48,
+    "text": "Thank you, that's all."
+  },
+  {
+    "start": 2952.48,
+    "end": 2953.48,
+    "text": "Tanvir?"
+  },
+  {
+    "start": 2953.48,
+    "end": 2957.48,
+    "text": "Yeah, Lee, am I audible?"
+  },
+  {
+    "start": 2957.48,
+    "end": 2958.48,
+    "text": "Yes."
+  },
+  {
+    "start": 2958.48,
+    "end": 2961.48,
+    "text": "Yeah, so my question is around the structure."
+  },
+  {
+    "start": 2961.48,
+    "end": 2963.48,
+    "text": "I'm sure like you explained it."
+  },
+  {
+    "start": 2963.48,
+    "end": 2965.48,
+    "text": "I just need further clarification."
+  },
+  {
+    "start": 2965.48,
+    "end": 2970.48,
+    "text": "So today's life session, we are covering through logistics and all."
+  },
+  {
+    "start": 2970.48,
+    "end": 2972.48,
+    "text": "Then we have access to the first week course."
+  },
+  {
+    "start": 2972.48,
+    "end": 2974.48,
+    "text": "So we'll start learning."
+  },
+  {
+    "start": 2974.48,
+    "end": 2980.48,
+    "text": "Then Wednesday, we'll have office hour where we may have questions and all while we are"
+  },
+  {
+    "start": 2980.48,
+    "end": 2983.92,
+    "text": "self-learning, then you will answer that."
+  },
+  {
+    "start": 2983.92,
+    "end": 2988.86,
+    "text": "Then come next Saturday, you will enable the second week course,"
+  },
+  {
+    "start": 2988.86,
+    "end": 2992.88,
+    "text": "but what will you cover on next Saturday's life session?"
+  },
+  {
+    "start": 2992.88,
+    "end": 2997.04,
+    "text": "Next Saturday, life session would cover project one deep dive,"
+  },
+  {
+    "start": 2997.04,
+    "end": 2999.16,
+    "text": "the one that was released today."
+  },
+  {
+    "start": 2999.16,
+    "end": 3000.0,
+    "text": "Got it."
+  },
+  {
+    "start": 3000.0,
+    "end": 3000.84,
+    "text": "Thank you."
+  },
+  {
+    "start": 3000.84,
+    "end": 3004.6,
+    "text": "So in total, basically, we are going to release five projects"
+  },
+  {
+    "start": 3004.6,
+    "end": 3007.44,
+    "text": "and we are going to also do a deep dive, life deep dive,"
+  },
+  {
+    "start": 3007.44,
+    "end": 3009.6,
+    "text": "of all five projects."
+  },
+  {
+    "start": 3009.6,
+    "end": 3019.44,
+    "text": "Thank you. Of course. Daniela. Hi, I understood that you will not cover the"
+  },
+  {
+    "start": 3019.44,
+    "end": 3028.36,
+    "text": "deploy things, but can you share with us during the course some resources that you"
+  },
+  {
+    "start": 3028.36,
+    "end": 3038.36,
+    "text": "will kind of know that work for us to improve your skills? For example, like putting"
+  },
+  {
+    "start": 3038.36,
+    "end": 3043.36,
+    "text": "production some things that you really know here."
+  },
+  {
+    "start": 3043.36,
+    "end": 3045.36,
+    "text": "Yeah, of course."
+  },
+  {
+    "start": 3045.36,
+    "end": 3051.36,
+    "text": "The deployment is such a broad domain and usually there are lots of things."
+  },
+  {
+    "start": 3051.36,
+    "end": 3054.36,
+    "text": "But I know a lot of great resources. I can definitely share them."
+  },
+  {
+    "start": 3054.36,
+    "end": 3055.36,
+    "text": "Yes."
+  },
+  {
+    "start": 3055.36,
+    "end": 3059.36,
+    "text": "Like share some design options that are scalable."
+  },
+  {
+    "start": 3059.36,
+    "end": 3060.36,
+    "text": "Sure."
+  },
+  {
+    "start": 3060.36,
+    "end": 3061.36,
+    "text": "Sure."
+  },
+  {
+    "start": 3061.36,
+    "end": 3062.36,
+    "text": "Of course."
+  },
+  {
+    "start": 3062.36,
+    "end": 3067.8,
+    "text": "Thank you. Again, for scale, for scale, we are covering many of those scaling topics and"
+  },
+  {
+    "start": 3067.8,
+    "end": 3072.92,
+    "text": "the guarded guided learning. But the actual deployment is not covered, but I can share resources."
+  },
+  {
+    "start": 3074.68,
+    "end": 3076.2,
+    "text": "Yep. Vinci."
+  },
+  {
+    "start": 3081.96,
+    "end": 3083.16,
+    "text": "I think you are mute."
+  },
+  {
+    "start": 3083.16,
+    "end": 3090.16,
+    "text": "Do you want to go next?"
+  },
+  {
+    "start": 3090.16,
+    "end": 3100.16,
+    "text": "Okay, so Roy, can you go next?"
+  },
+  {
+    "start": 3100.16,
+    "end": 3112.16,
+    "text": "I'd like clarification about what you said about discouraging people from using AI for"
+  },
+  {
+    "start": 3112.16,
+    "end": 3114.8,
+    "text": "AI for the weekly projects."
+  },
+  {
+    "start": 3114.8,
+    "end": 3117.0,
+    "text": "So I usually use Perf for these days"
+  },
+  {
+    "start": 3117.0,
+    "end": 3119.04,
+    "text": "and Perf for the AI assistant."
+  },
+  {
+    "start": 3120.04,
+    "end": 3122.48,
+    "text": "And I think if I heard correctly, you said,"
+  },
+  {
+    "start": 3122.48,
+    "end": 3124.76,
+    "text": "well, I discourage people using AI for weekly projects,"
+  },
+  {
+    "start": 3124.76,
+    "end": 3127.04,
+    "text": "but you can use it for capstone."
+  },
+  {
+    "start": 3127.04,
+    "end": 3129.08,
+    "text": "Did I hear accurately that, like I should do it"
+  },
+  {
+    "start": 3129.08,
+    "end": 3133.0,
+    "text": "by hand without Perf for if I wanna follow your recommendation"
+  },
+  {
+    "start": 3133.0,
+    "end": 3135.72,
+    "text": "and also can you say a bit more about your rationale?"
+  },
+  {
+    "start": 3137.44,
+    "end": 3140.8,
+    "text": "Right, so the projects that we release,"
+  },
+  {
+    "start": 3140.8,
+    "end": 3142.32,
+    "text": "There is a template project."
+  },
+  {
+    "start": 3142.32,
+    "end": 3145.96,
+    "text": "So parts of it is already implemented for you."
+  },
+  {
+    "start": 3145.96,
+    "end": 3148.72,
+    "text": "For example, the UI or things like that."
+  },
+  {
+    "start": 3148.72,
+    "end": 3152.92,
+    "text": "The parts that are not implemented are related to the core,"
+  },
+  {
+    "start": 3152.92,
+    "end": 3156.8,
+    "text": "some of the core topics that were covered in the course."
+  },
+  {
+    "start": 3156.8,
+    "end": 3159.4,
+    "text": "So for example, to inspect certain layers,"
+  },
+  {
+    "start": 3159.4,
+    "end": 3160.68,
+    "text": "let's say for the project one,"
+  },
+  {
+    "start": 3160.68,
+    "end": 3162.8,
+    "text": "which is just building the foundations"
+  },
+  {
+    "start": 3162.8,
+    "end": 3167.8,
+    "text": "or to just inspect number of parameters or things like that."
+  },
+  {
+    "start": 3167.8,
+    "end": 3173.88,
+    "text": "you can still use AI to learn and understand how that's implemented."
+  },
+  {
+    "start": 3173.88,
+    "end": 3180.92,
+    "text": "The reason that I mentioned that is discouraged because in the deep dive,"
+  },
+  {
+    "start": 3180.92,
+    "end": 3182.88,
+    "text": "we would go over all of those anyway."
+  },
+  {
+    "start": 3182.88,
+    "end": 3186.76,
+    "text": "The purpose of the projects is not just to just complete them"
+  },
+  {
+    "start": 3186.76,
+    "end": 3189.92,
+    "text": "because there is also no sub-mission mechanism or grading."
+  },
+  {
+    "start": 3189.92,
+    "end": 3192.44,
+    "text": "If one asked AI,"
+  },
+  {
+    "start": 3192.44,
+    "end": 3197.56,
+    "text": "AI would just complement those portions and you can just be copy-based."
+  },
+  {
+    "start": 3197.56,
+    "end": 3199.04,
+    "text": "So that's what I meant."
+  },
+  {
+    "start": 3199.04,
+    "end": 3204.04,
+    "text": "There is just no point of it's using AI."
+  },
+  {
+    "start": 3204.6,
+    "end": 3207.04,
+    "text": "But still, if you are curious about one part"
+  },
+  {
+    "start": 3207.04,
+    "end": 3209.72,
+    "text": "or if you want to learn the alternative implementation"
+  },
+  {
+    "start": 3209.72,
+    "end": 3211.88,
+    "text": "or things like that, you can definitely use AI."
+  },
+  {
+    "start": 3211.88,
+    "end": 3215.2,
+    "text": "It's definitely permitted and also can be helpful."
+  },
+  {
+    "start": 3215.2,
+    "end": 3217.6,
+    "text": "Okay, so if I heard accurately,"
+  },
+  {
+    "start": 3217.6,
+    "end": 3221.2,
+    "text": "so it's not your anti-AI obviously not,"
+  },
+  {
+    "start": 3221.2,
+    "end": 3223.52,
+    "text": "but rather the function exercises"
+  },
+  {
+    "start": 3223.52,
+    "end": 3225.8,
+    "text": "on the weekly basis are skilled so that"
+  },
+  {
+    "start": 3225.8,
+    "end": 3229.08,
+    "text": "We wouldn't learn anything if we said AI help,"
+  },
+  {
+    "start": 3229.08,
+    "end": 3232.28,
+    "text": "because it would just fill it in and it would be done."
+  },
+  {
+    "start": 3232.28,
+    "end": 3234.64,
+    "text": "So, but if extrapolating it,"
+  },
+  {
+    "start": 3234.64,
+    "end": 3238.72,
+    "text": "if I were to take the project and I make my own project API,"
+  },
+  {
+    "start": 3238.72,
+    "end": 3243.04,
+    "text": "well, if we tweak this and it's a different similar scope thing"
+  },
+  {
+    "start": 3243.04,
+    "end": 3246.44,
+    "text": "or slightly larger scope thing, but it's my own idea, okay."
+  },
+  {
+    "start": 3246.44,
+    "end": 3248.32,
+    "text": "And I go off and use cursor."
+  },
+  {
+    "start": 3248.32,
+    "end": 3250.44,
+    "text": "Well, there's nothing wrong with that."
+  },
+  {
+    "start": 3250.44,
+    "end": 3252.68,
+    "text": "It won't take away from my learning."
+  },
+  {
+    "start": 3252.68,
+    "end": 3253.8,
+    "text": "Is that right?"
+  },
+  {
+    "start": 3253.8,
+    "end": 3256.64,
+    "text": "Of course, I mean, again, it's a great tool."
+  },
+  {
+    "start": 3256.64,
+    "end": 3260.04,
+    "text": "I mean, just use AI wherever you think it would bring value,"
+  },
+  {
+    "start": 3260.04,
+    "end": 3261.68,
+    "text": "add value to what you're working on,"
+  },
+  {
+    "start": 3261.68,
+    "end": 3265.68,
+    "text": "the capstone project, brainstorm, implementation, anything."
+  },
+  {
+    "start": 3265.68,
+    "end": 3267.98,
+    "text": "And it's up to you also for projects."
+  },
+  {
+    "start": 3267.98,
+    "end": 3270.4,
+    "text": "Again, it's just a discretionary thing, right?"
+  },
+  {
+    "start": 3270.4,
+    "end": 3273.68,
+    "text": "So if you find a cell and you see an implementation"
+  },
+  {
+    "start": 3273.68,
+    "end": 3276.52,
+    "text": "and you want to learn about alternatives, you can ask AI."
+  },
+  {
+    "start": 3276.52,
+    "end": 3277.8,
+    "text": "Yeah."
+  },
+  {
+    "start": 3277.8,
+    "end": 3280.96,
+    "text": "And when I want to learn something, I myself,"
+  },
+  {
+    "start": 3280.96,
+    "end": 3282.44,
+    "text": "I first try to implement it."
+  },
+  {
+    "start": 3282.44,
+    "end": 3286.68,
+    "text": "And then I try to use AI to check if the implementation is correct,"
+  },
+  {
+    "start": 3286.68,
+    "end": 3289.92,
+    "text": "or if there are better ways, or if there are alternatives."
+  },
+  {
+    "start": 3289.92,
+    "end": 3294.64,
+    "text": "So that's perhaps can be an effective way for the learning part."
+  },
+  {
+    "start": 3295.64,
+    "end": 3297.36,
+    "text": "Great, got it. Thanks very much."
+  },
+  {
+    "start": 3297.36,
+    "end": 3299.48,
+    "text": "Of course. Baran, can you go next?"
+  },
+  {
+    "start": 3301.4,
+    "end": 3302.56,
+    "text": "Hey, hi, Ali."
+  },
+  {
+    "start": 3302.56,
+    "end": 3303.08,
+    "text": "Great."
+  },
+  {
+    "start": 3303.08,
+    "end": 3306.84,
+    "text": "So quick question on, as I asked that same question in chat,"
+  },
+  {
+    "start": 3306.84,
+    "end": 3309.84,
+    "text": "but just wanted to come in here in person."
+  },
+  {
+    "start": 3309.84,
+    "end": 3314.8,
+    "text": "It is about, this is a system design conceptual training."
+  },
+  {
+    "start": 3314.8,
+    "end": 3320.36,
+    "text": "So wanted to see when system design has been discussed, there is a major core concept which"
+  },
+  {
+    "start": 3320.36,
+    "end": 3327.88,
+    "text": "is security and security is also another big major point in any system design and specifically"
+  },
+  {
+    "start": 3327.88,
+    "end": 3329.48,
+    "text": "in AI system design."
+  },
+  {
+    "start": 3329.48,
+    "end": 3339.44,
+    "text": "So any knowledge or any specific references that can be given there in this training code."
+  },
+  {
+    "start": 3339.44,
+    "end": 3343.68,
+    "text": "Sure, I can definitely share some resources around security."
+  },
+  {
+    "start": 3343.68,
+    "end": 3346.52,
+    "text": "I have some friends that are also expert in,"
+  },
+  {
+    "start": 3346.52,
+    "end": 3350.48,
+    "text": "they're working in the security field in top tech companies."
+  },
+  {
+    "start": 3350.48,
+    "end": 3352.96,
+    "text": "I can also get their inputs as well on"
+  },
+  {
+    "start": 3352.96,
+    "end": 3357.84,
+    "text": "some great resources that can help to learn about AI security"
+  },
+  {
+    "start": 3357.84,
+    "end": 3360.48,
+    "text": "or in general security for AI systems,"
+  },
+  {
+    "start": 3360.48,
+    "end": 3361.92,
+    "text": "and then I can share those."
+  },
+  {
+    "start": 3361.92,
+    "end": 3363.72,
+    "text": "Yeah. Thank you so much."
+  },
+  {
+    "start": 3363.72,
+    "end": 3365.04,
+    "text": "Of course."
+  },
+  {
+    "start": 3365.04,
+    "end": 3367.16,
+    "text": "Jitendra."
+  },
+  {
+    "start": 3367.16,
+    "end": 3374.44,
+    "text": "Yeah, so I just wanted to know like where we will be running these open source models on our local,"
+  },
+  {
+    "start": 3374.44,
+    "end": 3377.48,
+    "text": "if local what should be the system requirement?"
+  },
+  {
+    "start": 3377.48,
+    "end": 3384.36,
+    "text": "Sure. So the projects we are going to use a mix of Google Colab and some of them are local"
+  },
+  {
+    "start": 3384.36,
+    "end": 3391.0,
+    "text": "environment development. And those instructions are provided as part of their project. So"
+  },
+  {
+    "start": 3391.0,
+    "end": 3400.12,
+    "text": "So you would go over it and you see if it's encouraged to use Google Cloud or local development."
+  },
+  {
+    "start": 3400.12,
+    "end": 3404.68,
+    "text": "For the system requirements, most of the models that we're using are very lightweight, like"
+  },
+  {
+    "start": 3404.68,
+    "end": 3408.4,
+    "text": "2 billion parameters, LLMs or things like that."
+  },
+  {
+    "start": 3408.4,
+    "end": 3416.08,
+    "text": "So it really does not should not require any powerful machines or things like that."
+  },
+  {
+    "start": 3416.08,
+    "end": 3424.02,
+    "text": "And also you have the option to switch to even lighter weight models, so like models with less"
+  },
+  {
+    "start": 3424.02,
+    "end": 3427.02,
+    "text": "than 1 billion parameters or things like that."
+  },
+  {
+    "start": 3427.02,
+    "end": 3430.58,
+    "text": "The rest of the code is just very simple."
+  },
+  {
+    "start": 3430.58,
+    "end": 3435.68,
+    "text": "I mean, it doesn't really need any specific machine requirements."
+  },
+  {
+    "start": 3435.68,
+    "end": 3440.76,
+    "text": "But again, as the project gets released, you can, if you face certain issues or you have"
+  },
+  {
+    "start": 3440.76,
+    "end": 3445.24,
+    "text": "questions for each model to use, you can just ask them in the chat channels."
+  },
+  {
+    "start": 3446.76,
+    "end": 3451.0,
+    "text": "Okay, so just like a GBM should we suffice for running these?"
+  },
+  {
+    "start": 3451.0,
+    "end": 3457.72,
+    "text": "I mean, I think it would. Mine is a GBM and then I tried everything on my side. It works. But again,"
+  },
+  {
+    "start": 3457.72,
+    "end": 3463.8,
+    "text": "if you face any particular issue, which is likely, I also faced then I was running some of these projects"
+  },
+  {
+    "start": 3463.8,
+    "end": 3469.64,
+    "text": "before it gets finalized, just post them and then we'll try to figure out what the issue is. And I"
+  },
+  {
+    "start": 3469.64,
+    "end": 3472.6,
+    "text": "I can also share my thoughts and if you can switch to"
+  },
+  {
+    "start": 3472.6,
+    "end": 3475.36,
+    "text": "like lighter weight models."
+  },
+  {
+    "start": 3475.36,
+    "end": 3478.36,
+    "text": "So right now the alternative would be lighter weight models."
+  },
+  {
+    "start": 3478.36,
+    "end": 3480.8,
+    "text": "It won't be like I can run somewhere in cloud"
+  },
+  {
+    "start": 3480.8,
+    "end": 3482.76,
+    "text": "while because I'm not a family."
+  },
+  {
+    "start": 3482.76,
+    "end": 3483.6,
+    "text": "Right?"
+  },
+  {
+    "start": 3483.6,
+    "end": 3487.56,
+    "text": "You can always try Google call app for most of the projects."
+  },
+  {
+    "start": 3487.56,
+    "end": 3488.88,
+    "text": "Okay."
+  },
+  {
+    "start": 3488.88,
+    "end": 3489.8,
+    "text": "Thank you."
+  },
+  {
+    "start": 3489.8,
+    "end": 3490.64,
+    "text": "Of course."
+  },
+  {
+    "start": 3492.04,
+    "end": 3492.88,
+    "text": "New sheets."
+  },
+  {
+    "start": 3493.96,
+    "end": 3497.68,
+    "text": "Yeah, can I set up a virtual machine"
+  },
+  {
+    "start": 3497.68,
+    "end": 3499.28,
+    "text": "Can I practice that or?"
+  },
+  {
+    "start": 3501.04,
+    "end": 3502.72,
+    "text": "Um, sorry, what was it?"
+  },
+  {
+    "start": 3504.0,
+    "end": 3505.16,
+    "text": "No, my question is."
+  },
+  {
+    "start": 3505.16,
+    "end": 3506.04,
+    "text": "Am I done or?"
+  },
+  {
+    "start": 3506.48,
+    "end": 3506.84,
+    "text": "Oh, sorry."
+  },
+  {
+    "start": 3506.84,
+    "end": 3509.96,
+    "text": "Um, yeah, maybe maybe we can finish."
+  },
+  {
+    "start": 3509.96,
+    "end": 3510.24,
+    "text": "Yeah."
+  },
+  {
+    "start": 3511.6,
+    "end": 3515.96,
+    "text": "Uh, so, uh, I think my question is like, uh, we all know AI field is evolving very fast."
+  },
+  {
+    "start": 3516.04,
+    "end": 3518.2,
+    "text": "It's like sometimes because it's difficult to catch up."
+  },
+  {
+    "start": 3518.8,
+    "end": 3527.52,
+    "text": "So, uh, would you suggest any resources, you know, any like, uh, website or something, um, where we can see the"
+  },
+  {
+    "start": 3527.52,
+    "end": 3529.48,
+    "text": "latest news, authentic resources,"
+  },
+  {
+    "start": 3529.48,
+    "end": 3531.88,
+    "text": "because there's a lot of junk over there."
+  },
+  {
+    "start": 3531.88,
+    "end": 3533.36,
+    "text": "People just copy paste."
+  },
+  {
+    "start": 3533.36,
+    "end": 3537.04,
+    "text": "So any that will be helpful for us to keep."
+  },
+  {
+    "start": 3537.04,
+    "end": 3539.44,
+    "text": "Yeah, I can also compile at least."
+  },
+  {
+    "start": 3539.44,
+    "end": 3542.36,
+    "text": "I have a list for my personal use."
+  },
+  {
+    "start": 3542.36,
+    "end": 3547.76,
+    "text": "Those are mostly reliable blogs or places where I can find"
+  },
+  {
+    "start": 3547.76,
+    "end": 3548.96,
+    "text": "good technical reports."
+  },
+  {
+    "start": 3548.96,
+    "end": 3553.04,
+    "text": "I can share those in case you find some of those helpful."
+  },
+  {
+    "start": 3553.04,
+    "end": 3554.84,
+    "text": "Thank you."
+  },
+  {
+    "start": 3554.84,
+    "end": 3555.84,
+    "text": "Sure."
+  },
+  {
+    "start": 3555.84,
+    "end": 3556.84,
+    "text": "Sree Snaan."
+  },
+  {
+    "start": 3556.84,
+    "end": 3561.92,
+    "text": "Hi, thanks Ali for taking my question."
+  },
+  {
+    "start": 3561.92,
+    "end": 3569.64,
+    "text": "So as AI is evolving, we are all talking about training LLMs and how we can deploy these models"
+  },
+  {
+    "start": 3569.64,
+    "end": 3570.64,
+    "text": "and all."
+  },
+  {
+    "start": 3570.64,
+    "end": 3579.12,
+    "text": "But we are not discussing much about where this AI can be potentially implemented when"
+  },
+  {
+    "start": 3579.12,
+    "end": 3585.36,
+    "text": "it comes to the data engineering side of things or the analytics side of things."
+  },
+  {
+    "start": 3585.36,
+    "end": 3593.76,
+    "text": "So do you have any materials where they have spoken about how this AI has been used?"
+  },
+  {
+    "start": 3594.88,
+    "end": 3600.96,
+    "text": "What are the potential use cases of AI in the field of data engineering, analytics and"
+  },
+  {
+    "start": 3603.44,
+    "end": 3604.08,
+    "text": "other areas?"
+  },
+  {
+    "start": 3604.08,
+    "end": 3605.08,
+    "text": "Yes."
+  },
+  {
+    "start": 3605.08,
+    "end": 3606.08,
+    "text": "Mm-hmm."
+  },
+  {
+    "start": 3606.08,
+    "end": 3607.08,
+    "text": "Yeah."
+  },
+  {
+    "start": 3607.08,
+    "end": 3608.08,
+    "text": "Sure."
+  },
+  {
+    "start": 3608.08,
+    "end": 3612.32,
+    "text": "I mean, the way I see this is first we started with some of these like data engineering and"
+  },
+  {
+    "start": 3612.32,
+    "end": 3619.48,
+    "text": "then over time it became basically I think AI is a super set of most of these, right?"
+  },
+  {
+    "start": 3619.48,
+    "end": 3626.48,
+    "text": "So because we actually discussed this in the week one, learning, guided learning that,"
+  },
+  {
+    "start": 3626.48,
+    "end": 3630.32,
+    "text": "you know, AI has to build an LMM, it has different steps."
+  },
+  {
+    "start": 3630.32,
+    "end": 3632.44,
+    "text": "One step is obviously the data step,"
+  },
+  {
+    "start": 3632.44,
+    "end": 3634.88,
+    "text": "which requires a lot of data engineering work,"
+  },
+  {
+    "start": 3634.88,
+    "end": 3637.8,
+    "text": "data cleaning, having the right data pipeline."
+  },
+  {
+    "start": 3637.8,
+    "end": 3641.64,
+    "text": "Then after data is basically the training and the rest of it."
+  },
+  {
+    "start": 3641.64,
+    "end": 3644.36,
+    "text": "That's how I see this."
+  },
+  {
+    "start": 3644.36,
+    "end": 3647.2,
+    "text": "I think AI is just a superset and it contains"
+  },
+  {
+    "start": 3647.2,
+    "end": 3650.04,
+    "text": "everything from data to model training,"
+  },
+  {
+    "start": 3650.04,
+    "end": 3651.72,
+    "text": "to optimization, to deployment,"
+  },
+  {
+    "start": 3651.72,
+    "end": 3654.64,
+    "text": "to inference and event evaluation."
+  },
+  {
+    "start": 3654.64,
+    "end": 3657.52,
+    "text": "I hope it answers your question."
+  },
+  {
+    "start": 3657.52,
+    "end": 3662.92,
+    "text": "Yeah, let me go through the guided learning documents and then reach out to you if I have"
+  },
+  {
+    "start": 3662.92,
+    "end": 3663.92,
+    "text": "any questions."
+  },
+  {
+    "start": 3663.92,
+    "end": 3664.92,
+    "text": "Sure, sure."
+  },
+  {
+    "start": 3664.92,
+    "end": 3665.92,
+    "text": "Thank you."
+  },
+  {
+    "start": 3665.92,
+    "end": 3666.92,
+    "text": "Shara?"
+  },
+  {
+    "start": 3666.92,
+    "end": 3669.22,
+    "text": "Hey, Ali."
+  },
+  {
+    "start": 3669.22,
+    "end": 3671.32,
+    "text": "So I have two questions."
+  },
+  {
+    "start": 3671.32,
+    "end": 3675.0,
+    "text": "The first one is since these deliveries are, you're not expecting deliveries for each of"
+  },
+  {
+    "start": 3675.0,
+    "end": 3679.24,
+    "text": "these projects, I think it'd be useful to see what the end output should look like in terms"
+  },
+  {
+    "start": 3679.24,
+    "end": 3687.48,
+    "text": "of, you know, user facing, let's say, application, I think it'd be helpful to see, okay, this"
+  },
+  {
+    "start": 3687.48,
+    "end": 3688.32,
+    "text": "This is what I've done."
+  },
+  {
+    "start": 3688.32,
+    "end": 3690.4,
+    "text": "This is how it should look like and benchmark"
+  },
+  {
+    "start": 3690.4,
+    "end": 3691.64,
+    "text": "and see where we are at."
+  },
+  {
+    "start": 3691.64,
+    "end": 3696.64,
+    "text": "That helps in terms of before even the deep dive,"
+  },
+  {
+    "start": 3696.64,
+    "end": 3699.96,
+    "text": "it would help me progress with my work."
+  },
+  {
+    "start": 3699.96,
+    "end": 3702.92,
+    "text": "The second piece is, let's say if I really want to move"
+  },
+  {
+    "start": 3702.92,
+    "end": 3706.24,
+    "text": "towards I'm working on my own ideas that I've been waiting"
+  },
+  {
+    "start": 3706.24,
+    "end": 3708.52,
+    "text": "to do for a long time, I would help if there are"
+  },
+  {
+    "start": 3708.52,
+    "end": 3710.8,
+    "text": "any resources shared on the production."
+  },
+  {
+    "start": 3710.8,
+    "end": 3713.0,
+    "text": "I think these systems, although this is not the focus"
+  },
+  {
+    "start": 3713.0,
+    "end": 3716.28,
+    "text": "of this cohort, I think it would help if we could share"
+  },
+  {
+    "start": 3716.28,
+    "end": 3719.04,
+    "text": "resources and see how we can actually push it to production eventually,"
+  },
+  {
+    "start": 3719.04,
+    "end": 3720.44,
+    "text": "even if it's an alpha."
+  },
+  {
+    "start": 3720.44,
+    "end": 3721.44,
+    "text": "Of course. Yeah."
+  },
+  {
+    "start": 3721.44,
+    "end": 3723.12,
+    "text": "I mean, those are thanks for the suggestions."
+  },
+  {
+    "start": 3723.12,
+    "end": 3729.16,
+    "text": "Again, please post whenever you are looking for certain resources or"
+  },
+  {
+    "start": 3729.16,
+    "end": 3731.28,
+    "text": "interested to learn about certain topic,"
+  },
+  {
+    "start": 3731.28,
+    "end": 3734.24,
+    "text": "me and I'm sure others can share."
+  },
+  {
+    "start": 3734.24,
+    "end": 3736.08,
+    "text": "So it's also going to be more organized."
+  },
+  {
+    "start": 3736.08,
+    "end": 3739.6,
+    "text": "So for example, post something about this topic and then I am going to share"
+  },
+  {
+    "start": 3739.6,
+    "end": 3742.32,
+    "text": "whatever I think can be helpful and also others would do."
+  },
+  {
+    "start": 3742.32,
+    "end": 3748.16,
+    "text": "and then potentially this can become a valuable list of resources."
+  },
+  {
+    "start": 3748.16,
+    "end": 3750.8,
+    "text": "For the projects, there are instructions,"
+  },
+  {
+    "start": 3750.8,
+    "end": 3751.76,
+    "text": "and then at the very end,"
+  },
+  {
+    "start": 3751.76,
+    "end": 3753.56,
+    "text": "basically there is a clear instruction that,"
+  },
+  {
+    "start": 3753.56,
+    "end": 3755.02,
+    "text": "hey, at this point we are doing this,"
+  },
+  {
+    "start": 3755.02,
+    "end": 3757.52,
+    "text": "and then what we are hoping is that to see a model,"
+  },
+  {
+    "start": 3757.52,
+    "end": 3759.8,
+    "text": "perform some reasoning and output."
+  },
+  {
+    "start": 3759.8,
+    "end": 3764.0,
+    "text": "Again, we are not focused on UIs or having fancy UIs,"
+  },
+  {
+    "start": 3764.0,
+    "end": 3765.12,
+    "text": "that's not the main focus."
+  },
+  {
+    "start": 3765.12,
+    "end": 3767.64,
+    "text": "So many of the projects are not really creating"
+  },
+  {
+    "start": 3767.64,
+    "end": 3770.48,
+    "text": "any particular nice UI for the thing."
+  },
+  {
+    "start": 3770.48,
+    "end": 3774.12,
+    "text": "So putting that aside, if you go through the instructions,"
+  },
+  {
+    "start": 3774.12,
+    "end": 3776.2,
+    "text": "I teach a step at the very end is usually saying,"
+  },
+  {
+    "start": 3776.2,
+    "end": 3780.28,
+    "text": "hey, this is the skeleton code for a very minimal UI,"
+  },
+  {
+    "start": 3780.28,
+    "end": 3783.2,
+    "text": "for instance, and then just complete this part."
+  },
+  {
+    "start": 3783.2,
+    "end": 3786.44,
+    "text": "And you should see a place where you can enter your prompt"
+  },
+  {
+    "start": 3786.44,
+    "end": 3790.6,
+    "text": "and get some output, like a chatbot system, for instance."
+  },
+  {
+    "start": 3790.6,
+    "end": 3793.8,
+    "text": "But if again, you had any confusions for any of the projects,"
+  },
+  {
+    "start": 3793.8,
+    "end": 3797.84,
+    "text": "like you don't know what the exact output you should expect"
+  },
+  {
+    "start": 3797.84,
+    "end": 3799.96,
+    "text": "or look like, just post it."
+  },
+  {
+    "start": 3799.96,
+    "end": 3801.96,
+    "text": "and I can share more."
+  },
+  {
+    "start": 3801.96,
+    "end": 3803.0,
+    "text": "Yeah, okay, sure, thanks."
+  },
+  {
+    "start": 3803.0,
+    "end": 3804.52,
+    "text": "Yeah, just that in terms of motivation,"
+  },
+  {
+    "start": 3804.52,
+    "end": 3806.64,
+    "text": "I think it'd be good to see a preview of the end product"
+  },
+  {
+    "start": 3806.64,
+    "end": 3809.2,
+    "text": "and then say, okay, now this is what I'm working towards."
+  },
+  {
+    "start": 3809.2,
+    "end": 3810.52,
+    "text": "Sure, yeah, thanks."
+  },
+  {
+    "start": 3811.52,
+    "end": 3812.36,
+    "text": "Rohan?"
+  },
+  {
+    "start": 3813.56,
+    "end": 3816.64,
+    "text": "Yeah, Lee, thanks for taking my question."
+  },
+  {
+    "start": 3816.64,
+    "end": 3819.88,
+    "text": "My question is mostly around this guided learning,"
+  },
+  {
+    "start": 3819.88,
+    "end": 3822.76,
+    "text": "the video, I mean, I haven't started playing that video,"
+  },
+  {
+    "start": 3822.76,
+    "end": 3827.24,
+    "text": "but can we like do both the guided learning"
+  },
+  {
+    "start": 3827.24,
+    "end": 3832.12,
+    "text": "the project parallely like pausing the guided learning and then implementing that in the project."
+  },
+  {
+    "start": 3833.32,
+    "end": 3838.68,
+    "text": "Can we do it parallely or we have to finish the guided learning first and then start doing the project?"
+  },
+  {
+    "start": 3839.4,
+    "end": 3843.56,
+    "text": "Of course, of course you can do it parallel. So I would suggest first go over the project to"
+  },
+  {
+    "start": 3843.56,
+    "end": 3847.8,
+    "text": "understand to get a sense of what are different pieces in each project and what you are expected"
+  },
+  {
+    "start": 3847.8,
+    "end": 3852.12,
+    "text": "to achieve and then go back and watch the video. And then as you are watching whenever you feel"
+  },
+  {
+    "start": 3852.12,
+    "end": 3856.76,
+    "text": "that some topic is covered and you feel confident and comfortable to go back to the project then"
+  },
+  {
+    "start": 3856.76,
+    "end": 3858.4,
+    "text": "then you can go back to the project."
+  },
+  {
+    "start": 3858.4,
+    "end": 3860.36,
+    "text": "But basically, yes, you have full flexibility"
+  },
+  {
+    "start": 3860.36,
+    "end": 3861.92,
+    "text": "to just complete however you think"
+  },
+  {
+    "start": 3861.92,
+    "end": 3864.08,
+    "text": "is most effective for you."
+  },
+  {
+    "start": 3864.08,
+    "end": 3864.92,
+    "text": "Got it."
+  },
+  {
+    "start": 3864.92,
+    "end": 3866.32,
+    "text": "And the other question."
+  },
+  {
+    "start": 3865.7,
+    "end": 3869.7,
+    "text": "I mean, I my daily job I mostly use AWS services."
+  },
+  {
+    "start": 3869.7,
+    "end": 3873.7,
+    "text": "So all this, can these projects be built using AWS services?"
+  },
+  {
+    "start": 3873.7,
+    "end": 3877.7,
+    "text": "Yes, we try to design the project so that they are agnostic"
+  },
+  {
+    "start": 3877.7,
+    "end": 3881.7,
+    "text": "to the infrastructure or any particular provider. They're just basically focused"
+  },
+  {
+    "start": 3881.7,
+    "end": 3885.7,
+    "text": "on different pieces, how to put them together and how to run it in the most"
+  },
+  {
+    "start": 3885.7,
+    "end": 3889.7,
+    "text": "lightweight way possible. So it doesn't require any infrastructure."
+  },
+  {
+    "start": 3889.7,
+    "end": 3893.7,
+    "text": "But that's why design, basically that's so that you can just"
+  },
+  {
+    "start": 3893.7,
+    "end": 3899.94,
+    "text": "can just use any provider or any infrastructure you want, including AWS."
+  },
+  {
+    "start": 3899.94,
+    "end": 3905.78,
+    "text": "Thank you. Of course. Prashant?"
+  },
+  {
+    "start": 3905.78,
+    "end": 3908.58,
+    "text": "Can you hear me? Yes."
+  },
+  {
+    "start": 3908.58,
+    "end": 3917.18,
+    "text": "I leave the question is some more related to our Rohan pass. This is the first AI course"
+  },
+  {
+    "start": 3917.18,
+    "end": 3920.54,
+    "text": "which I'm taking after my college study."
+  },
+  {
+    "start": 3920.54,
+    "end": 3925.54,
+    "text": "So what is the ideal way to learn this"
+  },
+  {
+    "start": 3925.98,
+    "end": 3929.86,
+    "text": "when I come for the next week for the project one"
+  },
+  {
+    "start": 3929.86,
+    "end": 3934.86,
+    "text": "where I need some background on what is touch,"
+  },
+  {
+    "start": 3935.02,
+    "end": 3938.94,
+    "text": "what is transformer, what is stick token, right?"
+  },
+  {
+    "start": 3938.94,
+    "end": 3940.46,
+    "text": "If I just go through the code,"
+  },
+  {
+    "start": 3940.46,
+    "end": 3945.46,
+    "text": "I'm using Python Java in my daily work."
+  },
+  {
+    "start": 3945.46,
+    "end": 3949.54,
+    "text": "So I can understand what programming is done,"
+  },
+  {
+    "start": 3949.54,
+    "end": 3952.42,
+    "text": "but what are these pieces, right?"
+  },
+  {
+    "start": 3952.42,
+    "end": 3957.58,
+    "text": "Do I need to prepare that when I come for the next class or that will be"
+  },
+  {
+    "start": 3957.58,
+    "end": 3962.94,
+    "text": "covered as some basic understanding explained?"
+  },
+  {
+    "start": 3963.5,
+    "end": 3967.54,
+    "text": "Okay. So that's a good question."
+  },
+  {
+    "start": 3967.54,
+    "end": 3971.22,
+    "text": "If you watch the guide and learning videos,"
+  },
+  {
+    "start": 3971.22,
+    "end": 3975.86,
+    "text": "it would cover different, let's say, tools like TIC tokenizer you mentioned,"
+  },
+  {
+    "start": 3975.86,
+    "end": 3979.38,
+    "text": "and it would try to just give a quick overview of how it works."
+  },
+  {
+    "start": 3979.38,
+    "end": 3983.14,
+    "text": "And also it shares links if you want to learn more about the documentation or"
+  },
+  {
+    "start": 3983.14,
+    "end": 3985.7,
+    "text": "what are different functionalities of a certain tool."
+  },
+  {
+    "start": 3985.7,
+    "end": 3990.1,
+    "text": "So if you are interested for any of those libraries or any of those tools,"
+  },
+  {
+    "start": 3990.1,
+    "end": 3992.9,
+    "text": "you can always go to the links that are provided and learn more."
+  },
+  {
+    "start": 3994.66,
+    "end": 3999.3,
+    "text": "It's usually not expected. So most of the projects, for example,"
+  },
+  {
+    "start": 3999.3,
+    "end": 4003.88,
+    "text": "if you are using a tick token library,"
+  },
+  {
+    "start": 4003.88,
+    "end": 4008.84,
+    "text": "it's just be shared in our background during the deep dive."
+  },
+  {
+    "start": 4008.84,
+    "end": 4010.44,
+    "text": "So you know what the library is,"
+  },
+  {
+    "start": 4010.44,
+    "end": 4012.4,
+    "text": "what it does and how to use it."
+  },
+  {
+    "start": 4012.4,
+    "end": 4016.04,
+    "text": "But if you are really interested to learn more about how it's implemented,"
+  },
+  {
+    "start": 4016.04,
+    "end": 4019.32,
+    "text": "like what are all the optimizations that they're doing and so on,"
+  },
+  {
+    "start": 4019.32,
+    "end": 4021.92,
+    "text": "you can always go to the links and learn more."
+  },
+  {
+    "start": 4021.92,
+    "end": 4024.28,
+    "text": "Okay. Thank you, Oli."
+  },
+  {
+    "start": 4024.28,
+    "end": 4026.12,
+    "text": "Sure."
+  },
+  {
+    "start": 4026.12,
+    "end": 4040.12,
+    "text": "Hey, this one suggestion and then one question suggestion is like, you know, to just keep all of us engaged and really serious about learning and not just, you know, doing the passive learning."
+  },
+  {
+    "start": 4040.12,
+    "end": 4055.12,
+    "text": "My suggestion is that if you can have some evaluation, let's say the set of questions, if maybe multiple choice questions, which are like related to that particular topic that we are covering for the week, but they should be difficult enough for somebody to go deep"
+  },
+  {
+    "start": 4055.12,
+    "end": 4058.84,
+    "text": "deep and answer based on the content that we have posted,"
+  },
+  {
+    "start": 4058.84,
+    "end": 4063.48,
+    "text": "it like forces us to study more and understand more about the topic."
+  },
+  {
+    "start": 4063.48,
+    "end": 4066.92,
+    "text": "Then maybe it is optional for us to answer,"
+  },
+  {
+    "start": 4066.92,
+    "end": 4070.16,
+    "text": "but it gives us more confidence that we are learning something."
+  },
+  {
+    "start": 4070.16,
+    "end": 4071.92,
+    "text": "So that was the suggestion."
+  },
+  {
+    "start": 4071.92,
+    "end": 4074.2,
+    "text": "Sure. Just to make sure."
+  },
+  {
+    "start": 4074.2,
+    "end": 4079.76,
+    "text": "So the suggestion is for some parts of like for certain topics or contents,"
+  },
+  {
+    "start": 4079.76,
+    "end": 4085.2,
+    "text": "we ask questions in the channel so people can also answer, right?"
+  },
+  {
+    "start": 4087.04,
+    "end": 4088.36,
+    "text": "Yeah, yeah, but that's one way."
+  },
+  {
+    "start": 4088.36,
+    "end": 4093.32,
+    "text": "Otherwise, like everybody answers, you know, let's say a multiple choice kind of format"
+  },
+  {
+    "start": 4093.32,
+    "end": 4095.76,
+    "text": "or whatever works like that."
+  },
+  {
+    "start": 4095.76,
+    "end": 4097.12,
+    "text": "I see that."
+  },
+  {
+    "start": 4097.12,
+    "end": 4098.04,
+    "text": "Yeah, sure."
+  },
+  {
+    "start": 4098.04,
+    "end": 4099.0,
+    "text": "Yeah, yeah, that's a good point."
+  },
+  {
+    "start": 4100.12,
+    "end": 4102.72,
+    "text": "Yeah, other question is like, it's a general question,"
+  },
+  {
+    "start": 4103.32,
+    "end": 4106.2,
+    "text": "because you have been in this field for a long time."
+  },
+  {
+    "start": 4106.2,
+    "end": 4119.2,
+    "text": "Is there an optimized way according to you that you want to suggest to take notes out of this course because note taking is also like a very, I would say very efficient way to re-learn and reinforcement or learning."
+  },
+  {
+    "start": 4119.2,
+    "end": 4124.2,
+    "text": "So you have any tools or any particular style of taking the notes out of this course."
+  },
+  {
+    "start": 4124.2,
+    "end": 4125.2,
+    "text": "Yeah."
+  },
+  {
+    "start": 4125.2,
+    "end": 4135.2,
+    "text": "But obviously different people have different stats for but I know there was this AI, there is an AI tool, which you can install it and then you would automatically."
+  },
+  {
+    "start": 4135.2,
+    "end": 4140.2,
+    "text": "create notes from all your meetings or something like that."
+  },
+  {
+    "start": 4140.2,
+    "end": 4144.2,
+    "text": "Let me find out what the name was and I can share with you."
+  },
+  {
+    "start": 4144.2,
+    "end": 4146.2,
+    "text": "You can consider it as one option."
+  },
+  {
+    "start": 4146.2,
+    "end": 4148.2,
+    "text": "Thank you."
+  },
+  {
+    "start": 4148.2,
+    "end": 4149.2,
+    "text": "Sure."
+  },
+  {
+    "start": 4149.2,
+    "end": 4152.2,
+    "text": "Anurag."
+  },
+  {
+    "start": 4152.2,
+    "end": 4155.2,
+    "text": "Hey, Ali."
+  },
+  {
+    "start": 4155.2,
+    "end": 4157.2,
+    "text": "Thank you so much."
+  },
+  {
+    "start": 4157.2,
+    "end": 4159.2,
+    "text": "So one question."
+  },
+  {
+    "start": 4159.2,
+    "end": 4163.0,
+    "text": "So one question, only a little bit background about me."
+  },
+  {
+    "start": 4163.0,
+    "end": 4164.88,
+    "text": "I'm working for an organization where"
+  },
+  {
+    "start": 4164.88,
+    "end": 4167.36,
+    "text": "we are trying to build an application that"
+  },
+  {
+    "start": 4167.36,
+    "end": 4171.6,
+    "text": "has something similar use case like Plexity,"
+  },
+  {
+    "start": 4171.6,
+    "end": 4175.04,
+    "text": "but something on our own internal content."
+  },
+  {
+    "start": 4175.04,
+    "end": 4179.44,
+    "text": "Now, the biggest challenge that we are currently facing"
+  },
+  {
+    "start": 4179.44,
+    "end": 4183.6,
+    "text": "is the latency, because these large language"
+  },
+  {
+    "start": 4183.6,
+    "end": 4188.6,
+    "text": "that we refer use from providers like OpenAI"
+  },
+  {
+    "start": 4189.64,
+    "end": 4192.84,
+    "text": "or AWS, Batterock and all that."
+  },
+  {
+    "start": 4192.84,
+    "end": 4194.92,
+    "text": "They do take time."
+  },
+  {
+    "start": 4194.92,
+    "end": 4198.8,
+    "text": "And then we also have a lot of steps in those processes,"
+  },
+  {
+    "start": 4198.8,
+    "end": 4202.04,
+    "text": "and we build those pipelines and all that."
+  },
+  {
+    "start": 4202.04,
+    "end": 4205.52,
+    "text": "So I understand you are not going to cover deployment"
+  },
+  {
+    "start": 4205.52,
+    "end": 4210.16,
+    "text": "as part of the whole course, but I was hoping"
+  },
+  {
+    "start": 4210.16,
+    "end": 4212.96,
+    "text": "if we can touch some portion where,"
+  },
+  {
+    "start": 4212.96,
+    "end": 4215.72,
+    "text": "at least high level architecture to like, okay,"
+  },
+  {
+    "start": 4215.72,
+    "end": 4220.04,
+    "text": "maybe these kind of problem to handle these kind of solutions,"
+  },
+  {
+    "start": 4220.04,
+    "end": 4223.08,
+    "text": "that maybe the highest level architecture could look like"
+  },
+  {
+    "start": 4223.08,
+    "end": 4228.08,
+    "text": "because traditional APIs usually expect you to return response"
+  },
+  {
+    "start": 4228.2,
+    "end": 4230.8,
+    "text": "within fraction of, or maybe really seconds and all that."
+  },
+  {
+    "start": 4230.8,
+    "end": 4233.68,
+    "text": "But these language models take like 10 seconds"
+  },
+  {
+    "start": 4233.68,
+    "end": 4235.32,
+    "text": "or 20 seconds to respond."
+  },
+  {
+    "start": 4235.32,
+    "end": 4239.12,
+    "text": "So sometimes these kind of things break the front end part"
+  },
+  {
+    "start": 4239.12,
+    "end": 4241.52,
+    "text": "because you cannot open the connection for that long"
+  },
+  {
+    "start": 4241.52,
+    "end": 4242.36,
+    "text": "and all that."
+  },
+  {
+    "start": 4242.36,
+    "end": 4249.36,
+    "text": "So that's one immediate challenge that we are facing and I was hoping, you know, if you can get some guidance on that."
+  },
+  {
+    "start": 4249.36,
+    "end": 4258.36,
+    "text": "And two is the model evaluation because there are so many models coming in and how do you effectively evaluate a model using a frame,"
+  },
+  {
+    "start": 4258.36,
+    "end": 4269.36,
+    "text": "but because each model have its own prompt library and then its own comes with its own challenges to write the, you know, behind the scene pipeline to get to their model and all that."
+  },
+  {
+    "start": 4269.36,
+    "end": 4276.32,
+    "text": "So these are the two areas I was looking for if you are going to cover those in any way."
+  },
+  {
+    "start": 4276.32,
+    "end": 4279.56,
+    "text": "Of course, yeah, both are very important areas."
+  },
+  {
+    "start": 4279.56,
+    "end": 4284.16,
+    "text": "To some extent they are covered in the videos."
+  },
+  {
+    "start": 4284.16,
+    "end": 4286.48,
+    "text": "In certain domains it may not be covered."
+  },
+  {
+    "start": 4286.48,
+    "end": 4291.1,
+    "text": "If that's the case, for example, if you have a very particular question about a rag based"
+  },
+  {
+    "start": 4291.1,
+    "end": 4296.76,
+    "text": "system, how you evaluate different components to make sure that both the cost and latency"
+  },
+  {
+    "start": 4296.76,
+    "end": 4299.32,
+    "text": "is optimized."
+  },
+  {
+    "start": 4299.32,
+    "end": 4301.72,
+    "text": "of those very particular things may not be covered."
+  },
+  {
+    "start": 4301.72,
+    "end": 4304.04,
+    "text": "But yeah, again, feel free to post any of these."
+  },
+  {
+    "start": 4304.04,
+    "end": 4309.56,
+    "text": "I'm sure I would answer any of those with any resources."
+  },
+  {
+    "start": 4309.56,
+    "end": 4312.48,
+    "text": "And I'm sure others can also opinions they have to share"
+  },
+  {
+    "start": 4312.48,
+    "end": 4314.52,
+    "text": "and input so."
+  },
+  {
+    "start": 4314.52,
+    "end": 4319.72,
+    "text": "But I would say 50%, 60% of what the areas you were pointing out"
+  },
+  {
+    "start": 4319.72,
+    "end": 4324.04,
+    "text": "are already covered in, including the evaluation of LLMs"
+  },
+  {
+    "start": 4324.04,
+    "end": 4326.56,
+    "text": "and RAGs and so on."
+  },
+  {
+    "start": 4326.56,
+    "end": 4327.04,
+    "text": "Got it."
+  },
+  {
+    "start": 4327.04,
+    "end": 4327.52,
+    "text": "OK."
+  },
+  {
+    "start": 4327.52,
+    "end": 4328.56,
+    "text": "Thank you."
+  },
+  {
+    "start": 4328.56,
+    "end": 4330.56,
+    "text": "Sure. Chezita?"
+  },
+  {
+    "start": 4333.56,
+    "end": 4337.56,
+    "text": "I'm so sorry I contacted the people in the queue earlier."
+  },
+  {
+    "start": 4337.56,
+    "end": 4342.56,
+    "text": "My question was, I'm not a very technical person."
+  },
+  {
+    "start": 4342.56,
+    "end": 4346.56,
+    "text": "I'm not a, I don't want to detect the needed profile right now."
+  },
+  {
+    "start": 4346.56,
+    "end": 4350.56,
+    "text": "So for me to start developing my understanding,"
+  },
+  {
+    "start": 4350.56,
+    "end": 4353.56,
+    "text": "I wanted to understand the whole landscape."
+  },
+  {
+    "start": 4353.56,
+    "end": 4356.4,
+    "text": "AI, as you said, is like a super set."
+  },
+  {
+    "start": 4356.4,
+    "end": 4363.36,
+    "text": "And there are some use cases that are more developed compared"
+  },
+  {
+    "start": 4363.36,
+    "end": 4364.4,
+    "text": "to others."
+  },
+  {
+    "start": 4364.4,
+    "end": 4367.88,
+    "text": "And I want to develop my understanding of it."
+  },
+  {
+    "start": 4367.88,
+    "end": 4369.8,
+    "text": "Somebody also mentioned earlier something"
+  },
+  {
+    "start": 4369.8,
+    "end": 4372.28,
+    "text": "similar about use cases."
+  },
+  {
+    "start": 4372.28,
+    "end": 4374.2,
+    "text": "And I'm sure we go through that."
+  },
+  {
+    "start": 4374.2,
+    "end": 4377.6,
+    "text": "And I'm sure others point real straight to post it"
+  },
+  {
+    "start": 4377.6,
+    "end": 4379.08,
+    "text": "in the community."
+  },
+  {
+    "start": 4379.08,
+    "end": 4384.08,
+    "text": "but any time that are engaging with the future,"
+  },
+  {
+    "start": 4386.62,
+    "end": 4391.62,
+    "text": "all include comments or content on the actual use cases."
+  },
+  {
+    "start": 4392.98,
+    "end": 4396.42,
+    "text": "So people like we can get a better understanding"
+  },
+  {
+    "start": 4396.42,
+    "end": 4398.7,
+    "text": "that would be very helpful."
+  },
+  {
+    "start": 4398.7,
+    "end": 4400.78,
+    "text": "Of course, of course, definitely."
+  },
+  {
+    "start": 4400.78,
+    "end": 4405.78,
+    "text": "So the guided materials, they go over the use cases"
+  },
+  {
+    "start": 4405.78,
+    "end": 4410.0,
+    "text": "and also the project are basically a direct use case"
+  },
+  {
+    "start": 4410.0,
+    "end": 4412.2,
+    "text": "of that particular big topic."
+  },
+  {
+    "start": 4413.16,
+    "end": 4418.0,
+    "text": "But sure, I can share more use cases as they come to my mind"
+  },
+  {
+    "start": 4418.0,
+    "end": 4420.32,
+    "text": "for different topics or different weeks."
+  },
+  {
+    "start": 4421.76,
+    "end": 4425.08,
+    "text": "For sure, like you mentioned that whatever was not practical"
+  },
+  {
+    "start": 4425.08,
+    "end": 4426.52,
+    "text": "is something that has been removed."
+  },
+  {
+    "start": 4426.52,
+    "end": 4429.28,
+    "text": "I would also like to understand what is not practical"
+  },
+  {
+    "start": 4429.28,
+    "end": 4431.44,
+    "text": "because from one point of view,"
+  },
+  {
+    "start": 4431.44,
+    "end": 4433.6,
+    "text": "that might be something to look into,"
+  },
+  {
+    "start": 4433.6,
+    "end": 4437.04,
+    "text": "you know, that might get developed in the future or something like that."
+  },
+  {
+    "start": 4437.04,
+    "end": 4442.36,
+    "text": "I would like to develop my understanding of the whole super self that there is, even if"
+  },
+  {
+    "start": 4442.36,
+    "end": 4444.96,
+    "text": "some things are not as capable as others."
+  },
+  {
+    "start": 4444.96,
+    "end": 4446.6,
+    "text": "Thank you so much."
+  },
+  {
+    "start": 4446.6,
+    "end": 4447.6,
+    "text": "Of course, of course."
+  },
+  {
+    "start": 4447.6,
+    "end": 4448.6,
+    "text": "Yeah."
+  },
+  {
+    "start": 4448.6,
+    "end": 4451.56,
+    "text": "And also there are more links, you know, if you are interested to learn more about something,"
+  },
+  {
+    "start": 4451.56,
+    "end": 4453.64,
+    "text": "you know, throughout the course."
+  },
+  {
+    "start": 4453.64,
+    "end": 4455.28,
+    "text": "But thanks for the suggestions."
+  },
+  {
+    "start": 4455.28,
+    "end": 4459.12,
+    "text": "I would make sure to include some of those."
+  },
+  {
+    "start": 4459.12,
+    "end": 4460.12,
+    "text": "Thank you."
+  },
+  {
+    "start": 4460.12,
+    "end": 4461.12,
+    "text": "Yeah."
+  },
+  {
+    "start": 4461.12,
+    "end": 4462.12,
+    "text": "Emma."
+  },
+  {
+    "start": 4462.12,
+    "end": 4465.08,
+    "text": "Hi Ali, thank you so much."
+  },
+  {
+    "start": 4465.08,
+    "end": 4470.88,
+    "text": "I bet there are quite a few folks here who are thinking about switching into AI engineering."
+  },
+  {
+    "start": 4470.88,
+    "end": 4476.16,
+    "text": "We will talk about how someone can make that move from a general software role,"
+  },
+  {
+    "start": 4476.16,
+    "end": 4481.72,
+    "text": "like what kind of prep is helpful for interviews, ML coding practices,"
+  },
+  {
+    "start": 4481.72,
+    "end": 4484.44,
+    "text": "and other practical steps."
+  },
+  {
+    "start": 4484.44,
+    "end": 4491.96,
+    "text": "So I think this diagram, this visual would probably summarize,"
+  },
+  {
+    "start": 4491.96,
+    "end": 4496.88,
+    "text": "you know, what needs to be learned or expected from an AI engineer."
+  },
+  {
+    "start": 4496.88,
+    "end": 4501.28,
+    "text": "And we tried to cover almost all of this."
+  },
+  {
+    "start": 4501.28,
+    "end": 4503.16,
+    "text": "We are covering in the course."
+  },
+  {
+    "start": 4503.16,
+    "end": 4507.16,
+    "text": "So that basically the whole landscape of AI engineering,"
+  },
+  {
+    "start": 4507.16,
+    "end": 4510.48,
+    "text": "or what is expected from an AI engineer to do."
+  },
+  {
+    "start": 4510.48,
+    "end": 4514.04,
+    "text": "In terms of coding,"
+  },
+  {
+    "start": 4514.04,
+    "end": 4517.74,
+    "text": "the projects that we have are just an example."
+  },
+  {
+    "start": 4517.74,
+    "end": 4520.24,
+    "text": "So basically, for agents,"
+  },
+  {
+    "start": 4520.24,
+    "end": 4521.56,
+    "text": "it's just an example how to use"
+  },
+  {
+    "start": 4521.56,
+    "end": 4523.18,
+    "text": "Langchain or how to use."
+  },
+  {
+    "start": 4523.18,
+    "end": 4528.68,
+    "text": "So you learn different agentic setups and different loops or react or things like that."
+  },
+  {
+    "start": 4528.68,
+    "end": 4529.84,
+    "text": "Then in the project,"
+  },
+  {
+    "start": 4529.84,
+    "end": 4534.04,
+    "text": "you see for instance how you can use Langchain and then it would just give you"
+  },
+  {
+    "start": 4534.04,
+    "end": 4536.92,
+    "text": "the same workflow or the same loop."
+  },
+  {
+    "start": 4536.92,
+    "end": 4541.92,
+    "text": "And then you would build that project just as an example."
+  },
+  {
+    "start": 4541.92,
+    "end": 4546.92,
+    "text": "Once you know, once you learn the Langshan and how you can set up an agent, for instance,"
+  },
+  {
+    "start": 4546.92,
+    "end": 4551.92,
+    "text": "you can potentially prototype other ideas or build different things."
+  },
+  {
+    "start": 4551.92,
+    "end": 4558.92,
+    "text": "And again, I plan to keep sharing whenever I come up with something interesting,"
+  },
+  {
+    "start": 4558.92,
+    "end": 4562.92,
+    "text": "like some interesting reads or some good papers."
+  },
+  {
+    "start": 4562.92,
+    "end": 4570.52,
+    "text": "you are interested, you can read it and everything I would, I plan to share is more for AI engineering."
+  },
+  {
+    "start": 4570.52,
+    "end": 4576.84,
+    "text": "It's focused on AI engineering. Thank you. Sure. Sonia?"
+  },
+  {
+    "start": 4579.16,
+    "end": 4587.8,
+    "text": "Yeah, actually even I had the same question which Emma just asked that even I'm like an"
+  },
+  {
+    "start": 4587.8,
+    "end": 4594.76,
+    "text": "as that and you know, junior Java engineers. So coming from that background, so this training,"
+  },
+  {
+    "start": 4594.76,
+    "end": 4600.36,
+    "text": "like somebody, or even I think maybe you mean somebody, it came, it came up that it's a systems"
+  },
+  {
+    "start": 4600.36,
+    "end": 4609.64,
+    "text": "design training. So a little bit if you can tell that, you know, what like, is it,"
+  },
+  {
+    "start": 4609.64,
+    "end": 4620.44,
+    "text": "what audience are you targeting or you know like architects or product managers or engineering?"
+  },
+  {
+    "start": 4620.44,
+    "end": 4627.08,
+    "text": "I think you said engineering earlier but you know I just want clarity on that so you know like"
+  },
+  {
+    "start": 4628.04,
+    "end": 4637.48,
+    "text": "like you know there could be is it relevant for my you know area or you know just that."
+  },
+  {
+    "start": 4637.48,
+    "end": 4644.6,
+    "text": "Sure. Yeah, so who we are targeting is basically a couple of different people. One is people in"
+  },
+  {
+    "start": 4644.6,
+    "end": 4650.2,
+    "text": "a different domain, let's say PM or in a very different domain and they want to transition into AI."
+  },
+  {
+    "start": 4650.76,
+    "end": 4656.76,
+    "text": "And the reason for that is most of the guided learning videos, they are starting from very basics,"
+  },
+  {
+    "start": 4657.56,
+    "end": 4663.4,
+    "text": "explaining like what is the goal, these are some of the basic things and then it just builds slowly."
+  },
+  {
+    "start": 4663.4,
+    "end": 4668.4,
+    "text": "So those are one group of people that I think would be very,"
+  },
+  {
+    "start": 4668.4,
+    "end": 4670.4,
+    "text": "the course would be very valuable."
+  },
+  {
+    "start": 4670.4,
+    "end": 4674.4,
+    "text": "The other group is software engineers that are trying to transition into AI."
+  },
+  {
+    "start": 4674.4,
+    "end": 4678.4,
+    "text": "Again, because we start from basics and we explain all different topics."
+  },
+  {
+    "start": 4678.4,
+    "end": 4685.4,
+    "text": "And once we talk about the topics, we go over important and popular features"
+  },
+  {
+    "start": 4685.4,
+    "end": 4691.4,
+    "text": "or applications and we explore their system design."
+  },
+  {
+    "start": 4691.4,
+    "end": 4696.4,
+    "text": "So I would say if, for example, you are a researcher in AI,"
+  },
+  {
+    "start": 4697.16,
+    "end": 4699.08,
+    "text": "and you want to publish more papers,"
+  },
+  {
+    "start": 4699.08,
+    "end": 4702.04,
+    "text": "or you want to continue the field,"
+  },
+  {
+    "start": 4702.04,
+    "end": 4703.48,
+    "text": "or invent something new,"
+  },
+  {
+    "start": 4703.48,
+    "end": 4706.56,
+    "text": "where probably then this course may not,"
+  },
+  {
+    "start": 4706.56,
+    "end": 4708.64,
+    "text": "it's not, they are not going to be"
+  },
+  {
+    "start": 4708.64,
+    "end": 4710.64,
+    "text": "at the target audience for this course."
+  },
+  {
+    "start": 4710.64,
+    "end": 4713.96,
+    "text": "So if you want to continue doing more research,"
+  },
+  {
+    "start": 4713.96,
+    "end": 4717.72,
+    "text": "or you are at the edge of AI research or engineer,"
+  },
+  {
+    "start": 4717.72,
+    "end": 4721.2,
+    "text": "and you want to optimize something even more,"
+  },
+  {
+    "start": 4721.2,
+    "end": 4724.56,
+    "text": "or build something even more smart."
+  },
+  {
+    "start": 4724.56,
+    "end": 4727.04,
+    "text": "So we are not covering those."
+  },
+  {
+    "start": 4727.04,
+    "end": 4729.72,
+    "text": "But what we are covering is just starting from the basics"
+  },
+  {
+    "start": 4729.72,
+    "end": 4733.72,
+    "text": "and then going over all the AI engineering tech staff."
+  },
+  {
+    "start": 4735.08,
+    "end": 4736.84,
+    "text": "Does it answer your question?"
+  },
+  {
+    "start": 4736.84,
+    "end": 4740.36,
+    "text": "Yeah, so I mean, so just like for software engineering,"
+  },
+  {
+    "start": 4740.36,
+    "end": 4743.84,
+    "text": "like, okay, now AI is the big thing now."
+  },
+  {
+    "start": 4743.84,
+    "end": 4748.28,
+    "text": "And the more software engineering, like for me,"
+  },
+  {
+    "start": 4748.28,
+    "end": 4751.12,
+    "text": "we know and we can use it in our work."
+  },
+  {
+    "start": 4751.12,
+    "end": 4753.92,
+    "text": "It is kind of required by the industry."
+  },
+  {
+    "start": 4753.92,
+    "end": 4757.32,
+    "text": "So then for people who are in software engineering,"
+  },
+  {
+    "start": 4757.32,
+    "end": 4761.64,
+    "text": "it would be relevant and we are the target audience."
+  },
+  {
+    "start": 4761.64,
+    "end": 4763.16,
+    "text": "Is that right?"
+  },
+  {
+    "start": 4763.16,
+    "end": 4766.2,
+    "text": "I would say software engineers and people"
+  },
+  {
+    "start": 4766.2,
+    "end": 4769.32,
+    "text": "from different backgrounds who want to transition into AI"
+  },
+  {
+    "start": 4769.32,
+    "end": 4770.92,
+    "text": "are target audiences, yes."
+  },
+  {
+    "start": 4770.92,
+    "end": 4771.92,
+    "text": "I see."
+  },
+  {
+    "start": 4771.92,
+    "end": 4772.76,
+    "text": "Okay, got it."
+  },
+  {
+    "start": 4772.76,
+    "end": 4773.6,
+    "text": "Thank you."
+  },
+  {
+    "start": 4773.6,
+    "end": 4774.44,
+    "text": "Appreciate so much."
+  },
+  {
+    "start": 4774.44,
+    "end": 4775.28,
+    "text": "Sure."
+  },
+  {
+    "start": 4775.28,
+    "end": 4776.12,
+    "text": "Nishi?"
+  },
+  {
+    "start": 4778.28,
+    "end": 4784.2,
+    "text": "Here they are just like one suggestion because like some of us wants to go to the recording"
+  },
+  {
+    "start": 4784.2,
+    "end": 4787.4,
+    "text": "again or somebody who's much have logged off by now."
+  },
+  {
+    "start": 4787.4,
+    "end": 4794.48,
+    "text": "Is it like are you planning to share the zoom summary transcripts maybe using the zoom AI?"
+  },
+  {
+    "start": 4794.48,
+    "end": 4797.76,
+    "text": "We can just go to the texture and go to the complete recording."
+  },
+  {
+    "start": 4797.76,
+    "end": 4805.84,
+    "text": "Sure, yeah, I'll try to find to create the summary, but sure, yes."
+  },
+  {
+    "start": 4805.84,
+    "end": 4806.0,
+    "text": "Thank you."
+  },
+  {
+    "start": 4808.28,
+    "end": 4815.28,
+    "text": "The next hand is Sonia."
+  },
+  {
+    "start": 4815.28,
+    "end": 4819.28,
+    "text": "No, no, I'm good. I have to lower my."
+  },
+  {
+    "start": 4819.28,
+    "end": 4820.28,
+    "text": "Okay."
+  },
+  {
+    "start": 4820.28,
+    "end": 4821.28,
+    "text": "Ashwin."
+  },
+  {
+    "start": 4821.28,
+    "end": 4822.28,
+    "text": "Yeah."
+  },
+  {
+    "start": 4822.28,
+    "end": 4827.28,
+    "text": "My question was mainly on the last week, the capstone project."
+  },
+  {
+    "start": 4827.28,
+    "end": 4832.28,
+    "text": "So I'm, I'm guessing like we are in a cohort course and there's a lot of people."
+  },
+  {
+    "start": 4832.13,
+    "end": 4834.11,
+    "text": "a lot of domain experience here."
+  },
+  {
+    "start": 4834.11,
+    "end": 4838.21,
+    "text": "And I think each of us would love to see like, okay,"
+  },
+  {
+    "start": 4838.21,
+    "end": 4841.43,
+    "text": "how we use, how our individual ideas,"
+  },
+  {
+    "start": 4841.43,
+    "end": 4843.89,
+    "text": "you know, how we can use AI in our domains."
+  },
+  {
+    "start": 4843.89,
+    "end": 4847.73,
+    "text": "And that's how I guess the Capstone project will go."
+  },
+  {
+    "start": 4847.73,
+    "end": 4850.53,
+    "text": "And I was mainly curious about the part"
+  },
+  {
+    "start": 4850.53,
+    "end": 4852.29,
+    "text": "where people demo their projects"
+  },
+  {
+    "start": 4852.29,
+    "end": 4855.85,
+    "text": "or other people can see what, you know,"
+  },
+  {
+    "start": 4855.85,
+    "end": 4859.37,
+    "text": "like me, someone like me can see what everyone has done"
+  },
+  {
+    "start": 4859.37,
+    "end": 4860.21,
+    "text": "and all."
+  },
+  {
+    "start": 4860.21,
+    "end": 4861.85,
+    "text": "and how do I gain experience?"
+  },
+  {
+    "start": 4861.85,
+    "end": 4863.83,
+    "text": "And yeah, mainly the demoing part"
+  },
+  {
+    "start": 4863.83,
+    "end": 4865.85,
+    "text": "because there's like nearly 400 people, right?"
+  },
+  {
+    "start": 4865.85,
+    "end": 4870.45,
+    "text": "And I'm guessing like the last week, the meeting and all"
+  },
+  {
+    "start": 4870.45,
+    "end": 4872.61,
+    "text": "within two hours, do you think they'll get over?"
+  },
+  {
+    "start": 4872.61,
+    "end": 4877.61,
+    "text": "And yeah, just, yeah, how will people get access"
+  },
+  {
+    "start": 4877.61,
+    "end": 4880.45,
+    "text": "to maybe all these ideas, that's it?"
+  },
+  {
+    "start": 4880.45,
+    "end": 4881.41,
+    "text": "Sure."
+  },
+  {
+    "start": 4881.41,
+    "end": 4884.41,
+    "text": "So I think it also depends on how many projects,"
+  },
+  {
+    "start": 4884.41,
+    "end": 4886.31,
+    "text": "like also how their groups would be formed."
+  },
+  {
+    "start": 4886.31,
+    "end": 4888.65,
+    "text": "Some people want to work on their own project"
+  },
+  {
+    "start": 4888.65,
+    "end": 4891.65,
+    "text": "themselves, some may form groups."
+  },
+  {
+    "start": 4891.65,
+    "end": 4897.49,
+    "text": "So what we plan to do is later we would post in the announcement"
+  },
+  {
+    "start": 4897.49,
+    "end": 4905.37,
+    "text": "and then ask for people to share their project, just the name"
+  },
+  {
+    "start": 4905.37,
+    "end": 4906.69,
+    "text": "of the project or something like that."
+  },
+  {
+    "start": 4906.69,
+    "end": 4910.01,
+    "text": "So we have an idea of how many projects are expected to be"
+  },
+  {
+    "start": 4910.01,
+    "end": 4910.77,
+    "text": "demoed."
+  },
+  {
+    "start": 4910.77,
+    "end": 4913.29,
+    "text": "And then based on that, we can plan accordingly."
+  },
+  {
+    "start": 4913.29,
+    "end": 4916.57,
+    "text": "We may even end up with a longer session,"
+  },
+  {
+    "start": 4916.57,
+    "end": 4919.33,
+    "text": "or we can also use an additional session."
+  },
+  {
+    "start": 4919.33,
+    "end": 4921.07,
+    "text": "So we make sure that everybody can present"
+  },
+  {
+    "start": 4921.07,
+    "end": 4923.83,
+    "text": "or at least the recordings will be available to everyone."
+  },
+  {
+    "start": 4925.57,
+    "end": 4926.57,
+    "text": "Thank you."
+  },
+  {
+    "start": 4926.57,
+    "end": 4927.57,
+    "text": "Sure."
+  },
+  {
+    "start": 4927.57,
+    "end": 4928.41,
+    "text": "Joy."
+  },
+  {
+    "start": 4931.57,
+    "end": 4932.97,
+    "text": "Hi, can you hear me?"
+  },
+  {
+    "start": 4932.97,
+    "end": 4933.97,
+    "text": "Yes."
+  },
+  {
+    "start": 4933.97,
+    "end": 4937.49,
+    "text": "Yes, I wanted to, I had a bit of a suggestion."
+  },
+  {
+    "start": 4937.49,
+    "end": 4939.45,
+    "text": "And this is coming from something I touched on earlier"
+  },
+  {
+    "start": 4939.45,
+    "end": 4942.37,
+    "text": "but from listening to everyone's questions,"
+  },
+  {
+    "start": 4942.37,
+    "end": 4943.57,
+    "text": "I see there's a theme here."
+  },
+  {
+    "start": 4943.57,
+    "end": 4948.11,
+    "text": "So for the parts that we wouldn't be diving deep into"
+  },
+  {
+    "start": 4948.11,
+    "end": 4951.43,
+    "text": "and execute this how you want."
+  },
+  {
+    "start": 4951.43,
+    "end": 4955.31,
+    "text": "But I think it would be helpful if just for example,"
+  },
+  {
+    "start": 4955.31,
+    "end": 4959.35,
+    "text": "let's say LLM Playground or whatever RAG chat it is,"
+  },
+  {
+    "start": 4959.35,
+    "end": 4963.95,
+    "text": "that there's some maybe no section or something"
+  },
+  {
+    "start": 4963.95,
+    "end": 4966.35,
+    "text": "that lets us know sort of the different parts"
+  },
+  {
+    "start": 4966.35,
+    "end": 4969.31,
+    "text": "and the different parts that are not being touched."
+  },
+  {
+    "start": 4969.31,
+    "end": 4970.71,
+    "text": "I'll give an example."
+  },
+  {
+    "start": 4970.71,
+    "end": 4973.31,
+    "text": "So for example, if we're doing a capstone project"
+  },
+  {
+    "start": 4973.31,
+    "end": 4978.59,
+    "text": "this one in mind. You could easily fall into a place where you have a capstone project in mind,"
+  },
+  {
+    "start": 4978.59,
+    "end": 4984.99,
+    "text": "you think it makes sense. And then as it goes further, you realize, oh no, this requires more"
+  },
+  {
+    "start": 4984.99,
+    "end": 4990.43,
+    "text": "significant training, this is going to be costly, I took the wrong turn and not realize and didn't"
+  },
+  {
+    "start": 4990.43,
+    "end": 4996.67,
+    "text": "realize, right? You mentioned something like somebody asked a question and you mentioned, oh no,"
+  },
+  {
+    "start": 4996.67,
+    "end": 5002.35,
+    "text": "this is going to be like two billion per parameters, or you can take it down to one billion and run"
+  },
+  {
+    "start": 5002.35,
+    "end": 5007.71,
+    "text": "that on your own computer, it's not a lot. I don't think everybody is as familiar with what type of"
+  },
+  {
+    "start": 5007.71,
+    "end": 5013.71,
+    "text": "number of parameters would make it feasible or not. So I think if there were some sort of notes for"
+  },
+  {
+    "start": 5013.71,
+    "end": 5019.87,
+    "text": "each project or however you want to put it, so the person understands that these are the parts we"
+  },
+  {
+    "start": 5019.87,
+    "end": 5025.31,
+    "text": "won't go through, but for these parts that we won't go through, this is the template or the replacement"
+  },
+  {
+    "start": 5025.31,
+    "end": 5030.11,
+    "text": "or whatever placeholder. And if you want to do more, these are the type of cost consideration or"
+  },
+  {
+    "start": 5030.11,
+    "end": 5031.87,
+    "text": "of feasibility configurations."
+  },
+  {
+    "start": 5031.87,
+    "end": 5032.71,
+    "text": "That would be helpful."
+  },
+  {
+    "start": 5032.71,
+    "end": 5036.07,
+    "text": "I think we'll do a great job with that with the UI, right?"
+  },
+  {
+    "start": 5036.07,
+    "end": 5038.51,
+    "text": "We know that this is not about UI,"
+  },
+  {
+    "start": 5038.51,
+    "end": 5040.43,
+    "text": "but because you tell us that there's a template,"
+  },
+  {
+    "start": 5040.43,
+    "end": 5041.87,
+    "text": "we don't have to worry about it."
+  },
+  {
+    "start": 5041.87,
+    "end": 5044.83,
+    "text": "But in the parts of the deployment and the cost,"
+  },
+  {
+    "start": 5044.83,
+    "end": 5046.43,
+    "text": "it can be a bit difficult to assess"
+  },
+  {
+    "start": 5046.43,
+    "end": 5049.39,
+    "text": "whether the path we're going on is practical"
+  },
+  {
+    "start": 5049.39,
+    "end": 5052.99,
+    "text": "because we may not fully understand what the placeholders are."
+  },
+  {
+    "start": 5052.99,
+    "end": 5056.71,
+    "text": "So some sort of note or some sort of rundown to know that"
+  },
+  {
+    "start": 5056.71,
+    "end": 5058.31,
+    "text": "we're not using a main thing here."
+  },
+  {
+    "start": 5058.31,
+    "end": 5062.67,
+    "text": "we're using an open source, the alternatives would be,"
+  },
+  {
+    "start": 5062.67,
+    "end": 5065.35,
+    "text": "something would really help us feel like,"
+  },
+  {
+    "start": 5065.35,
+    "end": 5068.11,
+    "text": "okay, this project, this capsule, whatever idea,"
+  },
+  {
+    "start": 5068.11,
+    "end": 5070.19,
+    "text": "is actually feasible and practical."
+  },
+  {
+    "start": 5070.19,
+    "end": 5071.55,
+    "text": "Sure, that's a great suggestion."
+  },
+  {
+    "start": 5071.55,
+    "end": 5073.11,
+    "text": "Thank you, of course."
+  },
+  {
+    "start": 5075.59,
+    "end": 5078.91,
+    "text": "So, you're right, I mean, for part of it,"
+  },
+  {
+    "start": 5078.91,
+    "end": 5082.07,
+    "text": "you already have, so you don't have to worry, like UI,"
+  },
+  {
+    "start": 5082.07,
+    "end": 5087.07,
+    "text": "but I think that's a great idea to add things about,"
+  },
+  {
+    "start": 5087.07,
+    "end": 5090.07,
+    "text": "Cost versus requirements or things like that."
+  },
+  {
+    "start": 5090.07,
+    "end": 5092.07,
+    "text": "I'll definitely work on it. Thank you."
+  },
+  {
+    "start": 5092.07,
+    "end": 5094.07,
+    "text": "Thank you."
+  },
+  {
+    "start": 5094.07,
+    "end": 5095.07,
+    "text": "Thank you."
+  },
+  {
+    "start": 5095.07,
+    "end": 5096.07,
+    "text": "Appreciate it."
+  },
+  {
+    "start": 5099.07,
+    "end": 5101.07,
+    "text": "Hi, are you able to hear me?"
+  },
+  {
+    "start": 5101.07,
+    "end": 5102.07,
+    "text": "Yes."
+  },
+  {
+    "start": 5102.07,
+    "end": 5111.07,
+    "text": "Hi, so my question is, so you have authored the generative AI system design book, right?"
+  },
+  {
+    "start": 5111.07,
+    "end": 5116.07,
+    "text": "So how can I better use this book along with this course to prepare for"
+  },
+  {
+    "start": 5116.07,
+    "end": 5122.15,
+    "text": "big tech system design interviews and also if you can shed some light around how can we prepare on"
+  },
+  {
+    "start": 5122.15,
+    "end": 5129.43,
+    "text": "ML coding and system design interviews with respect to machine learning. If you can make a video that"
+  },
+  {
+    "start": 5129.43,
+    "end": 5138.23,
+    "text": "would be really helpful. Sure, I can share some of my thoughts about the books. They are generally"
+  },
+  {
+    "start": 5138.23,
+    "end": 5142.87,
+    "text": "can be helpful for interviews both the machine learning and genera depending on the interview"
+  },
+  {
+    "start": 5142.87,
+    "end": 5148.31,
+    "text": "role if it's more focused on search or recommendation than machine learning interview or if it's"
+  },
+  {
+    "start": 5148.31,
+    "end": 5155.27,
+    "text": "more focused on Gen.AI, the other book. I'm sure I can share some best practices or some"
+  },
+  {
+    "start": 5157.27,
+    "end": 5161.27,
+    "text": "like ML coding resources if that's going to be helpful. I can share it with you."
+  },
+  {
+    "start": 5166.39,
+    "end": 5166.87,
+    "text": "Rajesh?"
+  },
+  {
+    "start": 5166.87,
+    "end": 5177.87,
+    "text": "Hi, can you hear me? Yes, I can. Perfect. Yeah. So a couple of confirmations and then a few questions."
+  },
+  {
+    "start": 5177.87,
+    "end": 5185.87,
+    "text": "Right. So the prereq, there was a bunch of links around Python, PyTorch and all that, you know."
+  },
+  {
+    "start": 5185.87,
+    "end": 5190.87,
+    "text": "So here's how I'm planning to go about the first phase, right. So do some of those links, you know,"
+  },
+  {
+    "start": 5190.87,
+    "end": 5197.95,
+    "text": "fast, quick go over that quickly and then go to the guided session as you show me work"
+  },
+  {
+    "start": 5197.95,
+    "end": 5205.23,
+    "text": "through the example is that what is required before the next course next session."
+  },
+  {
+    "start": 5205.23,
+    "end": 5208.87,
+    "text": "You know that some of those links are more for if for example if you have no idea about"
+  },
+  {
+    "start": 5208.87,
+    "end": 5214.47,
+    "text": "Python or you want to learn some basics of Python then there is a link for that but in"
+  },
+  {
+    "start": 5214.47,
+    "end": 5217.71,
+    "text": "In general, the lecture, the guided learning video,"
+  },
+  {
+    "start": 5217.71,
+    "end": 5219.55,
+    "text": "should give you everything you need."
+  },
+  {
+    "start": 5221.45,
+    "end": 5224.31,
+    "text": "And beside that, you may need some occasional searches."
+  },
+  {
+    "start": 5224.31,
+    "end": 5226.59,
+    "text": "If you are using a certain tool in the project,"
+  },
+  {
+    "start": 5226.59,
+    "end": 5231.35,
+    "text": "like how to call a certain function or method."
+  },
+  {
+    "start": 5231.35,
+    "end": 5236.35,
+    "text": "But 99% of what you need is expected to be covered"
+  },
+  {
+    "start": 5236.47,
+    "end": 5237.59,
+    "text": "in the guided learning."
+  },
+  {
+    "start": 5237.59,
+    "end": 5240.15,
+    "text": "Those links are more for if you need additional information"
+  },
+  {
+    "start": 5240.15,
+    "end": 5242.63,
+    "text": "about something or if you have no prior background"
+  },
+  {
+    "start": 5242.63,
+    "end": 5245.99,
+    "text": "in something that Python can go over."
+  },
+  {
+    "start": 5245.99,
+    "end": 5247.47,
+    "text": "Got it."
+  },
+  {
+    "start": 5247.47,
+    "end": 5249.95,
+    "text": "Yeah, a few other couple of quick questions."
+  },
+  {
+    "start": 5249.95,
+    "end": 5254.71,
+    "text": "So one of those things from practical matter perspective,"
+  },
+  {
+    "start": 5254.71,
+    "end": 5259.27,
+    "text": "what would be helpful is AI seems to be like the new hammer."
+  },
+  {
+    "start": 5259.27,
+    "end": 5262.79,
+    "text": "It would be better to know when not to use that and why"
+  },
+  {
+    "start": 5262.79,
+    "end": 5265.87,
+    "text": "it should be used, because there are probably ways"
+  },
+  {
+    "start": 5265.87,
+    "end": 5270.51,
+    "text": "to solve this certain set of problems without the AI."
+  },
+  {
+    "start": 5270.51,
+    "end": 5274.43,
+    "text": "So that distinction, ability to distinguish"
+  },
+  {
+    "start": 5274.43,
+    "end": 5276.55,
+    "text": "would be super helpful."
+  },
+  {
+    "start": 5276.55,
+    "end": 5279.63,
+    "text": "Secondly, the enterprise context, how"
+  },
+  {
+    "start": 5279.63,
+    "end": 5282.51,
+    "text": "is a certain subject area being used,"
+  },
+  {
+    "start": 5282.51,
+    "end": 5284.71,
+    "text": "and how do you see the wall in the enterprise context?"
+  },
+  {
+    "start": 5284.71,
+    "end": 5285.83,
+    "text": "Now, that might be helpful."
+  },
+  {
+    "start": 5285.83,
+    "end": 5290.67,
+    "text": "It's more relevant and practical for us, for some of them."
+  },
+  {
+    "start": 5290.67,
+    "end": 5292.99,
+    "text": "Yeah, I mean, yeah, go ahead."
+  },
+  {
+    "start": 5292.99,
+    "end": 5297.27,
+    "text": "Yeah, and lastly, I did see an AI companion on Zoom."
+  },
+  {
+    "start": 5297.27,
+    "end": 5300.35,
+    "text": "Perhaps I couldn't use the help with the recording."
+  },
+  {
+    "start": 5300.35,
+    "end": 5303.95,
+    "text": "I don't know how they may have to be enabled by that."
+  },
+  {
+    "start": 5303.95,
+    "end": 5304.95,
+    "text": "OK, OK."
+  },
+  {
+    "start": 5304.95,
+    "end": 5306.99,
+    "text": "Thanks for letting me know."
+  },
+  {
+    "start": 5306.99,
+    "end": 5310.71,
+    "text": "For the enterprise thing, I can also share more later."
+  },
+  {
+    "start": 5310.71,
+    "end": 5316.07,
+    "text": "But some weeks can be relevant to the enterprise as well."
+  },
+  {
+    "start": 5316.07,
+    "end": 5318.75,
+    "text": "For example, one week we'll focus on building a customer"
+  },
+  {
+    "start": 5318.75,
+    "end": 5320.87,
+    "text": "support chatbot."
+  },
+  {
+    "start": 5320.87,
+    "end": 5323.71,
+    "text": "And the entire week, like Rags, everything,"
+  },
+  {
+    "start": 5323.71,
+    "end": 5328.83,
+    "text": "can be super relevant for certain use cases at enterprise."
+  },
+  {
+    "start": 5328.83,
+    "end": 5331.67,
+    "text": "and same for agents and tools."
+  },
+  {
+    "start": 5331.67,
+    "end": 5333.47,
+    "text": "Internally, you can have your own set of tools,"
+  },
+  {
+    "start": 5333.47,
+    "end": 5335.71,
+    "text": "and then you can just introduce those through MCP"
+  },
+  {
+    "start": 5335.71,
+    "end": 5339.55,
+    "text": "or any other way to the backbone LLM,"
+  },
+  {
+    "start": 5339.55,
+    "end": 5341.17,
+    "text": "and then in your agent."
+  },
+  {
+    "start": 5342.11,
+    "end": 5343.51,
+    "text": "Yeah."
+  },
+  {
+    "start": 5343.51,
+    "end": 5348.43,
+    "text": "Well, I mean, more along the lines of your taking on topic,"
+  },
+  {
+    "start": 5348.43,
+    "end": 5350.31,
+    "text": "how is that currently used in an interview?"
+  },
+  {
+    "start": 5350.31,
+    "end": 5352.47,
+    "text": "Some examples, it doesn't have to be called"
+  },
+  {
+    "start": 5352.47,
+    "end": 5354.91,
+    "text": "in the session itself of your time crunch."
+  },
+  {
+    "start": 5354.91,
+    "end": 5357.63,
+    "text": "Maybe along the links that you're going to provide,"
+  },
+  {
+    "start": 5357.63,
+    "end": 5360.87,
+    "text": "that might be so, you know, it's a classic."
+  },
+  {
+    "start": 5360.87,
+    "end": 5362.11,
+    "text": "Yeah, that's what I was trying to say."
+  },
+  {
+    "start": 5362.11,
+    "end": 5362.95,
+    "text": "Thank you."
+  },
+  {
+    "start": 5362.95,
+    "end": 5363.79,
+    "text": "Thank you."
+  },
+  {
+    "start": 5363.79,
+    "end": 5364.63,
+    "text": "Thank you."
+  },
+  {
+    "start": 5364.63,
+    "end": 5365.47,
+    "text": "Yeah."
+  },
+  {
+    "start": 5365.47,
+    "end": 5366.31,
+    "text": "Yes."
+  },
+  {
+    "start": 5367.95,
+    "end": 5370.83,
+    "text": "Hey Ali, thanks for taking my question."
+  },
+  {
+    "start": 5370.83,
+    "end": 5373.31,
+    "text": "I have like two questions."
+  },
+  {
+    "start": 5373.31,
+    "end": 5376.15,
+    "text": "First one is with regards to something that was touched"
+  },
+  {
+    "start": 5376.15,
+    "end": 5380.07,
+    "text": "very recently where someone mentioned like the content"
+  },
+  {
+    "start": 5380.07,
+    "end": 5383.15,
+    "text": "from your books could also be used in conjunction"
+  },
+  {
+    "start": 5383.15,
+    "end": 5386.03,
+    "text": "with the course work that we are doing right now."
+  },
+  {
+    "start": 5386.03,
+    "end": 5388.87,
+    "text": "Do you think we will have access to your books"
+  },
+  {
+    "start": 5388.87,
+    "end": 5390.51,
+    "text": "by taking this course?"
+  },
+  {
+    "start": 5390.51,
+    "end": 5395.87,
+    "text": "And is it something that will be made available to everyone?"
+  },
+  {
+    "start": 5395.87,
+    "end": 5400.63,
+    "text": "So we are not offering additional memberships or books"
+  },
+  {
+    "start": 5400.63,
+    "end": 5401.19,
+    "text": "with this course."
+  },
+  {
+    "start": 5404.35,
+    "end": 5407.03,
+    "text": "Yeah, but that books can be helpful."
+  },
+  {
+    "start": 5407.03,
+    "end": 5408.31,
+    "text": "OK."
+  },
+  {
+    "start": 5408.31,
+    "end": 5411.39,
+    "text": "Yeah, and with regards to the content"
+  },
+  {
+    "start": 5411.39,
+    "end": 5413.19,
+    "text": "that you are covering in the next week,"
+  },
+  {
+    "start": 5413.19,
+    "end": 5415.91,
+    "text": "in addition to the discussions on the project,"
+  },
+  {
+    "start": 5415.91,
+    "end": 5421.19,
+    "text": "Are you also going to introduce new concepts and teach about those new concept?"
+  },
+  {
+    "start": 5421.19,
+    "end": 5425.39,
+    "text": "Or is it only going to be part of the guided project video that you create?"
+  },
+  {
+    "start": 5426.47,
+    "end": 5426.83,
+    "text": "I'm sorry."
+  },
+  {
+    "start": 5426.83,
+    "end": 5427.87,
+    "text": "Can you repeat your question again?"
+  },
+  {
+    "start": 5428.63,
+    "end": 5433.63,
+    "text": "For, uh, for all the live sessions that happen on Saturdays, uh,"
+  },
+  {
+    "start": 5433.63,
+    "end": 5437.63,
+    "text": "are we only this usually the agenda is to discuss the project,"
+  },
+  {
+    "start": 5437.63,
+    "end": 5441.73,
+    "text": "but is there any other concept that will be covered in addition to the projects that"
+  },
+  {
+    "start": 5441.73,
+    "end": 5442.39,
+    "text": "we discuss?"
+  },
+  {
+    "start": 5442.39,
+    "end": 5445.87,
+    "text": "Not new learning concept."
+  },
+  {
+    "start": 5445.87,
+    "end": 5448.23,
+    "text": "What would be covered is"
+  },
+  {
+    "start": 5448.23,
+    "end": 5454.43,
+    "text": "things related to the code itself and the pieces in the code."
+  },
+  {
+    "start": 5454.43,
+    "end": 5456.07,
+    "text": "So all the learnings or"
+  },
+  {
+    "start": 5456.07,
+    "end": 5461.07,
+    "text": "the introduction of the concepts are expected to happen in the guide and learning video."
+  },
+  {
+    "start": 5461.07,
+    "end": 5463.19,
+    "text": "But anything related to the coding,"
+  },
+  {
+    "start": 5463.19,
+    "end": 5464.35,
+    "text": "the libraries that we are using,"
+  },
+  {
+    "start": 5464.35,
+    "end": 5466.27,
+    "text": "the tools, the details of those,"
+  },
+  {
+    "start": 5466.27,
+    "end": 5468.47,
+    "text": "those would be covered in the project in time."
+  },
+  {
+    "start": 5468.47,
+    "end": 5470.41,
+    "text": "Got it. Generally,"
+  },
+  {
+    "start": 5470.41,
+    "end": 5475.93,
+    "text": "because I also want to understand like the office hours are only one hour or maybe like one additional"
+  },
+  {
+    "start": 5475.93,
+    "end": 5482.25,
+    "text": "hour. How are we managing that one hour for all the 400 participants like who may have questions?"
+  },
+  {
+    "start": 5483.13,
+    "end": 5489.69,
+    "text": "So are there going to be how many people are going to attend the answering part of the office hour"
+  },
+  {
+    "start": 5489.69,
+    "end": 5496.65,
+    "text": "sessions? Like who is going to how is that going to be managed? Okay, so let us we would announce it."
+  },
+  {
+    "start": 5496.65,
+    "end": 5501.77,
+    "text": "we would have internally a meeting about this and figure out the best and most effective way."
+  },
+  {
+    "start": 5501.77,
+    "end": 5507.61,
+    "text": "And then those meetings generally can also go for longer in general. It can be more than one hour."
+  },
+  {
+    "start": 5508.25,
+    "end": 5515.37,
+    "text": "It doesn't have to stop right after one hour. But let us figure out, and we may also suggest more"
+  },
+  {
+    "start": 5515.37,
+    "end": 5519.61,
+    "text": "office hours just to keep it more manageable. Got it, thanks."
+  },
+  {
+    "start": 5519.61,
+    "end": 5529.61,
+    "text": "So, I'm a rock."
+  },
+  {
+    "start": 5529.61,
+    "end": 5535.61,
+    "text": "Hey, really one question on the capstone project."
+  },
+  {
+    "start": 5535.61,
+    "end": 5541.61,
+    "text": "Is there a way to possibly instead of at the sixth week, can it be like seven, three course"
+  },
+  {
+    "start": 5541.61,
+    "end": 5544.61,
+    "text": "because I understand we would be working hard"
+  },
+  {
+    "start": 5544.61,
+    "end": 5548.11,
+    "text": "for five weeks continuously and then I'm not sure"
+  },
+  {
+    "start": 5548.11,
+    "end": 5551.21,
+    "text": "if one week would be enough for everyone to complete"
+  },
+  {
+    "start": 5551.21,
+    "end": 5553.21,
+    "text": "their capstone and deliver something."
+  },
+  {
+    "start": 5553.21,
+    "end": 5555.41,
+    "text": "Oh, so that's a good point."
+  },
+  {
+    "start": 5555.41,
+    "end": 5558.61,
+    "text": "I mean, basically the last Sunday is more like"
+  },
+  {
+    "start": 5558.61,
+    "end": 5561.61,
+    "text": "not a capstone week, it's a capstone demo."
+  },
+  {
+    "start": 5561.61,
+    "end": 5564.61,
+    "text": "And then the whole capstone is expected to be completed"
+  },
+  {
+    "start": 5564.61,
+    "end": 5566.61,
+    "text": "in throughout the course."
+  },
+  {
+    "start": 5566.61,
+    "end": 5569.61,
+    "text": "And that is what I also suggest because as you learn,"
+  },
+  {
+    "start": 5569.61,
+    "end": 5573.93,
+    "text": "probably you would learn how to implement different parts of your capstone."
+  },
+  {
+    "start": 5573.93,
+    "end": 5578.89,
+    "text": "And the projects itself, I mean the weekly projects, they're not going to take a lot of time."
+  },
+  {
+    "start": 5578.89,
+    "end": 5586.01,
+    "text": "I mean it depends on how fast you go over them or implement them, but the projects are more like"
+  },
+  {
+    "start": 5586.01,
+    "end": 5592.33,
+    "text": "assignments which you get time for one week to work on. And then the capstone is like the real"
+  },
+  {
+    "start": 5592.33,
+    "end": 5598.17,
+    "text": "project that you would do. And then once for the weekly projects, it's not going to take a lot of"
+  },
+  {
+    "start": 5598.17,
+    "end": 5600.69,
+    "text": "of time and then the deep dive is where we actually go over"
+  },
+  {
+    "start": 5600.69,
+    "end": 5602.29,
+    "text": "every single details."
+  },
+  {
+    "start": 5602.29,
+    "end": 5604.29,
+    "text": "So I would suggest for the capstone,"
+  },
+  {
+    "start": 5604.29,
+    "end": 5609.29,
+    "text": "if you can start from the beginning or think about it,"
+  },
+  {
+    "start": 5609.49,
+    "end": 5611.17,
+    "text": "first week, you know, about different ideas"
+  },
+  {
+    "start": 5611.17,
+    "end": 5613.29,
+    "text": "or what you want to build and then gradually,"
+  },
+  {
+    "start": 5613.29,
+    "end": 5615.57,
+    "text": "as we move forward with the weeks,"
+  },
+  {
+    "start": 5615.57,
+    "end": 5618.33,
+    "text": "you start building different pieces."
+  },
+  {
+    "start": 5618.33,
+    "end": 5621.97,
+    "text": "I would say probably that's the most effective strategy."
+  },
+  {
+    "start": 5621.97,
+    "end": 5623.97,
+    "text": "Okay, thanks."
+  },
+  {
+    "start": 5623.97,
+    "end": 5624.81,
+    "text": "Yeah."
+  },
+  {
+    "start": 5626.45,
+    "end": 5627.29,
+    "text": "Rahul."
+  },
+  {
+    "start": 5628.17,
+    "end": 5635.01,
+    "text": "Hey, Ale, long-term Alexu and Alice Fan here, call myself Alexian or alien."
+  },
+  {
+    "start": 5635.01,
+    "end": 5636.81,
+    "text": "Thank you."
+  },
+  {
+    "start": 5636.81,
+    "end": 5644.09,
+    "text": "I had a question about piggyback from the first question, the last question, I had a question"
+  },
+  {
+    "start": 5644.09,
+    "end": 5646.09,
+    "text": "about the caption project."
+  },
+  {
+    "start": 5646.09,
+    "end": 5650.33,
+    "text": "Is there any way we can see the requirements for the caption project?"
+  },
+  {
+    "start": 5650.33,
+    "end": 5655.41,
+    "text": "Especially, like I've been in the engineering management for a while and I'm little rusty"
+  },
+  {
+    "start": 5655.41,
+    "end": 5660.69,
+    "text": "and programming now. So I want to get started back up. So it's going to take me a while"
+  },
+  {
+    "start": 5660.69,
+    "end": 5665.65,
+    "text": "like to get situated. So those requirements would be really good guideline for me to see"
+  },
+  {
+    "start": 5665.65,
+    "end": 5671.81,
+    "text": "where I'm at in preparation for catch and project. So by requirements you are referring to like"
+  },
+  {
+    "start": 5671.81,
+    "end": 5677.17,
+    "text": "kind of infrastructure requirement or requirement in terms of what topics to choose or things like"
+  },
+  {
+    "start": 5677.17,
+    "end": 5687.49,
+    "text": "that. Yeah, like what would be the deliverable basically? What are that? Is it Windows app,"
+  },
+  {
+    "start": 5687.49,
+    "end": 5695.01,
+    "text": "it is Web app, what are like basically requirements for expectations from you or Alex? Sure, sure."
+  },
+  {
+    "start": 5695.01,
+    "end": 5701.57,
+    "text": "I can share more info on that. But I mean, in general, it's supposed to be very flexible,"
+  },
+  {
+    "start": 5701.57,
+    "end": 5706.77,
+    "text": "right? So there is no strict requirement. You can. And also, there is no strict requirement in terms"
+  },
+  {
+    "start": 5706.77,
+    "end": 5712.77,
+    "text": "of the deliverables, right? It can be just a slide, it can be full prototype, it can be partial prototype."
+  },
+  {
+    "start": 5714.37,
+    "end": 5719.73,
+    "text": "But I can share some examples that, you know, these can be some potential examples that you can work"
+  },
+  {
+    "start": 5719.73,
+    "end": 5725.81,
+    "text": "on and build. But again, the expectation is not to build a fully working production ready system."
+  },
+  {
+    "start": 5725.81,
+    "end": 5731.01,
+    "text": "It can be even a slide or ideas, it can also stop at the ideation phase, you know."
+  },
+  {
+    "start": 5731.01,
+    "end": 5734.13,
+    "text": "It's all up to you."
+  },
+  {
+    "start": 5734.13,
+    "end": 5739.41,
+    "text": "I mean, many of people in this community are professionals working full time so they may"
+  },
+  {
+    "start": 5739.41,
+    "end": 5745.41,
+    "text": "not find enough time to necessarily implement something within the six-week spirit."
+  },
+  {
+    "start": 5745.41,
+    "end": 5751.97,
+    "text": "Just the idea is to use this community and get feedback and inputs from everyone and then"
+  },
+  {
+    "start": 5751.97,
+    "end": 5757.73,
+    "text": "we continue and build as much as we can within the next week, within the next six weeks."
+  },
+  {
+    "start": 5757.73,
+    "end": 5761.73,
+    "text": "And then after that, potentially it can be continued also and extended."
+  },
+  {
+    "start": 5761.73,
+    "end": 5762.73,
+    "text": "Awesome."
+  },
+  {
+    "start": 5762.73,
+    "end": 5763.73,
+    "text": "Appreciate that, Ali."
+  },
+  {
+    "start": 5763.73,
+    "end": 5764.73,
+    "text": "Thank you."
+  },
+  {
+    "start": 5764.73,
+    "end": 5765.73,
+    "text": "Sure."
+  },
+  {
+    "start": 5765.73,
+    "end": 5771.29,
+    "text": "I think there are no more questions and we are a bit over time."
+  },
+  {
+    "start": 5771.29,
+    "end": 5775.73,
+    "text": "So if there are no more questions, we can end it."
+  },
+  {
+    "start": 5775.73,
+    "end": 5778.89,
+    "text": "Again, I want to thank everyone."
+  },
+  {
+    "start": 5778.89,
+    "end": 5782.97,
+    "text": "There was a little bit confusion in the beginning in terms of the chats, like questions asked."
+  },
+  {
+    "start": 5782.97,
+    "end": 5788.49,
+    "text": "So we'll make sure to introduce some mechanism to prioritize and make sure that all the answers"
+  },
+  {
+    "start": 5788.49,
+    "end": 5791.01,
+    "text": "would be answered correctly."
+  },
+  {
+    "start": 5791.01,
+    "end": 5793.29,
+    "text": "So yeah, thank you so much all for joining."
+  },
+  {
+    "start": 5793.29,
+    "end": 5798.01,
+    "text": "Feel free to post your questions in the chats and I'll try to answer them."
+  },
+  {
+    "start": 5798.01,
+    "end": 5798.25,
+    "text": "Thank you."
+  }
+]

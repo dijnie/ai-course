@@ -1,0 +1,1543 @@
+[00:00 -> 00:06] Hello everyone, I just want to welcome. Thanks for joining this cohort. It's amazing to have all of you.
+[00:08 -> 00:14] It's so exciting. I was trying to read every single introduction in the intro channel,
+[00:14 -> 00:18] and then I realized that we have lots of people coming from different backgrounds and very diverse
+[00:18 -> 00:25] expertise. So I'm sure there would be a great learning opportunity for all of us to learn from
+[00:25 -> 00:34] each other and we built long lasting relationships. So as we officially start the cohort, I want to
+[00:35 -> 00:42] welcome everyone. Thanks for joining this cohort. And the purpose of this talk is mostly on logistics
+[00:42 -> 00:49] and how the course works, what you should expect some of the tips for success in the short term and
+[00:49 -> 00:51] and long term.
+[00:51 -> 00:55] And then at the same time, we would also demo the course portal,
+[00:55 -> 00:59] and we'll see some of the materials that they are released.
+[00:59 -> 01:01] So that's it.
+[01:01 -> 01:03] And also, if you have any questions,
+[01:03 -> 01:04] feel free to post in the chat.
+[01:04 -> 01:09] We'll try to take questions after each section of this talk.
+[01:09 -> 01:13] And then we'll answer questions.
+[01:13 -> 01:15] So let's start.
+[01:15 -> 01:16] Who are we?
+[01:16 -> 01:18] My name is Ali.
+[01:18 -> 01:22] I will be the instructor for this course.
+[01:22 -> 01:25] I can share a little bit background about myself and my
+[01:25 -> 01:27] carrier.
+[01:27 -> 01:29] I had a startup, Confo.
+[01:29 -> 01:30] It was acquired.
+[01:30 -> 01:32] Then I joined Google.
+[01:32 -> 01:36] In the Google Maps team there, I was trying to use machine
+[01:36 -> 01:40] learning and build technologies, ML-based features to improve
+[01:40 -> 01:43] the quality of the Google Maps.
+[01:43 -> 01:44] And after Google, I joined Adobe.
+[01:44 -> 01:48] And I've been at Adobe for the last, I think, six, seven years.
+[01:48 -> 01:52] And for the first few years, I've been working on building
+[01:52 -> 01:54] search and recommendation systems.
+[01:54 -> 01:55] And then over the last couple of years,
+[01:55 -> 01:58] I've been part of the Firefly team.
+[01:58 -> 02:03] I've been a core tech lead in Firefly team.
+[02:03 -> 02:04] And as you may know, Firefly and Adobe
+[02:04 -> 02:08] is basically trying to use generative AI technologies
+[02:08 -> 02:09] and bring those into Adobe's products.
+[02:09 -> 02:12] So everything around like text to image,
+[02:12 -> 02:14] text-to-video and their applications,
+[02:14 -> 02:17] like image editing, video editing, and those kind of features.
+[02:20 -> 02:22] So that's my carrier.
+[02:22 -> 02:25] And we also wrote two books with my wonderful co-authors.
+[02:25 -> 02:29] We have Machine Learning System Design interview book
+[02:29 -> 02:32] with Alex from Bite Bite Go.
+[02:32 -> 02:36] We also launched Generative AI System Design interview
+[02:36 -> 02:40] with my co-author How from currently working at OpenAI.
+[02:40 -> 02:43] And we've also received a lot of great feedback
+[02:43 -> 02:46] for the books.
+[02:46 -> 02:48] Aside from that, I also teach at the Stanford
+[02:48 -> 02:50] in their extension programs.
+[02:50 -> 02:58] I do project deep dives and similar to this format of our course,
+[02:58 -> 03:01] deep dives, question answering, and all those things
+[03:01 -> 03:06] in two different courses in CS224 and CS221.
+[03:06 -> 03:08] One is machine learning with graphs.
+[03:08 -> 03:11] and the other is AI principles.
+[03:11 -> 03:14] So that's mostly about this,
+[03:14 -> 03:16] and we created this course together with
+[03:16 -> 03:20] Bite, Bite Go and Alex hoping to bridge the gap in the AI
+[03:20 -> 03:25] and make it more available and easier for people to learn AI.
+[03:28 -> 03:31] And this is our agenda for today.
+[03:31 -> 03:34] We are going to focus on four different topics.
+[03:34 -> 03:37] The first topic is our approach to AI engineering.
+[03:38 -> 03:42] In our approach to AI engineering is basically why we created this course.
+[03:42 -> 03:46] What are some of the values and principles that we had in mind and we created this course
+[03:46 -> 03:49] and why the course we think would be valuable?
+[03:51 -> 03:55] Then we would talk about course logistics, like some of the things that you should expect
+[03:56 -> 04:00] throughout the course during the week and you know how to get support, things like that.
+[04:02 -> 04:07] Then we'll briefly go over the six weeks journey and some of the topics that we would cover and learn
+[04:07 -> 04:10] and also the projects that we would build.
+[04:10 -> 04:14] As part of this, we would also show a demo of the course portal,
+[04:14 -> 04:17] so we can go over those as well.
+[04:17 -> 04:20] And finally, I would share some tips for success,
+[04:20 -> 04:24] and that includes both short-term success and long-term success,
+[04:24 -> 04:29] as well as some of the required commitments and course policies.
+[04:31 -> 04:35] So, let's start our approach to AI engineering.
+[04:35 -> 04:42] I've received a lot of messages from people over the years and they were trying to get into
+[04:42 -> 04:47] the AI from different backgrounds or their software engineers, they were hoping to switch
+[04:47 -> 04:55] to AI or even they have, they are an AI engineers but they want to improve their skills and learn
+[04:55 -> 04:58] different features, how to build them.
+[04:58 -> 05:03] So when we created this course, and then we heard about a lot of those requests from people,
+[05:03 -> 05:07] learn that there is a gap in learning.
+[05:07 -> 05:10] There are a couple of things that are not
+[05:10 -> 05:16] easily available outside in external courses.
+[05:16 -> 05:18] One aspect was learn by doing.
+[05:18 -> 05:20] Each I'm going to talk about this in the next slide.
+[05:20 -> 05:24] The other value was learn the right depth,
+[05:24 -> 05:28] and finally learn in a community.
+[05:28 -> 05:34] So the first one is learn by doing.
+[05:34 -> 05:36] A lot of people are doing passive learning.
+[05:36 -> 05:38] And again, I've been receiving messages that,
+[05:38 -> 05:41] hey, we are watching tutorials, we are reading papers,
+[05:41 -> 05:45] but we are not really feeling confident or comfortable to build AI systems.
+[05:45 -> 05:48] We don't know how they are really built in practice.
+[05:48 -> 05:54] So we realize that passive learning is not the approach for building AI systems,
+[05:54 -> 05:57] and perhaps it needs to be followed by an active learning.
+[05:57 -> 06:01] And by active learning, what we mean is that we try to build AI systems.
+[06:01 -> 06:08] So it comes after learning. So first we still need to learn by watching tutorials and reading papers or whatever.
+[06:08 -> 06:20] But then after that, we have to try to build something. And during this building process, we would basically figure out what are different pieces, different components,
+[06:20 -> 06:26] how they can be built, and how they can be put together to create some AI feature.
+[06:26 -> 06:34] And during that process, there would be a lot of implementations and errors and then iterations to fix those.
+[06:34 -> 06:41] So we think that the real understanding would happen during the active learning, not only passive learning.
+[06:41 -> 06:50] So when we created this course, we designed it such that it's focused on building some real prototypes that are popular out there.
+[06:50 -> 06:55] For example, features like deep research or features like, you know, perpetuity.
+[06:55 -> 07:06] So, that was our first principle where we design this course, learn by doing.
+[07:06 -> 07:11] The next principle that we had is to learn the right depth.
+[07:11 -> 07:15] As you know, there are lots of resources and courses out there.
+[07:15 -> 07:20] Again, one of the complaints that I was hearing a lot from people was that they find it very
+[07:20 -> 07:24] difficult to find the right course to learn the right material.
+[07:24 -> 07:28] either they're one of most of the courses outside or one of the two extremes.
+[07:28 -> 07:33] Are there either they are Mathebi or very shallow?
+[07:33 -> 07:40] Mathebi ones are the ones that are that have lots of details and too much theories.
+[07:40 -> 07:43] And many of those theories or details are not always practical.
+[07:43 -> 07:49] I mean they are really good content if somebody is a researcher or they want to continue research
+[07:49 -> 07:55] or in academia, but they're not necessarily useful for building an AI tool.
+[07:55 -> 08:01] They're just simply too much details or too much theories.
+[08:01 -> 08:07] And again, this includes some good courses from credible institutions, like I've been
+[08:07 -> 08:13] going through a course available on YouTube from a very good school.
+[08:13 -> 08:15] And it was also very, very good.
+[08:15 -> 08:16] I learned a lot.
+[08:16 -> 08:19] But the problem was that many of the things that it was shared throughout the course,
+[08:19 -> 08:22] the course was like 40 hours or something like that.
+[08:22 -> 08:24] A lot of those were not really used in practice.
+[08:24 -> 08:30] It was not even practical to deploy at that scale or support those or use those ideas.
+[08:31 -> 08:32] So this is one extreme.
+[08:33 -> 08:38] And then the other extreme is basically courses that are too shallow or not only courses,
+[08:38 -> 08:41] anything like YouTube videos, any content that is too shallow.
+[08:42 -> 08:45] And they are typically missing a lot of important details.
+[08:45 -> 08:48] and they are more for making you an AI user,
+[08:48 -> 08:51] not really an AI builder.
+[08:51 -> 08:54] So basically after you go through these shallow content,
+[08:54 -> 08:57] you would know, for instance, how to use an API
+[08:57 -> 09:00] and call it and get a response from an LLM,
+[09:00 -> 09:02] but you would not know what are the internals of LLMs,
+[09:02 -> 09:05] how they work, how can you pick some of those
+[09:05 -> 09:06] and mix them and build something new
+[09:06 -> 09:10] or customize it to make it like chatbot
+[09:10 -> 09:12] for a certain use case.
+[09:12 -> 09:14] So we aim here.
+[09:14 -> 09:16] We try to, when we were designing this course
+[09:16 -> 09:19] and creating the content, we were aiming to
+[09:19 -> 09:21] sit in between these two extremes.
+[09:21 -> 09:25] We started from creating something very comprehensive,
+[09:25 -> 09:28] anything that can be important and necessary
+[09:28 -> 09:32] for an AI engineer to know and build different features.
+[09:32 -> 09:34] And then we tried to remove unnecessary details,
+[09:34 -> 09:37] anything that is not going to directly help
+[09:37 -> 09:40] to build something or they are not really used in practice.
+[09:40 -> 09:45] And then we reached somewhere here.
+[09:45 -> 09:56] And we think that this is going to be very important and very valuable because it allows people to do not overspend their time on learning things that are not really matter.
+[09:56 -> 10:03] So that was the second principle that we had in mind when we designed this course.
+[10:03 -> 10:08] And then finally, we had the last value in mind,
+[10:10 -> 10:13] and that was learning in a community.
+[10:13 -> 10:17] And I think that this is probably the most important value
+[10:17 -> 10:19] compared to other two.
+[10:19 -> 10:21] So let me talk about that briefly.
+[10:21 -> 10:24] Learning alone is generally very difficult.
+[10:24 -> 10:26] It can be slow.
+[10:26 -> 10:31] It is usually discouraging, and also it's easy to get stuck.
+[10:31 -> 10:35] Now these days with AI tools or chatbots,
+[10:35 -> 10:37] you may be able to unblock yourself using AI
+[10:37 -> 10:39] if you get a stock.
+[10:39 -> 10:41] But still, there are a lot of situations
+[10:41 -> 10:46] where we really need feedback or inputs from real humans.
+[10:48 -> 10:51] For example, when we try to build a startup,
+[10:51 -> 10:54] we are thinking about different ideas,
+[10:54 -> 10:56] or we have a system we want to get feedback,
+[10:56 -> 10:59] those are all the situations where if you are learning alone
+[10:59 -> 11:01] or building alone,
+[11:01 -> 11:04] we may easily get a stock.
+[11:04 -> 11:09] So we focused on learning with peers in a community.
+[11:09 -> 11:12] So it has lots of benefits.
+[11:12 -> 11:14] We can collaborate with each other on projects.
+[11:14 -> 11:17] We can build, we can learn from each other
+[11:17 -> 11:19] during the collaboration.
+[11:19 -> 11:21] We can give and receive constructive feedback
+[11:21 -> 11:23] when we are in a community.
+[11:23 -> 11:26] So it's great.
+[11:26 -> 11:29] I mean, our community is now over, I think, 400 people.
+[11:29 -> 11:32] So I'm sure there would be a lot of good things
+[11:32 -> 11:33] that we can learn from each other.
+[11:33 -> 11:37] And part of that would be giving and receiving feedback.
+[11:37 -> 11:41] So this is another advantage of this journey,
+[11:41 -> 11:44] where we will be learning in a community.
+[11:44 -> 11:49] And finally, we will build lasting connections.
+[11:49 -> 11:51] So I'm sure, again, many of the connections
+[11:51 -> 11:53] that would be formed in this journey,
+[11:53 -> 11:57] it would last beyond this course.
+[11:57 -> 12:00] And hopefully there would be a lot of great things coming out
+[12:00 -> 12:05] of the forming connections, great ideas, great products,
+[12:05 -> 12:08] great services.
+[12:08 -> 12:11] So that's the first topic I'll pass here
+[12:11 -> 12:14] to take some questions from the chat.
+[12:14 -> 12:16] Please write if you have questions.
+[12:16 -> 12:19] Otherwise, I will continue with the course logistics.
+[12:23 -> 12:25] Yeah, Ali, one question.
+[12:25 -> 12:28] do we get the content and all those details
+[12:28 -> 12:30] through our community link itself,
+[12:30 -> 12:34] or is it a separate place where we get the offer?
+[12:35 -> 12:39] Yes, everything would be available in the course platform,
+[12:39 -> 12:41] including the material that we would release,
+[12:41 -> 12:44] the git link, it would be there.
+[12:44 -> 12:48] Also, the live sessions would be recorded,
+[12:48 -> 12:51] and we would provide the recorded links
+[12:51 -> 12:52] in the course platform as well.
+[12:54 -> 12:54] Thank you.
+[12:55 -> 12:56] Sure.
+[12:58 -> 13:01] Two questions, maybe more regarding the logistics side
+[13:01 -> 13:02] of things.
+[13:02 -> 13:06] One was like, so you said that we found like the sweet
+[13:06 -> 13:09] middle spot, but if let's say in terms of learning,
+[13:09 -> 13:11] but let's say if someone wants to delve a little deeper
+[13:11 -> 13:14] on the theoretical aspect, do we get link resources?
+[13:14 -> 13:17] Yes, that's a great question.
+[13:18 -> 13:20] Yes, yes.
+[13:20 -> 13:22] So as part of the material, we are trying to just
+[13:22 -> 13:26] practice balance, right, and not sharing, oversharing,
+[13:26 -> 13:27] you know, unnecessary details.
+[13:27 -> 13:30] But whenever there is good opportunity for learning,
+[13:30 -> 13:33] if people are interested, they would provide links
+[13:33 -> 13:36] to external resources or technical papers.
+[13:36 -> 13:39] So you would find a lot of places where we are sharing
+[13:39 -> 13:40] just a bunch of links.
+[13:40 -> 13:42] Even week one is now released.
+[13:42 -> 13:45] So you can see there are a bunch of links put out there.
+[13:45 -> 13:50] And as you watch the material, also you would see links.
+[13:50 -> 13:53] So you know which link to go and read
+[13:53 -> 13:54] if you are interested to learn deeper
+[13:54 -> 13:57] or in a greater detail about a certain topic.
+[13:59 -> 14:00] Makes sense.
+[14:00 -> 14:02] And then you said that there's gonna be,
+[14:02 -> 14:04] one thing that we get from the victim
+[14:04 -> 14:07] that is giving and receiving feedback.
+[14:07 -> 14:09] So what's like, how does that work
+[14:09 -> 14:11] and what the logistics is that?
+[14:11 -> 14:13] Sure, I'm going to briefly talk about
+[14:13 -> 14:15] how to get support in the course logistics.
+[14:15 -> 14:17] But basically the general idea is that
+[14:17 -> 14:19] we have those channels and general discussion
+[14:19 -> 14:21] is a great place to just do anything.
+[14:21 -> 14:25] I mean, just post your questions, brainstorm.
+[14:26 -> 14:27] And we really encourage everyone
+[14:27 -> 14:31] to also share helpful resources if they have anything.
+[14:31 -> 14:32] Like if you come up, if you watch a video
+[14:32 -> 14:35] and you think it could be beneficial for the community,
+[14:35 -> 14:36] please share it.
+[14:36 -> 14:38] So the hope is that we learn a lot
+[14:38 -> 14:40] and we share a lot in those channels.
+[14:40 -> 14:43] And same goes for the getting feedback.
+[14:44 -> 14:45] Awesome, thanks.
+[14:45 -> 14:46] Aside from that, aside from that,
+[14:46 -> 14:47] we have also office hours.
+[14:47 -> 14:50] again, I'm going to talk about that shortly in this talk.
+[14:50 -> 14:53] And there basically you can get, again,
+[14:53 -> 14:55] feedback from me and other people.
+[14:58 -> 15:00] I have a question about office hours.
+[15:00 -> 15:04] Do we need to prepare and announce in advance the subjects
+[15:04 -> 15:08] that we want to discuss, or we can just come there?
+[15:08 -> 15:12] So we try to keep this very flexible.
+[15:12 -> 15:15] So we don't have a lot of strict rules.
+[15:15 -> 15:17] If you post your questions beforehand,
+[15:17 -> 15:23] can definitely go through them, prepare them, prepare if I need preparation and then answer.
+[15:23 -> 15:26] But you can always, you know, you are always welcome to ask your questions
+[15:27 -> 15:35] live. I try to answer most of them. If they are relevant to the course and the material,
+[15:35 -> 15:40] I would definitely be able to answer. If they are outside, I try my best to answer. But again,
+[15:40 -> 15:46] if I don't have expertise, I would just come back to you. But if you have something that may require
+[15:47 -> 15:52] me preparation or do some researching, please post them ahead of time and give me some time
+[15:52 -> 15:54] to prepare for that.
+[15:54 -> 15:56] That sounds great.
+[15:56 -> 16:05] And posting, I assume that there is a capability in the portal that we can use for posting, right?
+[16:05 -> 16:09] Sorry, can we repeat again?
+[16:06 -> 16:13] I mean the question was if we have questions, why do we post them? I assume that in the portal
+[16:13 -> 16:18] there is a place where we can do that. Yes, yes, I'm going to demo it soon.
+[16:20 -> 16:21] Wait, thank you so much. Of course.
+[16:25 -> 16:31] Hey Ali, I had one question. So we are looking into the middle ground between
+[16:31 -> 16:35] math, heavy and shallow learning of AI.
+[16:35 -> 16:40] So will we also look into inference and deployment strategies
+[16:40 -> 16:42] for the AI models?
+[16:42 -> 16:45] Or would it be just something that we will learn
+[16:45 -> 16:47] at a very upper level and it is our responsibility
+[16:47 -> 16:50] to actually implement those kind of techniques?
+[16:51 -> 16:54] Okay, so that's also a great question.
+[16:54 -> 16:56] So we would definitely talk about the inference time.
+[16:56 -> 16:59] I mean, that's part of the AI, both in the material,
+[16:59 -> 17:05] during their learning process and also as we built during the project deep dives.
+[17:06 -> 17:11] So because it's important, I mean, it's part of the AI system to know how to inference,
+[17:11 -> 17:16] whether it's an image generation, video generation, diffusion model, or it's LLM or it's a reasoning model.
+[17:16 -> 17:22] So that we would go over. Also, we would go over inference optimizations, whenever it's relevant.
+[17:22 -> 17:28] For example, in image and video generation, it's important to optimize at inference time.
+[17:28 -> 17:31] Otherwise, it's not going to be practical.
+[17:31 -> 17:33] I mean, in practice, there are lots of optimizations
+[17:33 -> 17:37] happens on top of text-to-video models at inference time.
+[17:37 -> 17:40] So those things we would go over in the material.
+[17:40 -> 17:44] For the deployment, we are not focused on the deployment,
+[17:44 -> 17:47] because it's basically agnostic to AI.
+[17:47 -> 17:50] And just the same deployment that
+[17:50 -> 17:54] it applies to the software engineering,
+[17:54 -> 17:57] in most of the cases, it also applies to AI.
+[17:57 -> 18:00] So deployment is not our main focus in this course.
+[18:01 -> 18:04] Okay, so we'll not be dealing with infrastructure at all.
+[18:04 -> 18:08] We'll be dealing more with the more or less the system and optimization side.
+[18:09 -> 18:13] Exactly. I mean, the whole focus would be on the systems, like how to build
+[18:13 -> 18:16] some of those systems, what are different pieces, how those pieces can be built,
+[18:16 -> 18:22] and how to put together all those pieces to create this entire system, like in minimal lives,
+[18:22 -> 18:28] as well as the some information and the learning objectives of the video.
+[18:28 -> 18:35] And also the video is coming with a canvas like so if you want to also access the canvas it's here.
+[18:35 -> 18:42] And all the links that is mentioned in the video. So for any of the links it's just placed here for the convenience.
+[18:42 -> 18:51] And project one is also when you click you would see the overview and learning objectives
+[18:51 -> 18:55] and the time commitment instructions and everything.
+[18:55 -> 18:57] Then also the link to the key triple.
+[18:57 -> 19:02] If you just click on it, you would see the actual project.
+[19:05 -> 19:10] That's about the course portal.
+[19:10 -> 19:12] I assume you've already completed this,
+[19:12 -> 19:16] but this is where you start and make sure you have access to
+[19:16 -> 19:18] everything and the community guidelines.
+[19:18 -> 19:26] if you need help you can also email us at any time. So that's about the course portal.
+[19:27 -> 19:29] Let me re-share this fight.
+[19:32 -> 19:40] I have a quick question if I can. Sure. Okay so I'm really good at theoretical concepts but never
+[19:40 -> 19:46] had a hands-on experience on this coding. So do you like you showed me
+[19:46 -> 19:51] you know, some coding, so do you provide step by step,
+[19:53 -> 19:57] how to set up whatever the interface that I need to work with?
+[19:59 -> 20:00] Yes, yes.
+[20:00 -> 20:01] So basically for each project,
+[20:01 -> 20:03] there is a clear instructions on how to set up
+[20:03 -> 20:06] or some of the projects are on Google Colab,
+[20:06 -> 20:08] so you don't need to do any requirements,
+[20:08 -> 20:10] so you can just run it.
+[20:10 -> 20:12] And the project itself is a notebook
+[20:12 -> 20:14] with different cells, and each cell is basically providing
+[20:14 -> 20:17] and explanation of what we are trying to achieve
+[20:17 -> 20:19] and what are the steps and here is the code.
+[20:19 -> 20:22] And then some parts is obviously your code here section
+[20:22 -> 20:23] which you are expected to work on.
+[20:24 -> 20:29] But then after that, we would during the deep dive, yes,
+[20:29 -> 20:32] we would go over every single cell
+[20:32 -> 20:34] and complete it and provide explanation.
+[20:35 -> 20:38] Okay, so part of this course, will I be able to,
+[20:38 -> 20:40] okay, once I complete the course,
+[20:40 -> 20:45] Will I be able to build production grade LLM or agents,
+[20:45 -> 20:47] including like scalability, observation,
+[20:47 -> 20:49] observability, those kind of things,
+[20:49 -> 20:51] including those aspects?
+[20:52 -> 20:56] Again, so we are not going to focus on deployment
+[20:56 -> 20:59] and observations, but part of the material talks
+[20:59 -> 21:01] about evaluation mechanisms.
+[21:03 -> 21:04] Understood, okay, so you'll be covering
+[21:04 -> 21:06] like best practices for deploying.
+[21:06 -> 21:13] We are going to cover optimizations and necessary for deployment.
+[21:13 -> 21:15] Okay, thank you.
+[21:15 -> 21:21] All right, so finally, the last section is tips for success.
+[21:21 -> 21:26] So here I'm going to focus on commitments and course policies,
+[21:26 -> 21:30] and finally some of the ways you can make the most out of
+[21:30 -> 21:35] the course to succeed in the short term and also build for the long term.
+[21:35 -> 21:39] The time commitment is four to six hours per week.
+[21:39 -> 21:44] This includes watching the pre-recorded guided learnings,
+[21:44 -> 21:47] spending some time on the project template to
+[21:47 -> 21:50] complete it and attending the live sessions,
+[21:50 -> 21:53] or watching the pre-recorded live sessions.
+[21:53 -> 21:57] The attendance is optional in all our sessions.
+[21:57 -> 22:01] All live sessions will be recorded and they will be made available.
+[22:01 -> 22:04] Then deliverables are for projects,
+[22:04 -> 22:06] there is no submission process,
+[22:06 -> 22:09] so no delivery is required.
+[22:09 -> 22:12] It's just for you to practice and reinforcement the learnings.
+[22:12 -> 22:14] Then we would do the deep dive.
+[22:14 -> 22:16] They are also optional.
+[22:16 -> 22:18] If you don't get a chance to work on the projects,
+[22:18 -> 22:20] we would do the deep dive anyway.
+[22:20 -> 22:23] Capstone, as I mentioned, is optional.
+[22:23 -> 22:26] These are the commitments.
+[22:26 -> 22:29] The course policies is we all come from
+[22:29 -> 22:34] different backgrounds and different levels of familiarity with AI.
+[22:34 -> 22:45] So the goal is to just be all respect each other and help each other and lift each other up to learn more and feel safe in asking questions, even simple questions.
+[22:46 -> 22:51] The second thing is AI use is permitted for the capstone.
+[22:51 -> 23:04] For the project's weekly projects, it's not, I mean, you can still use AI, but it's not really going to, if you ask AI about the projects to complete those portions of the code that you are expected to work on,
+[23:04 -> 23:07] It's very likely that AI chat box would be able to complete them correctly.
+[23:07 -> 23:11] But I would discourage that because, again,
+[23:11 -> 23:14] those portions are designed so that you learn how to implement things
+[23:14 -> 23:17] if you are interested in the implementation part.
+[23:17 -> 23:21] So I discourage using AI for projects, weekly projects,
+[23:21 -> 23:26] but feel free to use AI in any form for your capstone project.
+[23:26 -> 23:30] I also encourage everyone to ask questions in public chat channels.
+[23:30 -> 23:37] one of the main benefits of these courses to learn from each other and engage and answer
+[23:37 -> 23:43] to each other's questions. So asking in public channels can be beneficial for others because
+[23:43 -> 23:48] other people may have the same question and it helps them to also learn more from people's questions.
+[23:53 -> 23:58] And for succeeding in the short term, again feel free to ask questions even if they are simple,
+[23:58 -> 24:03] Just post them, me or someone would answer your question.
+[24:04 -> 24:06] And it's going to be helpful and you can unblock yourself
+[24:06 -> 24:09] as soon as you have a question or you feel blocked
+[24:09 -> 24:12] on something about the course material.
+[24:12 -> 24:17] Also please engage and answer other people's questions.
+[24:17 -> 24:19] Your peers provide feedback.
+[24:19 -> 24:22] It would be really helpful for everyone.
+[24:23 -> 24:27] Third is the step-by-step learning process.
+[24:27 -> 24:34] The course is design sequential and it's expected to each week is building on top of the previous weeks.
+[24:35 -> 24:48] And I think the main thing of this point is not to just discourage and continue learning each step and completing the learnings and material and then switching to the next.
+[24:48 -> 24:52] The hope is that by the end of the five, six weeks,
+[24:52 -> 24:55] you should know how some of
+[24:55 -> 24:59] the very popular AI features out there are built,
+[24:59 -> 25:03] by just following this step-by-step process.
+[25:03 -> 25:06] Also, please use the resources available.
+[25:06 -> 25:08] There is a great community already formed,
+[25:08 -> 25:12] so ask questions, make connections,
+[25:12 -> 25:14] get feedback from me and others,
+[25:14 -> 25:16] and also collaborate.
+[25:16 -> 25:20] Some collaborations can be really great and life-changing,
+[25:20 -> 25:24] so you would be also very valuable to collaborate on
+[25:24 -> 25:28] some projects or some assignments or event they cap some project.
+[25:33 -> 25:36] Build for the long-term.
+[25:36 -> 25:41] These three key things that I want to share,
+[25:41 -> 25:45] which I think would help a lot with the long-term success.
+[25:45 -> 25:48] The first one is building connections and connecting with peers,
+[25:48 -> 25:51] because it's going to last beyond the course,
+[25:51 -> 25:56] and hopefully there would be great ideas or startups or services
+[25:56 -> 26:00] at some point coming out of these connections.
+[26:00 -> 26:02] The next thing is persistent.
+[26:02 -> 26:08] It's going to be any learning journey can be difficult,
+[26:08 -> 26:14] and sometimes there are failures or you may get stuck,
+[26:14 -> 26:18] but just use the resources available to you on block yourself
+[26:18 -> 26:22] and just progress comes from persistence.
+[26:22 -> 26:29] So just iterate and practice and learn from failures and ask questions.
+[26:29 -> 26:31] So it's going to pay off in the long run.
+[26:31 -> 26:37] Finally, I would also suggest to think big and treat this journey as more than just a course.
+[26:37 -> 26:40] It can be a launchpad for bigger ideas.
+[26:40 -> 26:45] the capstone project doesn't have to be something related only to this course.
+[26:45 -> 26:52] It can be something that you've always wanted to work on or build and just think big.
+[26:54 -> 27:02] And by the end of this cohort, these are some of the achievements. We would complete five AI
+[27:02 -> 27:08] prototypes plus the capstone project which you can showcase or extend after the course.
+[27:08 -> 27:15] You would learn and have prototyping skills because a lot of projects are basically designed
+[27:15 -> 27:22] such that we use whatever is out there, all the tools, libraries, open source models, so
+[27:22 -> 27:28] we can quickly move from ideas to actual prototype.
+[27:28 -> 27:30] The third one is confidence.
+[27:30 -> 27:34] As we are prototyping these AI systems, we would build confidence because now we know how
+[27:34 -> 27:38] some of these systems are going to work.
+[27:38 -> 27:42] This is very important because a lot of times I see people that are going through passive
+[27:42 -> 27:43] learning and just learn tutorials.
+[27:43 -> 27:48] They don't feel confident to talk about how real AI systems are built.
+[27:48 -> 27:55] But as we get into the internals and we try to build them, I'm sure we are going to gain
+[27:55 -> 28:02] a lot of confidence to know how the systems work and prototype them.
+[28:02 -> 28:09] And finally, you will have access to the community of peers, mentors, and collaborators to stay
+[28:09 -> 28:15] connected beyond the cohort.
+[28:15 -> 28:18] And I think this is my last slide.
+[28:18 -> 28:20] So let's build together.
+[28:20 -> 28:23] Please support each other.
+[28:23 -> 28:29] It would be really helpful if we all help each other, share good resources, and lift each
+[28:29 -> 28:30] other up.
+[28:30 -> 28:38] also give us feedback. Our goal was to create something that is more effective for people to learn
+[28:38 -> 28:46] AI or interested to become AI engineers. We tried to figure out some of the existing issues or challenges
+[28:46 -> 28:53] and fix those, but I'm sure as this is our first experience, there would be lots of places where we
+[28:53 -> 29:00] can improve. So please give us feedback and let us just improve ourselves as we move forward.
+[29:00 -> 29:05] Finally, please feel free to share your journey,
+[29:05 -> 29:07] your learnings with others,
+[29:07 -> 29:10] other people on your friends or social media,
+[29:10 -> 29:14] if you think some learning can be helpful also for others.
+[29:16 -> 29:20] Quick three questions I listed here,
+[29:20 -> 29:21] but if you have more questions,
+[29:21 -> 29:25] you are more than welcome to post them and on channels.
+[29:25 -> 29:27] So the three questions here is,
+[29:27 -> 29:29] do I need to be a pro at coding?
+[29:29 -> 29:33] Again, the answer is no because the main focus of all the projects is to understand the workflows
+[29:33 -> 29:37] and what are the different components and how to connect them. In almost all the projects,
+[29:37 -> 29:43] we try to just use what is up there, all the tools and external libraries to just build something.
+[29:43 -> 29:51] So, and the main purpose, the main learning purpose is to just understand what are the pieces,
+[29:51 -> 29:56] not how those pieces should be implemented or low-level details. So, no,
+[29:56 -> 30:02] I believe there is no requirement to be pro at coding,
+[30:02 -> 30:07] unless you are interested in implementing some of those or doing some low-level coding.
+[30:07 -> 30:09] What if I fall behind?
+[30:09 -> 30:13] You can watch the recordings and also ask questions.
+[30:13 -> 30:15] Finally, how do I get help?
+[30:15 -> 30:19] We have office hours and also we have chat channels in the course platform.
+[30:19 -> 30:25] Feel free to post any questions there and we'll try to answer as soon as possible.
+[30:25 -> 30:28] So that's my last slide.
+[30:30 -> 30:33] I think I can take a few more questions.
+[30:35 -> 30:40] Yeah, Ali, I would like to ask something.
+[30:41 -> 30:50] So like, you know, you said that when we will do deep dive of previous session in the next session,
+[30:50 -> 31:01] right? Yeah, so and we will go over the project at that time. So is it, will it be more like a
+[31:01 -> 31:13] pair programming session? Let us know that we can do, we will have time to do same or what like
+[31:13 -> 31:21] fix our what we missed or improvements or we could not do fix it along with you like
+[31:22 -> 31:29] or you know whatever like you have done like during this deep dive session you
+[31:29 -> 31:35] you did everything you would do something and will you be sharing with us in some way like
+[31:35 -> 31:43] through GitHub and then we can, we have time to incorporate it or it's like, or we just take notes or
+[31:44 -> 31:52] go by recording. So anything you would like to share there? Sure. So basically the beginning of
+[31:52 -> 31:57] the week, a project is released and it's a project template. So you get one whole week to go over it,
+[31:58 -> 32:05] work on it and also ask questions from me if you have any confusions or concerns as you try to
+[32:05 -> 32:07] to implement those.
+[32:07 -> 32:08] And then the beginning of next week,
+[32:08 -> 32:12] we will do a project deep dive and walkthrough.
+[32:12 -> 32:13] So.
+[32:12 -> 32:20] The format is I'm going to go over the project a step by step, explain each line and also for the
+[32:20 -> 32:25] lines that were previously you were expected to implement, we would write and implement those
+[32:25 -> 32:32] sections and we would run it and make sure it's going to work. So that's basically going to be the format.
+[32:35 -> 32:39] So I'll just have just three quick questions. I've been waiting for a long time.
+[32:39 -> 32:42] maybe some of this audience or one is like,
+[32:42 -> 32:45] are you going to cover some kind of fine tuning
+[32:45 -> 32:46] on Extingular Model?
+[32:48 -> 32:51] So we would cover extensively training and fine tuning
+[32:51 -> 32:53] in the learning material.
+[32:53 -> 32:55] In the building, because of the infrastructure
+[32:55 -> 33:01] and cost related costs,
+[33:02 -> 33:04] we just use open source models.
+[33:05 -> 33:07] Okay, so regarding open source models,
+[33:07 -> 33:09] like which are the model that we will be using
+[33:09 -> 33:11] for this cohort.
+[33:11 -> 33:15] So in the first few projects, we would start from all their
+[33:15 -> 33:17] simpler ones for their learning purposes.
+[33:17 -> 33:18] We would, for example, in the project one,
+[33:18 -> 33:22] we would start with GPT to just to inspect these layers.
+[33:22 -> 33:25] But later down the road, we would switch to also some variants
+[33:25 -> 33:26] of LAMA.
+[33:26 -> 33:31] And I believe we would also use a few other lightweight models.
+[33:31 -> 33:35] But the idea is, again, instructions
+[33:35 -> 33:36] are provided in the project.
+[33:36 -> 33:39] You can always switch to different models
+[33:39 -> 33:40] and experiment with different models.
+[33:40 -> 33:45] So as long as the model is lightweight enough to be loaded.
+[33:45 -> 33:48] One of the libraries that we are using is Olama,
+[33:48 -> 33:50] and then there are basically,
+[33:50 -> 33:53] there are lots of documentations on which models you can use
+[33:53 -> 33:55] and load to experiment with.
+[33:56 -> 34:01] So, and like Alilite, are we planning to use like Langrave
+[34:01 -> 34:06] and A2A protocol as part of the learning?
+[34:06 -> 34:11] So we'll go over Langchain in one of the projects.
+[34:14 -> 34:17] Eight, eight to eight, we are not going to go over it
+[34:17 -> 34:20] just because those systems can be very complicated.
+[34:20 -> 34:22] If we want to set up the eight way
+[34:22 -> 34:24] and having multiple agents,
+[34:24 -> 34:27] but Langchain definitely is.
+[34:28 -> 34:29] Yeah, just the last question.
+[34:29 -> 34:30] Thank you so much.
+[34:30 -> 34:33] It's like after this course, are you planning any,
+[34:33 -> 34:36] like the next course, like more advanced or something like that.
+[34:36 -> 34:40] I mean, it's too ugly to ask it, but it's just in case.
+[34:40 -> 34:42] Yes, it's probably too early.
+[34:42 -> 34:43] We are still learning.
+[34:43 -> 34:46] But one thing is the plan to do is,
+[34:46 -> 34:47] because this field is evolving fast,
+[34:47 -> 34:53] and we'll try to keep all the materials up to date
+[34:53 -> 34:55] and update them whenever necessary.
+[34:55 -> 34:58] And we'll make sure to also provide those as well,
+[34:58 -> 34:59] even after the cohort.
+[34:59 -> 35:03] So whenever we update anything or add new materials,
+[35:03 -> 35:04] to make sure to also provide them.
+[35:06 -> 35:09] Yeah, actually really excited, of course.
+[35:09 -> 35:13] So I'm also going to answer some questions from chat.
+[35:24 -> 35:26] One question.
+[35:27 -> 35:29] There are these hands for long one.
+[35:29 -> 35:33] So maybe let's dance, like have also.
+[35:33 -> 35:34] Of course, of course, sure.
+[35:34 -> 35:38] Let me just go over a few questions in the chat
+[35:38 -> 35:40] and then also the race dance.
+[35:43 -> 35:47] OK, so notebook is still isn't found after granting GitHub.
+[35:47 -> 35:52] So those please post all the access issues after this session
+[35:52 -> 35:55] and will fix those.
+[35:55 -> 35:59] like not book access and things like that.
+[36:05 -> 36:08] So I put in this cohort too big to manage
+[36:08 -> 36:10] and answer questions to everyone.
+[36:11 -> 36:16] So we'll just gonna answer all questions posted
+[36:18 -> 36:19] in the course platform.
+[36:19 -> 36:22] So yeah, that I can guarantee.
+[36:25 -> 36:37] So, let's go to people raising hand.
+[36:37 -> 36:41] Tree, do you want to go ahead?
+[36:41 -> 36:43] Oh, well, tremendous.
+[36:43 -> 36:44] I've been waiting for this.
+[36:44 -> 36:45] Thank you, Aye.
+[36:45 -> 36:52] Okay, so I come into this window expectation of what it should not be, but should you improve
+[36:52 -> 36:54] the content of the course in the future,
+[36:54 -> 36:59] do we still have maintained access to the improved contents?
+[36:59 -> 37:01] Yes, you would have.
+[37:01 -> 37:07] We would improve the content as it evolves or something becomes more relevant,
+[37:07 -> 37:09] and you would have access to new ones.
+[37:09 -> 37:11] Tremendous. Thank you.
+[37:11 -> 37:14] Of course. Peter, do you want to go next?
+[37:14 -> 37:16] Thank you very much.
+[37:16 -> 37:18] I know it has not been promised,
+[37:18 -> 37:30] But could we consider having some kind of shareable certificate that one can put on LinkedIn in search for jobs as a result of this? Any thoughts on that? Thank you.
+[37:30 -> 37:42] Right. Thanks for the question. We can provide proof of completion, a certificate for proof of completion. And I assume that would also work for the use case.
+[37:42 -> 37:46] But yes, we can provide that.
+[37:46 -> 37:47] Rachin?
+[37:47 -> 37:51] Ali, two questions.
+[37:51 -> 37:57] There was one good question in the chat in terms of the security aspect of setting the
+[37:57 -> 38:00] agents using of the LLMs.
+[38:00 -> 38:05] Can you talk about that not now but necessarily at some point in time during these five, six
+[38:05 -> 38:06] weeks?
+[38:06 -> 38:07] Of course.
+[38:07 -> 38:12] And the second question was, you said you're not going to cover agent to agent, but I think
+[38:12 -> 38:15] it would be good to get a perspective on when you should.
+[38:15 -> 38:19] ensure set up the agent version versus just using a single agent,
+[38:19 -> 38:21] I think that perspective would be really handy.
+[38:21 -> 38:22] Thank you.
+[38:22 -> 38:23] Sure. Thanks for the suggestion.
+[38:23 -> 38:26] I totally agree.
+[38:26 -> 38:30] We cover A2A in general in the guided learning.
+[38:30 -> 38:32] We are not having it in the project,
+[38:32 -> 38:35] but that's a very good suggestion.
+[38:35 -> 38:42] I would work on and we would consider adding something relevant for A2A at some point.
+[38:42 -> 38:43] For your first question,
+[38:43 -> 38:48] security, I would get back to you on that. I can share some resources and also think more about
+[38:49 -> 38:54] security aspect of some of these systems. Yeah, especially for the enterprise
+[38:54 -> 38:59] great application, the security as you know is going to be very critical. Of course, sure.
+[39:01 -> 39:10] Omkar? Yeah, Lee. Thanks for taking my question. I have a question about the infrastructure sites.
+[39:10 -> 39:13] I am particularly interested in learning
+[39:13 -> 39:18] how inference and training happens at scale.
+[39:18 -> 39:23] I have secured hardware for running a Kubernetes cluster
+[39:23 -> 39:28] and running a ray on it to simulate GPU workloads.
+[39:29 -> 39:30] I understand that this is not going to be covered
+[39:30 -> 39:33] in this course, but I was hoping that
+[39:33 -> 39:36] because this is related,
+[39:36 -> 39:38] could you be providing resources for folks
+[39:38 -> 39:40] who are interested in this sort of thing?
+[39:40 -> 39:45] And same goes for fine tuning and other such things that are
+[39:45 -> 39:48] tangential but aren't going to be covered.
+[39:48 -> 39:48] Thanks.
+[39:48 -> 39:49] Sure, definitely.
+[39:49 -> 39:54] I can share definitely training and fine tuning resources.
+[39:54 -> 39:58] And also if I come to like deployment or good things,
+[39:58 -> 39:59] good resources, I would share.
+[39:59 -> 40:02] I also ask everyone else, I know there are some people
+[40:02 -> 40:04] like spriting deployment in this group.
+[40:04 -> 40:06] So please share also good resources.
+[40:06 -> 40:10] So we all learn from it.
+[40:10 -> 40:11] Debbie, can you go next?
+[40:12 -> 40:19] Hi, these are actually two suggestions around the office hours.
+[40:19 -> 40:22] One is, can you potentially have two of them?
+[40:22 -> 40:30] One that support just because of the size of the group, maybe one that supports the UK timing.
+[40:31 -> 40:32] That's one.
+[40:32 -> 40:38] And the second suggestion is how you'll manage those office hours.
+[40:38 -> 40:56] maybe you could first ask people to post in the chat and then on the portal first and then only the more in-depth questions go into the chat so they kind of get advanced into the office hours.
+[40:56 -> 40:59] They're just suggestions, but thank you.
+[40:59 -> 41:01] Oh, of course, those are great suggestions, David.
+[41:01 -> 41:02] Thank you so much.
+[41:02 -> 41:06] For the office hour, yes, let us figure out,
+[41:06 -> 41:08] and then we would announce it.
+[41:08 -> 41:11] And I think that's, you're right.
+[41:11 -> 41:13] That is a great suggestion.
+[41:13 -> 41:15] And regarding the second one, of course,
+[41:15 -> 41:20] we would, I think we would come with a strategy
+[41:21 -> 41:23] and we would also post it in the announcement
+[41:23 -> 41:25] in terms of questions.
+[41:25 -> 41:26] Just because of the group size,
+[41:26 -> 41:31] we would also introduce like priorities.
+[41:31 -> 41:35] So, and we will ask people to post their questions ahead
+[41:35 -> 41:38] if they can and those will get prioritized.
+[41:38 -> 41:40] And then after that people that have questions
+[41:40 -> 41:42] and they can post in the chat or race hands.
+[41:42 -> 41:43] But thank you, Debbie.
+[41:43 -> 41:44] Those are great suggestions.
+[41:46 -> 41:47] Prasad.
+[41:49 -> 41:50] Thanks, Ali.
+[41:50 -> 41:51] A couple of questions.
+[41:51 -> 41:56] I'm going through some online learning through,
+[41:57 -> 42:01] seeing some new technologies like MCPs,
+[42:01 -> 42:03] that model context protocol,
+[42:04 -> 42:06] planner services,
+[42:06 -> 42:08] like an I saw some React planner,
+[42:08 -> 42:11] sequential planner, something,
+[42:11 -> 42:13] and also the internal models.
+[42:13 -> 42:16] So when I talk to my friends in the industry,
+[42:16 -> 42:21] they are most like working on training internal models
+[42:21 -> 42:26] or smaller models rather than going many of the tasks
+[42:26 -> 42:28] going to LLMs.
+[42:28 -> 42:31] So do you have any things included regarding that
+[42:31 -> 42:33] in the course or is there any,
+[42:33 -> 42:36] if not any plans to include that so that it is,
+[42:36 -> 42:38] it will helps a lot.
+[42:41 -> 42:43] Can you elaborate a little bit more
+[42:43 -> 42:47] on the content that you have in mind?
+[42:47 -> 42:52] So, model context protocol MCPs.
+[42:52 -> 43:00] Yeah, so MCP are covering it in the guided learnings, and we are covering it in detail.
+[43:00 -> 43:05] And then, A to A protocol, we would, we also covered it in the guided learning.
+[43:05 -> 43:10] It's not in the projects, and I would consider the best place that we can also introduce A
+[43:10 -> 43:13] to B as at some point to the projects.
+[43:13 -> 43:14] Okay.
+[43:14 -> 43:19] Is there anything under the panel services?
+[43:19 -> 43:26] For that, let me think and I can share with you later.
+[43:26 -> 43:28] Sure. Thank you so much. I appreciate it.
+[43:28 -> 43:31] Of course.
+[43:31 -> 43:39] Garo.
+[43:39 -> 43:42] Do you want to go next?
+[43:44 -> 43:45] Are you able to hear me?
+[43:45 -> 43:46] Yes, I can hear you.
+[43:48 -> 43:52] So I have question related to a capstone project.
+[43:52 -> 43:55] Basically when we build the capstone project,
+[43:55 -> 44:00] we might be using some kind of like resources GPU and other things,
+[44:00 -> 44:02] and maybe we wanted to try those.
+[44:02 -> 44:07] So during that time, like if we want to try on local or try on our own,
+[44:07 -> 44:14] Will there be some kind of resources provided like GPU hours or something as part of this
+[44:14 -> 44:21] or kind of like sandboxing provided by the platform or do we need to use the same platform
+[44:21 -> 44:26] what we have as like LLM playgrounds here? No, I mean you don't have to use the same platform.
+[44:26 -> 44:33] Basically, you have full flexibility to use any kind of coding or any kind of APIs.
+[44:33 -> 44:38] I know there are many providers which provide free access to certain models.
+[44:38 -> 44:46] So you can just use any of those and you can also base your project on top of Google Colab to get access to GPU if that's required.
+[44:46 -> 44:55] So those are all the options available. We are not providing any specific credits for a particular provider as part of this course,
+[44:55 -> 45:00] but you are free to use any available resources out there for the Capstone.
+[45:00 -> 45:09] Okay, so if there is any kind of collaboration or anything kind of free credits will be available,
+[45:09 -> 45:16] will that be shared somewhere like or is there any plans to bring those kind of free credits
+[45:16 -> 45:19] to use for some hands on?
+[45:19 -> 45:26] Sure, I mean, if at some point we decide to share or introduce like credits or subscriptions,
+[45:26 -> 45:29] we would share, but at this point,
+[45:29 -> 45:32] we are not offering subscriptions to GPUs
+[45:32 -> 45:35] or certain infrastructure.
+[45:35 -> 45:39] But what I was referring to was there are lots of external
+[45:39 -> 45:44] resources available, like free API calls that you can use
+[45:44 -> 45:48] or for GPU, you can base your project on Google Colab.
+[45:48 -> 45:49] So that's what I was referring to.
+[45:49 -> 45:54] But if at some point we decide to also add certain credits
+[45:54 -> 45:56] for GPUs we would share with you.
+[45:57 -> 45:58] Sure, thank you.
+[45:59 -> 46:00] Sure.
+[46:00 -> 46:02] Ali, I'm sorry to interrupt here,
+[46:02 -> 46:06] but I have a suggestion which I think can make our lives easier here.
+[46:08 -> 46:12] Is it possible for you to sign up for AWS Academy from your end
+[46:12 -> 46:15] and onboard us to that AWS Academy
+[46:15 -> 46:18] because I was in uni recently
+[46:18 -> 46:23] and for each course, each student can get up to $50
+[46:23 -> 46:30] AWS credits if there is an official AWS Academy cohort that is created and this I don't think
+[46:30 -> 46:34] it would cost you anything either but I'm not sure what we're looking into.
+[46:34 -> 46:41] Okay, thanks. Thanks, Sanghar. We're looking to it. I can do some research and look into it.
+[46:41 -> 46:44] Yeah, but thanks for the suggestion. Thank you.
+[46:45 -> 46:47] Sonia, do you want to go next?
+[46:47 -> 46:56] Yes, I thank you. So I think the question if we will have we should ask in the group chat, right?
+[46:56 -> 47:06] Not individually you, right? Yes, I mean if you that's always better and I encourage that it has
+[47:06 -> 47:12] just give a prioritize to post your questions in public channels because it's going to benefit
+[47:12 -> 47:16] others and also others can share more inputs or resources.
+[47:16 -> 47:22] But if you have something that is not relevant or just a certain question that you prefer to ask
+[47:23 -> 47:26] directly, you can also message me directly.
+[47:27 -> 47:36] Just one more thing that we will be working on this project assignment of each week plus the
+[47:36 -> 47:39] a capstone project also, right?
+[47:39 -> 47:44] To be able to demo on the sixth week, right?
+[47:44 -> 47:45] Yes.
+[47:45 -> 47:46] OK.
+[47:46 -> 47:49] Projects are template, and they are designed just for you
+[47:49 -> 47:51] to understand how some of your learnings can be
+[47:51 -> 47:53] applied in practice.
+[47:53 -> 47:55] And it's, again, optional.
+[47:55 -> 47:58] It's more for just preparation or a pre-read kind of a thing
+[47:58 -> 48:00] before the deep dive that we would do.
+[48:00 -> 48:01] And capstone, yes.
+[48:01 -> 48:04] Capstone, you can start working on it.
+[48:04 -> 48:06] Capstone is also optional, but you can start working on it
+[48:06 -> 48:10] from today and their last days, the demo day.
+[48:10 -> 48:11] Yeah.
+[48:11 -> 48:14] And I saw somebody had asked in the chat, I was reading.
+[48:14 -> 48:17] So those project templates that when we will fill it in
+[48:17 -> 48:19] with our work.
+[48:19 -> 48:27] Can we push it to our personal GitHub account to have a record or to show it to
+[48:27 -> 48:31] a future employer or something like that?
+[48:31 -> 48:34] Or it's proprietary?
+[48:34 -> 48:41] So, the projects, so basically you pull them and then once you're completed,
+[48:41 -> 48:43] you push to your personal account?
+[48:43 -> 48:52] Yeah, so to have, so that we don't lose that work, you know, once we complete this training
+[48:52 -> 48:59] and later on if we want to share it, like if I'm looking for work to share it with an employer,
+[48:59 -> 49:02] if I can share it, is it possible?
+[49:02 -> 49:07] I mean, sure, yes, that would be, yes, that is possible.
+[49:07 -> 49:10] Okay, God, thank you, appreciate that.
+[49:10 -> 49:12] Thank you, that's all.
+[49:12 -> 49:13] Tanvir?
+[49:13 -> 49:17] Yeah, Lee, am I audible?
+[49:17 -> 49:18] Yes.
+[49:18 -> 49:21] Yeah, so my question is around the structure.
+[49:21 -> 49:23] I'm sure like you explained it.
+[49:23 -> 49:25] I just need further clarification.
+[49:25 -> 49:30] So today's life session, we are covering through logistics and all.
+[49:30 -> 49:32] Then we have access to the first week course.
+[49:32 -> 49:34] So we'll start learning.
+[49:34 -> 49:40] Then Wednesday, we'll have office hour where we may have questions and all while we are
+[49:40 -> 49:43] self-learning, then you will answer that.
+[49:43 -> 49:48] Then come next Saturday, you will enable the second week course,
+[49:48 -> 49:52] but what will you cover on next Saturday's life session?
+[49:52 -> 49:57] Next Saturday, life session would cover project one deep dive,
+[49:57 -> 49:59] the one that was released today.
+[49:59 -> 50:00] Got it.
+[50:00 -> 50:00] Thank you.
+[50:00 -> 50:04] So in total, basically, we are going to release five projects
+[50:04 -> 50:07] and we are going to also do a deep dive, life deep dive,
+[50:07 -> 50:09] of all five projects.
+[50:09 -> 50:19] Thank you. Of course. Daniela. Hi, I understood that you will not cover the
+[50:19 -> 50:28] deploy things, but can you share with us during the course some resources that you
+[50:28 -> 50:38] will kind of know that work for us to improve your skills? For example, like putting
+[50:38 -> 50:43] production some things that you really know here.
+[50:43 -> 50:45] Yeah, of course.
+[50:45 -> 50:51] The deployment is such a broad domain and usually there are lots of things.
+[50:51 -> 50:54] But I know a lot of great resources. I can definitely share them.
+[50:54 -> 50:55] Yes.
+[50:55 -> 50:59] Like share some design options that are scalable.
+[50:59 -> 51:00] Sure.
+[51:00 -> 51:01] Sure.
+[51:01 -> 51:02] Of course.
+[51:02 -> 51:07] Thank you. Again, for scale, for scale, we are covering many of those scaling topics and
+[51:07 -> 51:12] the guarded guided learning. But the actual deployment is not covered, but I can share resources.
+[51:14 -> 51:16] Yep. Vinci.
+[51:21 -> 51:23] I think you are mute.
+[51:23 -> 51:30] Do you want to go next?
+[51:30 -> 51:40] Okay, so Roy, can you go next?
+[51:40 -> 51:52] I'd like clarification about what you said about discouraging people from using AI for
+[51:52 -> 51:54] AI for the weekly projects.
+[51:54 -> 51:57] So I usually use Perf for these days
+[51:57 -> 51:59] and Perf for the AI assistant.
+[52:00 -> 52:02] And I think if I heard correctly, you said,
+[52:02 -> 52:04] well, I discourage people using AI for weekly projects,
+[52:04 -> 52:07] but you can use it for capstone.
+[52:07 -> 52:09] Did I hear accurately that, like I should do it
+[52:09 -> 52:13] by hand without Perf for if I wanna follow your recommendation
+[52:13 -> 52:15] and also can you say a bit more about your rationale?
+[52:17 -> 52:20] Right, so the projects that we release,
+[52:20 -> 52:22] There is a template project.
+[52:22 -> 52:25] So parts of it is already implemented for you.
+[52:25 -> 52:28] For example, the UI or things like that.
+[52:28 -> 52:32] The parts that are not implemented are related to the core,
+[52:32 -> 52:36] some of the core topics that were covered in the course.
+[52:36 -> 52:39] So for example, to inspect certain layers,
+[52:39 -> 52:40] let's say for the project one,
+[52:40 -> 52:42] which is just building the foundations
+[52:42 -> 52:47] or to just inspect number of parameters or things like that.
+[52:47 -> 52:53] you can still use AI to learn and understand how that's implemented.
+[52:53 -> 53:00] The reason that I mentioned that is discouraged because in the deep dive,
+[53:00 -> 53:02] we would go over all of those anyway.
+[53:02 -> 53:06] The purpose of the projects is not just to just complete them
+[53:06 -> 53:09] because there is also no sub-mission mechanism or grading.
+[53:09 -> 53:12] If one asked AI,
+[53:12 -> 53:17] AI would just complement those portions and you can just be copy-based.
+[53:17 -> 53:19] So that's what I meant.
+[53:19 -> 53:24] There is just no point of it's using AI.
+[53:24 -> 53:27] But still, if you are curious about one part
+[53:27 -> 53:29] or if you want to learn the alternative implementation
+[53:29 -> 53:31] or things like that, you can definitely use AI.
+[53:31 -> 53:35] It's definitely permitted and also can be helpful.
+[53:35 -> 53:37] Okay, so if I heard accurately,
+[53:37 -> 53:41] so it's not your anti-AI obviously not,
+[53:41 -> 53:43] but rather the function exercises
+[53:43 -> 53:45] on the weekly basis are skilled so that
+[53:45 -> 53:49] We wouldn't learn anything if we said AI help,
+[53:49 -> 53:52] because it would just fill it in and it would be done.
+[53:52 -> 53:54] So, but if extrapolating it,
+[53:54 -> 53:58] if I were to take the project and I make my own project API,
+[53:58 -> 54:03] well, if we tweak this and it's a different similar scope thing
+[54:03 -> 54:06] or slightly larger scope thing, but it's my own idea, okay.
+[54:06 -> 54:08] And I go off and use cursor.
+[54:08 -> 54:10] Well, there's nothing wrong with that.
+[54:10 -> 54:12] It won't take away from my learning.
+[54:12 -> 54:13] Is that right?
+[54:13 -> 54:16] Of course, I mean, again, it's a great tool.
+[54:16 -> 54:20] I mean, just use AI wherever you think it would bring value,
+[54:20 -> 54:21] add value to what you're working on,
+[54:21 -> 54:25] the capstone project, brainstorm, implementation, anything.
+[54:25 -> 54:27] And it's up to you also for projects.
+[54:27 -> 54:30] Again, it's just a discretionary thing, right?
+[54:30 -> 54:33] So if you find a cell and you see an implementation
+[54:33 -> 54:36] and you want to learn about alternatives, you can ask AI.
+[54:36 -> 54:37] Yeah.
+[54:37 -> 54:40] And when I want to learn something, I myself,
+[54:40 -> 54:42] I first try to implement it.
+[54:42 -> 54:46] And then I try to use AI to check if the implementation is correct,
+[54:46 -> 54:49] or if there are better ways, or if there are alternatives.
+[54:49 -> 54:54] So that's perhaps can be an effective way for the learning part.
+[54:55 -> 54:57] Great, got it. Thanks very much.
+[54:57 -> 54:59] Of course. Baran, can you go next?
+[55:01 -> 55:02] Hey, hi, Ali.
+[55:02 -> 55:03] Great.
+[55:03 -> 55:06] So quick question on, as I asked that same question in chat,
+[55:06 -> 55:09] but just wanted to come in here in person.
+[55:09 -> 55:14] It is about, this is a system design conceptual training.
+[55:14 -> 55:20] So wanted to see when system design has been discussed, there is a major core concept which
+[55:20 -> 55:27] is security and security is also another big major point in any system design and specifically
+[55:27 -> 55:29] in AI system design.
+[55:29 -> 55:39] So any knowledge or any specific references that can be given there in this training code.
+[55:39 -> 55:43] Sure, I can definitely share some resources around security.
+[55:43 -> 55:46] I have some friends that are also expert in,
+[55:46 -> 55:50] they're working in the security field in top tech companies.
+[55:50 -> 55:52] I can also get their inputs as well on
+[55:52 -> 55:57] some great resources that can help to learn about AI security
+[55:57 -> 56:00] or in general security for AI systems,
+[56:00 -> 56:01] and then I can share those.
+[56:01 -> 56:03] Yeah. Thank you so much.
+[56:03 -> 56:05] Of course.
+[56:05 -> 56:07] Jitendra.
+[56:07 -> 56:14] Yeah, so I just wanted to know like where we will be running these open source models on our local,
+[56:14 -> 56:17] if local what should be the system requirement?
+[56:17 -> 56:24] Sure. So the projects we are going to use a mix of Google Colab and some of them are local
+[56:24 -> 56:31] environment development. And those instructions are provided as part of their project. So
+[56:31 -> 56:40] So you would go over it and you see if it's encouraged to use Google Cloud or local development.
+[56:40 -> 56:44] For the system requirements, most of the models that we're using are very lightweight, like
+[56:44 -> 56:48] 2 billion parameters, LLMs or things like that.
+[56:48 -> 56:56] So it really does not should not require any powerful machines or things like that.
+[56:56 -> 57:04] And also you have the option to switch to even lighter weight models, so like models with less
+[57:04 -> 57:07] than 1 billion parameters or things like that.
+[57:07 -> 57:10] The rest of the code is just very simple.
+[57:10 -> 57:15] I mean, it doesn't really need any specific machine requirements.
+[57:15 -> 57:20] But again, as the project gets released, you can, if you face certain issues or you have
+[57:20 -> 57:25] questions for each model to use, you can just ask them in the chat channels.
+[57:26 -> 57:31] Okay, so just like a GBM should we suffice for running these?
+[57:31 -> 57:37] I mean, I think it would. Mine is a GBM and then I tried everything on my side. It works. But again,
+[57:37 -> 57:43] if you face any particular issue, which is likely, I also faced then I was running some of these projects
+[57:43 -> 57:49] before it gets finalized, just post them and then we'll try to figure out what the issue is. And I
+[57:49 -> 57:52] I can also share my thoughts and if you can switch to
+[57:52 -> 57:55] like lighter weight models.
+[57:55 -> 57:58] So right now the alternative would be lighter weight models.
+[57:58 -> 58:00] It won't be like I can run somewhere in cloud
+[58:00 -> 58:02] while because I'm not a family.
+[58:02 -> 58:03] Right?
+[58:03 -> 58:07] You can always try Google call app for most of the projects.
+[58:07 -> 58:08] Okay.
+[58:08 -> 58:09] Thank you.
+[58:09 -> 58:10] Of course.
+[58:12 -> 58:12] New sheets.
+[58:13 -> 58:17] Yeah, can I set up a virtual machine
+[58:17 -> 58:19] Can I practice that or?
+[58:21 -> 58:22] Um, sorry, what was it?
+[58:24 -> 58:25] No, my question is.
+[58:25 -> 58:26] Am I done or?
+[58:26 -> 58:26] Oh, sorry.
+[58:26 -> 58:29] Um, yeah, maybe maybe we can finish.
+[58:29 -> 58:30] Yeah.
+[58:31 -> 58:35] Uh, so, uh, I think my question is like, uh, we all know AI field is evolving very fast.
+[58:36 -> 58:38] It's like sometimes because it's difficult to catch up.
+[58:38 -> 58:47] So, uh, would you suggest any resources, you know, any like, uh, website or something, um, where we can see the
+[58:47 -> 58:49] latest news, authentic resources,
+[58:49 -> 58:51] because there's a lot of junk over there.
+[58:51 -> 58:53] People just copy paste.
+[58:53 -> 58:57] So any that will be helpful for us to keep.
+[58:57 -> 58:59] Yeah, I can also compile at least.
+[58:59 -> 59:02] I have a list for my personal use.
+[59:02 -> 59:07] Those are mostly reliable blogs or places where I can find
+[59:07 -> 59:08] good technical reports.
+[59:08 -> 59:13] I can share those in case you find some of those helpful.
+[59:13 -> 59:14] Thank you.
+[59:14 -> 59:15] Sure.
+[59:15 -> 59:16] Sree Snaan.
+[59:16 -> 59:21] Hi, thanks Ali for taking my question.
+[59:21 -> 59:29] So as AI is evolving, we are all talking about training LLMs and how we can deploy these models
+[59:29 -> 59:30] and all.
+[59:30 -> 59:39] But we are not discussing much about where this AI can be potentially implemented when
+[59:39 -> 59:45] it comes to the data engineering side of things or the analytics side of things.
+[59:45 -> 59:53] So do you have any materials where they have spoken about how this AI has been used?
+[59:54 -> 60:00] What are the potential use cases of AI in the field of data engineering, analytics and
+[60:03 -> 60:04] other areas?
+[60:04 -> 60:05] Yes.
+[60:05 -> 60:06] Mm-hmm.
+[60:06 -> 60:07] Yeah.
+[60:07 -> 60:08] Sure.
+[60:08 -> 60:12] I mean, the way I see this is first we started with some of these like data engineering and
+[60:12 -> 60:19] then over time it became basically I think AI is a super set of most of these, right?
+[60:19 -> 60:26] So because we actually discussed this in the week one, learning, guided learning that,
+[60:26 -> 60:30] you know, AI has to build an LMM, it has different steps.
+[60:30 -> 60:32] One step is obviously the data step,
+[60:32 -> 60:34] which requires a lot of data engineering work,
+[60:34 -> 60:37] data cleaning, having the right data pipeline.
+[60:37 -> 60:41] Then after data is basically the training and the rest of it.
+[60:41 -> 60:44] That's how I see this.
+[60:44 -> 60:47] I think AI is just a superset and it contains
+[60:47 -> 60:50] everything from data to model training,
+[60:50 -> 60:51] to optimization, to deployment,
+[60:51 -> 60:54] to inference and event evaluation.
+[60:54 -> 60:57] I hope it answers your question.
+[60:57 -> 61:02] Yeah, let me go through the guided learning documents and then reach out to you if I have
+[61:02 -> 61:03] any questions.
+[61:03 -> 61:04] Sure, sure.
+[61:04 -> 61:05] Thank you.
+[61:05 -> 61:06] Shara?
+[61:06 -> 61:09] Hey, Ali.
+[61:09 -> 61:11] So I have two questions.
+[61:11 -> 61:15] The first one is since these deliveries are, you're not expecting deliveries for each of
+[61:15 -> 61:19] these projects, I think it'd be useful to see what the end output should look like in terms
+[61:19 -> 61:27] of, you know, user facing, let's say, application, I think it'd be helpful to see, okay, this
+[61:27 -> 61:28] This is what I've done.
+[61:28 -> 61:30] This is how it should look like and benchmark
+[61:30 -> 61:31] and see where we are at.
+[61:31 -> 61:36] That helps in terms of before even the deep dive,
+[61:36 -> 61:39] it would help me progress with my work.
+[61:39 -> 61:42] The second piece is, let's say if I really want to move
+[61:42 -> 61:46] towards I'm working on my own ideas that I've been waiting
+[61:46 -> 61:48] to do for a long time, I would help if there are
+[61:48 -> 61:50] any resources shared on the production.
+[61:50 -> 61:53] I think these systems, although this is not the focus
+[61:53 -> 61:56] of this cohort, I think it would help if we could share
+[61:56 -> 61:59] resources and see how we can actually push it to production eventually,
+[61:59 -> 62:00] even if it's an alpha.
+[62:00 -> 62:01] Of course. Yeah.
+[62:01 -> 62:03] I mean, those are thanks for the suggestions.
+[62:03 -> 62:09] Again, please post whenever you are looking for certain resources or
+[62:09 -> 62:11] interested to learn about certain topic,
+[62:11 -> 62:14] me and I'm sure others can share.
+[62:14 -> 62:16] So it's also going to be more organized.
+[62:16 -> 62:19] So for example, post something about this topic and then I am going to share
+[62:19 -> 62:22] whatever I think can be helpful and also others would do.
+[62:22 -> 62:28] and then potentially this can become a valuable list of resources.
+[62:28 -> 62:30] For the projects, there are instructions,
+[62:30 -> 62:31] and then at the very end,
+[62:31 -> 62:33] basically there is a clear instruction that,
+[62:33 -> 62:35] hey, at this point we are doing this,
+[62:35 -> 62:37] and then what we are hoping is that to see a model,
+[62:37 -> 62:39] perform some reasoning and output.
+[62:39 -> 62:44] Again, we are not focused on UIs or having fancy UIs,
+[62:44 -> 62:45] that's not the main focus.
+[62:45 -> 62:47] So many of the projects are not really creating
+[62:47 -> 62:50] any particular nice UI for the thing.
+[62:50 -> 62:54] So putting that aside, if you go through the instructions,
+[62:54 -> 62:56] I teach a step at the very end is usually saying,
+[62:56 -> 63:00] hey, this is the skeleton code for a very minimal UI,
+[63:00 -> 63:03] for instance, and then just complete this part.
+[63:03 -> 63:06] And you should see a place where you can enter your prompt
+[63:06 -> 63:10] and get some output, like a chatbot system, for instance.
+[63:10 -> 63:13] But if again, you had any confusions for any of the projects,
+[63:13 -> 63:17] like you don't know what the exact output you should expect
+[63:17 -> 63:19] or look like, just post it.
+[63:19 -> 63:21] and I can share more.
+[63:21 -> 63:23] Yeah, okay, sure, thanks.
+[63:23 -> 63:24] Yeah, just that in terms of motivation,
+[63:24 -> 63:26] I think it'd be good to see a preview of the end product
+[63:26 -> 63:29] and then say, okay, now this is what I'm working towards.
+[63:29 -> 63:30] Sure, yeah, thanks.
+[63:31 -> 63:32] Rohan?
+[63:33 -> 63:36] Yeah, Lee, thanks for taking my question.
+[63:36 -> 63:39] My question is mostly around this guided learning,
+[63:39 -> 63:42] the video, I mean, I haven't started playing that video,
+[63:42 -> 63:47] but can we like do both the guided learning
+[63:47 -> 63:52] the project parallely like pausing the guided learning and then implementing that in the project.
+[63:53 -> 63:58] Can we do it parallely or we have to finish the guided learning first and then start doing the project?
+[63:59 -> 64:03] Of course, of course you can do it parallel. So I would suggest first go over the project to
+[64:03 -> 64:07] understand to get a sense of what are different pieces in each project and what you are expected
+[64:07 -> 64:12] to achieve and then go back and watch the video. And then as you are watching whenever you feel
+[64:12 -> 64:16] that some topic is covered and you feel confident and comfortable to go back to the project then
+[64:16 -> 64:18] then you can go back to the project.
+[64:18 -> 64:20] But basically, yes, you have full flexibility
+[64:20 -> 64:21] to just complete however you think
+[64:21 -> 64:24] is most effective for you.
+[64:24 -> 64:24] Got it.
+[64:24 -> 64:26] And the other question.
+[64:25 -> 64:29] I mean, I my daily job I mostly use AWS services.
+[64:29 -> 64:33] So all this, can these projects be built using AWS services?
+[64:33 -> 64:37] Yes, we try to design the project so that they are agnostic
+[64:37 -> 64:41] to the infrastructure or any particular provider. They're just basically focused
+[64:41 -> 64:45] on different pieces, how to put them together and how to run it in the most
+[64:45 -> 64:49] lightweight way possible. So it doesn't require any infrastructure.
+[64:49 -> 64:53] But that's why design, basically that's so that you can just
+[64:53 -> 64:59] can just use any provider or any infrastructure you want, including AWS.
+[64:59 -> 65:05] Thank you. Of course. Prashant?
+[65:05 -> 65:08] Can you hear me? Yes.
+[65:08 -> 65:17] I leave the question is some more related to our Rohan pass. This is the first AI course
+[65:17 -> 65:20] which I'm taking after my college study.
+[65:20 -> 65:25] So what is the ideal way to learn this
+[65:25 -> 65:29] when I come for the next week for the project one
+[65:29 -> 65:34] where I need some background on what is touch,
+[65:35 -> 65:38] what is transformer, what is stick token, right?
+[65:38 -> 65:40] If I just go through the code,
+[65:40 -> 65:45] I'm using Python Java in my daily work.
+[65:45 -> 65:49] So I can understand what programming is done,
+[65:49 -> 65:52] but what are these pieces, right?
+[65:52 -> 65:57] Do I need to prepare that when I come for the next class or that will be
+[65:57 -> 66:02] covered as some basic understanding explained?
+[66:03 -> 66:07] Okay. So that's a good question.
+[66:07 -> 66:11] If you watch the guide and learning videos,
+[66:11 -> 66:15] it would cover different, let's say, tools like TIC tokenizer you mentioned,
+[66:15 -> 66:19] and it would try to just give a quick overview of how it works.
+[66:19 -> 66:23] And also it shares links if you want to learn more about the documentation or
+[66:23 -> 66:25] what are different functionalities of a certain tool.
+[66:25 -> 66:30] So if you are interested for any of those libraries or any of those tools,
+[66:30 -> 66:32] you can always go to the links that are provided and learn more.
+[66:34 -> 66:39] It's usually not expected. So most of the projects, for example,
+[66:39 -> 66:43] if you are using a tick token library,
+[66:43 -> 66:48] it's just be shared in our background during the deep dive.
+[66:48 -> 66:50] So you know what the library is,
+[66:50 -> 66:52] what it does and how to use it.
+[66:52 -> 66:56] But if you are really interested to learn more about how it's implemented,
+[66:56 -> 66:59] like what are all the optimizations that they're doing and so on,
+[66:59 -> 67:01] you can always go to the links and learn more.
+[67:01 -> 67:04] Okay. Thank you, Oli.
+[67:04 -> 67:06] Sure.
+[67:06 -> 67:20] Hey, this one suggestion and then one question suggestion is like, you know, to just keep all of us engaged and really serious about learning and not just, you know, doing the passive learning.
+[67:20 -> 67:35] My suggestion is that if you can have some evaluation, let's say the set of questions, if maybe multiple choice questions, which are like related to that particular topic that we are covering for the week, but they should be difficult enough for somebody to go deep
+[67:35 -> 67:38] deep and answer based on the content that we have posted,
+[67:38 -> 67:43] it like forces us to study more and understand more about the topic.
+[67:43 -> 67:46] Then maybe it is optional for us to answer,
+[67:46 -> 67:50] but it gives us more confidence that we are learning something.
+[67:50 -> 67:51] So that was the suggestion.
+[67:51 -> 67:54] Sure. Just to make sure.
+[67:54 -> 67:59] So the suggestion is for some parts of like for certain topics or contents,
+[67:59 -> 68:05] we ask questions in the channel so people can also answer, right?
+[68:07 -> 68:08] Yeah, yeah, but that's one way.
+[68:08 -> 68:13] Otherwise, like everybody answers, you know, let's say a multiple choice kind of format
+[68:13 -> 68:15] or whatever works like that.
+[68:15 -> 68:17] I see that.
+[68:17 -> 68:18] Yeah, sure.
+[68:18 -> 68:19] Yeah, yeah, that's a good point.
+[68:20 -> 68:22] Yeah, other question is like, it's a general question,
+[68:23 -> 68:26] because you have been in this field for a long time.
+[68:26 -> 68:39] Is there an optimized way according to you that you want to suggest to take notes out of this course because note taking is also like a very, I would say very efficient way to re-learn and reinforcement or learning.
+[68:39 -> 68:44] So you have any tools or any particular style of taking the notes out of this course.
+[68:44 -> 68:45] Yeah.
+[68:45 -> 68:55] But obviously different people have different stats for but I know there was this AI, there is an AI tool, which you can install it and then you would automatically.
+[68:55 -> 69:00] create notes from all your meetings or something like that.
+[69:00 -> 69:04] Let me find out what the name was and I can share with you.
+[69:04 -> 69:06] You can consider it as one option.
+[69:06 -> 69:08] Thank you.
+[69:08 -> 69:09] Sure.
+[69:09 -> 69:12] Anurag.
+[69:12 -> 69:15] Hey, Ali.
+[69:15 -> 69:17] Thank you so much.
+[69:17 -> 69:19] So one question.
+[69:19 -> 69:23] So one question, only a little bit background about me.
+[69:23 -> 69:24] I'm working for an organization where
+[69:24 -> 69:27] we are trying to build an application that
+[69:27 -> 69:31] has something similar use case like Plexity,
+[69:31 -> 69:35] but something on our own internal content.
+[69:35 -> 69:39] Now, the biggest challenge that we are currently facing
+[69:39 -> 69:43] is the latency, because these large language
+[69:43 -> 69:48] that we refer use from providers like OpenAI
+[69:49 -> 69:52] or AWS, Batterock and all that.
+[69:52 -> 69:54] They do take time.
+[69:54 -> 69:58] And then we also have a lot of steps in those processes,
+[69:58 -> 70:02] and we build those pipelines and all that.
+[70:02 -> 70:05] So I understand you are not going to cover deployment
+[70:05 -> 70:10] as part of the whole course, but I was hoping
+[70:10 -> 70:12] if we can touch some portion where,
+[70:12 -> 70:15] at least high level architecture to like, okay,
+[70:15 -> 70:20] maybe these kind of problem to handle these kind of solutions,
+[70:20 -> 70:23] that maybe the highest level architecture could look like
+[70:23 -> 70:28] because traditional APIs usually expect you to return response
+[70:28 -> 70:30] within fraction of, or maybe really seconds and all that.
+[70:30 -> 70:33] But these language models take like 10 seconds
+[70:33 -> 70:35] or 20 seconds to respond.
+[70:35 -> 70:39] So sometimes these kind of things break the front end part
+[70:39 -> 70:41] because you cannot open the connection for that long
+[70:41 -> 70:42] and all that.
+[70:42 -> 70:49] So that's one immediate challenge that we are facing and I was hoping, you know, if you can get some guidance on that.
+[70:49 -> 70:58] And two is the model evaluation because there are so many models coming in and how do you effectively evaluate a model using a frame,
+[70:58 -> 71:09] but because each model have its own prompt library and then its own comes with its own challenges to write the, you know, behind the scene pipeline to get to their model and all that.
+[71:09 -> 71:16] So these are the two areas I was looking for if you are going to cover those in any way.
+[71:16 -> 71:19] Of course, yeah, both are very important areas.
+[71:19 -> 71:24] To some extent they are covered in the videos.
+[71:24 -> 71:26] In certain domains it may not be covered.
+[71:26 -> 71:31] If that's the case, for example, if you have a very particular question about a rag based
+[71:31 -> 71:36] system, how you evaluate different components to make sure that both the cost and latency
+[71:36 -> 71:39] is optimized.
+[71:39 -> 71:41] of those very particular things may not be covered.
+[71:41 -> 71:44] But yeah, again, feel free to post any of these.
+[71:44 -> 71:49] I'm sure I would answer any of those with any resources.
+[71:49 -> 71:52] And I'm sure others can also opinions they have to share
+[71:52 -> 71:54] and input so.
+[71:54 -> 71:59] But I would say 50%, 60% of what the areas you were pointing out
+[71:59 -> 72:04] are already covered in, including the evaluation of LLMs
+[72:04 -> 72:06] and RAGs and so on.
+[72:06 -> 72:07] Got it.
+[72:07 -> 72:07] OK.
+[72:07 -> 72:08] Thank you.
+[72:08 -> 72:10] Sure. Chezita?
+[72:13 -> 72:17] I'm so sorry I contacted the people in the queue earlier.
+[72:17 -> 72:22] My question was, I'm not a very technical person.
+[72:22 -> 72:26] I'm not a, I don't want to detect the needed profile right now.
+[72:26 -> 72:30] So for me to start developing my understanding,
+[72:30 -> 72:33] I wanted to understand the whole landscape.
+[72:33 -> 72:36] AI, as you said, is like a super set.
+[72:36 -> 72:43] And there are some use cases that are more developed compared
+[72:43 -> 72:44] to others.
+[72:44 -> 72:47] And I want to develop my understanding of it.
+[72:47 -> 72:49] Somebody also mentioned earlier something
+[72:49 -> 72:52] similar about use cases.
+[72:52 -> 72:54] And I'm sure we go through that.
+[72:54 -> 72:57] And I'm sure others point real straight to post it
+[72:57 -> 72:59] in the community.
+[72:59 -> 73:04] but any time that are engaging with the future,
+[73:06 -> 73:11] all include comments or content on the actual use cases.
+[73:12 -> 73:16] So people like we can get a better understanding
+[73:16 -> 73:18] that would be very helpful.
+[73:18 -> 73:20] Of course, of course, definitely.
+[73:20 -> 73:25] So the guided materials, they go over the use cases
+[73:25 -> 73:30] and also the project are basically a direct use case
+[73:30 -> 73:32] of that particular big topic.
+[73:33 -> 73:38] But sure, I can share more use cases as they come to my mind
+[73:38 -> 73:40] for different topics or different weeks.
+[73:41 -> 73:45] For sure, like you mentioned that whatever was not practical
+[73:45 -> 73:46] is something that has been removed.
+[73:46 -> 73:49] I would also like to understand what is not practical
+[73:49 -> 73:51] because from one point of view,
+[73:51 -> 73:53] that might be something to look into,
+[73:53 -> 73:57] you know, that might get developed in the future or something like that.
+[73:57 -> 74:02] I would like to develop my understanding of the whole super self that there is, even if
+[74:02 -> 74:04] some things are not as capable as others.
+[74:04 -> 74:06] Thank you so much.
+[74:06 -> 74:07] Of course, of course.
+[74:07 -> 74:08] Yeah.
+[74:08 -> 74:11] And also there are more links, you know, if you are interested to learn more about something,
+[74:11 -> 74:13] you know, throughout the course.
+[74:13 -> 74:15] But thanks for the suggestions.
+[74:15 -> 74:19] I would make sure to include some of those.
+[74:19 -> 74:20] Thank you.
+[74:20 -> 74:21] Yeah.
+[74:21 -> 74:22] Emma.
+[74:22 -> 74:25] Hi Ali, thank you so much.
+[74:25 -> 74:30] I bet there are quite a few folks here who are thinking about switching into AI engineering.
+[74:30 -> 74:36] We will talk about how someone can make that move from a general software role,
+[74:36 -> 74:41] like what kind of prep is helpful for interviews, ML coding practices,
+[74:41 -> 74:44] and other practical steps.
+[74:44 -> 74:51] So I think this diagram, this visual would probably summarize,
+[74:51 -> 74:56] you know, what needs to be learned or expected from an AI engineer.
+[74:56 -> 75:01] And we tried to cover almost all of this.
+[75:01 -> 75:03] We are covering in the course.
+[75:03 -> 75:07] So that basically the whole landscape of AI engineering,
+[75:07 -> 75:10] or what is expected from an AI engineer to do.
+[75:10 -> 75:14] In terms of coding,
+[75:14 -> 75:17] the projects that we have are just an example.
+[75:17 -> 75:20] So basically, for agents,
+[75:20 -> 75:21] it's just an example how to use
+[75:21 -> 75:23] Langchain or how to use.
+[75:23 -> 75:28] So you learn different agentic setups and different loops or react or things like that.
+[75:28 -> 75:29] Then in the project,
+[75:29 -> 75:34] you see for instance how you can use Langchain and then it would just give you
+[75:34 -> 75:36] the same workflow or the same loop.
+[75:36 -> 75:41] And then you would build that project just as an example.
+[75:41 -> 75:46] Once you know, once you learn the Langshan and how you can set up an agent, for instance,
+[75:46 -> 75:51] you can potentially prototype other ideas or build different things.
+[75:51 -> 75:58] And again, I plan to keep sharing whenever I come up with something interesting,
+[75:58 -> 76:02] like some interesting reads or some good papers.
+[76:02 -> 76:10] you are interested, you can read it and everything I would, I plan to share is more for AI engineering.
+[76:10 -> 76:16] It's focused on AI engineering. Thank you. Sure. Sonia?
+[76:19 -> 76:27] Yeah, actually even I had the same question which Emma just asked that even I'm like an
+[76:27 -> 76:34] as that and you know, junior Java engineers. So coming from that background, so this training,
+[76:34 -> 76:40] like somebody, or even I think maybe you mean somebody, it came, it came up that it's a systems
+[76:40 -> 76:49] design training. So a little bit if you can tell that, you know, what like, is it,
+[76:49 -> 77:00] what audience are you targeting or you know like architects or product managers or engineering?
+[77:00 -> 77:07] I think you said engineering earlier but you know I just want clarity on that so you know like
+[77:08 -> 77:17] like you know there could be is it relevant for my you know area or you know just that.
+[77:17 -> 77:24] Sure. Yeah, so who we are targeting is basically a couple of different people. One is people in
+[77:24 -> 77:30] a different domain, let's say PM or in a very different domain and they want to transition into AI.
+[77:30 -> 77:36] And the reason for that is most of the guided learning videos, they are starting from very basics,
+[77:37 -> 77:43] explaining like what is the goal, these are some of the basic things and then it just builds slowly.
+[77:43 -> 77:48] So those are one group of people that I think would be very,
+[77:48 -> 77:50] the course would be very valuable.
+[77:50 -> 77:54] The other group is software engineers that are trying to transition into AI.
+[77:54 -> 77:58] Again, because we start from basics and we explain all different topics.
+[77:58 -> 78:05] And once we talk about the topics, we go over important and popular features
+[78:05 -> 78:11] or applications and we explore their system design.
+[78:11 -> 78:16] So I would say if, for example, you are a researcher in AI,
+[78:17 -> 78:19] and you want to publish more papers,
+[78:19 -> 78:22] or you want to continue the field,
+[78:22 -> 78:23] or invent something new,
+[78:23 -> 78:26] where probably then this course may not,
+[78:26 -> 78:28] it's not, they are not going to be
+[78:28 -> 78:30] at the target audience for this course.
+[78:30 -> 78:33] So if you want to continue doing more research,
+[78:33 -> 78:37] or you are at the edge of AI research or engineer,
+[78:37 -> 78:41] and you want to optimize something even more,
+[78:41 -> 78:44] or build something even more smart.
+[78:44 -> 78:47] So we are not covering those.
+[78:47 -> 78:49] But what we are covering is just starting from the basics
+[78:49 -> 78:53] and then going over all the AI engineering tech staff.
+[78:55 -> 78:56] Does it answer your question?
+[78:56 -> 79:00] Yeah, so I mean, so just like for software engineering,
+[79:00 -> 79:03] like, okay, now AI is the big thing now.
+[79:03 -> 79:08] And the more software engineering, like for me,
+[79:08 -> 79:11] we know and we can use it in our work.
+[79:11 -> 79:13] It is kind of required by the industry.
+[79:13 -> 79:17] So then for people who are in software engineering,
+[79:17 -> 79:21] it would be relevant and we are the target audience.
+[79:21 -> 79:23] Is that right?
+[79:23 -> 79:26] I would say software engineers and people
+[79:26 -> 79:29] from different backgrounds who want to transition into AI
+[79:29 -> 79:30] are target audiences, yes.
+[79:30 -> 79:31] I see.
+[79:31 -> 79:32] Okay, got it.
+[79:32 -> 79:33] Thank you.
+[79:33 -> 79:34] Appreciate so much.
+[79:34 -> 79:35] Sure.
+[79:35 -> 79:36] Nishi?
+[79:38 -> 79:44] Here they are just like one suggestion because like some of us wants to go to the recording
+[79:44 -> 79:47] again or somebody who's much have logged off by now.
+[79:47 -> 79:54] Is it like are you planning to share the zoom summary transcripts maybe using the zoom AI?
+[79:54 -> 79:57] We can just go to the texture and go to the complete recording.
+[79:57 -> 80:05] Sure, yeah, I'll try to find to create the summary, but sure, yes.
+[80:05 -> 80:06] Thank you.
+[80:08 -> 80:15] The next hand is Sonia.
+[80:15 -> 80:19] No, no, I'm good. I have to lower my.
+[80:19 -> 80:20] Okay.
+[80:20 -> 80:21] Ashwin.
+[80:21 -> 80:22] Yeah.
+[80:22 -> 80:27] My question was mainly on the last week, the capstone project.
+[80:27 -> 80:32] So I'm, I'm guessing like we are in a cohort course and there's a lot of people.
+[80:32 -> 80:34] a lot of domain experience here.
+[80:34 -> 80:38] And I think each of us would love to see like, okay,
+[80:38 -> 80:41] how we use, how our individual ideas,
+[80:41 -> 80:43] you know, how we can use AI in our domains.
+[80:43 -> 80:47] And that's how I guess the Capstone project will go.
+[80:47 -> 80:50] And I was mainly curious about the part
+[80:50 -> 80:52] where people demo their projects
+[80:52 -> 80:55] or other people can see what, you know,
+[80:55 -> 80:59] like me, someone like me can see what everyone has done
+[80:59 -> 81:00] and all.
+[81:00 -> 81:01] and how do I gain experience?
+[81:01 -> 81:03] And yeah, mainly the demoing part
+[81:03 -> 81:05] because there's like nearly 400 people, right?
+[81:05 -> 81:10] And I'm guessing like the last week, the meeting and all
+[81:10 -> 81:12] within two hours, do you think they'll get over?
+[81:12 -> 81:17] And yeah, just, yeah, how will people get access
+[81:17 -> 81:20] to maybe all these ideas, that's it?
+[81:20 -> 81:21] Sure.
+[81:21 -> 81:24] So I think it also depends on how many projects,
+[81:24 -> 81:26] like also how their groups would be formed.
+[81:26 -> 81:28] Some people want to work on their own project
+[81:28 -> 81:31] themselves, some may form groups.
+[81:31 -> 81:37] So what we plan to do is later we would post in the announcement
+[81:37 -> 81:45] and then ask for people to share their project, just the name
+[81:45 -> 81:46] of the project or something like that.
+[81:46 -> 81:50] So we have an idea of how many projects are expected to be
+[81:50 -> 81:50] demoed.
+[81:50 -> 81:53] And then based on that, we can plan accordingly.
+[81:53 -> 81:56] We may even end up with a longer session,
+[81:56 -> 81:59] or we can also use an additional session.
+[81:59 -> 82:01] So we make sure that everybody can present
+[82:01 -> 82:03] or at least the recordings will be available to everyone.
+[82:05 -> 82:06] Thank you.
+[82:06 -> 82:07] Sure.
+[82:07 -> 82:08] Joy.
+[82:11 -> 82:12] Hi, can you hear me?
+[82:12 -> 82:13] Yes.
+[82:13 -> 82:17] Yes, I wanted to, I had a bit of a suggestion.
+[82:17 -> 82:19] And this is coming from something I touched on earlier
+[82:19 -> 82:22] but from listening to everyone's questions,
+[82:22 -> 82:23] I see there's a theme here.
+[82:23 -> 82:28] So for the parts that we wouldn't be diving deep into
+[82:28 -> 82:31] and execute this how you want.
+[82:31 -> 82:35] But I think it would be helpful if just for example,
+[82:35 -> 82:39] let's say LLM Playground or whatever RAG chat it is,
+[82:39 -> 82:43] that there's some maybe no section or something
+[82:43 -> 82:46] that lets us know sort of the different parts
+[82:46 -> 82:49] and the different parts that are not being touched.
+[82:49 -> 82:50] I'll give an example.
+[82:50 -> 82:53] So for example, if we're doing a capstone project
+[82:53 -> 82:58] this one in mind. You could easily fall into a place where you have a capstone project in mind,
+[82:58 -> 83:04] you think it makes sense. And then as it goes further, you realize, oh no, this requires more
+[83:04 -> 83:10] significant training, this is going to be costly, I took the wrong turn and not realize and didn't
+[83:10 -> 83:16] realize, right? You mentioned something like somebody asked a question and you mentioned, oh no,
+[83:16 -> 83:22] this is going to be like two billion per parameters, or you can take it down to one billion and run
+[83:22 -> 83:27] that on your own computer, it's not a lot. I don't think everybody is as familiar with what type of
+[83:27 -> 83:33] number of parameters would make it feasible or not. So I think if there were some sort of notes for
+[83:33 -> 83:39] each project or however you want to put it, so the person understands that these are the parts we
+[83:39 -> 83:45] won't go through, but for these parts that we won't go through, this is the template or the replacement
+[83:45 -> 83:50] or whatever placeholder. And if you want to do more, these are the type of cost consideration or
+[83:50 -> 83:51] of feasibility configurations.
+[83:51 -> 83:52] That would be helpful.
+[83:52 -> 83:56] I think we'll do a great job with that with the UI, right?
+[83:56 -> 83:58] We know that this is not about UI,
+[83:58 -> 84:00] but because you tell us that there's a template,
+[84:00 -> 84:01] we don't have to worry about it.
+[84:01 -> 84:04] But in the parts of the deployment and the cost,
+[84:04 -> 84:06] it can be a bit difficult to assess
+[84:06 -> 84:09] whether the path we're going on is practical
+[84:09 -> 84:12] because we may not fully understand what the placeholders are.
+[84:12 -> 84:16] So some sort of note or some sort of rundown to know that
+[84:16 -> 84:18] we're not using a main thing here.
+[84:18 -> 84:22] we're using an open source, the alternatives would be,
+[84:22 -> 84:25] something would really help us feel like,
+[84:25 -> 84:28] okay, this project, this capsule, whatever idea,
+[84:28 -> 84:30] is actually feasible and practical.
+[84:30 -> 84:31] Sure, that's a great suggestion.
+[84:31 -> 84:33] Thank you, of course.
+[84:35 -> 84:38] So, you're right, I mean, for part of it,
+[84:38 -> 84:42] you already have, so you don't have to worry, like UI,
+[84:42 -> 84:47] but I think that's a great idea to add things about,
+[84:47 -> 84:50] Cost versus requirements or things like that.
+[84:50 -> 84:52] I'll definitely work on it. Thank you.
+[84:52 -> 84:54] Thank you.
+[84:54 -> 84:55] Thank you.
+[84:55 -> 84:56] Appreciate it.
+[84:59 -> 85:01] Hi, are you able to hear me?
+[85:01 -> 85:02] Yes.
+[85:02 -> 85:11] Hi, so my question is, so you have authored the generative AI system design book, right?
+[85:11 -> 85:16] So how can I better use this book along with this course to prepare for
+[85:16 -> 85:22] big tech system design interviews and also if you can shed some light around how can we prepare on
+[85:22 -> 85:29] ML coding and system design interviews with respect to machine learning. If you can make a video that
+[85:29 -> 85:38] would be really helpful. Sure, I can share some of my thoughts about the books. They are generally
+[85:38 -> 85:42] can be helpful for interviews both the machine learning and genera depending on the interview
+[85:42 -> 85:48] role if it's more focused on search or recommendation than machine learning interview or if it's
+[85:48 -> 85:55] more focused on Gen.AI, the other book. I'm sure I can share some best practices or some
+[85:57 -> 86:01] like ML coding resources if that's going to be helpful. I can share it with you.
+[86:06 -> 86:06] Rajesh?
+[86:06 -> 86:17] Hi, can you hear me? Yes, I can. Perfect. Yeah. So a couple of confirmations and then a few questions.
+[86:17 -> 86:25] Right. So the prereq, there was a bunch of links around Python, PyTorch and all that, you know.
+[86:25 -> 86:30] So here's how I'm planning to go about the first phase, right. So do some of those links, you know,
+[86:30 -> 86:37] fast, quick go over that quickly and then go to the guided session as you show me work
+[86:37 -> 86:45] through the example is that what is required before the next course next session.
+[86:45 -> 86:48] You know that some of those links are more for if for example if you have no idea about
+[86:48 -> 86:54] Python or you want to learn some basics of Python then there is a link for that but in
+[86:54 -> 86:57] In general, the lecture, the guided learning video,
+[86:57 -> 86:59] should give you everything you need.
+[87:01 -> 87:04] And beside that, you may need some occasional searches.
+[87:04 -> 87:06] If you are using a certain tool in the project,
+[87:06 -> 87:11] like how to call a certain function or method.
+[87:11 -> 87:16] But 99% of what you need is expected to be covered
+[87:16 -> 87:17] in the guided learning.
+[87:17 -> 87:20] Those links are more for if you need additional information
+[87:20 -> 87:22] about something or if you have no prior background
+[87:22 -> 87:25] in something that Python can go over.
+[87:25 -> 87:27] Got it.
+[87:27 -> 87:29] Yeah, a few other couple of quick questions.
+[87:29 -> 87:34] So one of those things from practical matter perspective,
+[87:34 -> 87:39] what would be helpful is AI seems to be like the new hammer.
+[87:39 -> 87:42] It would be better to know when not to use that and why
+[87:42 -> 87:45] it should be used, because there are probably ways
+[87:45 -> 87:50] to solve this certain set of problems without the AI.
+[87:50 -> 87:54] So that distinction, ability to distinguish
+[87:54 -> 87:56] would be super helpful.
+[87:56 -> 87:59] Secondly, the enterprise context, how
+[87:59 -> 88:02] is a certain subject area being used,
+[88:02 -> 88:04] and how do you see the wall in the enterprise context?
+[88:04 -> 88:05] Now, that might be helpful.
+[88:05 -> 88:10] It's more relevant and practical for us, for some of them.
+[88:10 -> 88:12] Yeah, I mean, yeah, go ahead.
+[88:12 -> 88:17] Yeah, and lastly, I did see an AI companion on Zoom.
+[88:17 -> 88:20] Perhaps I couldn't use the help with the recording.
+[88:20 -> 88:23] I don't know how they may have to be enabled by that.
+[88:23 -> 88:24] OK, OK.
+[88:24 -> 88:26] Thanks for letting me know.
+[88:26 -> 88:30] For the enterprise thing, I can also share more later.
+[88:30 -> 88:36] But some weeks can be relevant to the enterprise as well.
+[88:36 -> 88:38] For example, one week we'll focus on building a customer
+[88:38 -> 88:40] support chatbot.
+[88:40 -> 88:43] And the entire week, like Rags, everything,
+[88:43 -> 88:48] can be super relevant for certain use cases at enterprise.
+[88:48 -> 88:51] and same for agents and tools.
+[88:51 -> 88:53] Internally, you can have your own set of tools,
+[88:53 -> 88:55] and then you can just introduce those through MCP
+[88:55 -> 88:59] or any other way to the backbone LLM,
+[88:59 -> 89:01] and then in your agent.
+[89:02 -> 89:03] Yeah.
+[89:03 -> 89:08] Well, I mean, more along the lines of your taking on topic,
+[89:08 -> 89:10] how is that currently used in an interview?
+[89:10 -> 89:12] Some examples, it doesn't have to be called
+[89:12 -> 89:14] in the session itself of your time crunch.
+[89:14 -> 89:17] Maybe along the links that you're going to provide,
+[89:17 -> 89:20] that might be so, you know, it's a classic.
+[89:20 -> 89:22] Yeah, that's what I was trying to say.
+[89:22 -> 89:22] Thank you.
+[89:22 -> 89:23] Thank you.
+[89:23 -> 89:24] Thank you.
+[89:24 -> 89:25] Yeah.
+[89:25 -> 89:26] Yes.
+[89:27 -> 89:30] Hey Ali, thanks for taking my question.
+[89:30 -> 89:33] I have like two questions.
+[89:33 -> 89:36] First one is with regards to something that was touched
+[89:36 -> 89:40] very recently where someone mentioned like the content
+[89:40 -> 89:43] from your books could also be used in conjunction
+[89:43 -> 89:46] with the course work that we are doing right now.
+[89:46 -> 89:48] Do you think we will have access to your books
+[89:48 -> 89:50] by taking this course?
+[89:50 -> 89:55] And is it something that will be made available to everyone?
+[89:55 -> 90:00] So we are not offering additional memberships or books
+[90:00 -> 90:01] with this course.
+[90:04 -> 90:07] Yeah, but that books can be helpful.
+[90:07 -> 90:08] OK.
+[90:08 -> 90:11] Yeah, and with regards to the content
+[90:11 -> 90:13] that you are covering in the next week,
+[90:13 -> 90:15] in addition to the discussions on the project,
+[90:15 -> 90:21] Are you also going to introduce new concepts and teach about those new concept?
+[90:21 -> 90:25] Or is it only going to be part of the guided project video that you create?
+[90:26 -> 90:26] I'm sorry.
+[90:26 -> 90:27] Can you repeat your question again?
+[90:28 -> 90:33] For, uh, for all the live sessions that happen on Saturdays, uh,
+[90:33 -> 90:37] are we only this usually the agenda is to discuss the project,
+[90:37 -> 90:41] but is there any other concept that will be covered in addition to the projects that
+[90:41 -> 90:42] we discuss?
+[90:42 -> 90:45] Not new learning concept.
+[90:45 -> 90:48] What would be covered is
+[90:48 -> 90:54] things related to the code itself and the pieces in the code.
+[90:54 -> 90:56] So all the learnings or
+[90:56 -> 91:01] the introduction of the concepts are expected to happen in the guide and learning video.
+[91:01 -> 91:03] But anything related to the coding,
+[91:03 -> 91:04] the libraries that we are using,
+[91:04 -> 91:06] the tools, the details of those,
+[91:06 -> 91:08] those would be covered in the project in time.
+[91:08 -> 91:10] Got it. Generally,
+[91:10 -> 91:15] because I also want to understand like the office hours are only one hour or maybe like one additional
+[91:15 -> 91:22] hour. How are we managing that one hour for all the 400 participants like who may have questions?
+[91:23 -> 91:29] So are there going to be how many people are going to attend the answering part of the office hour
+[91:29 -> 91:36] sessions? Like who is going to how is that going to be managed? Okay, so let us we would announce it.
+[91:36 -> 91:41] we would have internally a meeting about this and figure out the best and most effective way.
+[91:41 -> 91:47] And then those meetings generally can also go for longer in general. It can be more than one hour.
+[91:48 -> 91:55] It doesn't have to stop right after one hour. But let us figure out, and we may also suggest more
+[91:55 -> 91:59] office hours just to keep it more manageable. Got it, thanks.
+[91:59 -> 92:09] So, I'm a rock.
+[92:09 -> 92:15] Hey, really one question on the capstone project.
+[92:15 -> 92:21] Is there a way to possibly instead of at the sixth week, can it be like seven, three course
+[92:21 -> 92:24] because I understand we would be working hard
+[92:24 -> 92:28] for five weeks continuously and then I'm not sure
+[92:28 -> 92:31] if one week would be enough for everyone to complete
+[92:31 -> 92:33] their capstone and deliver something.
+[92:33 -> 92:35] Oh, so that's a good point.
+[92:35 -> 92:38] I mean, basically the last Sunday is more like
+[92:38 -> 92:41] not a capstone week, it's a capstone demo.
+[92:41 -> 92:44] And then the whole capstone is expected to be completed
+[92:44 -> 92:46] in throughout the course.
+[92:46 -> 92:49] And that is what I also suggest because as you learn,
+[92:49 -> 92:53] probably you would learn how to implement different parts of your capstone.
+[92:53 -> 92:58] And the projects itself, I mean the weekly projects, they're not going to take a lot of time.
+[92:58 -> 93:06] I mean it depends on how fast you go over them or implement them, but the projects are more like
+[93:06 -> 93:12] assignments which you get time for one week to work on. And then the capstone is like the real
+[93:12 -> 93:18] project that you would do. And then once for the weekly projects, it's not going to take a lot of
+[93:18 -> 93:20] of time and then the deep dive is where we actually go over
+[93:20 -> 93:22] every single details.
+[93:22 -> 93:24] So I would suggest for the capstone,
+[93:24 -> 93:29] if you can start from the beginning or think about it,
+[93:29 -> 93:31] first week, you know, about different ideas
+[93:31 -> 93:33] or what you want to build and then gradually,
+[93:33 -> 93:35] as we move forward with the weeks,
+[93:35 -> 93:38] you start building different pieces.
+[93:38 -> 93:41] I would say probably that's the most effective strategy.
+[93:41 -> 93:43] Okay, thanks.
+[93:43 -> 93:44] Yeah.
+[93:46 -> 93:47] Rahul.
+[93:48 -> 93:55] Hey, Ale, long-term Alexu and Alice Fan here, call myself Alexian or alien.
+[93:55 -> 93:56] Thank you.
+[93:56 -> 94:04] I had a question about piggyback from the first question, the last question, I had a question
+[94:04 -> 94:06] about the caption project.
+[94:06 -> 94:10] Is there any way we can see the requirements for the caption project?
+[94:10 -> 94:15] Especially, like I've been in the engineering management for a while and I'm little rusty
+[94:15 -> 94:20] and programming now. So I want to get started back up. So it's going to take me a while
+[94:20 -> 94:25] like to get situated. So those requirements would be really good guideline for me to see
+[94:25 -> 94:31] where I'm at in preparation for catch and project. So by requirements you are referring to like
+[94:31 -> 94:37] kind of infrastructure requirement or requirement in terms of what topics to choose or things like
+[94:37 -> 94:47] that. Yeah, like what would be the deliverable basically? What are that? Is it Windows app,
+[94:47 -> 94:55] it is Web app, what are like basically requirements for expectations from you or Alex? Sure, sure.
+[94:55 -> 95:01] I can share more info on that. But I mean, in general, it's supposed to be very flexible,
+[95:01 -> 95:06] right? So there is no strict requirement. You can. And also, there is no strict requirement in terms
+[95:06 -> 95:12] of the deliverables, right? It can be just a slide, it can be full prototype, it can be partial prototype.
+[95:14 -> 95:19] But I can share some examples that, you know, these can be some potential examples that you can work
+[95:19 -> 95:25] on and build. But again, the expectation is not to build a fully working production ready system.
+[95:25 -> 95:31] It can be even a slide or ideas, it can also stop at the ideation phase, you know.
+[95:31 -> 95:34] It's all up to you.
+[95:34 -> 95:39] I mean, many of people in this community are professionals working full time so they may
+[95:39 -> 95:45] not find enough time to necessarily implement something within the six-week spirit.
+[95:45 -> 95:51] Just the idea is to use this community and get feedback and inputs from everyone and then
+[95:51 -> 95:57] we continue and build as much as we can within the next week, within the next six weeks.
+[95:57 -> 96:01] And then after that, potentially it can be continued also and extended.
+[96:01 -> 96:02] Awesome.
+[96:02 -> 96:03] Appreciate that, Ali.
+[96:03 -> 96:04] Thank you.
+[96:04 -> 96:05] Sure.
+[96:05 -> 96:11] I think there are no more questions and we are a bit over time.
+[96:11 -> 96:15] So if there are no more questions, we can end it.
+[96:15 -> 96:18] Again, I want to thank everyone.
+[96:18 -> 96:22] There was a little bit confusion in the beginning in terms of the chats, like questions asked.
+[96:22 -> 96:28] So we'll make sure to introduce some mechanism to prioritize and make sure that all the answers
+[96:28 -> 96:31] would be answered correctly.
+[96:31 -> 96:33] So yeah, thank you so much all for joining.
+[96:33 -> 96:38] Feel free to post your questions in the chats and I'll try to answer them.
+[96:38 -> 96:38] Thank you.
