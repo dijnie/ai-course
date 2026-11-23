@@ -1,0 +1,1980 @@
+[00:00 -> 00:02] All right, so hello everyone.
+[00:02 -> 00:05] This is our demo session and it's very exciting.
+[00:05 -> 00:09] It's probably going to be the most exciting session for me personally,
+[00:09 -> 00:12] because I'm very curious and I read a lot of
+[00:12 -> 00:14] these project titles and they look super interesting.
+[00:14 -> 00:19] So I'm really excited to see what you have built or even if it's partial or
+[00:19 -> 00:23] if it's just an idea or at the ideation phase yet.
+[00:23 -> 00:29] Yeah, and this session I would probably talk less and you folks would talk more.
+[00:29 -> 00:31] So that's also awesome.
+[00:31 -> 00:35] I just want to quickly share a couple of things,
+[00:35 -> 00:37] and then I'll just hand it over to you.
+[00:37 -> 00:42] So we'll go over the projects one by one from top to button.
+[00:42 -> 00:48] Then for any reason if the presenter is not present by the time that they have to present,
+[00:48 -> 00:52] we would skip and then at the very end we would get back to it.
+[00:52 -> 00:55] So these are all the projects that are supposed to present today.
+[00:55 -> 00:57] We have our online projects.
+[00:57 -> 01:00] Let me know if you want to present what it's missing.
+[01:00 -> 01:02] It's not among these.
+[01:02 -> 01:04] So right now it's filtered based on all the people
+[01:04 -> 01:07] that marked yes here.
+[01:07 -> 01:08] So that's that.
+[01:08 -> 01:13] Each presentation, we would approximately give 10 minutes
+[01:13 -> 01:15] for the presentation itself.
+[01:15 -> 01:18] And then a few minutes, like two to three minutes
+[01:18 -> 01:22] for the question answering if there are any questions.
+[01:22 -> 01:25] One thing I want to note that is this project is,
+[01:25 -> 01:36] This session is probably going to be very valuable, not because of the fact that you are presenting, but because of the fact that you can get a lot of feedback from everyone.
+[01:36 -> 01:41] So the feedback is really important and I want to add some verification there.
+[01:42 -> 01:49] Obviously one way to share your feedback regarding the presentations that you are hearing is in the course portal.
+[01:52 -> 01:54] In the course portal on
+[01:55 -> 01:58] in the capstone project channel here.
+[01:58 -> 02:02] So here you can always post your feedback
+[02:02 -> 02:04] after the session, after a day or two,
+[02:04 -> 02:08] or whenever you have any ideas about some of these projects.
+[02:08 -> 02:10] In the meantime, when we also start
+[02:12 -> 02:16] present or going over the presentation for this project,
+[02:17 -> 02:20] in the chat channel, me or Tresa,
+[02:20 -> 02:23] we would type the project title.
+[02:23 -> 02:28] And then you can also provide live feedback in the chat.
+[02:29 -> 02:32] So that later on after we provide the chat history,
+[02:32 -> 02:37] you can easily filter the conversation and see,
+[02:38 -> 02:42] what feedback or what kind of questions people were shared.
+[02:42 -> 02:46] And yeah, that is another thing.
+[02:46 -> 02:48] So just two different ways to share your feedback.
+[02:50 -> 02:53] So I think I covered everything.
+[02:53 -> 02:57] So perhaps we can get it started.
+[02:58 -> 03:03] So I will give it to the, so there are no team names.
+[03:04 -> 03:06] So I would go with the project data
+[03:06 -> 03:08] and then you can, I would stop sharing
+[03:08 -> 03:11] and then you can share your screen or your video
+[03:11 -> 03:13] and then you can start presenting.
+[03:14 -> 03:18] And please try to wrap your presentation in 10 minutes.
+[03:18 -> 03:21] So we can also have like two to three minutes
+[03:21 -> 03:22] for question and answer.
+[03:23 -> 03:29] All right, so we can start with the first project for AI travel agent for flights, hotels, and itinerary.
+[03:31 -> 03:35] Who is gonna present? Please go ahead and share your screen.
+[03:35 -> 03:40] Oh, hi. Thank you, Ali. I'm going to share my screen.
+[03:42 -> 03:46] I sent you a request. Yeah, just accept it. Okay.
+[03:50 -> 03:50] Second.
+[03:53 -> 03:59] Okay. Can you see my screen?
+[03:59 -> 04:11] Yes. Okay, perfect. So first of all, I just want to introduce the team. So it's John,
+[04:11 -> 04:20] Mohamed, Franklin and myself. We built a AI travel planner to find like, to help plan
+[04:20 -> 04:27] like the itinerary, the hotels, and the flights over the last few weeks. I'm going to fill out the
+[04:27 -> 04:31] form now. I'm going to run it. It takes about the minutes and then I'm going to explain the text
+[04:31 -> 04:41] style. So I'm currently in San Francisco and let's say I want to plan a vacation to Chicago. So this
+[04:41 -> 04:43] this is the airport code is ORD.
+[04:43 -> 04:47] And let's say I want to go for one week
+[04:47 -> 04:49] during the holidays.
+[04:51 -> 04:53] That goal.
+[04:53 -> 04:56] I can just simply write down the information
+[04:56 -> 04:58] and press search trip.
+[04:59 -> 05:02] So for the tech stack,
+[05:02 -> 05:05] we use React and byte for the backend.
+[05:05 -> 05:10] For the backend, we use fast CPI in Python.
+[05:10 -> 05:16] and we are using two API SERP API.
+[05:16 -> 05:22] We're using a crew AI for the agents,
+[05:22 -> 05:25] I think it's a multi-agent orchestration,
+[05:25 -> 05:29] and Gemini doing things in background.
+[05:29 -> 05:35] We're also using PyDantic for the model validation.
+[05:35 -> 05:39] So, yeah, it's going to load a little bit.
+[05:39 -> 05:41] Hopefully soon.
+[05:44 -> 05:47] Okay, so now we have the results.
+[05:47 -> 05:50] So the first section is the flight.
+[05:50 -> 05:55] So SERP will do like a Google search and return some flights.
+[05:55 -> 05:59] So we have the United 619.
+[05:59 -> 06:03] This one is 737 and 814.
+[06:03 -> 06:05] And so the AI will choose like, okay,
+[06:05 -> 06:07] if you look at the first one, okay,
+[06:07 -> 06:10] So this is the least expensive one.
+[06:10 -> 06:11] Travel time is the least.
+[06:11 -> 06:16] It's also non-sub, so it's going to choose this one.
+[06:16 -> 06:24] For the hotels, it's going to look at this array.
+[06:24 -> 06:29] And I think it picks the, so it picks the Happy Homes,
+[06:29 -> 06:31] which is $90.
+[06:31 -> 06:36] And the reasoning is that it has a high rating.
+[06:36 -> 06:40] So even if it's not, like it's a bit more expensive,
+[06:40 -> 06:45] expensive at $63, it's gonna choose that one.
+[06:45 -> 06:48] And then finally, it's gonna make an itinerary
+[06:48 -> 06:50] for like the six days.
+[06:50 -> 06:54] So this is the flight information, this is the hotel.
+[06:57 -> 06:59] So yeah, so it would say like, okay, first day,
+[06:59 -> 07:03] we're going to, I write the hotel, there's a transfer,
+[07:03 -> 07:05] you can take a taxi, like a ride share,
+[07:05 -> 07:08] Or you can even look, you can,
+[07:08 -> 07:10] it knows that it's the CTA blue line,
+[07:10 -> 07:15] which is the Chicago like public transportation
+[07:15 -> 07:17] and it gives you direction for that.
+[07:17 -> 07:21] And the rest is just plants like art architecture.
+[07:21 -> 07:24] For example, arts institute of Chicago for the first day,
+[07:25 -> 07:28] go to the museum, museum,
+[07:28 -> 07:32] the campus and immersion, et cetera.
+[07:32 -> 07:37] So yeah, that's basically what we've done.
+[07:37 -> 07:41] And yeah, thank you for listening in.
+[07:43 -> 07:46] Yeah, this is awesome.
+[07:46 -> 07:49] It was really awesome.
+[07:49 -> 07:50] Thank you.
+[07:50 -> 07:54] I can also share the link if anyone wants to try it.
+[07:54 -> 07:55] So I have it.
+[07:57 -> 07:59] Let me try Team Chats.
+[07:59 -> 08:07] Can you also show the behind the code stuff just for us to look at how things are?
+[08:07 -> 08:08] Yes.
+[08:08 -> 08:14] So, let me just hit the charts first.
+[08:14 -> 08:15] Sorry.
+[08:15 -> 08:22] It is doing like, I would suggest like everyone to try and give you feedback and then on the
+[08:22 -> 08:27] November 30th, we'll try to do a commercial demo and see like in the meantime, whatever
+[08:27 -> 08:30] feedback you give us a PDF, any benefit for us?
+[08:30 -> 08:41] Yeah, so the next step is to fully flash this. So we're going to host it on AWS. We're going to
+[08:41 -> 08:51] add more features. So something we're working on is a way for to group the
+[08:51 -> 08:54] the places that we're going to visit together.
+[08:54 -> 09:01] And yes, okay, the agent, yes, it's crew AI.
+[09:01 -> 09:07] Yeah, so I've shared the link if anyone wants to play with.
+[09:07 -> 09:14] This points to my local, my local hosted environments.
+[09:14 -> 09:19] And the GitHub contains the source code.
+[09:19 -> 09:21] if anyone was to take a look.
+[09:24 -> 09:29] Great. Are there any questions? We can follow Ray's dance if you have questions for the team.
+[09:35 -> 09:40] Maybe I can start with my own question. I'm just curious what is your future plan and strategy
+[09:40 -> 09:42] for their project?
+[09:42 -> 09:55] So, yeah, we had some brainstorming session and, yeah, something we could be like, okay,
+[09:55 -> 10:01] how do we fetch the hotels better?
+[10:01 -> 10:05] Could we buy tickets directly?
+[10:05 -> 10:11] If so, how do we integrate this?
+[10:11 -> 10:18] Could we maybe integrate with Stripe or other payments?
+[10:18 -> 10:22] Yeah, obviously the question of monetization came up.
+[10:22 -> 10:25] I think it's still in the work.
+[10:25 -> 10:42] a bit early. Yeah. For the prompts, we do need to fine-tune them. So, for example, the hotel,
+[10:43 -> 10:50] like maybe someone is more interested in the ratings, maybe other people are more interested in
+[10:50 -> 10:54] in just the price.
+[10:54 -> 11:01] So maybe there's a way, like if a user uses more,
+[11:04 -> 11:06] the system can somehow remember.
+[11:06 -> 11:12] Or even in the beginning, if we open the app,
+[11:12 -> 11:14] then we can have like an onboarding session
+[11:14 -> 11:18] where the user will input their preferences.
+[11:18 -> 11:22] Yeah, Mohammed, if you have anything in mind, please.
+[11:22 -> 11:29] So basically, on top of it is like feature planning, we have an ambitious goal.
+[11:29 -> 11:38] If we can really find a really good solution, we are planning to even form a company.
+[11:38 -> 11:43] This is doing this now, but if the community helps us in feature requests and all those
+[11:43 -> 11:46] things, like yeah, probably we should aim for that.
+[11:48 -> 11:52] Yeah, put it. So we have two questions.
+[11:52 -> 11:54] Chetan, do you want to go ahead?
+[11:54 -> 11:59] Yeah, I think the first one probably you already answered, like, you know, in the selection,
+[11:59 -> 12:06] if there can be, of course, like, you know, you are interested in museums or you're interested in what kind of food,
+[12:06 -> 12:11] what kind of, you know, all that kind of or outdoor, how much,
+[12:11 -> 12:19] much sub as much kind of a open text area for you, you know, customer to enter preferences,
+[12:19 -> 12:24] different type of references, not just the places but the food kind of food and all that stuff.
+[12:25 -> 12:31] Yeah, yeah. And that selection, it could be done on the app level,
+[12:31 -> 12:36] maybe like a global settings, or it could be done on the on the form level every time you can
+[12:36 -> 12:45] And you can select what's food or what's kind of attraction.
+[12:45 -> 12:47] Do you want to see?
+[12:47 -> 12:49] Do you want to go for museum?
+[12:49 -> 12:52] Or do you want to go for nature?
+[12:52 -> 12:54] For like the?
+[12:54 -> 12:56] Yeah, we'll have personalized products.
+[12:56 -> 12:57] Yeah.
+[12:57 -> 12:58] Yes.
+[12:58 -> 13:02] And of course, I mean, I guess like any other travel planner,
+[13:02 -> 13:05] like the dates can be a little more flexible.
+[13:05 -> 13:07] you know, that typical plus, plus, minus three days
+[13:07 -> 13:09] or kind of stuff.
+[13:09 -> 13:12] Yes, that's good.
+[13:12 -> 13:13] Thank you.
+[13:13 -> 13:15] That's all.
+[13:15 -> 13:16] Great.
+[13:16 -> 13:19] So while we go to the next question,
+[13:19 -> 13:22] I would like to also invite everyone to share their feedback
+[13:22 -> 13:23] as well in the chat.
+[13:23 -> 13:26] I mean, Theresa, please go ahead and share the project title.
+[13:26 -> 13:30] So, and yes, please, please share your feedback.
+[13:30 -> 13:35] So next question, it's standing lost.
+[13:37 -> 13:39] Yes, hi, can you hear me?
+[13:40 -> 13:41] Yes.
+[13:41 -> 13:44] Okay, hi, this is a great project.
+[13:44 -> 13:46] So this is something I was thinking of doing too.
+[13:46 -> 13:48] I mean, it will be very helpful,
+[13:48 -> 13:50] planning everything.
+[13:50 -> 13:53] My quick question is, where are you getting this information?
+[13:53 -> 13:56] The flight details and the hotel price,
+[13:56 -> 13:59] is that a free service or is that a paid service?
+[13:59 -> 14:01] That's a good question.
+[14:01 -> 14:02] So I think it's a tier service.
+[14:02 -> 14:05] We're using SERP.
+[14:05 -> 14:08] So what SERP does is that it does a Google search,
+[14:08 -> 14:13] because Google flight and Google hotels,
+[14:13 -> 14:16] they don't have a good API.
+[14:16 -> 14:21] So SERP will return this result.
+[14:21 -> 14:27] And we're feeding these to a prop and crew
+[14:27 -> 14:32] to generate the answer.
+[14:32 -> 14:40] Okay, that is free service available to get all these information, one place, you can get the hotel information, like information, right?
+[14:40 -> 14:45] And then the regular itinerary you can ask AI probably, right?
+[14:45 -> 14:46] Yes.
+[14:46 -> 14:49] Yes, the service free.
+[14:49 -> 14:54] So the LMM we're using, I think that costs a lot of goods.
+[14:54 -> 14:59] maybe like a few cents or maybe like a cent or two for every request.
+[14:59 -> 15:00] Okay.
+[15:00 -> 15:01] All right.
+[15:01 -> 15:02] Thank you.
+[15:02 -> 15:03] Yeah.
+[15:03 -> 15:10] And as Adi said, I'm sorry, but I think time is up, but feel free to put your questions into
+[15:10 -> 15:17] the comments and all, all me or Mohammed will answer them.
+[15:17 -> 15:18] Great.
+[15:18 -> 15:19] Yeah. Thanks team.
+[15:19 -> 15:21] It was, it was really great.
+[15:21 -> 15:26] We can go to the next project that is stuck.
+[15:30 -> 15:35] No, yes, stuck summary, no SQL query generation.
+[15:38 -> 15:40] Hey, let me show the screen.
+[15:51 -> 16:03] I probably need to quiz and rejoin just a second.
+[16:03 -> 16:07] Can you guys hear me?
+[16:07 -> 16:09] I am hearing you.
+[16:09 -> 16:10] Okay.
+[16:10 -> 16:11] Yeah.
+[16:11 -> 16:14] Let me hide one more time.
+[16:14 -> 16:16] Okay.
+[16:16 -> 16:20] You guys can see my screen right?
+[16:20 -> 16:21] Yes.
+[16:21 -> 16:23] Okay, perfect.
+[16:23 -> 16:26] So let me quickly share.
+[16:28 -> 16:33] So my project is about a SQL generation two.
+[16:34 -> 16:38] So it's like a rag pipeline system
+[16:38 -> 16:43] where the user can enter a general English text.
+[16:43 -> 16:46] And then we do have a chain memory
+[16:46 -> 16:50] where the US will,
+[16:51 -> 16:53] The UI looks something like this.
+[16:53 -> 16:57] The user, we have few tables that are interconnected with
+[16:57 -> 17:01] primary keys and second keys and foreign keys and all these stuff.
+[17:01 -> 17:06] All the user has to do is just enter the query,
+[17:06 -> 17:12] show me the top five customers by their total purchase amount,
+[17:12 -> 17:16] and then using the query,
+[17:16 -> 17:21] I send a schema to the right sensor schema to my LLM
+[17:21 -> 17:25] and my LLM will be constructing a SQL query.
+[17:25 -> 17:28] And also once the response is,
+[17:30 -> 17:31] response comes back to my system,
+[17:31 -> 17:34] I make, I execute the query using SQLite
+[17:34 -> 17:38] and retrieve the results and show it along with that
+[17:38 -> 17:39] based on those results that I received,
+[17:39 -> 17:44] LLM also gives me the insights of what are the things
+[17:44 -> 17:46] that we're going on with these customers.
+[17:46 -> 17:48] So it's mostly like a data analytics project.
+[17:48 -> 17:52] Along with that, I also created a conversation history.
+[17:52 -> 17:54] For example, this is my first question.
+[17:54 -> 17:56] And my next question is,
+[17:56 -> 17:59] which product category made most revenue this quarter?
+[17:59 -> 18:01] And you can also see the SQL query
+[18:01 -> 18:02] getting created over here.
+[18:02 -> 18:03] Let me move this a bit.
+[18:03 -> 18:22] So electronics is the highest revenue that was created for this year. I also can go back to previous years as well show me total sales per region.
+[18:22 -> 18:26] So we do have few regions like California, Texas and other places.
+[18:26 -> 18:32] So it goes into multiple tables, creates a constructive query and fetches those results for us.
+[18:32 -> 18:36] I also go over the text tag and everything.
+[18:44 -> 18:48] So these are the total sales of California, Florida, Illinois, and here are in Texas.
+[18:48 -> 18:56] access and some of the AI generated insights are sales over use and all these details with
+[18:56 -> 19:02] total revenue overall sales for all the regions and percentage clarification of California
+[19:02 -> 19:11] has 57% all this useful insights that are needed for sales folks. And I'll just run one more
+[19:11 -> 19:15] I can also change, I mean, it's not,
+[19:15 -> 19:19] these are just static queries that I've just picked up.
+[19:19 -> 19:22] I can also move to a difference ESS as well,
+[19:22 -> 19:27] the data that I have added is between 2023 to 2025.
+[19:33 -> 19:36] I see two folks, but while it's running,
+[19:36 -> 19:38] you guys can ask the question.
+[19:38 -> 19:38] Bye, Bob.
+[19:41 -> 19:47] Hey, so how is this answers that grounded?
+[19:47 -> 19:53] Sure. I mean, quickly go over the architecture of this.
+[19:53 -> 19:56] So how this works is,
+[19:56 -> 20:00] use it as the question and we do have a chat memory manager
+[20:00 -> 20:03] which stores the conversation history and also provides a context to
+[20:03 -> 20:08] the follow up questions that goes into it and maintains last,
+[20:08 -> 20:10] sorry for the background noise.
+[20:10 -> 20:16] and what we are doing is let me quickly go with this.
+[20:16 -> 20:26] So we do have a generated.py which calls a schema SQL file
+[20:26 -> 20:30] that loads the schema into our SQLite table,
+[20:30 -> 20:32] which is this RitalDB.
+[20:32 -> 20:36] Then once we run this generate data.py,
+[20:36 -> 20:38] What it does is it has
+[20:38 -> 20:45] a different prompts explaining what data that is being injected into our DB.
+[20:45 -> 20:50] So the DB ingestion is also being generated by our LLM.
+[20:50 -> 20:53] Also, it knows all the structures and context that are going
+[20:53 -> 20:57] behind different tables regarding the relationships and all.
+[20:57 -> 20:58] Along with the schema generation,
+[20:58 -> 21:01] it also generates me the schema metadata,
+[21:01 -> 21:05] which this is also LLM generated because while the data is
+[21:05 -> 21:09] been ingested, LLM knows the relationship between the tables.
+[21:09 -> 21:12] It creates a schema metadata information,
+[21:12 -> 21:15] which we use in order to store into our embedding.
+[21:18 -> 21:21] So this is where the schema generator receives
+[21:21 -> 21:23] a natural language question.
+[21:23 -> 21:25] And here is where the schema editor is.
+[21:25 -> 21:30] The vector store has the information about the metadata
+[21:30 -> 21:33] and as well as each description about the columns
+[21:33 -> 21:34] and the table relationship.
+[21:34 -> 21:38] And also I'm also providing some of the sample queries
+[21:38 -> 21:41] to help LLM understand what if I send this,
+[21:41 -> 21:44] what if I send that, how to join them.
+[21:44 -> 21:49] And also in the prompt, if you see some of the questions
+[21:50 -> 21:52] that I've been sending,
+[21:54 -> 21:57] this is for that is a database.py.
+[22:01 -> 22:02] And
+[22:04 -> 22:15] Yeah, if you're seeing some specific dates and all how these, how do you have to query and
+[22:15 -> 22:19] all this kind of crucial information that we are sending to the prompts, helping it to connect
+[22:19 -> 22:24] the dots and also making it easier for us in order to fetch the data.
+[22:24 -> 22:28] Some of the critical rules I'm passing in here, like while filtering the category always
+[22:28 -> 22:32] include the category condition example electronics.
+[22:32 -> 22:36] So at times what it's doing is LLM is just giving me the IDs, but I just don't want to see the
+[22:36 -> 22:37] IDs.
+[22:37 -> 22:43] The another example over here is if you see with salesperson generated the highest sales
+[22:43 -> 22:45] in the last month.
+[22:45 -> 22:50] So that's one of the, if you're working in a sales company, then that's some of the information
+[22:50 -> 22:56] that which everyone wants to see in order to see the revenue and also the income that they
+[22:56 -> 22:57] are getting.
+[22:57 -> 22:59] So earlier it was just giving me the salesperson ID.
+[22:59 -> 23:01] Now it gives you the name of the salespersonate.
+[23:01 -> 23:04] total sales that person had done.
+[23:04 -> 23:07] So if you're seeing in here,
+[23:09 -> 23:11] yeah, for queries and trying to get to the customer sales
+[23:11 -> 23:14] person product, always include their names,
+[23:14 -> 23:18] not just their IDs and these kind of prompt validations
+[23:18 -> 23:21] that I've been doing in order to get this to shape.
+[23:21 -> 23:24] It's not 100% perfectly working,
+[23:24 -> 23:26] but I'm also providing some of the sample queries
+[23:26 -> 23:30] in the prompt itself, helping it to connect the dots
+[23:30 -> 23:33] and make things easier and LLM,
+[23:33 -> 23:38] instead of hallucinating about what query it has to give.
+[23:39 -> 23:41] It also just follows these guidelines
+[23:41 -> 23:45] and try to construct as a robust query as it can.
+[23:45 -> 23:48] And this system also have a retry mechanism.
+[23:48 -> 23:53] If by any chance, while LLM is trying to execute the query
+[23:53 -> 23:57] and the validation failed, we are using React Retry.
+[23:57 -> 24:00] So it tries to re-execute and re-constitute that query
+[24:00 -> 24:05] using the prompt again and make sure there are no run time errors.
+[24:05 -> 24:10] If there are any run time errors and no data is being received,
+[24:10 -> 24:15] then it's pretty much not doing much.
+[24:15 -> 24:19] It just gives you the query and then let it have an empty data.
+[24:19 -> 24:22] That's pretty much to it.
+[24:22 -> 24:25] I will take the questions.
+[24:25 -> 24:26] This is awesome.
+[24:26 -> 24:28] I just one follow up question, right?
+[24:28 -> 24:33] So most of your queries will be regarding reading the data,
+[24:33 -> 24:35] right, joining the table and all those things.
+[24:35 -> 24:36] Exactly.
+[24:36 -> 24:36] Yeah.
+[24:36 -> 24:39] Because like we had an incident where AI
+[24:39 -> 24:40] agent did it in the whole database,
+[24:40 -> 24:41] you don't have something like that.
+[24:41 -> 24:42] Yeah.
+[24:42 -> 24:43] It's supposed to be just reading it.
+[24:43 -> 24:44] Yeah.
+[24:44 -> 24:46] It's just a reading the data.
+[24:46 -> 24:47] Yeah.
+[24:47 -> 24:51] I mean, the text generation used LLM as well instead of me
+[24:51 -> 24:55] trying to go to different tools that are like mockru and all,
+[24:55 -> 24:57] in order to generate those schema manually, I was like,
+[24:57 -> 25:02] okay, anyway, I need this schema metadata in here.
+[25:02 -> 25:06] So why not just use this SQL in order to query structure
+[25:06 -> 25:08] in order to pass it to LLM that way,
+[25:08 -> 25:10] it can just generate this data on the fly,
+[25:10 -> 25:12] I don't get loading the data for me.
+[25:12 -> 25:16] I can also quickly show the logs of how this looks,
+[25:16 -> 25:18] because if I start running this table,
+[25:18 -> 25:19] it's gonna take a little while.
+[25:19 -> 25:22] So I just, so if you see when I start the application
+[25:22 -> 25:28] or to load the data, it says it found five tables in this schema.sequel and then start
+[25:28 -> 25:33] generating the metadata for all the tables. And then once the metadata has been generated,
+[25:33 -> 25:38] it starts creating about 500, I mean, 100 customers and all this other things. And once
+[25:38 -> 25:45] it's done, it just gives me the data it generated. It's about 100 customers, 20 sales folks, 50
+[25:45 -> 25:51] products and 500 orders and total orders over the time and all this other stuff.
+[25:51 -> 25:52] Okay.
+[25:52 -> 25:56] So, you can go back to your architecture diagram.
+[25:56 -> 26:01] You're using the Quay vector d before relevance schema.
+[26:01 -> 26:05] So how exactly are you using that if you can elaborate on it?
+[26:05 -> 26:06] For the right.
+[26:06 -> 26:11] So all right, does is it has the data of the schema.
+[26:11 -> 26:14] This schema method is a very important thing.
+[26:14 -> 26:15] for the right.
+[26:15 -> 26:20] So all RAG does is it has the data of the schema,
+[26:20 -> 26:22] the schema metadata.json,
+[26:22 -> 26:24] which is embedded into the vector DB.
+[26:24 -> 26:26] And when the user asks the question,
+[26:26 -> 26:29] it tries to find the relevant description of it,
+[26:29 -> 26:32] as of it's just facing on description of the column data.
+[26:32 -> 26:35] But after it picks up the relevant description in here,
+[26:35 -> 26:39] for example, if you ask which salesperson
+[26:39 -> 26:41] has generated the last moment, right?
+[26:41 -> 26:45] So it goes and searches for the salesperson metadata in here.
+[26:45 -> 26:51] And then it also sees orders in here, highest sales.
+[26:51 -> 26:54] So it also sees for the order count and also it.
+[27:03 -> 27:05] I think I got muted maybe ran out time,
+[27:05 -> 27:08] but it sends these kind of relevant information
+[27:08 -> 27:11] to the LLM with the schema and sample query.
+[27:11 -> 27:16] so LLM can relate it and then try to give us accurate information here.
+[27:16 -> 27:18] Thanks, everyone.
+[27:18 -> 27:18] Last question.
+[27:18 -> 27:20] Which LLM are you using?
+[27:20 -> 27:21] I'm using chatability.
+[27:21 -> 27:23] I'm opening it.
+[27:23 -> 27:25] Thanks.
+[27:25 -> 27:26] Sorry for the mute.
+[27:26 -> 27:28] That was my bad.
+[27:28 -> 27:30] We can take two more questions.
+[27:30 -> 27:34] And in the meantime, please share your feedbacks in the chat.
+[27:34 -> 27:34] Sure.
+[27:34 -> 27:36] I'd also check this into GitHub.
+[27:36 -> 27:38] I was just done by yesterday night.
+[27:38 -> 27:40] So I didn't get much time.
+[27:40 -> 27:42] Yeah, that's great. Thanks.
+[27:42 -> 27:44] Siripans, please go next.
+[27:44 -> 27:46] Yeah, quick question.
+[27:46 -> 27:46] Great job.
+[27:46 -> 27:49] So that on this one, it's quick.
+[27:49 -> 27:51] So what is the size of the DB?
+[27:51 -> 27:53] So we said 100 rows around,
+[27:53 -> 27:55] yeah, it's the limitation on that one.
+[27:55 -> 27:57] No, I mean, I was now,
+[27:57 -> 27:59] I haven't tested the size of it that much,
+[27:59 -> 28:04] but it has about like 1500 items in there.
+[28:04 -> 28:08] So what if we actually connect this to a larger database,
+[28:08 -> 28:12] but would rag embed all that into a vector DB?
+[28:12 -> 28:14] Is there a size limitation there to put it in?
+[28:14 -> 28:17] But rag is not storing the actual data.
+[28:17 -> 28:19] It's just storing the schema.
+[28:20 -> 28:21] So it should be fine.
+[28:22 -> 28:24] So if it stores and data, that would be problematic.
+[28:24 -> 28:26] But all it's doing is just storing the schema
+[28:26 -> 28:29] along with the sample queries and their relationships.
+[28:29 -> 28:30] That's about it.
+[28:32 -> 28:34] So it's plain text, so rag can store it pretty large.
+[28:34 -> 28:36] It's based on your size of the system
+[28:36 -> 28:38] and also how complicated the relationship
+[28:38 -> 28:40] between each database and all.
+[28:40 -> 28:42] So yeah, it should be a bit harder.
+[28:42 -> 28:45] I want to prepare the SQL way that that's
+[28:45 -> 28:48] when it goes to the database and queries that
+[28:48 -> 28:49] and gets started.
+[28:49 -> 28:49] Exactly.
+[28:49 -> 28:50] OK.
+[28:50 -> 28:50] Exactly.
+[28:50 -> 28:51] Yeah.
+[28:51 -> 28:52] Thank you.
+[28:52 -> 28:55] To stick to the schedule, we'll take one more question
+[28:55 -> 28:57] and the rest can be posted in the chat.
+[28:57 -> 28:59] Harpreet, please go next.
+[28:59 -> 29:00] Thanks, Ali.
+[29:00 -> 29:03] See that this is a great presentation.
+[29:03 -> 29:05] I have two questions.
+[29:05 -> 29:07] The chat memory manager, which you mentioned,
+[29:07 -> 29:11] is it like a hand coded thing or is it some library that's?
+[29:11 -> 29:12] It's like chain.
+[29:12 -> 29:14] I think they can much into like chain
+[29:14 -> 29:17] and trying to see what are the features that they have.
+[29:17 -> 29:19] OK, so Langchim's library of Save and Chain.
+[29:19 -> 29:25] OK, so the other one is does it have since it's chat memory,
+[29:25 -> 29:27] can you do a follow up question saying that once it returns
+[29:27 -> 29:32] it results, you say that give me the details of California,
+[29:32 -> 29:33] let's say, right?
+[29:33 -> 29:35] So we conducted that the last query was X,
+[29:35 -> 29:39] and now I have to just do additional clauses on it.
+[29:39 -> 29:44] Yeah, so I think there should be a question similar to that.
+[29:48 -> 29:49] Yeah, that's okay, even let me know.
+[29:49 -> 29:50] Yeah, sure.
+[29:50 -> 29:51] Yeah, it should be able to,
+[29:51 -> 29:54] it has a context memory as well.
+[29:54 -> 29:56] It should be able to fetch that information for you.
+[29:56 -> 29:58] Okay, thank you.
+[29:58 -> 30:00] Yeah.
+[30:00 -> 30:02] Great, thanks Tim.
+[30:02 -> 30:06] go to the next project, agenting AI carrier assistant.
+[30:06 -> 30:09] Hey, good morning everyone.
+[30:09 -> 30:15] Let me share my screen.
+[30:15 -> 30:22] I hope you're able to see my screen.
+[30:22 -> 30:23] Yes.
+[30:23 -> 30:24] Okay.
+[30:24 -> 30:32] So, so basically it's a prototype and what might as like I'm using a rack.
+[30:32 -> 30:40] system and what it does is like it reads any resume as an input, it will basically chunk
+[30:40 -> 30:48] the resume and use the converted to a vector DB using the face API and then using the conversational
+[30:48 -> 30:57] retrieval chain basically it will help to analyze your resume and auto summarize it and once
+[30:57 -> 31:00] Basically from the resume, you can get your key skills,
+[31:00 -> 31:04] the top 10 or seven eight skills that basically I want
+[31:04 -> 31:06] to find my job on.
+[31:06 -> 31:11] And then the next step is it talks to a real jobs API portal
+[31:11 -> 31:12] called Remotive.
+[31:14 -> 31:17] And once it does that basically,
+[31:17 -> 31:19] it based on my skills at the seven eight skills
+[31:19 -> 31:22] that you've determined, it goes and it queries
+[31:22 -> 31:24] the Remotive API.
+[31:24 -> 31:26] and it will find at least like,
+[31:26 -> 31:28] it finds a bunch of jobs, but right now limited
+[31:28 -> 31:31] to like top five jobs.
+[31:31 -> 31:35] And once it does that, it will return me the response.
+[31:35 -> 31:39] And then I draft an email saying that
+[31:40 -> 31:45] this is the basically the URL, the company name.
+[31:45 -> 31:46] And based on my scale set,
+[31:46 -> 31:48] it helps me to using the LLM,
+[31:48 -> 31:52] I draft an email for an application to the company.
+[31:52 -> 31:55] So that's the idea.
+[31:55 -> 32:04] Like this is just an initial prototype and the next steps are would be to take it to a commercial level to deploy it on AWS ECS instance.
+[32:04 -> 32:17] Then I want to integrate it with a more number of APIs like LinkedIn indeed greenhouse so that basically the idea is like I give it feed my resume and go grab my coffee.
+[32:17 -> 32:20] it should go and automatically fetch me the jobs
+[32:20 -> 32:23] based on my skill sets and it automatically goes
+[32:23 -> 32:28] and downloads right now it's downloading the content,
+[32:28 -> 32:29] but eventually I want to take it
+[32:29 -> 32:33] so that it can directly email those companies
+[32:33 -> 32:34] or the recruiters.
+[32:35 -> 32:38] So for that I would probably need a OAuth based authentication
+[32:38 -> 32:40] for these various sites.
+[32:41 -> 32:43] Then I want to train this
+[32:43 -> 32:50] So that it becomes a personal air recruiter with different preferences that I have.
+[32:50 -> 32:59] Maybe I have different kinds of skill sets and I want to make sure if I want to apply to different companies based on those skill sets.
+[32:59 -> 33:07] So match the skill set with the company names and then apply instead of going to regular job portal.
+[33:07 -> 33:22] And plus I want to even have like a chat system wherein I can directly ask questions and say that find me a staff engineer role at Qualcomm saying being the 180k plus.
+[33:22 -> 33:26] So based on the salary range, I want to find jobs.
+[33:26 -> 33:30] Automate emails as per quality.
+[33:30 -> 33:34] Then I want to also do like it should be like a smart salary negotiator.
+[33:34 -> 33:41] So based on levels.fi, it can grab that information of what job I've applied for.
+[33:41 -> 33:47] And if I secure the job, then basically it should be able to suggest me what kind of salary
+[33:47 -> 33:54] negotiation I can do without me doing like doing actual research and finding going on the
+[33:54 -> 33:55] web.
+[33:55 -> 33:58] So the agent should be able to handle all these things.
+[33:58 -> 34:04] next is like a to make it commercial obviously have to train it for hundreds and thousands of resumes
+[34:05 -> 34:09] and eventually I would like to like track the jobs viewed and how many people applied
+[34:10 -> 34:15] and then what was the interview conversation rate and then also from the resume it should
+[34:15 -> 34:21] be able the agent should be able to identify any skills cap and suggest any trainings for that
+[34:21 -> 34:27] particular resume then eventually the portal can also have like an affiliate marketplace where in
+[34:27 -> 34:34] in, I can partner with different agencies like say byte, byte, go, which already has
+[34:34 -> 34:41] an interview course. So based on your resume and skills, it can find some courses and also
+[34:41 -> 34:46] recommend certain number of courses. So it can be a recommendation system as well. And
+[34:46 -> 34:55] eventually the interview preparation. So right now this is running on my local machine.
+[34:55 -> 35:00] I can just show the UI directly, I think.
+[35:00 -> 35:02] It's a little bit slow, but because running on my local
+[35:02 -> 35:11] machine, but eventually, I will to feed my resume and run it.
+[35:17 -> 35:18] I should have rather shown by.
+[35:25 -> 35:34] I can take questions and also I've tried to put it on, I was trying this, the Google
+[35:34 -> 35:35] Colab.
+[35:35 -> 35:41] So it works over here on the Google Colab basically, it takes that as you may input, it
+[35:41 -> 35:49] uses the whatever I think I have taken some pieces of code from Ali's tutorials or whatever
+[35:49 -> 35:50] he had shared.
+[35:50 -> 35:53] you try to reuse that and repurpose that.
+[35:53 -> 35:58] I'm using here Google Jammer 2 billion instruction
+[35:58 -> 35:59] model as the initial model.
+[35:59 -> 36:00] So I'm loading the model.
+[36:00 -> 36:03] Then I'm basically using certain keywords
+[36:03 -> 36:10] to find the designation, how to summarize my resume.
+[36:10 -> 36:14] So it's basically giving me this output in 8 to 10 sentences.
+[36:14 -> 36:15] What is the resume?
+[36:15 -> 36:17] What is my designation?
+[36:17 -> 36:25] And then it's equiring the technologies that I'm interested in.
+[36:25 -> 36:28] I mean, this is a sample, like I'm trying to give the prompt.
+[36:36 -> 36:40] And then it's retrieving meter top scales along with the designation that I'm interested in.
+[36:41 -> 36:44] And then this will go and query the remote to API.
+[36:47 -> 36:55] It fetches me these bunch of jobs, whatever it matches my skill sets.
+[36:55 -> 37:02] And then I'm summarizing it this way like based on what I want, like the job name, the company
+[37:02 -> 37:08] name and the URL if I want to go and check the details of the job, it can show me that
+[37:08 -> 37:15] eventually I'm trying to draft an email saying with the use of LUM and this automatically
+[37:15 -> 37:29] drafts me an email and gives me and I'll ask not believe this is the application for different
+[37:29 -> 37:34] jobs and I'm totally able to create a folder store all these jobs in a text format and I
+[37:34 -> 37:41] can just copy paste and send emails out if I want to.
+[37:41 -> 37:43] One challenge I faced is like I was trying to make it
+[37:43 -> 37:46] agent TK using tools that Ali had shared.
+[37:46 -> 37:51] So I used a different, I tried different modules like
+[37:51 -> 37:59] Gemma, different kinds of like models I tried to use, but
+[37:59 -> 38:02] however I'm facing an issue out of memory.
+[38:02 -> 38:05] So when the model tries to think and fetch the data,
+[38:05 -> 38:09] it eventually it goes out of memory.
+[38:09 -> 38:11] So that's one issue I'm facing with.
+[38:11 -> 38:12] If I'm trying to use a tool and use an agent
+[38:12 -> 38:14] to KI based approach.
+[38:14 -> 38:17] So that's why I moved to this rack based approach
+[38:17 -> 38:18] and it worked fine like for me.
+[38:21 -> 38:22] It's still running, but
+[38:26 -> 38:27] any questions like
+[38:38 -> 38:39] Hello?
+[38:39 -> 38:43] Thank you so much. It's really great.
+[38:43 -> 38:46] It's a very simple idea.
+[38:46 -> 38:54] No, that's awesome. I mean, a lot of issues that you face so that you had to switch to different things. Those are really normal. So that's basically there.
+[38:54 -> 38:59] Yeah, I learned a lot actually. That is a face like a lot of issues. So that's the decision.
+[38:59 -> 39:01] Yeah, you know, welcome to real world.
+[39:01 -> 39:02] So,
+[39:02 -> 39:05] all right, so we have one question. Please go ahead.
+[39:05 -> 39:16] ahead. Just one quick question about sending the emails automatically. I know that is a good idea
+[39:16 -> 39:21] like matching and finding the company and then sending it without the person knowing it. That
+[39:21 -> 39:27] can be a little bit risky. Right, right. So right now that's the reason I'm not sending an email.
+[39:27 -> 39:33] I'm just downloading everything. What the recommendation is then Manulil go across it and then basically
+[39:33 -> 39:38] but yeah, I get what you're saying, probably think about it more maybe.
+[39:38 -> 39:41] Right. Yeah.
+[39:41 -> 39:45] For you and when you kind of you make it as a commercial thing of,
+[39:45 -> 39:48] you should give it to other people. Then it's kind of a,
+[39:48 -> 39:50] but thank you. I'm good job.
+[39:50 -> 39:51] Thank you.
+[39:51 -> 39:58] Any other questions?
+[39:58 -> 40:05] Give some output.
+[40:05 -> 40:07] Oh, the output came up.
+[40:07 -> 40:08] It's coming.
+[40:08 -> 40:09] It keeps coming.
+[40:09 -> 40:15] It takes time.
+[40:15 -> 40:21] That's really good.
+[40:21 -> 40:27] Yeah, whatever I showed you here at the same output, basically it will give us like it will create all this
+[40:29 -> 40:32] The designation the key skills it will go magic
+[40:36 -> 40:41] It'll fetch these jobs the same output is shown on the UI as well and
+[40:42 -> 40:44] Then this is the sample draft email
+[40:46 -> 40:48] And either application that it's stored for me locally
+[40:51 -> 41:00] Yeah, great. Awesome work. Please, if you have feedback, folks, share in the chat for this
+[41:00 -> 41:11] project. And we can move to the next one, financial agent.
+[41:11 -> 41:19] Okay, that was a welcome kind of.
+[41:19 -> 41:21] Okay, go ahead.
+[41:21 -> 41:22] Thanks, honey.
+[41:22 -> 41:29] Okay, so just one quick disclaimer, I am in San Raman and we are getting hit by Earthquake.
+[41:29 -> 41:31] So if you see me running, that's the reason.
+[41:31 -> 41:34] But then we start.
+[41:34 -> 41:39] So before I start, I just want to say this presentation, it's isn't just about what
+[41:39 -> 41:43] I built during the course but also what I learned along the way and I'll be sharing
+[41:43 -> 41:49] both the project itself and the key lessons that came out of the whole process. So let
+[41:49 -> 41:51] me share my screen quickly.
+[41:51 -> 42:08] Okay, I'll just be back one second.
+[42:08 -> 42:21] I need to restro.
+[42:21 -> 42:23] is still seeing the breath of my sugar screen.
+[42:27 -> 42:28] There you are.
+[42:28 -> 42:29] Thank you.
+[42:51 -> 42:53] Okay.
+[42:53 -> 43:20] You can see my screen, right?
+[43:20 -> 43:26] I can see it's loading right now, but I can see your screen. Yes. Okay.
+[43:26 -> 43:34] So, yeah. Okay. Yeah. Basically, I build this 10k IQ. It's basically AI powered financial
+[43:34 -> 43:41] analysis with citations. And why did I build it? This is basically a report that I read where
+[43:41 -> 43:49] we said that 47% of US adults use charge GPT for stock advice. And as we know, all
+[43:49 -> 43:52] LLMs would hallucinate at some point, right?
+[43:52 -> 43:54] And at times you would not see citations,
+[43:54 -> 43:57] use the outdated data and so on.
+[43:57 -> 44:02] So if we give our LLM very specific financial information
+[44:02 -> 44:04] and ground that as a trip,
+[44:04 -> 44:06] that gives more relevant information.
+[44:06 -> 44:09] And that's the reason behind this project.
+[44:10 -> 44:13] So what I built was 10K IQ
+[44:13 -> 44:14] and
+[44:19 -> 44:26] This is a simple chat interface and let me open this debug log so that it's easy.
+[44:26 -> 44:37] So I can ask any questions about what is Apple's revenue and what this does is goes through multiple phases.
+[44:37 -> 44:44] So it will go through a planning phase, then we'll go and search the chunked data and then give it to the LLM.
+[44:44 -> 44:47] Now, and it will also keep on telling you,
+[44:47 -> 44:51] okay, how much time each step took
+[44:51 -> 44:53] and so that you know what's happening.
+[44:53 -> 44:56] And since it's more of a learning experience,
+[44:56 -> 45:02] I have also put all of these thinking process that's happening
+[45:02 -> 45:04] in the logs out here.
+[45:04 -> 45:06] So you can actually see what's happening.
+[45:06 -> 45:09] So for example, here I give the query,
+[45:09 -> 45:12] it's going to do a pre-processing step on the query,
+[45:12 -> 45:18] and once the pre-processing step is done, it's going to say, hey, do I need to download
+[45:19 -> 45:28] data for this? If it's already there, then it will go create a embedding for the query,
+[45:28 -> 45:35] because all the chunks are stored in a vector database with the specific embedding itself.
+[45:35 -> 45:40] of it's actually downloading everything.
+[45:40 -> 45:43] And you cannot do a vector database lookup
+[45:43 -> 45:44] if you do not have the same embedding.
+[45:44 -> 45:46] You see here it is actually embedding all the chunks
+[45:46 -> 45:49] and stuff like that, right?
+[45:49 -> 45:53] So once it does, then it goes and sends those chunks
+[45:53 -> 45:56] to the LLM to ground that query from.
+[45:56 -> 45:59] So if you look at here, here it's gonna say,
+[45:59 -> 46:02] I'm just pause this for a second.
+[46:02 -> 46:04] Here it says, as a sub-dimensional.
+[46:03 -> 46:10] 28, 20, 24, this is what it was, and then it will say that, okay, these are the citations
+[46:10 -> 46:17] that out of the 10k file name on item 8, this is what the revenue is there.
+[46:17 -> 46:21] And it also gives the confidence score for each of it.
+[46:21 -> 46:26] So you know that, okay, if the confidence score is less, that means the chance of it
+[46:26 -> 46:29] being correct is less, right?
+[46:29 -> 46:35] And we have I have set up the confidence score as 50 that means return me chunks all where
+[46:35 -> 46:40] the confidence score is more than 50% and this is helpful.
+[46:40 -> 46:54] So this was the very basic thing that I built initially and if I go back.
+[46:54 -> 46:56] I want to test the whole pipeline, right?
+[46:56 -> 47:02] So a basic use query, do a single rag agent which goes, downloads and embeds it, adds the
+[47:02 -> 47:05] search query and then generates output.
+[47:05 -> 47:08] And in the output you will see the response and the citations.
+[47:08 -> 47:14] And initially I had the debug panel but being version 1 it was very limited.
+[47:14 -> 47:16] So it did not have conversation history memory.
+[47:16 -> 47:21] So if I go and now ask, hey, how much was the iPhone revenue?
+[47:21 -> 47:26] It would not understand that I'm asking about Apple, right?
+[47:26 -> 47:29] And everything was done by a single agent itself.
+[47:29 -> 47:31] So obviously it's not a multi-agent.
+[47:31 -> 47:34] The output was just fixed.
+[47:34 -> 47:40] And my stack was simple, fast API, quadrant as the vector database in the background.
+[47:40 -> 47:47] And Ollama was the tool that I was using for hosting all my LLMs, right?
+[47:47 -> 47:54] And the model was llama 3.1 8B that is hosted, but on my local machine it was 3B.
+[47:54 -> 47:57] Obviously my local machine is not that strong.
+[47:57 -> 48:01] And the embedding model I use was NOMIC embed text.
+[48:01 -> 48:09] So all this was good as first version, but to make it much more smarter, what I did was
+[48:09 -> 48:11] started giving it memory.
+[48:11 -> 48:13] And how do you give memory?
+[48:13 -> 48:18] I use Langruff in the background and Langruff has a concept called as check pointing.
+[48:18 -> 48:23] And when you give check pointing, it stores every stage of the graph.
+[48:23 -> 48:27] Now to give you a little bit more context.
+[48:27 -> 48:37] So if I take this query and give it to Chan Chippity.
+[48:37 -> 48:46] So I'm asking just to 10k filing, don't do a web search.
+[48:46 -> 48:53] And what it does is it will go and look at 2024 10k filing
+[48:53 -> 48:55] when there's a 2025 filing also.
+[48:55 -> 48:57] So it's a little outdated.
+[48:57 -> 49:01] But what you would want is the latest information.
+[49:01 -> 49:05] So that's the nuance by using a generic LLM versus a specific
+[49:05 -> 49:13] react tuned L&M. Now if we come back to this and now if I have to give a follow-up question,
+[49:14 -> 49:23] how much was iPhone memory? I have phone revenue. Now it knows that I am talking about Apple and
+[49:23 -> 49:30] it's going to look at those things. Now which checkpointing what also enables us to create
+[49:30 -> 49:38] multiple chat sessions, right? So I could here go and say that who is the CEO of Microsoft?
+[49:39 -> 49:47] And now this is a separate session that is going on in the whole LLM pipeline and the model end
+[49:47 -> 49:53] because it has a session ID and a thread ID associated with it. And this is a separate one that's going
+[49:53 -> 50:01] So that was a big learning and improvement that I had to work on, which was interesting.
+[50:01 -> 50:03] So I'm just going to close this guy.
+[50:03 -> 50:07] Now that simple architecture actually evolved into this thing.
+[50:07 -> 50:14] So now I have a lead agent, which actually takes the first query and then says that what work needs to be done.
+[50:14 -> 50:21] Based on what work, it knows what tools I have available to do that work, and then it gives it to those tools.
+[50:21 -> 50:27] those tools. So I'll come to what deterministic this and that tool is the planner and the
+[50:27 -> 50:33] rag agent which does the planning of what needs to be done and the rag agent to actually go get
+[50:33 -> 50:38] data from vector and give it to the LLM. And finally then there's a synthesizer agent
+[50:38 -> 50:45] which actually takes the output from the LLM and creates it into a UI that can be given to the front
+[50:45 -> 50:53] And obviously, I use the Langruff Check pointer, which stores directly into Postgres SQL, the
+[50:53 -> 50:56] whole conversation memory.
+[50:56 -> 51:03] And data layer, we have got Postgres SQL, which stores the metadata of all the 10k filings
+[51:03 -> 51:12] that we download, the coderint vector DB, which uses 768-dimension encoding methods that we
+[51:12 -> 51:19] have. Initially, we started with 384, but since I got a more powerful GP, I could go higher,
+[51:20 -> 51:27] so that the performance of the semantic matches is much better. And Ollama is 3.18b.
+[51:30 -> 51:34] So if I have to walk through the sequence of how things flows,
+[51:34 -> 51:39] This is how things work.
+[51:39 -> 51:44] So you have the user who says what is the Apple's revenue?
+[51:44 -> 51:48] What it does is takes the session ID from local storage if it's a follow up question.
+[51:48 -> 51:53] Otherwise, we'll create a session ID, send it to the backend.
+[51:53 -> 52:02] Here there is a singleton checkpointer which will go and go get the state of the line graph
+[52:02 -> 52:06] for this specific chat session, right?
+[52:06 -> 52:10] And it will load everything and that is used for future context.
+[52:10 -> 52:14] Now, the next step it does is goes to the planner
+[52:14 -> 52:17] and says that, hey, let's plan what the query needs to do,
+[52:17 -> 52:19] what the whole Python has to do.
+[52:19 -> 52:23] Once we get the plan, what we do is execute
+[52:23 -> 52:24] the actual RAC search.
+[52:24 -> 52:28] That means no vector search, where you give the metadata
+[52:28 -> 52:31] as Apple and start another metadata on what sections
+[52:31 -> 52:38] to look for and I'll go through that and top key what how many chunks we want and what confidence
+[52:38 -> 52:46] score we have. Once we have that you take the content chunks and give it to the LLM to generate
+[52:46 -> 52:53] the content. This is where we are hitting the LLM model, right? You give whole chunk, you
+[52:53 -> 52:58] give the system prompt, you give the user prompt and it will give you. We already out of time.
+[52:58 -> 53:05] So it will give the formatted answer and then it saves the checkpoint.
+[53:05 -> 53:07] And that's how this flow goes.
+[53:07 -> 53:11] There is more detail architecture on the whole pipeline, but I'll skip that because we're running
+[53:11 -> 53:12] out of time.
+[53:12 -> 53:16] I'll now brush through things quickly.
+[53:16 -> 53:18] Yeah.
+[53:18 -> 53:20] So why this stack?
+[53:20 -> 53:25] Local LMM, O llama, it gives you privacy control because you can store a lot of user information
+[53:25 -> 53:27] later on in this.
+[53:27 -> 53:29] I don't have to worry about the token cost.
+[53:29 -> 53:31] It's a self-hosted infrastructure
+[53:31 -> 53:33] and it will give me predictable performance.
+[53:34 -> 53:35] PostgreSQL and quadrant,
+[53:37 -> 53:39] metadata and vector both is what I can store.
+[53:39 -> 53:42] I can store the checkpointing conversation out here
+[53:42 -> 53:45] and vector search is very, very fast.
+[53:45 -> 53:48] So that's why quadrant out here.
+[53:48 -> 53:51] Langraph, it is production ready patterns.
+[53:51 -> 53:53] I evaluated Lang chain versus Langraph
+[53:53 -> 53:55] and for the use case Langraph stood out
+[53:55 -> 53:58] because it would give me different states of a graph
+[53:58 -> 54:01] and a lot of folking that would be required.
+[54:02 -> 54:03] It has built-in check-pointing,
+[54:03 -> 54:06] so I don't have to worry about saving the state.
+[54:06 -> 54:08] Or saying, architecture,
+[54:08 -> 54:11] you could run multiple agents at the same time.
+[54:11 -> 54:12] So that's very helpful.
+[54:12 -> 54:13] And it has state management.
+[54:15 -> 54:18] Yeah, the key principle was to build to learn,
+[54:18 -> 54:21] not just to deploy, and that's why I went with self-hosting,
+[54:21 -> 54:24] so that I could learn much more nuances
+[54:24 -> 54:26] that come up, otherwise I would not have learned.
+[54:29 -> 54:31] Couple of other things that came up,
+[54:31 -> 54:34] I am running out of time, otherwise I would demo that
+[54:34 -> 54:36] I could do a multi-company search or so.
+[54:36 -> 54:39] Tell me what is the risk and revenue of Apple versus Amazon,
+[54:39 -> 54:44] and it will do a comparison of it.
+[54:44 -> 54:46] When I move, try to do this use case.
+[54:46 -> 54:51] The first thing was my LLM did not work,
+[54:51 -> 54:53] because I said, give me five chunks,
+[54:53 -> 54:55] and it would always give Apple Chunks,
+[54:55 -> 54:56] but not Microsoft Chunks.
+[54:56 -> 55:00] And so it would skew the results.
+[55:00 -> 55:03] The first instinct is, let's re-architect
+[55:03 -> 55:07] so that Microsoft also I could do a multi-agent
+[55:07 -> 55:08] and get the information.
+[55:09 -> 55:11] But it's basically, if you just update
+[55:11 -> 55:13] a little bit of data structure,
+[55:13 -> 55:15] I could just convert the list to a dictionary
+[55:15 -> 55:18] and I could get separate chunks for Apple and Microsoft.
+[55:18 -> 55:22] And this kind of works pretty seamlessly.
+[55:22 -> 55:25] So one thing I learned, simplicity wins.
+[55:25 -> 55:27] Data structure improvements is better
+[55:27 -> 55:29] than changing the architecture at any given point.
+[55:33 -> 55:35] So I think we have to interrupt.
+[55:35 -> 55:38] I didn't want to because it's so amazing
+[55:38 -> 55:41] and it's so impressive, especially the fact
+[55:41 -> 55:44] that you've been managing to do this within a short time.
+[55:44 -> 55:47] And it's almost production ready, I would say, my opinion,
+[55:47 -> 55:50] and the fact that you've been able to do multiple iterations.
+[55:50 -> 55:54] So yes, but just to stick to the timeline,
+[55:54 -> 55:57] let's thank you so much for the presentation
+[55:57 -> 55:59] and let's take questions.
+[55:59 -> 56:01] I just have two different things.
+[56:01 -> 56:03] There's a lot of other things I wanted to show,
+[56:03 -> 56:07] but what I'll just want to show is two things.
+[56:09 -> 56:11] So yeah, this is where I got the GPUs and stuff.
+[56:11 -> 56:15] But yeah, so out here I've got a feature ideas.
+[56:15 -> 56:18] So this is a Google Sheet which is open.
+[56:18 -> 56:21] So if anybody would like to see what next features are built
+[56:21 -> 56:23] because every feature I built, I'm going to share
+[56:23 -> 56:25] what learnings I have.
+[56:25 -> 56:28] Everybody's free to add to this.
+[56:28 -> 56:31] And yeah, that's the one thing that I wanted to kind of
+[56:31 -> 56:34] bring up quickly.
+[56:34 -> 56:36] Yeah, I'm open to questions.
+[56:38 -> 56:39] Thank you.
+[56:39 -> 56:42] Peter, do you want to go ahead?
+[56:42 -> 56:44] Yeah, I just wanted to say it's very impressive.
+[56:44 -> 56:47] And I'm impressed that you bought the domain.
+[56:47 -> 56:50] are you planning on putting it up in cloud
+[56:50 -> 56:53] or just running locally for yourself?
+[56:53 -> 56:54] Yeah, so this is not local.
+[56:54 -> 56:56] Everything is on the cloud.
+[56:56 -> 57:01] So if you hit 10K IQ, you should be able to see this website,
+[57:01 -> 57:03] everything you should be able to work on it.
+[57:06 -> 57:11] So this 10K IQ is actually hosting on these GPU.
+[57:13 -> 57:15] So once you see it.
+[57:15 -> 57:16] Yeah, so it's hosting.
+[57:16 -> 57:18] So anybody can go ahead it.
+[57:19 -> 57:21] Yeah, only thing is, since it's a single GPU,
+[57:21 -> 57:24] you might not get awesome performance,
+[57:24 -> 57:28] but that's one of the next things that I have listed here
+[57:28 -> 57:31] that I want to work on is simple work on inference.
+[57:31 -> 57:32] That's a learning work on.
+[57:33 -> 57:36] Very impressive for actually deploying it.
+[57:36 -> 57:37] Thank you.
+[57:37 -> 57:39] Yeah, just look at Vast.AI.
+[57:39 -> 57:44] It is, this is the GPU that I'm using called Pro 4000.
+[57:44 -> 57:48] and it has a decent amount of memory and stuff.
+[57:48 -> 57:51] So you can always take a good look at it.
+[57:52 -> 57:56] Next question, Svi Kans.
+[57:56 -> 57:59] Yeah. Great presentation,
+[57:59 -> 58:00] Herpith, quick question.
+[58:00 -> 58:01] So on your right, right?
+[58:01 -> 58:02] How are we training your right?
+[58:02 -> 58:08] When I mean, when you're getting the right to convert
+[58:08 -> 58:10] all those into the vector database?
+[58:10 -> 58:14] So that was one of the learning I couldn't touch on,
+[58:14 -> 58:16] is I do a offline processing.
+[58:16 -> 58:21] So I have only list of five companies
+[58:21 -> 58:23] that you can ask questions on.
+[58:23 -> 58:26] So I go and prefetch the 10K from the security
+[58:26 -> 58:29] at-girl website.
+[58:29 -> 58:30] I break those into chunks.
+[58:30 -> 58:34] Those chunks are then embedded using the embedding model
+[58:34 -> 58:36] and then loaded into vector database.
+[58:36 -> 58:38] And that's the main part of it.
+[58:38 -> 58:41] The rest of it is just squaring it, right?
+[58:41 -> 58:46] So if you look here, when you're querying it,
+[58:47 -> 58:48] here is what it does.
+[58:48 -> 58:50] You find embedding one text,
+[58:50 -> 58:53] this is the query that the user entered,
+[58:53 -> 58:55] you embed it using that same embedding model,
+[58:55 -> 58:57] and then you just query it.
+[58:58 -> 59:00] And the vector database is very fast
+[59:00 -> 59:03] because I'm doing a metadata search also,
+[59:03 -> 59:04] which reduces the space lot.
+[59:04 -> 59:07] So it's literally on my laptop, it's within one second.
+[59:08 -> 59:11] So that's how I'm doing a semantic search.
+[59:11 -> 59:12] Okay, thank you.
+[59:15 -> 59:19] Great, thank you so much. It was super awesome and impressive.
+[59:19 -> 59:28] Okay, you go to the next project and the title is Customer Service Part.
+[59:34 -> 59:35] Can you see what's good?
+[59:38 -> 59:38] Yes.
+[59:38 -> 59:48] Okay, so what I have is a customer service bought and it's for a fictitious
+[59:48 -> 59:51] massage company, massage clinic.
+[59:51 -> 59:56] And the company, one of the channels by which the company talks to its
+[59:56 -> 59:58] customers is through telegram.
+[59:58 -> 60:01] So what you're seeing on the left hand side is a telegram chat that the
+[60:01 -> 60:04] customers will use to talk to the clinic.
+[60:04 -> 60:10] And what you see on the left hand side is the admin UI used by the staff of the massage
+[60:10 -> 60:12] partner, right?
+[60:12 -> 60:20] So we can initiate a start, initiate a chat.
+[60:20 -> 60:28] And the, you get a response back hopefully.
+[60:28 -> 60:44] Yeah. So, and let's say, I want to book a massage.
+[60:44 -> 61:02] And on the side, you should be able to see it.
+[61:02 -> 61:13] So I am streaming the messages. So as in when the customer and the LLM interact on the telegram side, you should be able to see the options here.
+[61:13 -> 61:20] So what I'm showing you now is the right part of the project. So let's ask another question.
+[61:43 -> 61:46] And the other name would answer.
+[61:50 -> 61:54] Okay, so I like this one. I'd like to book it. Yes.
+[61:54 -> 62:00] So now you see the agent take part of it. So I do have an agent layer.
+[62:00 -> 62:06] Which if the request from the customer is for booking cancellation or re scheduling.
+[62:06 -> 62:11] It tries to do that on an automated way.
+[62:11 -> 62:13] Let's see if it can do.
+[62:22 -> 62:29] And I'm putting this particular date because I do have a conflicting booking for the state and time,
+[62:29 -> 62:30] so it should not allow it.
+[62:30 -> 62:32] So you can check that.
+[62:36 -> 62:43] Yeah, so it got that.
+[62:43 -> 63:05] So, this time it should go through.
+[63:05 -> 63:19] It did. And if you refresh, you'll see that the booking has happened.
+[63:19 -> 63:37] So, some more questions.
+[63:37 -> 63:41] So, all this is coming from the RAG, the information that we've fed.
+[63:41 -> 63:44] And I'm going to ask the question that I didn't feed it.
+[63:44 -> 63:50] see if the element hallucinates or is able to give the right information. So I'll ask
+[64:14 -> 64:22] Yeah, so it did not make it up and get the right information.
+[64:22 -> 64:25] So that's my project.
+[64:25 -> 64:31] And it's a pretty simple, I basically tried to implement week two and week three of the
+[64:31 -> 64:32] project.
+[64:32 -> 64:36] So there's a rank, there's an agent here.
+[64:36 -> 64:39] And the rest is just web development.
+[64:39 -> 64:41] So open to any questions.
+[64:41 -> 64:52] That's awesome. Thank you so much. And this is great. Any questions? Sandy, please go ahead.
+[64:52 -> 65:08] Hey, thanks for the presentation. It was really nice. So here, right? I just want to understand the
+[65:08 -> 65:10] how your media is about.
+[65:11 -> 65:15] Sure, so the indexing part was done offline.
+[65:15 -> 65:20] So I created some fake data and then I use some Jupyter notebooks
+[65:22 -> 65:24] to have the indexing part done.
+[65:24 -> 65:29] And the retrieval and the generation is part of my backend.
+[65:30 -> 65:33] So I'm exposing it through a services function call
+[65:33 -> 65:36] and in the agentic layer,
+[65:36 -> 65:40] RAG is one function that, one tool that the agent can use.
+[65:40 -> 65:42] So indexing is offline.
+[65:42 -> 65:43] What else?
+[65:43 -> 65:48] I'm using VV8 as the vector store for this,
+[65:48 -> 65:50] because I wanted to do hybrid search,
+[65:50 -> 65:55] and because it offers, as Henry said, metadata filtering
+[65:55 -> 65:56] by default.
+[65:56 -> 65:58] So that's why you chose VV8 for this.
+[66:01 -> 66:02] Thanks, Anad.
+[66:02 -> 66:03] Sure.
+[66:06 -> 66:12] Question. Any other questions?
+[66:12 -> 66:19] I have a question regarding how are you integrating with the calendar and is that agent has a
+[66:19 -> 66:23] tool integration to handle the calendar?
+[66:23 -> 66:25] Did you say calendar?
+[66:25 -> 66:26] Yeah.
+[66:26 -> 66:27] Okay.
+[66:27 -> 66:35] So what I did was my backend uses a post-christ database and for every clinic I have a table
+[66:35 -> 66:37] with its business operating hours.
+[66:37 -> 66:42] So which day, which hours are operating hours.
+[66:42 -> 66:46] And then in the booking flow, the agent also checks this
+[66:46 -> 66:49] against this table to see whether there is,
+[66:49 -> 66:53] it's allowed to have a booking for that particular duration.
+[66:53 -> 66:56] And then makes the booking that way
+[66:56 -> 66:58] and also saves the information to the table.
+[66:58 -> 67:01] So I use, so it's basically querying against that table
+[67:01 -> 67:06] to know if it's allowed to have an appointment
+[67:06 -> 67:08] for a particular date and time.
+[67:11 -> 67:12] Does the answer your question?
+[67:12 -> 67:14] I see, yeah, yeah, yeah.
+[67:14 -> 67:15] That's a clever of doing it.
+[67:15 -> 67:16] Yeah, thank you.
+[67:26 -> 67:27] Any other questions?
+[67:31 -> 67:35] All right, so we can move to the next project.
+[67:35 -> 67:38] All the projects are quite amazing.
+[67:38 -> 67:43] Each of the projects are quite surprising in a positive way.
+[67:43 -> 67:48] Thank you so much and I love the iPhone simulation on the screen.
+[67:48 -> 67:51] So that was pretty cool.
+[67:51 -> 67:52] Thank you.
+[67:52 -> 67:59] Next project is AI photography coach.
+[68:01 -> 68:10] Hello everyone. Can you see me? Yes, we can't see and hear you. Can you hide? Sorry, I'm
+[68:10 -> 68:17] this nighttime in Frankfurt. So my lighting is a little bit off. So talking about photography.
+[68:17 -> 68:21] I can share my screen now.
+[68:21 -> 68:23] Please share your screen.
+[68:23 -> 68:25] Okay.
+[68:25 -> 68:28] Can you see my screen?
+[68:28 -> 68:32] Can you see the presentation?
+[68:32 -> 68:34] Yes, we can see now.
+[68:34 -> 68:35] Okay.
+[68:35 -> 68:36] Thank you.
+[68:36 -> 68:40] Again, sorry, I shouldn't have started with the problem.
+[68:40 -> 68:46] So just to talk about the problem, this is a very peculiar topic.
+[68:46 -> 68:49] Again, it's something very close to my heart photography.
+[68:49 -> 68:55] And I was recently picked it up and I was trying some resources online and of course
+[68:56 -> 68:58] the AI
+[68:58 -> 68:59] generative AI tools
+[68:59 -> 69:04] But what I felt was of course there may be such tool that already exists, but
+[69:05 -> 69:11] learning photographs is overwhelming, you need some kind of grounded information from the LLM,
+[69:11 -> 69:16] which is not hallucinated. So that was kind of the motivation that led me to the
+[69:18 -> 69:26] thought process that maybe if you can develop a kind of photography specific
+[69:26 -> 69:31] the RAG based implementation for this learning experience
+[69:31 -> 69:35] which provides first a Q&A kind of through verified
+[69:35 -> 69:39] resources which has grounded, which is basically you'd harness
+[69:39 -> 69:41] the data for all the photography resources.
+[69:41 -> 69:44] You can scale it, but in my case, I will show you
+[69:44 -> 69:47] how many PDFs I have basically compiled.
+[69:47 -> 69:51] So that becomes your grounded source of information
+[69:51 -> 69:53] for the recommendations and Q&A,
+[69:53 -> 69:55] So, avoiding hallucinations.
+[69:55 -> 70:00] And then the second feature that I actually added today,
+[70:00 -> 70:02] I was not planning to do it today,
+[70:02 -> 70:05] but somehow I made it work was the chain of thought.
+[70:05 -> 70:10] Basically how you can instruct the LLM
+[70:10 -> 70:12] instead of getting a very powerful LLM,
+[70:12 -> 70:15] but through smart prompting and chain of thought prompting
+[70:15 -> 70:20] to make it respond in a particular manner
+[70:20 -> 70:22] and also think in a particular manner
+[70:22 -> 70:30] chain of thought through kind of guided steps. So that makes the LLM return accumulated response.
+[70:31 -> 70:35] And then again, I will show you the temperature settings which I've added for both cases for Q&A,
+[70:35 -> 70:40] what was the temperature for the LLM versus for the creative. So that shows you kind of the
+[70:41 -> 70:45] difference. And then this is the overall architecture. I didn't do a fancy diagram like
+[70:45 -> 70:50] like, I hope everyone's what I hope this gets the gist.
+[70:50 -> 70:52] So the idea is basically you first,
+[70:52 -> 70:55] there is an offline process to ingestion.
+[70:55 -> 70:57] You compile all this PDF,
+[70:57 -> 71:01] feed it to the, like create a,
+[71:01 -> 71:02] a kind of phase data,
+[71:02 -> 71:04] a vector data store out of them
+[71:04 -> 71:06] through the embeddings, et cetera.
+[71:06 -> 71:10] And then the semantic search happens
+[71:10 -> 71:11] from phase,
+[71:11 -> 71:13] a vector data is based on the embeddings
+[71:13 -> 71:14] and the prompt,
+[71:14 -> 71:18] which gets converted into the embedding and paste creates context
+[71:18 -> 71:23] and prompt for the LLM and then LLM basically kind of
+[71:23 -> 71:25] response generates the response.
+[71:25 -> 71:28] This is all through orchestrated to the land chain
+[71:28 -> 71:31] and then the output is basically verified.
+[71:31 -> 71:35] So these are two tabs I will without further ado,
+[71:35 -> 71:38] I can this is the whole idea.
+[71:38 -> 71:40] Then I will not go through all this,
+[71:40 -> 71:42] just switching back to the.
+[71:42 -> 71:48] So I already loaded the side because it takes time.
+[71:48 -> 71:52] And I'm sorry, I am using my poor old MacBook Air.
+[71:52 -> 71:55] I tried the GPU thing in Coley, but I was out of luck.
+[71:55 -> 71:58] So I have to now run it locally.
+[71:58 -> 72:02] So this is a tiny LML.
+[72:02 -> 72:04] LML I'm using, it's local.
+[72:04 -> 72:06] So there is no API, nothing.
+[72:06 -> 72:07] It is all running on CPU.
+[72:07 -> 72:08] So bear with me.
+[72:08 -> 72:11] So as you can see, the UI is pretty crude.
+[72:11 -> 72:15] It's not that fancy, but the idea is to show what I learned,
+[72:15 -> 72:17] basically, and what concept I'm using,
+[72:17 -> 72:19] like for example, as into the rag,
+[72:19 -> 72:22] and then also then the chain of thought reasoning
+[72:22 -> 72:24] from lesson four, and of course the lesson one,
+[72:24 -> 72:27] which taught us to play with LLM,
+[72:27 -> 72:31] and how to use LLM, kind of chat completions, right?
+[72:31 -> 72:35] So that is the idea, and then this is the first step.
+[72:35 -> 72:37] This is the Q&A, which I was talking about,
+[72:37 -> 72:42] where you compile all the PDFs into the vector data store
+[72:42 -> 72:45] and then the face will make the semantic search
+[72:45 -> 72:46] and get the response.
+[72:46 -> 72:49] There are some pre-built kind of example questions
+[72:49 -> 72:52] I have to have, like for example, rule of thirds.
+[72:52 -> 72:54] So what is a rule of third?
+[72:54 -> 72:56] How do I use a rule of third?
+[72:56 -> 72:57] Let's see now.
+[72:58 -> 73:01] So now what happens, so bear with me for some seconds
+[73:01 -> 73:02] I will say.
+[73:04 -> 73:05] So what is happening in the background
+[73:05 -> 73:07] you already have this vector data is ready.
+[73:07 -> 73:09] Now you gave the prompt,
+[73:09 -> 73:12] which again gets converted into the embedded embeddings.
+[73:12 -> 73:16] And then face creates this context, right?
+[73:16 -> 73:19] For the LLM based on the documents,
+[73:19 -> 73:22] it finds out, right?
+[73:22 -> 73:24] Based on the documents for what question you are asking,
+[73:24 -> 73:27] you can find out the three kind of documents
+[73:27 -> 73:31] that will get fed into the context along with the prompt
+[73:31 -> 73:33] and then the LLM will start generating.
+[73:33 -> 73:36] So that's the idea.
+[73:36 -> 73:37] Meanwhile, it is running.
+[73:37 -> 73:40] I also have a video captured of the whole process.
+[73:40 -> 73:42] So in case you don't trust me that it runs,
+[73:42 -> 73:44] so I can also share the videos later.
+[73:44 -> 73:46] But in code, if you see, basically,
+[73:46 -> 73:48] these are the two parts of what I was talking about here.
+[73:48 -> 73:52] The ingest, you first create the vector database.
+[73:52 -> 73:55] This is the one time offline process.
+[73:55 -> 73:57] You prepare, you prime your data, everything,
+[73:57 -> 74:00] and then this is basically the,
+[74:00 -> 74:07] So you load the system, these are the embeddings, right?
+[74:07 -> 74:14] And then basically this is the check for the context is valid or not.
+[74:14 -> 74:19] And then the response is basically you prepared the context from the retrieval, right?
+[74:19 -> 74:26] Whatever documents you retrieve and then you create the prompt for the LMLM and append a context which you got here.
+[74:26 -> 74:30] got here and then basically you I'm using a tiny alarm model,
+[74:30 -> 74:32] which is hardly 670 MB or something.
+[74:32 -> 74:36] So now as you can see, it got you an answer in summary
+[74:36 -> 74:38] to use the rule of third blah, blah, blah,
+[74:38 -> 74:40] and then it also listed on the resources.
+[74:40 -> 74:43] So these are the resources which basically are stored
+[74:43 -> 74:48] in this folder and it actually quotes basically what line.
+[74:48 -> 74:50] So all this you get from the LLM, right?
+[74:50 -> 74:52] The context everything.
+[74:52 -> 74:53] So then I'm showing it here.
+[74:53 -> 74:55] So this is the first part.
+[74:55 -> 74:57] Let's clear this up.
+[74:57 -> 75:00] And then the second part is more about creative,
+[75:00 -> 75:01] like it's more creative aspect.
+[75:01 -> 75:06] So here let's I'm telling the LLM that you are basically a creative art
+[75:06 -> 75:10] director, photography director and you have to suggest someone a short list,
+[75:10 -> 75:12] like if they want to do a short.
+[75:12 -> 75:15] So how will you compile this kind of shot?
+[75:15 -> 75:19] So I created a chain of thought prompt for the LLM and let's try something
+[75:19 -> 75:21] which I already have like urban night.
+[75:21 -> 75:25] For example, a Tokyo Urban Street photograph into a queue
+[75:25 -> 75:28] and I want the element to tell me
+[75:28 -> 75:31] what will be my kind of short criteria.
+[75:31 -> 75:32] So there are certain,
+[75:32 -> 75:34] so let me show you behind the scenes,
+[75:34 -> 75:36] what is happening is,
+[75:37 -> 75:39] so this is a chain of thought reasoning.
+[75:39 -> 75:41] So this is a template that you are creating
+[75:41 -> 75:42] photography director.
+[75:42 -> 75:46] Let think, this is the thing that triggers the chain of thought.
+[75:46 -> 75:49] Let's think through this type of step.
+[75:49 -> 75:55] I want the mood and tone for short one, which can be a wide and angle establishing then medium
+[75:55 -> 75:56] action.
+[75:56 -> 75:58] Then I also want to like then the finally hero shots.
+[75:58 -> 76:02] This is like basically makes the LLM thing in a creative way.
+[76:02 -> 76:06] And now if you see, I increase the kind of temperature because we want a more creative
+[76:06 -> 76:10] answer versus a very rigid grounded answer as in our previous case.
+[76:10 -> 76:14] Sorry, it is still running.
+[76:14 -> 76:22] So I think the idea is basically to guide the LMM in a way through your prompt to think like
+[76:22 -> 76:24] the name itself, so just chain of thoughts, right?
+[76:24 -> 76:26] So it is thinking.
+[76:26 -> 76:32] Yeah, I said running locally, so sorry, I tried on the Colab notebook also, but then
+[76:32 -> 76:36] I was getting very close to the presentation, so I stopped.
+[76:36 -> 76:39] So but I think the future goal is meanwhile it is happening.
+[76:39 -> 76:42] I've also wanted to talk about the future.
+[76:42 -> 76:46] So again, this is like, came out of a hobby and interest.
+[76:46 -> 76:52] But maybe I think the next step for me, I think I forgot the slide here.
+[76:52 -> 76:53] Okay.
+[76:53 -> 76:56] Anyways, please feel free to explore the GitHub and the repo.
+[76:56 -> 77:02] The goal, I think the future perspective is that maybe I can add some kind of a vision-based
+[77:02 -> 77:10] model like Lava or Gemini where you can upload the photo and it will actually, you can train
+[77:10 -> 77:13] in the model that can you interpret the image
+[77:13 -> 77:15] and provide your feedback?
+[77:15 -> 77:17] So that is one use case.
+[77:17 -> 77:18] Okay, now it came back.
+[77:18 -> 77:22] So as you can see it created this curated response
+[77:22 -> 77:24] based on your chain of heart prompt, right?
+[77:24 -> 77:26] I want you to respond in this way.
+[77:26 -> 77:28] So it is saying in the first shot to the wide angle
+[77:28 -> 77:30] to emphasize the urban setting.
+[77:30 -> 77:34] Our theme was I want urban street photography in Tokyo
+[77:34 -> 77:39] uses a softly lit subject, short one, short two.
+[77:39 -> 77:42] So it gives you a very kind of a curated response.
+[77:42 -> 77:47] I also kind of added this in just vals and vassals.
+[77:47 -> 77:49] Nothing to do with LLM, but you can download it.
+[77:49 -> 77:51] And then you can play around with extra themes.
+[77:51 -> 77:55] So yeah, this is the kind of MVP.
+[77:55 -> 77:57] I will say the Capstone project,
+[77:57 -> 77:59] but the goal is to scale it further.
+[77:59 -> 78:00] And again, it is domain agnostic.
+[78:00 -> 78:02] You can also use it for other domains.
+[78:02 -> 78:06] I think the idea is that the rag helps you ground your findings
+[78:06 -> 78:10] and then chain of heart makes it more creative like Valium.
+[78:10 -> 78:13] So I can also like this is the data I was talking about.
+[78:13 -> 78:16] These are all the previous I have compiled and kept
+[78:16 -> 78:19] and then this is the phase index which was created.
+[78:21 -> 78:24] Yeah, I think that's about it.
+[78:24 -> 78:27] I hope you enjoyed it and you found it interesting.
+[78:27 -> 78:29] And thank you so much for being patient.
+[78:31 -> 78:34] Thank you so much for the presentation, Prasad.
+[78:34 -> 78:35] It was amazing.
+[78:35 -> 78:38] You mentioned about you created a video.
+[78:38 -> 78:42] If we don't trust, how do we know that the video is not AI generated?
+[78:44 -> 78:46] That I think then you have to prove it.
+[78:48 -> 78:50] Maybe you can come up with a tool to inspect.
+[78:50 -> 78:51] Yeah, I think there are tools.
+[78:51 -> 78:54] I actually did a screen test and it is in a app,
+[78:54 -> 78:57] TM format, but I can convert to MP4.
+[78:58 -> 79:00] Yeah, amazing work.
+[79:00 -> 79:04] We can take questions and please share your feedbacks in the chat.
+[79:04 -> 79:15] Hi, Prasad. Everyone has great work, so including you. A couple of comments. One comment is,
+[79:15 -> 79:25] I see huge potential because I am a creative person myself. I do not want to use anything
+[79:25 -> 79:33] outside my laptop to even ideation. Because as a creator, we are pretty sensitive to what
+[79:33 -> 79:43] we have. So, and second one is potential feature ad in the future. I also want to learn photography,
+[79:43 -> 79:51] but it's just a daunting thing. It will be great with the suggestion you have in text format.
+[79:51 -> 79:57] It will be good to have examples on what it will look like. Sure. That is very, that is
+[79:57 -> 80:05] up the notch because it will involve imaging, it may involve GPU and we want to keep it local
+[80:05 -> 80:11] on our machine, just something to think about. Yeah, and that's a very valuable solution,
+[80:11 -> 80:18] you think. So much and other feature I also wanted to was thinking about is that basically
+[80:18 -> 80:24] the LLM can become a text to image generation. For example, it can say that, for example,
+[80:24 -> 80:30] you can try this composition and it will spit out the image, right? You know, so that is another
+[80:30 -> 80:34] kind of feature. But again, I'm thinking where to add one step at a time. But thank you so much.
+[80:34 -> 80:39] I appreciate it. And I will keep the GitHub open. Please submit your feature request. I can
+[80:39 -> 80:41] I will create a feature request there.
+[80:41 -> 80:44] So please do feel free to explore.
+[80:44 -> 80:45] Thank you.
+[80:45 -> 80:46] Thank you.
+[80:46 -> 80:47] Thank you.
+[80:47 -> 80:48] Yes.
+[80:48 -> 80:49] Hi.
+[80:49 -> 80:50] No.
+[80:50 -> 80:53] You call me right.
+[80:53 -> 80:57] Yes, please go ahead.
+[80:57 -> 80:58] Yeah.
+[80:58 -> 80:59] Yeah.
+[80:59 -> 81:00] Shit.
+[81:00 -> 81:01] Your hand was raised.
+[81:01 -> 81:02] Oh, yeah.
+[81:02 -> 81:06] So Prasad, great job.
+[81:06 -> 81:08] So you mentioned all these PDFs.
+[81:08 -> 81:17] So are you adding them to some database or you're doing something?
+[81:17 -> 81:20] No, actually.
+[81:20 -> 81:21] So this is the setup.
+[81:21 -> 81:26] So I created this setup of a project.
+[81:26 -> 81:28] So I have a folder.
+[81:28 -> 81:33] So what I did, I basically, these are all free and available publicly.
+[81:33 -> 81:36] So no license was infringed.
+[81:36 -> 81:41] So this is all free PDFs are downloaded and what I did are basically like compiled them
+[81:41 -> 81:45] into my data folder and then I created this Injest file, right?
+[81:45 -> 81:53] What we learned in the RAGUS and you basically feed all these PDFs and then it created the
+[81:53 -> 81:54] index, right?
+[81:54 -> 81:56] And the FAST and the index.
+[81:56 -> 81:58] So basically based on this PDFs.
+[81:58 -> 82:02] So yeah, to answer your question here, there is no database access.
+[82:02 -> 82:05] the only data that exists is this fast, the vector database,
+[82:05 -> 82:07] which is essentially the embeddings.
+[82:08 -> 82:09] Great, great.
+[82:09 -> 82:10] Yeah, awesome.
+[82:10 -> 82:12] Awesome. Thank you, appreciate it.
+[82:12 -> 82:16] Yeah, even a start, like, I, you know, I'm pretty big in there,
+[82:16 -> 82:21] but, you know, even something small, like you could make
+[82:21 -> 82:25] or somebody could make that gives us some ideas of, you know,
+[82:25 -> 82:27] how to start.
+[82:27 -> 82:30] So it's really valuable. Appreciate it so much.
+[82:30 -> 82:31] Thank you.
+[82:31 -> 82:35] Thank you, Sonia. I also learned so much from everyone else.
+[82:35 -> 82:38] Thank you. Thank you.
+[82:38 -> 82:42] Great. Thanks again, Prasad. Very impressive.
+[82:42 -> 82:45] Looking forward to see your video.
+[82:45 -> 82:48] Thank you. I'm on it.
+[82:48 -> 82:53] Perfect. We can move to the next project, compliance officer.
+[82:53 -> 83:07] I will share the screen pretty simple project after the bar setting presentations by all
+[83:07 -> 83:08] of you.
+[83:08 -> 83:09] Congratulations.
+[83:09 -> 83:14] I mean, I did enjoy your presentations a lot so far.
+[83:14 -> 83:17] Let me share the screen.
+[83:17 -> 83:26] I have to share the whole screen.
+[83:26 -> 83:31] I was wondering if I could share just the application.
+[83:31 -> 83:32] Okay.
+[83:32 -> 83:41] I'll just share the desktop.
+[83:41 -> 83:53] It looks like I will have to quit and reopen just a second.
+[83:53 -> 83:57] If I'm dropped off, please continue with the next presentation and I will join again.
+[84:11 -> 84:17] Maybe we can wait like 10 or 15 seconds.
+[84:17 -> 84:18] And then if it's not back,
+[84:18 -> 84:22] we can go to the next project.
+[84:41 -> 84:44] All right, so just to save time, we can go to the next project
+[84:44 -> 84:47] and then we can come back to the compliance officer.
+[84:47 -> 84:51] So the next project is SQL Query Generator,
+[84:51 -> 84:54] Order Management Agent.
+[84:54 -> 84:59] Yeah, hi, this is Chetan.
+[84:59 -> 85:00] You can see me now.
+[85:00 -> 85:02] And let me share my screen.
+[85:11 -> 85:13] You guys can see my screen, right?
+[85:13 -> 85:16] I still cannot see this thing.
+[85:16 -> 85:17] Oh.
+[85:17 -> 85:19] Oh, yeah.
+[85:19 -> 85:20] Okay.
+[85:20 -> 85:23] Now you should be able to see it.
+[85:23 -> 85:26] Can you see it now?
+[85:26 -> 85:32] No, something appeared for a second about you sharing your screen, but then it disappeared.
+[85:32 -> 85:35] At least on my site, I cannot see anything.
+[85:35 -> 85:36] Okay.
+[85:36 -> 85:42] Okay. I can see it.
+[85:42 -> 85:49] All right. Okay. So yeah, my presentation doesn't have a UI. So I guess I have to think
+[85:49 -> 85:59] about how I can do that part of it. So let me just begin with. So the first one, I basically
+[85:59 -> 86:07] have two small demos essentially and the first one is a rag which is same as Siddharth. He
+[86:07 -> 86:14] did the with of course with the UI and stuff so that one was much better. So my is right
+[86:14 -> 86:24] now just as you know database query, rag based and all it does is you know you in a natural
+[86:24 -> 86:28] language you ask a question and it comes back with a response.
+[86:28 -> 86:33] Now I have not thought about whether I take it in the direction of just as a data analyst
+[86:33 -> 86:40] kind of a tool or should it become more like a database administrator tool which basically
+[86:40 -> 86:47] database administrator can do much more destructive work or make some major changes to the data.
+[86:47 -> 86:50] So I haven't thought about it, but right now it can do everything.
+[86:50 -> 86:58] So it's not grounded to just querying, but it can do changes to the database as well.
+[86:58 -> 87:06] And as far as just the flow wise, you know, you have a natural language question goes to
+[87:06 -> 87:07] the LLM.
+[87:07 -> 87:16] It comes back with it goes to the my local Ollama and it's just to get the embeddings.
+[87:16 -> 87:22] So this first time it's going to the, you know, Ollama and get the embedding back from
+[87:22 -> 87:32] it. And then it is using those embedding to query the database. My vector dv is a post
+[87:32 -> 87:39] guess equal. So it's pg vector and it's going to get the chunks back, you know, from the
+[87:39 -> 87:47] database. And then it's using, I'm using gimini to create generate a SQL. And then the SQL
+[87:47 -> 87:53] is what the LLM returns back a SQL command and then that SQL gets executed against the database.
+[87:53 -> 87:58] And so, and then the result is essentially sent it back to the user.
+[88:00 -> 88:04] So, this is, I don't have a UI, so I'm just doing it on the background.
+[88:05 -> 88:13] And so, you know, I started off with selecting a provider and, you know, I can ask a rack question,
+[88:13 -> 88:19] which are kind of a little more complex question.
+[88:22 -> 88:28] Yeah, something like this. So it's more like a calculated lifetime value. So it's more very
+[88:28 -> 88:34] English, very business analyst kind of a question, find a 95th percentile for the lifetime value
+[88:34 -> 88:40] customer and return their IDs lifetime value and the loyalty tier. So something like that
+[88:40 -> 88:41] will be the question.
+[88:44 -> 88:48] And yeah, it's going to show me the SQL.
+[88:48 -> 88:49] It's going to generate.
+[88:50 -> 88:56] And so basically this is the SQL which got converted into it and then it returns me the
+[88:56 -> 88:58] customer ID, all this stuff.
+[88:59 -> 89:01] So this was a simple rag solution.
+[89:02 -> 89:09] And then the second one I have is for an order management and this is basically
+[89:09 -> 89:17] have three layers. So I have the fast API to, you know, query and order management kind of
+[89:17 -> 89:24] an application which has order product, you know, shipment and all that information. Then
+[89:24 -> 89:32] the MCP is sitting on top of the API, API layer. The MCP is essentially, all the APIs are being
+[89:32 -> 89:37] APIs are exposed through the MCP server.
+[89:37 -> 89:40] And then the agent is talking to the MCP server.
+[89:40 -> 89:50] So if I just show the scroll, yes.
+[89:50 -> 90:04] It's not that good here.
+[90:04 -> 90:08] You guys can't see it clearly, right?
+[90:08 -> 90:16] Yeah, it looks clear on my side.
+[90:16 -> 90:17] Okay.
+[90:28 -> 90:32] The text is not super clear though, but I guess you can read over them.
+[90:32 -> 90:33] Okay.
+[90:33 -> 90:40] So yeah, I think this one is, you know, the agent talking to the MCP, MCP talking to the API
+[90:40 -> 90:42] and then agent of course talking to the LLM.
+[90:42 -> 90:46] So I think this is not worth looking at right now.
+[90:46 -> 90:49] It's too much to look at it.
+[90:49 -> 90:52] I thought it was much better for you.
+[90:52 -> 90:54] So I'll just give the demo for this one.
+[90:54 -> 91:04] And for this one, I essentially, this is, I'm
+[91:04 -> 91:07] trying to use the MCP in this demo.
+[91:07 -> 91:12] And so I can, it's something, if it has a front end to it,
+[91:13 -> 91:18] it can be used more, not like an end customer,
+[91:18 -> 91:22] but think of it as a call center agent,
+[91:22 -> 91:25] him's person itself using to interact
+[91:25 -> 91:27] with the backend applications.
+[91:27 -> 91:30] I mean, in real scenario, the call center agents
+[91:30 -> 91:32] have to place the order for the customer.
+[91:32 -> 91:34] So suddenly the customer calls, the call center agent
+[91:34 -> 91:37] takes the call and helping the customer.
+[91:37 -> 91:40] So all that thing, the curl center agent
+[91:40 -> 91:42] has to do five different things.
+[91:42 -> 91:48] And by providing them an agent-like approach to it,
+[91:48 -> 91:52] they can interact and get the customer queries
+[91:52 -> 91:54] resolved much easier.
+[91:54 -> 92:07] So I mean, this one, I can just ask it to flow me all the starting.
+[92:07 -> 92:07] I.
+[92:07 -> 92:14] I guess I can just see this way.
+[92:14 -> 92:18] Oops.
+[92:18 -> 92:26] It didn't go to the agent.
+[92:56 -> 93:12] That is the option.
+[93:12 -> 93:14] Let me see the database.
+[93:26 -> 93:55] something is not right.
+[93:55 -> 93:56] I need to look into it.
+[94:01 -> 94:05] Hello, yes, we can hear you and it's quite normal.
+[94:05 -> 94:07] I mean, there is always something that is different, right?
+[94:07 -> 94:09] Any production ready system?
+[94:09 -> 94:13] So yeah, okay, just talking to the API.
+[94:19 -> 94:23] Yeah, I think, yeah, that's all I can do right now.
+[94:23 -> 94:26] I mean, I think it did find the order.
+[94:26 -> 94:29] It just didn't convert into the, yeah,
+[94:29 -> 94:34] I did find the order without a response or two.
+[94:41 -> 94:46] Oh, yeah, I don't think something is right with it.
+[94:49 -> 94:50] Yeah, sorry about that.
+[94:50 -> 94:52] Yeah, no worries.
+[94:52 -> 94:55] I wasn't in almost similar situation last Saturday.
+[94:55 -> 94:57] The image model was not being loaded.
+[94:57 -> 94:58] Yeah, I know.
+[94:58 -> 95:03] And yeah, I just wanted to show how the Rack Database looks
+[95:03 -> 95:04] like.
+[95:07 -> 95:10] So basically, these are the vectors for it for each.
+[95:10 -> 95:12] And in the Rack Database, all I have done
+[95:12 -> 95:14] is saved all the table schemas.
+[95:14 -> 95:18] The Create Table information is all in the database.
+[95:18 -> 95:20] And that is good enough for it to.
+[95:20 -> 95:25] And this one was for the rack for the second demo for the MCP.
+[95:25 -> 95:26] I'm not using rack.
+[95:26 -> 95:31] It's just a MCP server sitting on top of the API server.
+[95:31 -> 95:32] That's all.
+[95:32 -> 95:33] Yeah, thank you so much.
+[95:33 -> 95:35] That's awesome, especially the fact
+[95:35 -> 95:40] that you had both SQL and the older MCP.
+[95:40 -> 95:42] So it's definitely a lot of work.
+[95:42 -> 95:45] We can take questions and please share feedbacks in the chat
+[95:45 -> 95:46] if you have.
+[95:46 -> 95:48] I'll be the start with Sudhir.
+[95:57 -> 95:58] Sudhir, do you wanna go ahead?
+[95:58 -> 95:59] We cannot hear you.
+[96:09 -> 96:11] Sudhir, do you wanna?
+[96:11 -> 96:13] Oh yeah, go ahead.
+[96:13 -> 96:15] All right, sorry, quick question.
+[96:15 -> 96:17] for the schema, did you input it in the prompt
+[96:17 -> 96:19] or did you automatically get it?
+[96:21 -> 96:25] So yeah, for what I did is, I mean, everything,
+[96:25 -> 96:29] of course, it's one time the schema is already there.
+[96:29 -> 96:33] I mean, for all the databases, I have the schemas
+[96:33 -> 96:37] and all I did is uploaded the schema into the, you know,
+[96:37 -> 96:38] the vector TV.
+[96:38 -> 96:43] So it takes the whole SQL schema file,
+[96:43 -> 96:47] It's one file with all the tables and it puts it
+[96:47 -> 96:50] into the database as I was showing with each table
+[96:50 -> 96:52] going into as one row.
+[96:52 -> 96:57] So when the vector, you know, once I query using
+[96:58 -> 97:01] the embeddings, it comes back with depends
+[97:01 -> 97:03] on how many chunks I want.
+[97:03 -> 97:04] It will return me multiple.
+[97:04 -> 97:09] So if I have a joint query, if it is across customer
+[97:09 -> 97:12] and say address, then it's going to return
+[97:12 -> 97:16] both these table structure.
+[97:16 -> 97:20] And so that table structure can then be fetched
+[97:20 -> 97:24] to send to the LLM to generate the query,
+[97:24 -> 97:25] it's the SQL query.
+[97:28 -> 97:29] Does that make sense?
+[97:32 -> 97:33] Yes, thank you.
+[97:35 -> 97:37] All right, great, thank you so much, Chetan.
+[97:37 -> 97:39] It was my presentation.
+[97:39 -> 97:43] We'll go back to the previous project, compliance officer.
+[97:43 -> 97:48] Thanks and sorry about the technical issue.
+[97:48 -> 97:52] Looks like I mean I hadn't used Zoom from this machine before.
+[97:52 -> 97:56] Anyways, back to it.
+[97:56 -> 97:58] Let me share the screen.
+[97:58 -> 98:03] So I just briefly wanted to speak about the goals for me.
+[98:03 -> 98:08] Basically I wanted to ensure there is a professional development environment similar to what I'm
+[98:08 -> 98:13] I'm seeing at the workplace the engineers are using essentially.
+[98:13 -> 98:16] So the goal, one of the goals was to set up that playground.
+[98:16 -> 98:20] A playground which has some measurements in place as well,
+[98:20 -> 98:24] where once I build the initial core of my workflow,
+[98:24 -> 98:27] I can use the measurements, the evaluation criteria
+[98:27 -> 98:30] to improve the AI and ML performance.
+[98:30 -> 98:34] And I also wanted a similar kind of development environment,
+[98:34 -> 98:37] visual studio code based, which is reliable
+[98:37 -> 98:41] and always available and not too costly as well.
+[98:41 -> 98:43] So that's that.
+[98:43 -> 98:46] And the problem statement is closer to our hearts.
+[98:46 -> 98:48] It's the compliance actually.
+[98:48 -> 98:51] We see all these cookies, newer compliance coming
+[98:51 -> 98:54] into place, GDPR, California protection,
+[98:54 -> 98:58] Data Protection Act, PHI, PII and all of those.
+[98:58 -> 99:01] So basically at the crux of that problem
+[99:01 -> 99:04] is to really detect attributes protected
+[99:04 -> 99:09] by all these different compliance regulations.
+[99:09 -> 99:11] And then once they are detected,
+[99:11 -> 99:13] basically you could also detect the domain
+[99:13 -> 99:15] and you could combine the two.
+[99:15 -> 99:18] And then you could see, hey, there is health data
+[99:18 -> 99:19] and there is diagnostic.
+[99:19 -> 99:24] So it has to be PHI protected data, protected health information,
+[99:24 -> 99:25] something like that.
+[99:25 -> 99:28] So in order to actually make progress on that,
+[99:29 -> 99:33] I have a very simple, actually,
+[99:33 -> 99:36] evolveable framework in place.
+[99:36 -> 99:40] So Visual Studio Code and I'm connected to a VM,
+[99:40 -> 99:45] which I have set up in GCP using their SSH plugin essentially.
+[99:46 -> 99:49] I'm using Ollama to host some models.
+[99:49 -> 99:52] And then the goal here is to kind of
+[99:54 -> 99:57] compare performances of various models,
+[99:57 -> 99:59] the prompt, whatever the prompt is,
+[99:59 -> 100:02] actually identify the score of that.
+[100:02 -> 100:05] So in order to actually begin the explorations,
+[100:05 -> 100:07] I implemented a simple command line tool.
+[100:08 -> 100:11] Basically, let me make sure I have a model.
+[100:11 -> 100:14] This is a fee for model built by Microsoft.
+[100:14 -> 100:17] It is a pretty amazing model, actually.
+[100:17 -> 100:21] If you want to self-host something in the cloud,
+[100:22 -> 100:25] I have passed a simple text from here
+[100:25 -> 100:30] that has first name, date of birth, email address
+[100:30 -> 100:35] and address your state address, and it should detect that.
+[100:37 -> 100:40] Since there is no health information here,
+[100:40 -> 100:43] it returned general as the context,
+[100:43 -> 100:47] and protected attributes are full name, email, and address,
+[100:47 -> 100:48] essentially.
+[100:48 -> 100:53] So, yeah, it did not detect data birth in this particular case,
+[100:54 -> 100:57] but it has correctly detected the context.
+[100:57 -> 101:00] Now let us try to change the model.
+[101:02 -> 101:07] So this was feed, let's move to schema and again, the same front.
+[101:14 -> 101:16] Let's see what it comes back with.
+[101:17 -> 101:20] In this particular case, it somehow identified health,
+[101:21 -> 101:22] which is not true,
+[101:22 -> 101:25] and but it was able to identify the attributes as well.
+[101:25 -> 101:30] Basically, long story short, different models can come up with a different result.
+[101:30 -> 101:36] Essentially, free is a very large model. The one that I have chosen is 14 billion.
+[101:36 -> 101:41] It's quantized, but then the other model is much smaller in comparison.
+[101:42 -> 101:49] How do I go about systematically evaluating these models so that I can be confident that
+[101:49 -> 101:54] that the results are pretty good at production ready.
+[101:54 -> 101:56] That's the problem statement.
+[101:56 -> 101:57] So in order to achieve that,
+[101:57 -> 102:00] I mean, I started putting together data,
+[102:00 -> 102:01] it's gathered from the net,
+[102:02 -> 102:05] some from already existing products,
+[102:05 -> 102:07] they expose some data sets,
+[102:07 -> 102:10] they have some positive and negative data sets here,
+[102:10 -> 102:13] essentially, positive would be protected data set,
+[102:13 -> 102:16] negative would be not essentially.
+[102:16 -> 102:21] And I kind of digested that data into a label data set,
+[102:21 -> 102:25] essentially, which has the text content, location,
+[102:25 -> 102:27] and all that, it's a simple CSV file.
+[102:28 -> 102:32] Started off with initial prompt, actually.
+[102:32 -> 102:35] And then this particular utility,
+[102:37 -> 102:40] I mean, I have a evaluate script
+[102:40 -> 102:42] which I could run against all that data set.
+[102:42 -> 102:46] Let me quickly run that here.
+[102:46 -> 102:48] and it's gonna take some time.
+[102:48 -> 102:50] So we will let it take the time.
+[102:50 -> 102:55] It's gonna go through 50 odd data sets, not many samples,
+[102:55 -> 102:59] 50 odd data sets for both the models, essentially.
+[103:00 -> 103:02] While it is going through this,
+[103:02 -> 103:07] let me also speak about some of the issues that I ran in.
+[103:07 -> 103:12] Initially, I started with a simple graph implementation,
+[103:12 -> 103:16] which would return these couple of attributes.
+[103:16 -> 103:19] And what I found out was every model would return
+[103:19 -> 103:21] the response in different formats.
+[103:21 -> 103:23] And I thought that the parsing code
+[103:23 -> 103:26] it started to become too complex as well.
+[103:26 -> 103:29] This is certainly not production-ready maintainable code.
+[103:29 -> 103:32] So I wanted to find something better.
+[103:32 -> 103:36] Industry standard practices make sure the output is very structured.
+[103:36 -> 103:39] Fortunately, O-Lama, the engine that I'm using here
+[103:39 -> 103:45] to host the models, it does have a mode that supports specifying schema.
+[103:45 -> 103:48] And then that helped a lot with some tinkering around.
+[103:48 -> 103:51] I was able to get this to work essentially.
+[103:51 -> 103:58] And it's finally started to return the data in a nicely formatted JSON format.
+[103:58 -> 104:04] The JSON format is given by object here, basically, which, yeah.
+[104:04 -> 104:08] And then this is the format model returns the return.
+[104:08 -> 104:16] Right? So that is that it will take a few more seconds to go through it.
+[104:18 -> 104:22] Prompt as far as putting together a prompt, I started with chat jeopardy.
+[104:22 -> 104:26] It helped me put together a nicer prompt to begin with.
+[104:26 -> 104:32] And then I played around to tinker the rules. Of course, I mean, actually,
+[104:32 -> 104:37] you have to know what you want as well to control the output
+[104:37 -> 104:39] of any automatically generated AI.
+[104:39 -> 104:43] So this prompt has gone through some iterations as well.
+[104:43 -> 104:45] It has several components system,
+[104:45 -> 104:49] then assistant and human template.
+[104:49 -> 104:51] So initially this prompt could be gigantic.
+[104:51 -> 104:53] I would want to somehow ensure,
+[104:53 -> 104:56] although I appended the test data to it,
+[104:56 -> 104:59] the prompt doesn't exceed the context window of the model.
+[104:59 -> 105:03] So that's gonna be an interesting challenge to Sol as well.
+[105:03 -> 105:04] And while doing that,
+[105:04 -> 105:08] I would want to make sure the accuracy still remains essentially.
+[105:09 -> 105:14] So that's that another way of making sure the accuracy
+[105:14 -> 105:19] is there is really to use these prompt
+[105:19 -> 105:22] against larger models that have larger context window,
+[105:22 -> 105:27] ensure and generate some sort of few short examples
+[105:27 -> 105:33] examples of data and outputs, and then perhaps fine-tune a model,
+[105:33 -> 105:36] basically that's also something I'm thinking about, essentially.
+[105:37 -> 105:41] Right, so that's that the script is completed.
+[105:41 -> 105:43] Let us look at the result.
+[105:45 -> 105:49] The result is basically similar to the label data set.
+[105:49 -> 105:52] It has some columns from that.
+[105:52 -> 105:57] The label data set tells me whether this data is supposed to be protected or not.
+[105:57 -> 106:05] And then every model's output is attached as additional columns into the CSV.
+[106:05 -> 106:11] The fee model, as you can see, it has performed reasonably.
+[106:11 -> 106:18] By the way, I have simplified this evaluation criteria just to a single Boolean instead of
+[106:18 -> 106:21] evaluating on each and every attribute, which is next step,
+[106:21 -> 106:24] and on evaluating on the domain as well.
+[106:24 -> 106:29] I'm just distilling down to whether it is supposed to be a protected file or not.
+[106:29 -> 106:31] And yeah, so that is done.
+[106:31 -> 106:40] And then after that, I'm just going to run another reporting CLI to calculate the metric that I was looking for.
+[106:40 -> 106:43] So let me run that. They should be pretty quick.
+[106:43 -> 106:46] And we should have a report now here.
+[106:46 -> 106:52] The report is very distill, readable comparison of which model has performed better.
+[106:52 -> 106:56] So in this particular case, we see this F score actually.
+[106:56 -> 107:01] So F score is typically measured, I believe, in classification problems.
+[107:01 -> 107:07] And it can tell you when it comes up with a score, the higher the score is better.
+[107:07 -> 107:14] So in this particular score, a case, GEMMA has performed marginally better than FiI4.
+[107:14 -> 107:19] And I was surprised when I saw that, essentially, because GEMMA is a much smaller model,
+[107:19 -> 107:28] basically as compared to this fee model. I also measured the latency. So while running these command
+[107:28 -> 107:36] line tools, I realized that Ollama exposes a lot of additional metric basically. Let us run this in
+[107:36 -> 107:43] verbose mode for more debug logging here.
+[107:47 -> 107:54] And then so if you look at this, this is the response metadata written by Ollama
+[107:54 -> 108:01] and you would see there is total duration metric as well published there for this particular request
+[108:01 -> 108:06] and which can be used to determine the latency metric as well.
+[108:06 -> 108:08] Looks like I'm out of time,
+[108:08 -> 108:12] but anyways, that's more or less done as well here.
+[108:12 -> 108:17] The latency is 1.5 milliseconds for the larger model.
+[108:17 -> 108:20] The smaller model as one would expect has offered
+[108:20 -> 108:23] better latency one second per request.
+[108:23 -> 108:24] Again, this should be improved.
+[108:24 -> 108:26] This could be improved.
+[108:26 -> 108:29] The FSCORE, I would like to see it in the range of 0.9.
+[108:29 -> 108:31] that would be amazing, basically,
+[108:31 -> 108:34] because this is training data in practice,
+[108:34 -> 108:39] it's gonna take basically worse performance.
+[108:39 -> 108:41] And that's all I had.
+[108:43 -> 108:44] Any questions, anyone?
+[108:45 -> 108:46] It was great.
+[108:46 -> 108:48] Thank you so much for the presentation.
+[108:48 -> 108:52] I learned a couple of things which I did not know before.
+[108:52 -> 108:54] So yeah, thank you so much.
+[108:55 -> 108:57] Pleasure, thank you.
+[108:57 -> 108:58] Any questions?
+[108:59 -> 109:12] Hey, what would be the future for this project or the project? What do you have in mind for
+[109:12 -> 109:18] it? Where can this AI compliance officer be used? What is your...
+[109:18 -> 109:27] Yes, absolutely. So, actually I'm part of data loss prevention domain. It's a domain that
+[109:27 -> 109:32] protects users' information essentially from leaking out.
+[109:33 -> 109:36] And then data loss prevention over the years
+[109:36 -> 109:38] has gone through several evolutions,
+[109:39 -> 109:43] machine learning influenced data loss prevention a lot.
+[109:43 -> 109:48] And now there are opportunities for AI's influence as well,
+[109:49 -> 109:54] essentially, and AI can make DLP much more flexible.
+[109:54 -> 110:00] Here, whatever we have built, it's very, very simple when we look at it from AI's point of view,
+[110:00 -> 110:08] but from DLP's point of view, a lot of the functionality is available out of the box without even the developers coding for that functionality.
+[110:08 -> 110:10] That's the power of LLMs.
+[110:10 -> 110:17] So now if we could make that available to the customers who use DLP products or build out new products,
+[110:17 -> 110:21] essentially, it can solve a lot of existing problems.
+[110:21 -> 110:27] The challenge to is making a practical for these enterprise applications.
+[110:27 -> 110:33] And for that, they have to perform really well in terms of accuracy and in terms of latency
+[110:33 -> 110:37] because latency is where the majority of the cost is spent.
+[110:37 -> 110:43] And if the latency is high, we can't really afford to use AI.
+[110:43 -> 110:50] So the next immediate challenge for me is going to be to improve the both the accuracy and latency.
+[110:50 -> 110:55] And for that, and also as a person who wants to learn more,
+[110:56 -> 110:59] basically, I think there is an opportunity here
+[110:59 -> 111:02] to do prompt engineering, and after that,
+[111:02 -> 111:04] fine tuning even, basically.
+[111:08 -> 111:09] Thank you.
+[111:09 -> 111:10] Thank you so much.
+[111:11 -> 111:14] All right, so we covered all the projects
+[111:14 -> 111:17] that were marked, yes, just to make sure,
+[111:17 -> 111:20] is there anyone or any team that we're expecting
+[111:20 -> 111:23] to present and we did not cover yet.
+[111:24 -> 111:28] Hey, this is one who I had a POC to cover.
+[111:30 -> 111:33] Short menu, which which number it is.
+[111:33 -> 111:34] 31.
+[111:34 -> 111:38] 31 anyone else that was expecting to present before.
+[111:39 -> 111:41] So can you hear me?
+[111:41 -> 111:47] This is Sivaraja and I'm number 28 me and Dan.
+[111:47 -> 111:53] We worked on a couple of projects and finally we decided to present AI book discovery chat.
+[111:53 -> 111:55] If it is okay, we can.
+[111:55 -> 111:57] Yeah, sure. I think we can.
+[111:57 -> 112:01] We can continue. The projects are really amazing and it's being recorded anyway.
+[112:01 -> 112:06] So for people who cannot continue to stay, feel free to drop if you have to.
+[112:06 -> 112:09] It's going to be recorded, but the projects are really interesting.
+[112:09 -> 112:14] So I think we can continue with these two additional projects that was marked yesterday,
+[112:14 -> 112:16] and we can go over those as well.
+[112:16 -> 112:20] So maybe we can start with the AI book discovery chat.
+[112:20 -> 112:21] Okay, thank you.
+[112:21 -> 112:21] Thank you.
+[112:21 -> 112:24] And first of all, thank you for this great course
+[112:24 -> 112:27] from zero to something in AI.
+[112:27 -> 112:28] Really, really appreciate it.
+[112:28 -> 112:31] And thank you for the entire contents
+[112:31 -> 112:33] and going through our questions and answers.
+[112:33 -> 112:36] And to get to the project, we were working,
+[112:36 -> 112:39] I mean, we were trying to find out a couple of projects.
+[112:39 -> 112:44] And basically this project is about capturing the sum
+[112:44 -> 112:51] some of whatever we have learned. So, as part of the project, sorry, just me. So, trying
+[112:58 -> 113:05] to look for a project that to implement whatever we have learned and what we have done is by
+[113:05 -> 113:12] the way, then can or you place unmute yourself and put your hands on this.
+[113:12 -> 113:21] Thank you. Thank you. So these are some of the API library libraries world, you know,
+[113:21 -> 113:29] the great libraries providing APIs for us to, you know, can browse books and get content
+[113:29 -> 113:36] and learn more about the books. And I tried with some of the APIs and the display wasn't
+[113:36 -> 113:42] that great. I mean, in the sense, you know, finally to present on the UI, we have to do
+[113:42 -> 113:50] some more work so I found for now Google Books API worked better so created this AI
+[113:50 -> 113:58] chatbot book discovery API chatbot using Google Books API and here is also the
+[113:58 -> 114:04] text stack kind of used for this project let me go here requirements this is the
+[114:04 -> 114:09] text stack kind of used for this project but at some point probably Langshain is I
+[114:09 -> 114:12] I had to remove Langshane because of compatibility issues,
+[114:12 -> 114:15] and I'll try to fix that later on again.
+[114:15 -> 114:18] And basically, the project is also,
+[114:18 -> 114:21] we are also using ChromaDB for vector storing.
+[114:21 -> 114:24] This is more for preference semantic search.
+[114:24 -> 114:26] So next time when there is a search,
+[114:26 -> 114:29] or a similar search preferences is the text tag.
+[114:29 -> 114:34] And how it works is this is the flow
+[114:34 -> 114:39] from the GUI user can find, look for a book
+[114:39 -> 114:45] based on book topic or of interest or of author and stuff and similar queries like that. And
+[114:45 -> 114:56] then, you know, it reaches this first API backend and then the end point, chat endpoint and then
+[114:56 -> 115:06] it goes to Alama LLM, LLM, sorry, and makes a book search based on, right now I'm using
+[115:06 -> 115:09] Google books API and based on the vectors.
+[115:09 -> 115:13] stores also, it makes a semantic search.
+[115:13 -> 115:15] And so I have deployed this.
+[115:15 -> 115:18] And then just for presenting, I had this ready.
+[115:18 -> 115:21] This is what we see in front end.
+[115:21 -> 115:23] Please let me know if you're able to see my screen well.
+[115:27 -> 115:29] Yes, we can see.
+[115:29 -> 115:30] I'm trying to minimize this.
+[115:33 -> 115:38] So I kind of have the application running.
+[115:38 -> 115:42] I'm trying to search, find my artificial intelligence books written by author Ali
+[115:42 -> 116:06] the main end I'm trying to run this.
+[116:06 -> 116:14] which it should get an answer. So, yeah, here we get the list of books we have read with
+[116:14 -> 116:20] along with summary and here is the formatted presentation here on the right. Although it
+[116:20 -> 116:29] did not get me with the name Alimin and it got me with the near context books, top 10
+[116:29 -> 116:38] books. So, this is basically and then you know let us say I want to get a summary of
+[116:59 -> 117:18] Oh, instead of short, I gave it short, but hopefully the other one takes care of it.
+[117:18 -> 117:21] So here is the summary of the book we get.
+[117:21 -> 117:23] Okay, let's have a summary.
+[117:23 -> 117:31] It's saying, I mean, based on a provider,
+[117:31 -> 117:35] or some are understanding what is a practical accessibility.
+[117:35 -> 117:39] Maybe I'm not sure if this is actual content from your book,
+[117:39 -> 117:43] Ali, but it's allowed me to use a name to search.
+[117:43 -> 117:47] Probably. I don't know.
+[117:47 -> 117:48] Okay.
+[117:48 -> 117:51] Is it search-based if you switch to machine learning,
+[117:51 -> 117:55] it may work better than I don't know, but anyway.
+[117:55 -> 117:55] Okay.
+[117:55 -> 117:56] Okay.
+[117:56 -> 117:57] Okay.
+[117:57 -> 118:01] Well, basically this is what I have.
+[118:01 -> 118:06] And at some point, I am also planning to include all
+[118:08 -> 118:11] of these APIs at some point, all of the library APIs
+[118:11 -> 118:12] and go and get a search.
+[118:12 -> 118:16] And what I find is after making this,
+[118:16 -> 118:19] it also gives me suggestions for other books,
+[118:19 -> 118:21] related topics related context.
+[118:21 -> 118:23] So that I found it interesting on that.
+[118:23 -> 118:25] I found it only after using
+[118:25 -> 118:28] a vector database context.
+[118:28 -> 118:31] So that's at some point maybe again,
+[118:31 -> 118:32] I want to include all these APIs
+[118:32 -> 118:36] and hoping it is useful.
+[118:36 -> 118:39] And I'm hoping it is making sense
+[118:39 -> 118:42] as a project for this capstone project also.
+[118:42 -> 118:44] This is what I have.
+[118:44 -> 118:47] Please, if anyone has any questions, any feedback,
+[118:47 -> 118:49] please feel free to ask.
+[118:49 -> 118:50] This was awesome.
+[118:50 -> 118:51] Thank you so much.
+[118:51 -> 118:54] I promise I'll be your first customer once you have it.
+[118:54 -> 118:55] Oh, wow, thank you.
+[118:56 -> 118:59] It's a, I think it's a real need.
+[118:59 -> 119:00] So that's awesome.
+[119:00 -> 119:02] Oh, thank you, thank you.
+[119:02 -> 119:04] Thanks, I'm recording.
+[119:04 -> 119:05] You can't save your mind.
+[119:11 -> 119:12] All right, any questions?
+[119:12 -> 119:25] Just for the ad, it's all free service, free API, free vector database, LLM and locally hosted,
+[119:25 -> 119:32] you know, paying for any of this service right now.
+[119:32 -> 119:41] And I will also filter out the code that are used and then put it in, get and share it shortly
+[119:41 -> 119:43] in a day or two.
+[119:43 -> 119:44] That would be great.
+[119:44 -> 119:45] Absolutely, absolutely.
+[119:45 -> 119:48] Yes.
+[119:48 -> 119:49] I'm on follow-up question.
+[119:49 -> 119:51] So yes, yes.
+[119:51 -> 119:54] So the book search rate, does it go and pick the like call?
+[119:54 -> 119:58] Or is it already prefetched and then vector stored?
+[119:58 -> 120:03] So it is the first time when we call the vector database
+[120:03 -> 120:04] starts with zero.
+[120:04 -> 120:06] I haven't done any indexing initially.
+[120:06 -> 120:08] So from the first call onwards, it
+[120:08 -> 120:15] stores in the vector database and then it adds to the context from there on from there on
+[120:16 -> 120:21] Okay, so for the first time do you make tool calling? How does it know that which API to reach out to?
+[120:22 -> 120:24] Yes, it's it's Google API
+[120:26 -> 120:28] Right now it's not called it to Google API
+[120:28 -> 120:30] Google API
+[120:30 -> 120:31] Here it is
+[120:31 -> 120:35] There's too many to load it in the database. So that's why we didn't want to load
+[120:35 -> 120:40] but we are just loading it over us based on the user request.
+[120:40 -> 120:41] We are loading it.
+[120:41 -> 120:45] Whatever users are asking instead of loading everything.
+[120:49 -> 120:51] I say so when you receive the query right?
+[120:51 -> 120:53] It's a natural language query.
+[120:54 -> 120:56] How do you translate that query into the API request?
+[121:00 -> 121:04] So I'm letting the LLM take care of that actually.
+[121:04 -> 121:05] Okay.
+[121:05 -> 121:06] Yeah.
+[121:08 -> 121:09] Here's the chat part.
+[121:14 -> 121:14] Okay.
+[121:14 -> 121:20] So I'll take from the input it already as tracks when I was to be
+[121:20 -> 121:20] supplied in the API.
+[121:21 -> 121:21] Yes.
+[121:21 -> 121:22] Yes.
+[121:22 -> 121:22] Yes.
+[121:22 -> 121:27] And I know I will definitely put this in, get and share this, you know,
+[121:27 -> 121:30] if I really want to take for the look at it, of course.
+[121:32 -> 121:33] Yeah.
+[121:33 -> 121:33] This is neat.
+[121:33 -> 121:35] Thank you. Thank you.
+[121:36 -> 121:38] Thank you so much.
+[121:38 -> 121:43] Please share the feedback if you're having the chat and we can move to the next project.
+[121:43 -> 121:46] Please, thank you for the opportunity. Thank you.
+[121:46 -> 121:47] Thank you so much for the presentation.
+[121:49 -> 121:52] Hey everyone, let me start sharing my screen.
+[122:00 -> 122:02] All right.
+[122:03 -> 122:06] Are you guys able to see my screen?
+[122:06 -> 122:10] I am not yet able to see it.
+[122:10 -> 122:21] Sorry, there's something going on.
+[122:21 -> 122:28] Okay.
+[122:28 -> 122:33] How about now?
+[122:33 -> 122:37] It says it has started a screen sharing, but okay, now it appeared.
+[122:37 -> 122:39] Perfect, sorry for the trouble.
+[122:39 -> 122:44] Thank you everybody for taking your time to be here for this demo.
+[122:44 -> 122:50] So mine is a small POC which I've done from my heart.
+[122:50 -> 122:55] So we were learning a lot of new material through this course and
+[122:55 -> 123:00] I kind of got lost too many times between so many little ones as well as
+[123:00 -> 123:07] It used to take me multiple readings just to get the concept into my mind.
+[123:07 -> 123:13] So the idea struck my head that a waterproof build,
+[123:13 -> 123:17] an aluminum-powered interactive quiz generator,
+[123:17 -> 123:20] take out cohort slides of what material diagrams,
+[123:20 -> 123:25] PDFs and the text that Ali has created and create a,
+[123:25 -> 123:32] that we can evaluate ourselves on the concepts that we are learning,
+[123:32 -> 123:38] where we are at, and use all the, use a rag model behind it.
+[123:38 -> 123:43] That was a bigger project, but I had to narrow it down to a smaller POC
+[123:43 -> 123:49] for today. Basically, what I achieved in building so far is that
+[123:49 -> 124:01] There is a small corpus of training data and I based on this there, I'm able to extract structured
+[124:01 -> 124:08] knowledge from let's say cohort materials. At this point my cohort material is only a single PDF
+[124:08 -> 124:14] document. I plan to expand it to multiple other cohort materials but as of now it's
+[124:14 -> 124:21] This is my project, extract structured knowledge from score
+[124:21 -> 124:25] materials generates tiered questions which are both
+[124:25 -> 124:27] factured as a last conception.
+[124:27 -> 124:32] And it has a stream lit web app UI that is built in which
+[124:32 -> 124:35] generates multiple choice questions.
+[124:35 -> 124:40] And we can evaluate ourselves by going to the quiz or the exam
+[124:40 -> 124:42] which or whatever you want to call it.
+[124:42 -> 124:45] It totally runs locally, it doesn't call any APIs.
+[124:45 -> 124:55] And I'm going to go into the code and I'm going to show you what was my training
+[124:55 -> 125:01] corpus. So this particular page that you're looking at, I've converted this into a PDF.
+[125:01 -> 125:07] And this is the only training corpus that I've used for my peers, meaning the times that you
+[125:07 -> 125:10] you see for each project, the name of the project,
+[125:10 -> 125:13] everything becomes important when the questions are generated.
+[125:13 -> 125:16] So the exam that I'm going to show you,
+[125:16 -> 125:18] or the quiz master UI that I'm going to show you
+[125:18 -> 125:22] is based on the content that you're seeing in this one specific
+[125:22 -> 125:24] page or select.
+[125:24 -> 125:27] So let me go back to this.
+[125:27 -> 125:30] So printed that to a PDF.
+[125:30 -> 125:49] Now, this begins my startup, where I use this code slide and extract initial knowledge based
+[125:49 -> 125:51] domain.
+[125:51 -> 125:56] I converted this into text chunks and built a phase vector index for retrieval.
+[125:56 -> 126:00] Then I also build a question generation engine.
+[126:00 -> 126:08] What this does is it pulls relevant chunks and creates
+[126:08 -> 126:11] multiple choice questions using the Ollama models.
+[126:11 -> 126:15] As of now, I'm only using two models. One is, I believe,
+[126:15 -> 126:18] Mr. Seven as well as five, three minutes.
+[126:18 -> 126:23] I do some standardized LLLM output.
+[126:23 -> 126:29] I've spent some time on formatting it as well as making it a structure JSON output so that
+[126:29 -> 126:38] depending on whatever text you type into to create the quiz, each time the quiz UI
+[126:38 -> 126:42] shows the output in a consistent manner provides you with the multi-majized questions that you
+[126:42 -> 126:49] could answer. There is a lot more I want to do with this but let me get into the actual
+[126:49 -> 127:01] above itself. So this is the quiz master.
+[127:04 -> 127:10] What let's say if I want to build, I want to generate a quiz based on
+[127:10 -> 127:13] reasoning models. I click generate quiz.
+[127:13 -> 127:20] If it doesn't take too much time, right now, as you can see, I selected the Mist1 7B model.
+[127:20 -> 127:25] I have just another small file mini out there too.
+[127:25 -> 127:28] We'll look at an example using that model as well.
+[127:28 -> 127:33] It's generating a quiz based on the data it took.
+[127:33 -> 127:36] It's amazing.
+[127:36 -> 127:42] here. The data that you see on this particular page is trying to generate a quiz on it.
+[127:44 -> 127:59] Let's see what it does. If the questions and answers, it generates for each MCQ, is relevant and...
+[127:59 -> 128:07] Let's give it another few seconds.
+[128:07 -> 128:12] While this is generated, I'm going to talk more.
+[128:12 -> 128:18] So I also built up a score history where once you, once the quiz is generated and you go through
+[128:18 -> 128:23] the multiple choice questions and some of the answers, the answers are stored in a CSV file
+[128:23 -> 128:25] file within the product itself.
+[128:25 -> 128:29] And the history for each of the quizzes that you have taken
+[128:29 -> 128:31] is shown in the sidebar.
+[128:31 -> 128:34] And it'll show the model that you have taken the quiz on,
+[128:34 -> 128:38] on which percentage you have achieved or you have scored
+[128:38 -> 128:39] in that particular quiz.
+[128:42 -> 128:48] The idea is to make this an exam generator,
+[128:48 -> 128:49] more than a quiz generator, so that we
+[128:49 -> 128:55] have an entire certification product where we are able to provide diagrams,
+[128:55 -> 129:05] PDFs, more textual context so that this project could generate multiple
+[129:05 -> 129:11] MCQs and users are able to take the quiz and submit and evaluate the performance
+[129:11 -> 129:15] maybe even create a certificate at the end of it.
+[129:15 -> 129:17] This was supposed to get done by now, but it's not.
+[129:17 -> 129:18] Please bear with me.
+[129:40 -> 129:43] While that is generating, let me go into the code
+[129:43 -> 129:44] and show you.
+[129:50 -> 129:54] Okay, so there is the quiz app.
+[129:55 -> 129:58] What this does is it handles the user input,
+[129:58 -> 129:59] the topic, the model selection,
+[129:59 -> 130:02] and displays the generated quizzes.
+[130:02 -> 130:04] It also manages the session state
+[130:05 -> 130:09] for the answers, the submissions, and scores that were generated.
+[130:09 -> 130:12] It also writes the results to the CSV file
+[130:12 -> 130:16] that just indicated outputs should be somewhere.
+[130:16 -> 130:21] So yeah, as you can see, my previous quiz
+[130:21 -> 130:24] intakes and my submissions and my scores
+[130:24 -> 130:29] are stored in the CSV file once I am able to submit my answers.
+[130:30 -> 130:33] I also have a generate questions
+[130:33 -> 130:35] that I've spoken about earlier.
+[130:35 -> 130:37] So this is where the core logic behind
+[130:37 -> 130:40] the quiz generation is happening.
+[130:40 -> 130:41] It retrieves the event,
+[130:41 -> 130:43] it changes from the vector store,
+[130:43 -> 130:46] it passes them to the selected all-on-one model,
+[130:46 -> 130:48] which is Mistral in our case.
+[130:48 -> 130:51] It passes LLM output into a structured JSON,
+[130:51 -> 130:54] and it returns the data to the stream letter, the back.
+[130:56 -> 130:59] There's also another Ollama utils.
+[131:00 -> 131:03] This one is more related to how I'm prompting.
+[131:05 -> 131:07] Where it defines the default model
+[131:07 -> 131:10] and handles model loading and prompt templates.
+[131:10 -> 131:15] And it also runs a local inference request using OlaMah,
+[131:15 -> 131:18] again, using a local OlaMah.
+[131:18 -> 131:24] Let's see if the quiz I'm sorry, guys.
+[131:24 -> 131:26] Please.
+[131:26 -> 131:28] This is it takes so much time when I did it
+[131:28 -> 131:32] before I started sharing the screen.
+[131:32 -> 131:37] But let me, I'm not sure.
+[131:37 -> 131:39] They may be fresh and dry.
+[131:45 -> 131:51] I'm going to let's see if we can start this and start again.
+[131:51 -> 132:05] I'm sorry.
+[132:05 -> 132:10] I thought I could do this today, but...
+[132:22 -> 132:24] All right, I don't want to waste you guys time.
+[132:24 -> 132:27] Believe this is something happening
+[132:27 -> 132:29] with me sharing my screen
+[132:29 -> 132:32] and a lot of memory being utilized for this process.
+[132:32 -> 132:37] This used to take probably 30 to 40 seconds,
+[132:37 -> 132:39] but it's taking more time.
+[132:39 -> 132:42] So I anyways want to build this up more.
+[132:42 -> 132:43] Okay.
+[132:43 -> 132:45] Finally.
+[132:45 -> 132:46] All right.
+[132:46 -> 132:47] Okay.
+[132:47 -> 132:51] So as you can see, let me put,
+[132:52 -> 132:53] let me put,
+[132:55 -> 132:56] oh, let's go here.
+[133:02 -> 133:07] Let's do this.
+[133:07 -> 133:17] All right, so as you can see, it generated a list of multiple choice questions, which are
+[133:17 -> 133:22] bound in context with the data that I provided, that is one that, but one single slide.
+[133:22 -> 133:30] So if you can see it is asking for specific, let me do some random selections.
+[133:30 -> 133:35] Okay, which lesson is scheduled for Saturday on the first?
+[133:35 -> 133:37] Let me do this.
+[133:37 -> 133:41] How many selections sections does the course have?
+[133:41 -> 133:44] I think we have six or seven.
+[133:44 -> 133:47] The total course length is, I believe, 24 hours.
+[133:49 -> 133:53] Demo, all right, let me submit the answers.
+[133:54 -> 133:55] All right, so the quizzes submitted successfully,
+[133:55 -> 133:58] our score, my results are saved to the CSV.
+[133:58 -> 134:04] the sidebar is also updated with when did I take the quiz,
+[134:04 -> 134:06] what is the topic I chose,
+[134:06 -> 134:08] what is the model I chose,
+[134:08 -> 134:12] what's the score and the percentage and the best stops go to.
+[134:12 -> 134:15] I can change the model to any,
+[134:15 -> 134:17] some other but I don't want to do this right now.
+[134:17 -> 134:20] If you have already taken up your time more than I intended to.
+[134:20 -> 134:24] The idea is on the next project demo,
+[134:24 -> 134:28] this quiz will be on top of,
+[134:28 -> 134:33] the exact co-host course material and it'll have more relevant questions. Right now,
+[134:33 -> 134:39] the questions are only embedded in context or more relevant to that one specific slide that I used,
+[134:39 -> 134:44] which I just one earlier when I was using this Msecues. There are questions about, okay,
+[134:44 -> 134:51] what is the length of this particular guided learning or it would say how many chapters are
+[134:51 -> 134:57] available in week four. So it's more trying to generate questions based on top of this one
+[134:57 -> 135:10] One, our core was off provided, but the idea is to extend it to almost all of the entire training material that we have had. So each of us could use it to test our skills.
+[135:10 -> 135:18] I find use for it in the place where I work as well, meaning I work in the manufacturing industry. We are more into safety.
+[135:18 -> 135:24] we actually get paid bonuses on whether employees are following safety procedures.
+[135:24 -> 135:31] And we have to take multiple exams every week to make sure that we are following safety guidelines in practice.
+[135:31 -> 135:39] So I find use for something like this over there too, in case anyone is interested, but it has no use elsewhere.
+[135:39 -> 135:42] let's say you, there's a textbook,
+[135:42 -> 135:45] there's a digital media that your kid has read through,
+[135:45 -> 135:47] you want to test his knowledge,
+[135:47 -> 135:50] just use the stone to generate him secures
+[135:50 -> 135:53] and they can answer and read themselves.
+[135:53 -> 135:56] Yeah, that's about it for my demo.
+[135:56 -> 136:01] Thank you for taking more time.
+[136:01 -> 136:03] Any questions?
+[136:03 -> 136:04] Thank you so much.
+[136:04 -> 136:07] It was a great demo and neat idea.
+[136:07 -> 136:10] We have one question, Muhammad, do you want to go ahead?
+[136:10 -> 136:16] Yeah, I was wondering, how are you feeding the PDF
+[136:16 -> 136:18] screen or screen shot to the?
+[136:18 -> 136:23] Yes, I am exactly doing that.
+[136:23 -> 136:26] I create.
+[136:26 -> 136:29] I was wondering whether you will recursively download
+[136:29 -> 136:29] this slide.
+[136:29 -> 136:34] I just took this video, but come next time,
+[136:34 -> 136:40] it will be a huge list of let's say slides or jbex which will from which all the information will
+[136:40 -> 136:45] be extracted it has a capacity to extract from diagrams as well so i'll tell you more relevant
+[136:45 -> 136:56] questions and maybe even the videos yeah i haven't gone to the video yet but i don't know how long
+[136:56 -> 137:02] that would take but i'm trying if there's any other suggestions that you guys have please send me a
+[137:02 -> 137:05] I will try and include it to my next demo.
+[137:05 -> 137:09] So that is, this quiz is more relevant to what we learned.
+[137:10 -> 137:13] I have one suggestion on the same point, right?
+[137:13 -> 137:16] So for videos, I would say if you have the transcript,
+[137:16 -> 137:18] use that transcript directly for the right purpose.
+[137:18 -> 137:19] Yeah.
+[137:19 -> 137:22] Initially, you wanted to just go with the transcript.
+[137:22 -> 137:25] But yeah, I think that is kind of as impossible.
+[137:25 -> 137:29] I'll try and see if I can extract the transcript as a.
+[137:29 -> 137:30] Yeah, this is very useful.
+[137:30 -> 137:31] Thank you.
+[137:31 -> 137:32] you here.
+[137:32 -> 137:33] Great.
+[137:33 -> 137:38] Thank you so much and thank you all for all the great presentations.
+[137:38 -> 137:41] We are about 20 minutes over.
+[137:41 -> 137:42] I apologize.
+[137:42 -> 137:45] We were supposed to end earlier, but the projects were so amazing.
+[137:45 -> 137:46] So I didn't want to end.
+[137:46 -> 137:51] We'll also have the other extra demo date that we already scheduled.
+[137:51 -> 137:54] So looking forward to see all those projects as well.
+[137:54 -> 137:57] Feel free to join even if you've presented today.
+[137:57 -> 138:02] And yeah, so have a good day and thank you so much again.
+[138:02 -> 138:05] We'll have, I'll still continue answering questions
+[138:05 -> 138:07] on the course portal if you have any.
+[138:07 -> 138:09] Thank you so much for the presentations.
+[138:09 -> 138:10] It was awesome.
+[138:10 -> 138:11] Thank you, bye.
