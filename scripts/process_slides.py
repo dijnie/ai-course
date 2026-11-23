@@ -3,19 +3,20 @@ import glob
 import numpy as np
 from PIL import Image
 
-def get_frame_fingerprint(img_path):
-    # Open image, crop out bottom-left (speaker) and bottom-right (watermark)
+# Pixels excluded from each edge (left, top, right, bottom) before comparing
+# frames, so the speaker webcam and watermark do not count as slide changes.
+DEFAULT_MARGINS = (0, 30, 0, 140)
+
+def get_frame_fingerprint(img_path, margins=DEFAULT_MARGINS):
     img = Image.open(img_path).convert('L')
     w, h = img.size
-    
-    # Crop content area: top 40px down to h - 150px
-    # Exclude top browser chrome bar a bit or keep it for tab title
-    content = img.crop((0, 30, w, h - 140))
+    left, top, right, bottom = margins
+    content = img.crop((left, top, w - right, h - bottom))
     # Resize to small thumbnail for fast comparison
     thumb = content.resize((160, 90), Image.Resampling.BILINEAR)
     return np.array(thumb, dtype=np.float32)
 
-def find_unique_slides(frames_dir, output_dir, threshold=12.0, min_duration_sec=16, frame_interval_sec=8):
+def find_unique_slides(frames_dir, output_dir, threshold=12.0, min_duration_sec=16, frame_interval_sec=8, margins=DEFAULT_MARGINS):
     os.makedirs(output_dir, exist_ok=True)
     frame_files = sorted(glob.glob(os.path.join(frames_dir, "frame_*.jpg")))
     if not frame_files:
@@ -27,10 +28,10 @@ def find_unique_slides(frames_dir, output_dir, threshold=12.0, min_duration_sec=
     # Process frames and group into scene segments
     segments = [] # list of (start_idx, end_idx)
     current_start = 0
-    prev_fp = get_frame_fingerprint(frame_files[0])
+    prev_fp = get_frame_fingerprint(frame_files[0], margins)
     
     for i in range(1, len(frame_files)):
-        curr_fp = get_frame_fingerprint(frame_files[i])
+        curr_fp = get_frame_fingerprint(frame_files[i], margins)
         diff = np.mean(np.abs(curr_fp - prev_fp))
         
         # If difference exceeds threshold, previous segment ended
@@ -62,7 +63,7 @@ def find_unique_slides(frames_dir, output_dir, threshold=12.0, min_duration_sec=
         # Pick frame at 80% into the segment
         chosen_idx = start + int((end - start) * 0.8)
         chosen_file = frame_files[chosen_idx]
-        chosen_fp = get_frame_fingerprint(chosen_file)
+        chosen_fp = get_frame_fingerprint(chosen_file, margins)
         
         if prev_chosen_fp is not None:
             diff_from_last = np.mean(np.abs(chosen_fp - prev_chosen_fp))
@@ -101,4 +102,7 @@ if __name__ == "__main__":
     import sys
     frames_dir = sys.argv[1] if len(sys.argv) > 1 else "frames_sampled"
     output_dir = sys.argv[2] if len(sys.argv) > 2 else "slides"
-    find_unique_slides(frames_dir, output_dir)
+    # Optional: threshold, then margins as "left,top,right,bottom"
+    threshold = float(sys.argv[3]) if len(sys.argv) > 3 else 12.0
+    margins = tuple(int(v) for v in sys.argv[4].split(",")) if len(sys.argv) > 4 else DEFAULT_MARGINS
+    find_unique_slides(frames_dir, output_dir, threshold=threshold, margins=margins)

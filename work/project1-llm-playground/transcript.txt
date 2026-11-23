@@ -1,0 +1,2635 @@
+[00:00 -> 00:02] Hey, everyone, welcome back.
+[00:02 -> 00:05] It's great to have all of you again and see you.
+[00:05 -> 00:07] I hope you had a wonderful week.
+[00:07 -> 00:11] I also hope that you have enjoyed your guided learning.
+[00:11 -> 00:15] You found it useful and as well as the project.
+[00:15 -> 00:17] So today we are going to officially
+[00:17 -> 00:21] click up the second week and we'll start with
+[00:21 -> 00:24] a project deep dive of week one.
+[00:24 -> 00:29] So I'm going to start and in terms of questions,
+[00:29 -> 00:32] will take questions at the end following the raise hands.
+[00:32 -> 00:37] So first we'll just go over the project one deep guide.
+[00:37 -> 00:40] We'll go cell by cell and try to explain everything.
+[00:40 -> 00:42] So if you didn't get the chance to work on it,
+[00:42 -> 00:45] that's still fine because we are just going to go over everything
+[00:45 -> 00:48] and explain it.
+[00:48 -> 00:49] So I guess that's it.
+[00:49 -> 00:51] And one more thing before we start.
+[00:51 -> 00:53] Project one was more like the entire week one
+[00:53 -> 00:56] was more focused on learning the foundations,
+[00:56 -> 01:01] like LLMs or how some of these things are working under the hood.
+[01:01 -> 01:04] Then similarly, the project was designed for that purpose.
+[01:04 -> 01:09] So the project has had to go a little bit lower level,
+[01:09 -> 01:11] just so we all get a sense of what is tokenizer,
+[01:11 -> 01:14] how it's really built when we talk about tokenizer,
+[01:14 -> 01:17] it's really just at least and things like that.
+[01:17 -> 01:19] But the starting project too, which is released today,
+[01:19 -> 01:23] you would see we will focus less on the low-level details and focus more
+[01:23 -> 01:28] on application level and abstractions.
+[01:28 -> 01:33] So that was a note for Project 2, and we can start now.
+[01:33 -> 01:36] So Project 1 was building an LLM playground,
+[01:36 -> 01:40] and there are two ways that we could run this.
+[01:40 -> 01:43] One was the Google Colab, which is freely available to us.
+[01:43 -> 01:49] It would also give free GPU, so we can load heavier models
+[01:49 -> 01:51] and play around with them.
+[01:51 -> 01:56] The other way that we could run and complete this project
+[01:56 -> 02:00] was to run it on a local environment.
+[02:00 -> 02:02] So the call app is very straightforward.
+[02:02 -> 02:05] We just click on it and it would open on Google call app.
+[02:05 -> 02:08] Then we can change the acceleration to a GPU.
+[02:08 -> 02:10] And then we can just run the cells.
+[02:10 -> 02:14] It doesn't require any specific installations.
+[02:14 -> 02:17] Whereas if you want to run it locally,
+[02:17 -> 02:20] then you need to also install certain requirements,
+[02:20 -> 02:22] which we already provided a yaml file.
+[02:23 -> 02:27] So for this deep dive, I'm gonna just run everything locally.
+[02:34 -> 02:39] So, yeah, I'm, sorry, I had to check a setting.
+[02:46 -> 02:47] So, apologies.
+[02:47 -> 02:54] So, yeah, we are going to focus on the local.
+[02:54 -> 03:01] Sorry, sorry, give me one second. I have to change the setting to admit everyone.
+[03:17 -> 03:42] All right.
+[03:42 -> 03:50] So yeah, so the first step is importing all the libraries.
+[03:50 -> 03:55] So we have torch, we have transformers, and we have tik token.
+[03:55 -> 04:05] Torch is more for basically its methods framework for implementing neural network libraries.
+[04:05 -> 04:10] So a lot of these things that we've learned in the lecture, such as linear layers, convolution
+[04:10 -> 04:14] layers and a lot of those and already training and also training and optimizations are already
+[04:14 -> 04:22] provided and they are as part of the torch library. So again, we don't need to go over
+[04:22 -> 04:28] all the details of torch. It's a huge library and it's not really nobody's ever out every
+[04:28 -> 04:37] single detail about torch, but we'll just focus on some key libraries and aspects of torch.
+[04:37 -> 04:40] And then after that, we have transformers.
+[04:40 -> 04:43] It's basically the hugging face library,
+[04:43 -> 04:45] and then it's creating an abstraction
+[04:45 -> 04:47] so that we can easily load some pre-trained models.
+[04:51 -> 04:53] And then after that, we have TIC token.
+[04:53 -> 04:58] And TIC token is just open AIs, tokenizer library.
+[04:58 -> 05:02] So we can simply use whatever tokenizer that we have trained
+[05:02 -> 05:04] and then just use them.
+[05:04 -> 05:11] So the first step here is to select my environment.
+[05:11 -> 05:14] So I've already installed using Conda,
+[05:14 -> 05:16] and then in the second project,
+[05:16 -> 05:23] we've provided the instructions for you to basically just use
+[05:23 -> 05:27] this Conda environment and installed it,
+[05:27 -> 05:32] and then add it to your Jupyter notebook environment.
+[05:32 -> 05:37] But I've already been through those, so I'm just going to select this here, LLM Playground.
+[05:42 -> 05:48] And now it's just starting my my turner. So now this is just for
+[05:50 -> 05:54] importing things. So here I've been able to import these libraries.
+[05:55 -> 06:00] And these are just the versions. I think the latest torch version is 2.8, but
+[06:00 -> 06:05] but it's fine, still we can use these 2.7.
+[06:08 -> 06:12] All right, so the first step was tokenization.
+[06:12 -> 06:14] Tokenization, we saw basically it's a way
+[06:14 -> 06:17] to go from the raw text into the numbers.
+[06:19 -> 06:20] And then it's a process of converting it.
+[06:20 -> 06:21] And it has two phases.
+[06:21 -> 06:25] The first phase is to build it or train it
+[06:25 -> 06:27] using our training data.
+[06:27 -> 06:28] And then the second phase,
+[06:28 -> 06:32] The second phase is to use it for inference.
+[06:33 -> 06:37] And here we are gonna learn how to really build our tokenize
+[06:37 -> 06:40] and we'll try a couple of different tokenizations.
+[06:42 -> 06:46] The first step is a word level tokenization,
+[06:46 -> 06:47] which we already saw.
+[06:47 -> 06:49] It works by splitting the sentence
+[06:49 -> 06:51] based on their whitest spaces.
+[06:52 -> 06:54] And this is just our corpus.
+[06:54 -> 06:55] This is a toy example.
+[06:55 -> 07:00] In practice, we don't have basically just three sentences.
+[07:00 -> 07:02] We have the entire internet data.
+[07:02 -> 07:05] So this is just an example.
+[07:05 -> 07:08] And obviously, if we work with this,
+[07:08 -> 07:11] we would have very limited number of tokens
+[07:11 -> 07:12] in the vocabulary.
+[07:12 -> 07:15] But again, in practice, there would be thousands of unique words.
+[07:18 -> 07:23] So here we have the pad and unknown.
+[07:23 -> 07:27] For Pat and Non-No, for now we can just ignore them
+[07:27 -> 07:29] for a second and we'll get back to this.
+[07:31 -> 07:35] Then we have vocabulary, word to ID and ID to word.
+[07:35 -> 07:39] So these are some of the things that we are going to build.
+[07:39 -> 07:44] And just by, just this vocabulary is going to be our tokenizer.
+[07:45 -> 07:47] This is what we are going to build.
+[07:47 -> 07:50] And it's going to be built from the corpus.
+[07:50 -> 07:55] All right, so let's see how to implement this.
+[08:01 -> 08:03] Basically, the simplest way to implement this
+[08:03 -> 08:07] is to go over all these sentences here.
+[08:07 -> 08:11] And then from each sentence, we split them
+[08:11 -> 08:14] by their wider space and make sure that they are unique,
+[08:14 -> 08:16] meaning that there is not duplicate
+[08:16 -> 08:19] and just add them to this word,
+[08:19 -> 08:21] to this vocabulary.
+[08:21 -> 08:24] So for doing this, I'll start with first creating a set.
+[08:29 -> 08:33] And set is basically just something that provided by Python,
+[08:33 -> 08:36] and it's just a collection of things.
+[08:36 -> 08:38] So it's very similar to list, except that it's a collection.
+[08:38 -> 08:40] There is no inherent order.
+[08:40 -> 08:42] And again, if you are interested, many of these
+[08:42 -> 08:46] can be searched online, like Python set.
+[08:46 -> 08:54] And then you would see like how it works and the data structure and some of the key methods
+[08:54 -> 08:59] like adding, popping or things like that.
+[08:59 -> 09:03] So again, it's not expected to know all of these.
+[09:03 -> 09:07] Many of these can be just search online.
+[09:07 -> 09:10] So this is where we create the set.
+[09:10 -> 09:20] And then now the next step is to go over all the docs like this for doc in corpus.
+[09:20 -> 09:28] And then here, now here, so let me comment everything here so we can keep printing it.
+[09:28 -> 09:30] All right.
+[09:30 -> 09:35] Now if I print everything, it's nothing.
+[09:35 -> 09:38] Cool.
+[09:38 -> 09:41] So here I will just go over all the docs.
+[09:41 -> 09:48] We're dark in corpus.
+[09:48 -> 09:52] If I print the doc, you would see the sentences here.
+[09:52 -> 09:58] The quick brown fobs jumps over this.
+[09:58 -> 10:02] Then tokenization converts text to numbers and then basically three sentences that we
+[10:02 -> 10:03] had here.
+[10:03 -> 10:12] Now what I need to do is now for each of these I need to just split them by the white spaces.
+[10:12 -> 10:19] So next I would do like words equal dot dot split.
+[10:19 -> 10:29] And again, if you search a split, Python split, it's simply it's a way to divide a string based
+[10:29 -> 10:31] on some separator.
+[10:31 -> 10:33] So the separator can be anything.
+[10:33 -> 10:34] There is some default value.
+[10:34 -> 10:40] And then when you run it, you would see that the entire sentence is separated by those.
+[10:40 -> 10:50] So if I print now the words, we will see each word individually, which is fine, which is
+[10:50 -> 10:51] what we want.
+[10:51 -> 10:57] Basically, these are the individual tokens for word level tokenizer that we aim to get.
+[10:57 -> 11:02] Now, the next thing is, basically the next thing
+[11:03 -> 11:04] is the lowercase, uppercase.
+[11:04 -> 11:07] For example, we have the here, we have another there here.
+[11:07 -> 11:10] And then this can be different from this,
+[11:10 -> 11:13] just because the T is upper case here and it's lower case here.
+[11:13 -> 11:16] In world level tokenizer, it's very typical to,
+[11:17 -> 11:18] I'm just lower case everything.
+[11:18 -> 11:21] So we don't make any difference between this,
+[11:21 -> 11:22] the and this, the.
+[11:24 -> 11:25] So this is what we are gonna do.
+[11:25 -> 11:28] So that here, for example, we don't get this, this there
+[11:28 -> 11:31] and this there would become similar.
+[11:31 -> 11:33] So for that, it's very simple.
+[11:33 -> 11:36] We'll just need to use the lower dot split.
+[11:36 -> 11:39] So if I print this now, we'll see that everything
+[11:39 -> 11:40] is lowercase.
+[11:43 -> 11:44] And now we have every word ready.
+[11:44 -> 11:47] We can just add them to the set.
+[11:47 -> 11:52] So if I, so now basically if we go for w in words,
+[11:52 -> 12:09] in words, we can just do word, let me change this word, I would call this local word,
+[12:09 -> 12:21] and then here words.addw. Now if I print this word, it basically keeps, it basically
+[12:21 -> 12:32] would keep adding all these words to the set. So here I print the words at the very end.
+[12:37 -> 12:44] Okay, for w in local words here, we add them to the words and then here we print them.
+[12:44 -> 12:47] So here you would see we have this set with all those individual words.
+[12:47 -> 12:55] Now, this was a very simple step-by-step implementation, but in practice we can also have everything
+[12:55 -> 12:57] in a compact version.
+[12:57 -> 13:04] So instead of having these three lines, we can just simply have, so here we can do basically,
+[13:04 -> 13:09] first we can, so let's do this.
+[13:09 -> 13:19] this entire thing and then we also needed to, if it's a function we also need to return it here,
+[13:19 -> 13:24] but in this case we don't. So now instead of this entire thing what we can do is we can
+[13:27 -> 13:34] simply write or dock in corpus.
+[13:34 -> 13:45] we do words.update and then update is another method provided by Python for set we can just
+[13:45 -> 13:51] keep adding new things and then here for this dot we would say doc.lower and then split it.
+[13:51 -> 13:58] So, basically this is going to be a list and this entire thing would be just added and it
+[13:58 -> 13:59] would update the words.
+[13:59 -> 14:05] So here, if I print the board, we would see the same list again.
+[14:08 -> 14:10] So, all right.
+[14:10 -> 14:13] So this is how we can build these words here.
+[14:13 -> 14:15] This is a simple form.
+[14:15 -> 14:19] This is a compact version of it.
+[14:19 -> 14:21] And next thing we want to do is now we
+[14:21 -> 14:23] want to form our vocabulary.
+[14:23 -> 14:26] So the reason that vocabulary we have it separate as words
+[14:26 -> 14:28] is because in vocabulary, a lot of times
+[14:28 -> 14:30] we also add some special tokens.
+[14:31 -> 14:32] And what we mean by special tokens,
+[14:32 -> 14:34] these are some of the particular tokens
+[14:34 -> 14:36] that we would see two of them now,
+[14:36 -> 14:38] but in future weeks, we would see also more
+[14:38 -> 14:41] for presenting capabilities and end of sentence,
+[14:41 -> 14:45] like separating images from textual input and so on.
+[14:45 -> 14:48] But for now, we'll just have two very simple special tokens.
+[14:48 -> 14:50] One is pad, one is unknown.
+[14:51 -> 14:54] Pad, I'll get into it shortly.
+[14:54 -> 14:56] And unknown is basically,
+[14:56 -> 14:58] So I'll also get to that shortly.
+[14:58 -> 15:01] So keep these two special tokens for now.
+[15:02 -> 15:05] So to build a vocabulary, I have the words
+[15:05 -> 15:06] and I have also the,
+[15:08 -> 15:11] what kept the special tokens.
+[15:11 -> 15:13] So I can simply write here,
+[15:15 -> 15:20] basically add and token.
+[15:20 -> 15:23] And these two is basically forming a list.
+[15:23 -> 15:27] And then I would add the words.
+[15:27 -> 15:29] So now if I print work up here,
+[15:30 -> 15:34] I would see all the words as well as the special tokens.
+[15:37 -> 15:37] This was pad.
+[15:44 -> 15:45] Get in the list, not set.
+[15:45 -> 15:48] All right, so it's complaining that words is not list.
+[15:48 -> 15:50] So I would just make this a list.
+[15:50 -> 15:54] So now we'll see all these special tokens,
+[15:54 -> 15:56] as well as all the tokens that
+[15:56 -> 15:58] be extracted from our corpus.
+[15:58 -> 16:00] Everything right now is in a list,
+[16:00 -> 16:02] and that list is called vocab.
+[16:02 -> 16:04] So this is called the tokenizer.
+[16:04 -> 16:07] Whenever people are talking about tokenizer or
+[16:07 -> 16:10] companies release some trained tokenizers,
+[16:10 -> 16:12] it's just this vocabulary.
+[16:12 -> 16:15] Once you have this vocabulary,
+[16:15 -> 16:17] it's a list, so we see it here.
+[16:17 -> 16:25] So naturally, they come with indices, and the indices can be used to associate some IDs to these tokens.
+[16:25 -> 16:30] For example, path is located in the very beginning of this list, so its ID is 0.
+[16:31 -> 16:35] Unknown is located next, so its ID is 1, and so on.
+[16:36 -> 16:43] So again, this vocabulary is all we needed to form our tokenizer from this very, very tiny corpus.
+[16:43 -> 16:55] Now, from this point forward, it's more for helpers, so that we can easily use this tokenizer.
+[16:55 -> 17:00] We can basically create these dictionaries so that any time they have a word, we can easily
+[17:00 -> 17:05] get its corresponding ID, and also when we have an ID, we can easily get its corresponding
+[17:05 -> 17:07] word.
+[17:07 -> 17:09] So how to build these vocabularies?
+[17:09 -> 17:10] It's also very simple.
+[17:10 -> 17:14] We can iterate over our vocabulary that we built.
+[17:14 -> 17:17] So again, here if I print W, you would see all these words.
+[17:21 -> 17:23] And then here I just need to,
+[17:25 -> 17:26] I also need their indices.
+[17:26 -> 17:31] So I can use the enumerate of vocab.
+[17:31 -> 17:33] And then here I can print basically I and W.
+[17:33 -> 17:35] And now we would see both indices and their words.
+[17:35 -> 17:40] And now we can fill these two.
+[17:40 -> 17:50] For word2id we can set word2id of word equal id.
+[17:50 -> 18:00] Then we can also say id to word of id equal word.
+[18:00 -> 18:11] And now if I print this word to ID, we should see the dictionary.
+[18:11 -> 18:16] So see here is the dictionary, we have pad, it's corresponding ID is zero, then we have
+[18:16 -> 18:21] unknown, it's corresponding ID is one, then we have fox, it's corresponding ID is two and
+[18:21 -> 18:22] so on.
+[18:22 -> 18:28] And then in total, we have 20 unique tokens.
+[18:28 -> 18:31] And same for ID to Word.
+[18:31 -> 18:38] Now if I print ID to Word, let me remove this print.
+[18:38 -> 18:43] So now we'll see we can easily go from IDs to pad.
+[18:43 -> 18:47] So these are more helpers because now we need also to write these functions to encode and
+[18:47 -> 18:51] decode any given sentence or any given sequence of IDs.
+[18:51 -> 18:56] So these two dictionaries can be very important to build.
+[18:56 -> 19:01] And again, in most tokenizations, when they are trained and provided, these three are already
+[19:01 -> 19:02] there.
+[19:02 -> 19:05] All right, so we have these things.
+[19:05 -> 19:11] Now the next thing is, okay, just a quick print here to see everything is fine.
+[19:11 -> 19:18] It says we have 21 words, and then these are the first 15 vocabularies.
+[19:18 -> 19:22] Now the next thing is demo, sorry, encode and decode.
+[19:22 -> 19:27] So let me uncomment this.
+[19:27 -> 19:30] So for encode, the purpose is to now go from this text
+[19:30 -> 19:34] into a sequence of IDs.
+[19:34 -> 19:37] So we have these word to ID,
+[19:37 -> 19:40] so that's going to be helpful to implement this.
+[19:40 -> 19:42] So all we need to do is now we need to go over
+[19:42 -> 19:44] all the words in this text,
+[19:44 -> 19:48] and then extract their ID and return them in a list.
+[19:48 -> 19:51] So again, I'm going to first implement this step-by-step,
+[19:51 -> 19:55] and then we can make it in a compact version in just one line.
+[19:56 -> 20:01] So first we create these IDs, then we go over each word
+[20:01 -> 20:05] in the text, and again, we would lowercase it as before,
+[20:05 -> 20:09] we saw and split it to get the word.
+[20:09 -> 20:10] Now if I print each word,
+[20:13 -> 20:16] and then for testing, let me comment this still,
+[20:16 -> 20:18] and then print in code,
+[20:20 -> 20:24] like box jumps.
+[20:28 -> 20:29] It's not gonna do anything at this point,
+[20:29 -> 20:32] but just print the fox and jumps based on this code.
+[20:32 -> 20:35] So we have fox and jumps.
+[20:39 -> 20:40] All right, so we are good.
+[20:40 -> 20:42] And now the next thing is now to extract their IDs.
+[20:42 -> 20:47] Now, and then append it to the list that we created here.
+[20:48 -> 20:51] So what we can do here is we can say IDs.append,
+[20:51 -> 20:55] and then for the word, we can say basically word.
+[20:57 -> 21:00] So we have this word, and then we need word,
+[21:00 -> 21:03] word to ID of word.
+[21:03 -> 21:07] Now this has issues, I'm gonna get to that in a second.
+[21:07 -> 21:11] But for now, let's just extract this ID and append it to IDs.
+[21:11 -> 21:15] And here we are gonna return all the IDs.
+[21:16 -> 21:18] Now if I print this,
+[21:24 -> 21:25] return IDs.
+[21:25 -> 21:28] Now if I print this for this sentence,
+[21:28 -> 21:30] it should give me two IDs here, Fox and Jumps.
+[21:32 -> 21:35] Okay, so it's giving me two and five, which makes sense.
+[21:35 -> 21:40] Fox, ID is zero, one, two, and then Jumps is five.
+[21:41 -> 21:45] Now, all right, so we have this.
+[21:45 -> 21:46] Now there is one issue.
+[21:46 -> 21:49] So for example, if you do Fox jumps,
+[21:49 -> 21:54] some there, there would be an error.
+[21:54 -> 21:59] The reason for that is because there is no token called software,
+[21:59 -> 22:01] some there in our vocabulary.
+[22:01 -> 22:04] So it doesn't exist in this word wide.
+[22:04 -> 22:08] The typical way to handle this is now
+[22:08 -> 22:13] to create a special token and we call it unknown.
+[22:14 -> 22:18] So basically we call, we create this and we put this here,
+[22:18 -> 22:21] so that at inference time, whenever there is a sentence
+[22:21 -> 22:23] that it has a word or token,
+[22:23 -> 22:27] which is not known to the vocabulary, to the tokenizer,
+[22:27 -> 22:30] it can be just replaced by this special token.
+[22:30 -> 22:32] And this is going to be very useful
+[22:32 -> 22:33] for both inference time and training,
+[22:33 -> 22:35] because even in training after a while,
+[22:35 -> 22:38] we may come up with new data.
+[22:38 -> 22:40] And some of these new data may have tokens,
+[22:40 -> 22:43] which were not previously used to train the tokenizer.
+[22:43 -> 22:45] So that's the purpose of unknown.
+[22:45 -> 22:49] Now, in this case, what we would do is we would say,
+[22:49 -> 22:54] if word in word to ID,
+[22:57 -> 23:02] then we would say ID.append word to ID of word.
+[23:03 -> 23:07] Else, if it doesn't exist, we would simply IDs.append.
+[23:08 -> 23:13] word to ID and our special token, unknown,
+[23:14 -> 23:18] which here is unknown is this guy.
+[23:20 -> 23:23] So now we should have good IDs without any errors.
+[23:23 -> 23:26] So now if I run this, we should still get two and five.
+[23:26 -> 23:30] And for some there, I would get the ID corresponding
+[23:30 -> 23:31] to the unknown token.
+[23:31 -> 23:35] So now if I print this, there are some errors
+[23:35 -> 23:40] And so if word in word to ID,
+[23:52 -> 23:55] now I have to remove this two.
+[23:55 -> 23:58] All right, so we get two, five and one.
+[23:58 -> 24:01] So two is Fox, five is jumps, and then one is unknown.
+[24:01 -> 24:03] And that's because there was some number,
+[24:03 -> 24:04] some number was not in the tokenizer.
+[24:04 -> 24:09] So this is the right way of implementing the encode.
+[24:09 -> 24:13] Now, this can be also implemented in a more compact form.
+[24:13 -> 24:16] So let me comment this just if you're curious
+[24:16 -> 24:18] to see how the compact form would look like.
+[24:23 -> 24:26] So what we can do is we can do return.
+[24:26 -> 24:29] And then we'll get word to ID.
+[24:29 -> 24:34] So instead of extracting the before this,
+[24:34 -> 24:39] I do for w in text.lower.display.
+[24:39 -> 24:41] So at this point, we have w's,
+[24:41 -> 24:44] which are the lowercase individual words.
+[24:46 -> 24:48] So now here we need to get their ID.
+[24:48 -> 24:49] So we can do word to ID.
+[24:49 -> 24:52] Instead of doing like this,
+[24:53 -> 24:56] we can use Python's dictionary get method.
+[24:56 -> 25:00] So it returns the value if the key exists,
+[25:00 -> 25:03] otherwise it would return a default value,
+[25:03 -> 25:05] which is exactly what we want here.
+[25:05 -> 25:08] So here we can do w, and then if it doesn't exist,
+[25:08 -> 25:12] we would say word to ID of unknown.
+[25:13 -> 25:16] So now this code should also return the exact same sequence.
+[25:16 -> 25:19] If, so let me run it.
+[25:20 -> 25:22] All right, so two, five and one.
+[25:22 -> 25:24] So this is how the encode works,
+[25:24 -> 25:26] and most state of the art tokenizers
+[25:26 -> 25:28] are doing something very similar.
+[25:28 -> 25:31] They just encode the provided text
+[25:31 -> 25:32] by doing something like this.
+[25:33 -> 25:36] Of course, they have more arguments and parameters here,
+[25:36 -> 25:37] but at the very high level,
+[25:37 -> 25:39] this is how they are being implemented.
+[25:39 -> 25:42] So I'll keep this,
+[25:42 -> 25:46] but we'll move forward to remove this for testing,
+[25:46 -> 25:48] and then I'll move forward to decode.
+[25:48 -> 25:50] Decode is basically very similar,
+[25:50 -> 25:51] just the opposite of this,
+[25:51 -> 25:53] so I'm not going to go over it.
+[25:53 -> 25:56] Just the main difference is that now we are going from a sequence of
+[25:56 -> 26:01] IDs to an actual text or sentence.
+[26:01 -> 26:05] So you just need to do opposite of that.
+[26:05 -> 26:07] So how to implement that?
+[26:07 -> 26:11] I'll start with a, let's say,
+[26:11 -> 26:15] text first it's going to be empty.
+[26:15 -> 26:23] Then I'm going to go over all the IDs or ID in IDs.
+[26:23 -> 26:25] I'll get the word.
+[26:25 -> 26:28] So first I'll have a list of words here.
+[26:28 -> 26:38] I'll do just append words.append. Now we'll go id to word, id.
+[26:41 -> 26:46] So this is good. And now we have all the words. So let me print it here.
+[26:46 -> 26:58] If I print words here and then I do decode, I'm going to send the exact same sequence to
+[26:58 -> 27:02] see what happens, 2, 5 and 1.
+[27:02 -> 27:07] All right, so far we printed the words and if you see the words, basically it's Fox,
+[27:07 -> 27:10] Jumps and Unno, which is expected.
+[27:10 -> 27:12] Now we don't want the list.
+[27:12 -> 27:17] code basically is supposed to convert this sequence of IDs to just a string, a text.
+[27:17 -> 27:20] So we need a way to combine this.
+[27:20 -> 27:27] And the typical way to combine this is just using a join operation provided by Python.
+[27:27 -> 27:29] So we can do something like this.
+[27:29 -> 27:35] We can do a space that did join, and then we pass all these words.
+[27:35 -> 27:38] And then this can be our final text.
+[27:38 -> 27:40] So it turns out that we don't need this.
+[27:40 -> 27:43] And now here we can return the text.
+[27:45 -> 27:47] So here we see Fox jumps unknown.
+[27:49 -> 27:52] And again, I write the compact form here.
+[27:54 -> 27:59] It's going to be return this dot join ID to word ID
+[28:06 -> 28:07] for ID in IDs.
+[28:07 -> 28:15] And then, so this should work, but also one thing that we can do is remember we had another
+[28:15 -> 28:18] special token here called pad.
+[28:18 -> 28:20] We don't want to include those paddings.
+[28:20 -> 28:22] I'm going to go over the pad and why it's there.
+[28:22 -> 28:28] But for now, at least for decoding, we never want this special token to appear when we
+[28:28 -> 28:34] are going back from a sequence of IDs to the original sentence.
+[28:34 -> 28:43] So here we can do this and continue it by saying if I is not equal to word 2ID of pad.
+[28:43 -> 28:47] So we just want to make sure that if it's not the pad token, then you're just going to use
+[28:47 -> 28:51] it to reconstruct the original sentence.
+[28:51 -> 28:54] Now if I run this, I'll get Fox jumps on note.
+[28:54 -> 29:01] And then if we have at any point the ID corresponding to pad, and let's say another here, we would
+[29:01 -> 29:03] they still get the fax jumps on.
+[29:04 -> 29:07] So we are good on input and decode,
+[29:07 -> 29:09] and this part is now complete.
+[29:09 -> 29:12] I can remove this, we can uncomment this,
+[29:12 -> 29:13] and we can run it.
+[29:15 -> 29:17] So we'll see, if you have 21 words,
+[29:17 -> 29:19] we have all these unique tokens.
+[29:19 -> 29:23] And then we have basically the input text,
+[29:23 -> 29:28] which is the brown unicorn jumps.
+[29:28 -> 29:30] And then we have token IDs,
+[29:30 -> 29:32] which are the corresponding tokens.
+[29:32 -> 29:36] Now, one thing to note here is that we have unicorn
+[29:36 -> 29:40] and unicorn was not part of the, our vocabulary.
+[29:40 -> 29:44] So it got replaced by unknown when it's decoded.
+[29:44 -> 29:45] And that's typically a problem.
+[29:45 -> 29:47] Ideally, we don't want to see too many unknowns
+[29:47 -> 29:51] because it's just losing the information
+[29:51 -> 29:52] for model to learn from.
+[29:52 -> 29:55] So for example, for the brown unicorn jumps,
+[29:55 -> 29:58] if we don't have unicorn in our vocabulary,
+[29:58 -> 30:02] Anytime we are gonna train on sentences with the word unicorn,
+[30:02 -> 30:04] it would get replaced with unknowns.
+[30:04 -> 30:05] Now, if there are a lot of unknowns,
+[30:05 -> 30:07] the element would get confused
+[30:07 -> 30:09] and cannot learn really the statistics
+[30:09 -> 30:11] and the pattern between these words.
+[30:12 -> 30:15] So this is not ideal, but it's the best tool we have
+[30:15 -> 30:17] to make sure that at least at inference time,
+[30:17 -> 30:20] we are not, the decoder is not gonna fail.
+[30:20 -> 30:22] It's just gonna replace it by unknown.
+[30:22 -> 30:25] And again, we can also modify this implementation
+[30:25 -> 30:27] to make sure that if something is unknown,
+[30:27 -> 30:28] it won't print it.
+[30:28 -> 30:31] So we can just continue adding this,
+[30:31 -> 30:36] if I not equal this and I not equal the unknown token.
+[30:38 -> 30:41] So that's it for this section of Word-level
+[30:41 -> 30:42] to organizer.
+[30:42 -> 30:44] So we just created this vocabulary
+[30:44 -> 30:46] and that's all we needed to do.
+[30:46 -> 30:49] First we needed to decide on our special tokens.
+[30:49 -> 30:53] And in this case, we had two special tokens, unknown and pad.
+[30:53 -> 30:54] And then we just built it.
+[30:54 -> 30:57] We just used our entire training data.
+[30:57 -> 30:59] we created the words and then from the words,
+[30:59 -> 31:00] we built our vocabulary.
+[31:00 -> 31:01] And then once we had the vocabulary,
+[31:01 -> 31:03] the rest was just helper functions
+[31:03 -> 31:05] to make sure that we can encode and decode.
+[31:07 -> 31:08] So that's it.
+[31:08 -> 31:10] Now we are gonna go to the next part,
+[31:10 -> 31:13] which is the character level tokenization.
+[31:13 -> 31:16] And at its very core,
+[31:16 -> 31:18] it's very similar to word level tokenizer.
+[31:18 -> 31:22] Now, one issue that we observed here is that each word
+[31:22 -> 31:24] is going to get its unique ID.
+[31:24 -> 31:27] So there would be a lot of unique words in our vocabulary.
+[31:27 -> 31:29] And that's not ideal, especially if you're training
+[31:29 -> 31:31] on internet data in lots of different languages.
+[31:31 -> 31:36] This may become like hundreds of thousands of vocabulary.
+[31:36 -> 31:37] So that's not efficient.
+[31:38 -> 31:40] And also if you train on internet data,
+[31:40 -> 31:43] still there is gonna be a lot of unique words
+[31:43 -> 31:44] that were not in our tokenizer.
+[31:44 -> 31:47] So we may end up with a lot of these unknown tokens
+[31:47 -> 31:49] during training, which is also not ideal.
+[31:51 -> 31:53] So, correct level tokenizer,
+[31:53 -> 31:56] It's going to be similar.
+[31:56 -> 32:00] What we need to do, again, let me comment here.
+[32:02 -> 32:05] And then we start here and we form them.
+[32:05 -> 32:07] We already have the corpus, the corpus is the same.
+[32:07 -> 32:09] This is our corpus.
+[32:09 -> 32:11] You just now need to run character level tokenizing,
+[32:11 -> 32:15] meaning that we want to split this based on each character
+[32:15 -> 32:18] and each character would have its own ID.
+[32:18 -> 32:20] And we also need to make sure that it's a set,
+[32:20 -> 32:22] meaning that there is no duplicates.
+[32:23 -> 32:28] So let's just start implementing this.
+[32:28 -> 32:32] Again, I'm going to create these letters first.
+[32:32 -> 32:34] I mean, there are different ways this can be implemented.
+[32:34 -> 32:38] One is we can simply write a BCD if it's English only,
+[32:38 -> 32:42] a BCD, EFG, HI, and the rest.
+[32:42 -> 32:46] The other way we can do this is we can rely on
+[32:46 -> 32:53] this a string library provided by Python and we can just do a string.
+[32:53 -> 32:57] .asky lowercase.
+[32:57 -> 33:05] So this should, I believe this should give us all the lowercase characters in English.
+[33:05 -> 33:12] Now, if I print this, we would get ABCD and all the way to Z.
+[33:12 -> 33:17] We can also get uppercase.
+[33:17 -> 33:25] So we can if we do a string dot as the upper case, now we would get all the letters, all
+[33:25 -> 33:26] the English letters.
+[33:26 -> 33:32] And again, this is a very simple example in practice, even for world level tokenizers,
+[33:32 -> 33:38] you may want to go over all your corpus and do something very similar that we did here,
+[33:38 -> 33:44] just split them character by character and form your unique vocabulary.
+[33:44 -> 33:46] But here I'm just gonna use this lowercase,
+[33:46 -> 33:48] uppercase letters from a string.
+[33:50 -> 33:53] And again, we're gonna have our special characters.
+[33:53 -> 33:58] I call them special here and then pad.
+[34:04 -> 34:07] Unknow, so these are our special characters.
+[34:07 -> 34:11] Now vocabulary is going to be these two.
+[34:14 -> 34:35] I just need to make this a list.
+[34:35 -> 34:41] Now if I print it, I would get a list of all basically the unique English characters as
+[34:41 -> 34:42] our vocabulary.
+[34:42 -> 34:47] vocabulary. Again, there are different ways you can, it depends on the design, we can always
+[34:47 -> 34:53] start from our corpus and build our unique characters. If there are multiple languages or we want to
+[34:53 -> 34:59] include like numbers and like exclamation points, question marks and all those things. But for now
+[34:59 -> 35:05] we're just intentionally going to keep it simple and just use English letters. So now we have this
+[35:05 -> 35:11] vocabulary and we are good, we no longer need this. Now for character 2ID and ID2 character,
+[35:11 -> 35:15] It's very similar to what we saw before.
+[35:15 -> 35:22] For car, car to ID, we have this.
+[35:22 -> 35:24] So again, I'm going to use the compact form.
+[35:24 -> 35:29] I'm going to do like, first it's a dictionary.
+[35:29 -> 35:36] And I'm going to do for ID and characters in all the letters
+[35:36 -> 35:40] in our work app.
+[35:41 -> 35:47] And then here I'm going to say your key would be because it's car,
+[35:47 -> 35:48] car to ID.
+[35:48 -> 35:51] So the keys are characters and the IDs are the IDs,
+[35:51 -> 35:53] like where they are located in this vocabulary.
+[35:57 -> 36:02] So we have character here and then the value would be the ID X.
+[36:02 -> 36:05] Now if I print this car to ID.
+[36:08 -> 36:11] All right, it's basically giving me, okay, this is special token.
+[36:11 -> 36:13] It's a different story, but the rest for each character,
+[36:13 -> 36:16] now we are getting their corresponding ID.
+[36:18 -> 36:23] And then in total, I think we should have 53 plus 154 tokens.
+[36:27 -> 36:29] And that's because we have all the English letters
+[36:29 -> 36:32] and two special tokens.
+[36:32 -> 36:33] So this is good.
+[36:33 -> 36:36] Next, we want ID to care.
+[36:36 -> 36:38] And for ID to care, there are two different ways.
+[36:38 -> 36:39] We can do it.
+[36:39 -> 36:41] either again go over the vocabulary,
+[36:41 -> 36:43] or we can just go over this character ID
+[36:43 -> 36:45] that we just built.
+[36:45 -> 36:47] So I'm gonna go over this character ID
+[36:47 -> 36:50] for CH and ID X in char2id.items.
+[36:53 -> 36:56] So this would give me like the items
+[36:56 -> 37:01] over a dictionary would give me the pairs of key values.
+[37:01 -> 37:03] So which in this case for character to ID,
+[37:03 -> 37:06] we have character and the index.
+[37:06 -> 37:08] So for all of these, now we just need to swap this
+[37:08 -> 37:11] because now we are going from ID to character.
+[37:11 -> 37:13] So we have IDX and,
+[37:15 -> 37:19] so here we have IDX and CH.
+[37:19 -> 37:24] So I think this should work, hopefully print ID to care.
+[37:25 -> 37:28] All right, so we'll get zero, pad one unknown and so on.
+[37:30 -> 37:34] So we have these two now, and let me just remove this.
+[37:34 -> 37:35] And these are working.
+[37:35 -> 37:39] Now if I uncomment this and I run it,
+[37:39 -> 37:43] I'll get the vocabulary size 54, expect it.
+[37:43 -> 37:46] Now, encode decode.
+[37:46 -> 37:49] Let's start with encode first.
+[37:53 -> 37:58] So here again, we are given the text,
+[37:58 -> 38:00] we just need to iterate over the text and just retrieve
+[38:00 -> 38:02] its ID and return it.
+[38:02 -> 38:05] So for that, I'll do again the compact form,
+[38:05 -> 38:11] return the sequence of this for CH in text for each character. We have
+[38:12 -> 38:18] character ID. So we can just say character ID of CH, but this is not
+[38:18 -> 38:22] ideal because we want to also handle the unknowns. So here I do get,
+[38:23 -> 38:31] and then here I would say get CH, get CH if it doesn't exist, I want
+[38:31 -> 38:48] unknown. And for unknown, we have to ID of unknown. So I guess this should work now. So if I print
+[38:48 -> 39:05] in code hi. Hi. Hey, how are you? And I printed. All right, we'll get an error here. Name tag to
+[39:05 -> 39:08] is not defined, so there is some missus spelling.
+[39:11 -> 39:13] Now unknown is not defined.
+[39:19 -> 39:26] Okay, so now I have everything for like a sequence of IDs for this given sentence.
+[39:26 -> 39:33] So basically now we are able to encode this. We build a character level tokenizer here,
+[39:33 -> 39:35] and also we created this.
+[39:35 -> 39:37] So now we provide this functionality.
+[39:37 -> 39:40] In Incode, anybody can just use my Incode function,
+[39:40 -> 39:42] pass whatever sentence they want,
+[39:42 -> 39:46] and they'll get for this sentence a sequence of IDs.
+[39:46 -> 39:50] And again, if you've watched the guided learning,
+[39:50 -> 39:53] you see that now we are getting a very longer sequence
+[39:53 -> 39:55] compared to Word Devend tokenizers.
+[39:55 -> 39:57] Just because now for each character,
+[39:57 -> 40:00] we have a separate token.
+[40:00 -> 40:02] And this is not also ideal,
+[40:02 -> 40:04] because now the LLM should look at all of these
+[40:04 -> 40:09] and learn the patterns among all these very long sequences.
+[40:09 -> 40:11] So it's not efficient and it's more difficult.
+[40:12 -> 40:14] But again, this is the incode
+[40:14 -> 40:16] and how it's typically implemented.
+[40:16 -> 40:18] Now let's go to the decode.
+[40:22 -> 40:26] So decode is kind of just the opposite of that.
+[40:26 -> 40:27] If you do return,
+[40:27 -> 40:35] So here, we don't need to join by a space because we did not split.
+[40:35 -> 40:37] It's not a word-level tokenizer.
+[40:37 -> 40:38] We didn't just split by the white space.
+[40:38 -> 40:41] We just meant character by character.
+[40:41 -> 40:42] So we just need to add them up.
+[40:42 -> 40:47] So I'll do just an empty string.join.
+[40:47 -> 40:49] Now, what do we need to join?
+[40:49 -> 40:54] Just a list of corresponding characters given these IDs.
+[40:54 -> 40:58] So we go over all these IDs for i in IDs,
+[40:59 -> 41:05] and we make sure that if i is not equal to care to ID of pad,
+[41:06 -> 41:08] I'll get to this pad in a second.
+[41:10 -> 41:16] And then if that's the case for all these i for i in IDs, if i is not this,
+[41:17 -> 41:22] so here we need their character, their corresponding character, ID to care of i.
+[41:22 -> 41:25] And now we are joining them all.
+[41:25 -> 41:30] So now if I do print decode and pass a sequence of ideas,
+[41:33 -> 41:34] like this one.
+[41:34 -> 41:38] So for this one, we already know what the output should be,
+[41:38 -> 41:41] what the reconstructed sentence should be.
+[41:41 -> 41:42] If I print this, I should get,
+[41:42 -> 41:43] hi, how are you?
+[41:43 -> 41:44] Hi, how are you?
+[41:49 -> 41:51] All right, so here there is a problem
+[41:51 -> 41:56] because for all the spaces, we are getting this unknown.
+[41:56 -> 41:59] And that's because when we built our tokenizer,
+[41:59 -> 42:04] we didn't have any special token or any tokens for a space.
+[42:04 -> 42:07] So this can be also handled in different ways.
+[42:07 -> 42:12] We can perhaps add a space here to our vocabulary
+[42:12 -> 42:15] or to our letters just to make sure this can also be handled.
+[42:15 -> 42:16] And we run this.
+[42:16 -> 42:20] When we run this, we are basically rebuilding our tokenizer,
+[42:20 -> 42:23] vocabulary and all these dictionaries.
+[42:23 -> 42:25] So now for this sentence,
+[42:26 -> 42:29] let's see if we get,
+[42:35 -> 42:38] okay, so first I have to encode it again.
+[42:39 -> 42:43] Print encode hi, how are you?
+[42:43 -> 42:46] And notice that here now I'm including all these
+[42:46 -> 42:47] white spaces.
+[42:47 -> 42:48] Let me also add a question mark here,
+[42:48 -> 42:51] but question mark is not part of our vocabulary.
+[42:51 -> 42:53] So it's gonna be replaced by unknown.
+[42:53 -> 42:57] So if I print this, we'll get this sequence of IDs.
+[42:57 -> 43:01] Now if I replace this here for decoding,
+[43:02 -> 43:05] now I should get the original sentence back.
+[43:05 -> 43:06] Hi, how are you?
+[43:06 -> 43:09] But again, the question mark is now replaced by unknown.
+[43:11 -> 43:14] So that's about Cartier-level tokenizer,
+[43:14 -> 43:17] and then let me uncomment this part.
+[43:17 -> 43:20] Again, these are once implemented or generally very easy.
+[43:20 -> 43:23] Again, the purpose is just to show that it's not like
+[43:23 -> 43:25] tokenizer is just at least in a vocabulary,
+[43:25 -> 43:26] it's nothing more.
+[43:28 -> 43:31] So let me now run this.
+[43:31 -> 43:35] So we have hello, we have its corresponding token ideas,
+[43:35 -> 43:36] the sequence of characters,
+[43:36 -> 43:39] and then the decoding is also hello.
+[43:39 -> 43:41] So that's working.
+[43:43 -> 43:47] Now we'll switch to suburb level tokenization.
+[43:47 -> 43:50] And also we mentioned in the guided learning,
+[43:50 -> 43:52] board level tokenizer and character level tokenizer
+[43:52 -> 43:55] are not really used in practice.
+[43:55 -> 43:58] They are having their own issues, be vents through those.
+[43:58 -> 44:00] And in practice, most of the state of the art,
+[44:00 -> 44:03] LLMs are relying on sub-level tokenizers.
+[44:03 -> 44:05] And there are different algorithms,
+[44:05 -> 44:06] like the common one is BPE,
+[44:06 -> 44:09] white pair encoding or some variations of it.
+[44:09 -> 44:11] And there are some other implementations
+[44:11 -> 44:13] or different ways of sub-level tokenizer.
+[44:13 -> 44:22] And the main idea behind it is to start from very small bytes or characters, and then it
+[44:22 -> 44:25] relatively merge the most frequent pairs.
+[44:25 -> 44:31] So it basically starts from every character and it becomes its own token.
+[44:31 -> 44:35] And then it would count the most frequent pairs in the corpus.
+[44:35 -> 44:39] And if there are pairs that are very frequent, it would just merge them and create new token
+[44:39 -> 44:41] in the vocabulary.
+[44:41 -> 44:45] So it just iteratively increases the size of the vocabulary.
+[44:45 -> 44:52] And that's how many tokenizers get into like 50K or 100K tokens.
+[44:52 -> 44:57] So I guess I have this tokenizer here.
+[44:57 -> 45:02] So here, there are a bunch of tokenizers provided by and trained by OpenAir.
+[45:02 -> 45:07] And this one is, for example, the one with 100K tokens.
+[45:07 -> 45:10] And I believe they are using the variations of BP.
+[45:10 -> 45:11] If you go to the tick token library,
+[45:11 -> 45:15] we would see like each model was trained with which tokenizer.
+[45:15 -> 45:18] And then the more recent one is 200k.
+[45:18 -> 45:21] So they're having 200 tokens
+[45:21 -> 45:24] after they are training their tokenizer.
+[45:24 -> 45:27] So their vocabulary list has 200k items.
+[45:28 -> 45:30] So how are you?
+[45:33 -> 45:34] We'll get into this.
+[45:34 -> 45:35] So we'll get into this very shortly.
+[45:35 -> 45:37] I just wanted to show the tokenizers
+[45:37 -> 45:38] and how it's different.
+[45:38 -> 45:41] It's not really splitting this based on words.
+[45:41 -> 45:45] It's splitting this based on the created
+[45:45 -> 45:49] and merged tokens that it was trained on
+[45:49 -> 45:51] or it was learned during the training.
+[45:52 -> 45:54] So we'll get into this in a second.
+[45:58 -> 46:03] All right, so server level tokenizer is after
+[46:03 -> 46:05] it follows this algorithm, the good thing is that
+[46:05 -> 46:08] for less frequent words or unusual words,
+[46:08 -> 46:11] they won't end up with their own token.
+[46:11 -> 46:14] For example, unbelievable would become something like this,
+[46:14 -> 46:17] like a smaller set of characters,
+[46:17 -> 46:20] which are more popular or common in English.
+[46:20 -> 46:22] And that's how it's not decided by us.
+[46:22 -> 46:27] This is just decided by the corpus and the algorithm.
+[46:27 -> 46:28] The algorithm would just go over the corpus
+[46:28 -> 46:32] and come up with most frequent sub-words
+[46:32 -> 46:34] in the training data.
+[46:34 -> 46:36] And this is just an example.
+[46:36 -> 46:40] I don't know if, I don't know if for unbelievable
+[46:40 -> 46:43] on believable.
+[46:44 -> 46:47] Yeah, so unbelievable, for example, in BPE,
+[46:47 -> 46:50] in open AI's O200K base tokenizer,
+[46:50 -> 46:54] it gets divided into three different tokens,
+[46:54 -> 46:57] UNBL and EVDL.
+[46:57 -> 47:02] So that's, and one more interesting thing,
+[47:02 -> 47:04] interesting thing, for example, if I write how are you,
+[47:04 -> 47:07] each of these meaningful, very frequent words
+[47:07 -> 47:10] are becoming one token, which is great.
+[47:10 -> 47:13] Now, if I have a missus spelling here, like how it double,
+[47:13 -> 47:18] the algorithm, the tokenizer, we just know that this how
+[47:18 -> 47:20] is one token, and this is just becomes
+[47:20 -> 47:23] in just its own separate token.
+[47:23 -> 47:27] So instead of turning this entire thing into unknown,
+[47:27 -> 47:31] it's extracting the meaningful part to a token,
+[47:31 -> 47:34] which is awesome because now LLM can see this how,
+[47:34 -> 47:38] even though there was some mistakes or missus bells,
+[47:38 -> 47:39] missus bells here.
+[47:39 -> 47:43] And then W, which is just a pure noise, would appear here,
+[47:43 -> 47:46] which the LLM is just need to learn to ignore
+[47:46 -> 47:50] some of the tokens if they are irrelevant in sequences.
+[47:51 -> 47:53] But just showing this example to say that,
+[47:53 -> 47:56] what are some benefits of this sub-word level tokenizer.
+[47:58 -> 48:00] Now going back here for BP,
+[48:00 -> 48:03] There are lots of different implementations available,
+[48:03 -> 48:08] and the implementation requires more lower level coding.
+[48:08 -> 48:11] And basically, you just need to follow these three, four steps.
+[48:11 -> 48:14] But we don't have to, because there are libraries
+[48:14 -> 48:15] that are already implemented those,
+[48:15 -> 48:18] and made those available to us.
+[48:18 -> 48:21] So one of those libraries is,
+[48:21 -> 48:23] we can just easily rely on the,
+[48:24 -> 48:27] so transformers, I mentioned that it's the hugging face library,
+[48:27 -> 48:31] and it can give you access to open source models.
+[48:31 -> 48:33] And as a result, since you have access to open source models,
+[48:33 -> 48:36] you also have access to the open source tokenizers
+[48:36 -> 48:38] that were used to train them.
+[48:38 -> 48:41] And very simply, we can just import this auto tokenizer
+[48:41 -> 48:44] and then we can specify the model that we want.
+[48:44 -> 48:46] It's corresponding tokenizer.
+[48:47 -> 48:50] So this way, we are going to,
+[48:52 -> 48:57] this way we are going to just load GPT-2.
+[48:57 -> 49:02] So we can have something like BPE token or tokenizer,
+[49:02 -> 49:09] and then do equal auto tokenizer dot from pre-trained.
+[49:09 -> 49:12] Here we can just write a model.
+[49:12 -> 49:18] And if you are interested, I think hugging face auto tokenizer
+[49:18 -> 49:24] models or something like that, I think it would just give you a list of all the available models.
+[49:27 -> 49:40] So I'll try to find this.
+[49:40 -> 49:45] But basically there is a page where it just shows all the models that you can easily get
+[49:45 -> 49:47] their model or get their tokenizer.
+[49:47 -> 49:51] I think it's not.
+[49:51 -> 49:55] Yep.
+[49:55 -> 49:57] I'm going to share it, but basically it's like this.
+[49:57 -> 50:01] For any tokenizer, we can just do auto-toganizer.fromPreTrain
+[50:01 -> 50:05] and then just pass a reference to the model that we want.
+[50:05 -> 50:07] In this case, it's a vision language model,
+[50:07 -> 50:10] but it could be any LLM or any pre-trained model.
+[50:12 -> 50:14] So we'll just here gonna use the GPT-2.
+[50:16 -> 50:19] Now, again, let me comment everything.
+[50:19 -> 50:37] And then say print vp token, it would just put tokenizer is not defined.
+[50:37 -> 50:44] All right, there was a missus spec.
+[50:44 -> 50:50] So when we load it, we get this entire tokenizer object used for GPT-2, and you can see it here
+[50:50 -> 50:52] if we print it.
+[50:52 -> 50:58] It says that vocabulary size was 50,000 something, this is the max length, padding size and so
+[50:58 -> 50:59] on.
+[50:59 -> 51:02] Oh, by the way, I forgot to say the pad.
+[51:02 -> 51:10] So the pad is there as a special token because when we train LLMs, we don't typically send one
+[51:10 -> 51:18] example, we send batch of examples because sending one example is not efficient, it has also some
+[51:18 -> 51:25] other issues. So we typically batch them, send just put multiple examples and just send them as a one
+[51:25 -> 51:32] input to our model during training. And these models, LLMs or most neural networks require fixed
+[51:32 -> 51:37] dimensions as their input. So if we have multiple sentences with different length, it would not
+[51:37 -> 51:40] just work because when we convert them to a sequence of IDs, we would end up with
+[51:40 -> 51:46] sequence of IDs with different length. So the purpose of pad is just to pad the smaller sequences
+[51:48 -> 51:53] with these special tokens just to make sure that each time we send a batch of examples,
+[51:53 -> 51:57] they have a fixed length. So that's the main purpose. And then during training,
+[51:57 -> 52:03] the model would just ignore this pad. So going back here, so this is what we see here.
+[52:03 -> 52:08] So it's saying that the model was trained on sequences of length 1000.
+[52:08 -> 52:13] And then whenever there were some examples in their input where the length was less than 1000,
+[52:13 -> 52:18] it was just being padded. And it was padded from the right side.
+[52:18 -> 52:23] So these are some of the design decisions. And here you would see the special tokens are
+[52:23 -> 52:28] beginning of sentence token, and this is how they represent it, end of sentence token,
+[52:28 -> 52:32] and this is how it's represent the special token. And oh no.
+[52:32 -> 52:35] So, GPT-2 had three special tokens.
+[52:35 -> 52:40] Our very tiny tokenizers we built above add two special tokens.
+[52:42 -> 52:48] So, that's it. Moving forward, it would be faster because now we are just relying on this tokenizer.
+[52:48 -> 52:51] We don't have to really go and build vocabulary and things like that.
+[52:51 -> 52:56] We can just write the code. And they already come with the code.
+[52:56 -> 53:01] So, I included this part just to be consistent with the previous implementation.
+[53:01 -> 53:07] So we can just have bpe.underline.talk, the object that we created, and then we call
+[53:07 -> 53:13] their encode. They also come with encode and decode, very similar to how we implemented our tokenizer.
+[53:15 -> 53:23] So we do encode, and then we send text. So that should be it. Now we can easily encode anything,
+[53:23 -> 53:33] print, encode, I, this is Ali, and then we'll see, we'll get this sequence of IDs. So I,
+[53:33 -> 53:41] has this ID, this has this ID, and so on. Let me also remove this print and remove this.
+[53:41 -> 53:47] And now, now we have this encode ready. Now for decode, it's again, very, very center,
+[53:47 -> 54:05] the code of ID. So, the code of this sequence should give the exact same ID. This is ID.
+[54:05 -> 54:13] Now the good thing here is that we can now use some more special characters and the tokenizer,
+[54:13 -> 54:18] the BPE tokenizer would be still able to decode it and encode it.
+[54:18 -> 54:20] And this is what we had in the demo.
+[54:21 -> 54:24] Now, if I print this, we would see the input text
+[54:24 -> 54:27] unbelievable tokenization powers is getting these tokens.
+[54:27 -> 54:31] UN, Bell, if, Ebel.
+[54:31 -> 54:33] So these are some of the tokens that were decided
+[54:33 -> 54:35] by the BPE algorithm when they trained
+[54:35 -> 54:37] their tokenizer for GPT-2.
+[54:37 -> 54:39] So if you use a different tokenizer,
+[54:39 -> 54:42] it may end up with a different sequence of IDs.
+[54:42 -> 54:46] So if I copy paste here, copy paste this in kick tokenizer
+[54:46 -> 54:48] and use the O200K.
+[54:50 -> 54:54] So here they have Evel as one token,
+[54:54 -> 54:57] while their older version had two tokens, Evel.
+[54:57 -> 55:00] Again, it all depends on their training data.
+[55:00 -> 55:03] Another thing is it handles certain characters
+[55:03 -> 55:04] the way it wants.
+[55:04 -> 55:08] For example, it also converts each byte
+[55:08 -> 55:09] to a printable format.
+[55:09 -> 55:12] So that's why we see this very special character here.
+[55:12 -> 55:15] It's basically in the very beginning,
+[55:15 -> 55:16] when they are building their tokenizer,
+[55:16 -> 55:19] they go over all the bytes corresponding
+[55:19 -> 55:21] to the ASCII characters, and then they come up with
+[55:21 -> 55:23] the, um, with a mapping.
+[55:21 -> 55:22] a
+[55:23 -> 55:25] So they go from that to a printable, um,
+[55:25 -> 55:28] Unicode character so that they can just print it.
+[55:28 -> 55:30] And that that's the only purpose.
+[55:30 -> 55:32] So that's why here we have, um,
+[55:32 -> 55:38] this space token is having its own token, um,
+[55:38 -> 55:40] its own ID in the vocabulary.
+[55:40 -> 55:42] And then for printing,
+[55:42 -> 55:44] basically this space is mapped to
+[55:44 -> 55:46] this particular Unicode character.
+[55:46 -> 55:47] So that's why we say this.
+[55:47 -> 55:49] And the rest are normal ones.
+[55:49 -> 55:50] And then here again,
+[55:50 -> 55:55] we have something, exclamation point has its own token,
+[55:55 -> 55:57] and so on and so forth.
+[55:57 -> 56:01] And emojis are having being,
+[56:01 -> 56:03] splitting into multiple tokens.
+[56:03 -> 56:05] Again, these are, we don't have to know
+[56:05 -> 56:07] how they are split, this is just decided by the way
+[56:07 -> 56:11] it's trained and the training data.
+[56:11 -> 56:14] So here if I just paste this,
+[56:14 -> 56:18] okay, this emoji is basically to ID's.
+[56:18 -> 56:22] So whenever you send these two IDs to an LLM,
+[56:22 -> 56:24] it would just, over time, it would just learn
+[56:24 -> 56:29] that this might correspond to, like in their meaning,
+[56:29 -> 56:30] something to this emoji.
+[56:32 -> 56:33] So that's BP.
+[56:34 -> 56:38] The can just play around with different methods,
+[56:38 -> 56:41] different text later if you are interested.
+[56:41 -> 56:44] But that's how we can use BP and train our own model.
+[56:44 -> 56:54] And finally, I want to talk quickly about TIC token, which is a production-ready library.
+[56:54 -> 57:00] So this is just provided by OpenAI and it just gives you all you want from different models.
+[57:00 -> 57:02] It's very simple to use.
+[57:02 -> 57:09] I don't know their particular methods, so if we go to their library, TIC token, library,
+[57:09 -> 57:15] This is their git repo and then you would see this is how it can be used imported and get
+[57:15 -> 57:18] encoding of a certain tokenizer that you want.
+[57:18 -> 57:22] You can also get the encoding of a certain model that if you are interested.
+[57:22 -> 57:27] So this is how you get the encoding and then ink is basically your tokenizer.
+[57:27 -> 57:30] You can just start encoding and decoding text.
+[57:30 -> 57:34] See ink that encode a lower word.
+[57:34 -> 57:38] So we'll do something very similar here.
+[57:38 -> 57:45] Now, I mean, I'm gonna just implement this very fast for name.
+[57:45 -> 57:51] And so we want to try two different examples.
+[57:51 -> 57:56] So we have encodings equal a list of two models.
+[57:56 -> 58:02] First we are interested in trying GPT-2.
+[58:02 -> 58:05] And then we'll say, or at GPT2,
+[58:05 -> 58:09] tiktokan.get encoding GPT2.
+[58:11 -> 58:15] And then the other one that I'm interested to try is,
+[58:17 -> 58:20] let me just copy paste this.
+[58:20 -> 58:25] And same thing, tiktokan.get encoding
+[58:25 -> 58:30] So now we have encodings, we have what is,
+[58:48 -> 58:51] all right, so now we have encodings.
+[58:51 -> 58:54] If I print encodings, I would get just this list
+[58:54 -> 59:06] pairs. Now I'll do for name and ink in encodings. Let's just print the name and
+[59:06 -> 59:17] vocabulary size. So for this I can do something like this and then name and
+[59:17 -> 59:37] and this, and then print vocabulary size, this, and then in.n or cap.
+[59:37 -> 59:42] And then we'll encode some sample sentence we have there.
+[59:42 -> 59:47] So we'll do ID is equal and encode sentence.
+[59:49 -> 59:51] Let me print ID is to see if it's working,
+[59:51 -> 59:53] or the ID is not working.
+[59:54 -> 59:59] Then I would say tokens equal and dot equal a by
+[60:01 -> 60:03] or I in ID is.
+[60:03 -> 60:05] So here we are getting all the tokens.
+[60:05 -> 60:07] And now it's time to print everything.
+[60:07 -> 60:19] We can send this sentence, send it into the line of IDs just to get, just to see what is
+[60:19 -> 60:29] the length of the tokens for that sentence.
+[60:29 -> 60:39] And then I'm going to print here list of zip of tokens and IDs, because tokens are their
+[60:39 -> 60:43] words, and the IDs are the list of IDs.
+[60:43 -> 60:48] So for each of those, I'm going over them and just printing their list.
+[60:48 -> 60:55] So what it's saying is that tokens encode for in IDs.
+[60:55 -> 61:00] All right, decode is a method.
+[61:01 -> 61:04] All right, so for GPT-2, what capital size is 50,000?
+[61:04 -> 61:06] These are the 11 tokens,
+[61:06 -> 61:09] and then these are the pairs of all the tokens.
+[61:10 -> 61:12] And then for the more advanced tokenizer,
+[61:12 -> 61:16] we have 100,000, and then we have all the splits and tokens.
+[61:16 -> 61:19] So that's it, and then the opposite,
+[61:19 -> 61:23] we can just change this to decode and just print it.
+[61:23 -> 61:25] So that's the tokenizer.
+[61:25 -> 61:27] Next, we are gonna go to the language model.
+[61:28 -> 61:31] Again, in the lecture, we've seen that everything
+[61:31 -> 61:34] is basically just a sequence of layers.
+[61:34 -> 61:39] And I have the lecture open here
+[61:39 -> 61:43] for simplicity and implementation.
+[61:44 -> 61:48] So linear layer is basically just these weights.
+[61:48 -> 61:51] So we need to have a Python class and keep these weights,
+[61:51 -> 61:56] create these weights, initialize them with random values,
+[61:56 -> 61:57] and keep them.
+[61:57 -> 62:00] And the size of these weights depends on size of the inputs
+[62:00 -> 62:01] and size of the output.
+[62:01 -> 62:04] So a lot of times when we want to create a linear layer,
+[62:04 -> 62:07] we have to specify this is the expected input size
+[62:07 -> 62:10] and output size, so that we can internally build,
+[62:10 -> 62:13] create and initialize its weights.
+[62:13 -> 62:16] And you can see, for example, here we have four input size
+[62:16 -> 62:19] of size fourth, and then the output size of size whatever.
+[62:19 -> 62:24] So the number of the matrix for weights is basically this times this.
+[62:24 -> 62:28] And we are going to implement this by our own,
+[62:28 -> 62:31] just to get a sense of how linear layer can be implemented.
+[62:31 -> 62:35] But we almost, we never need to implement this.
+[62:35 -> 62:39] It's just for us to get a sense of it's not a big deal.
+[62:39 -> 62:41] It's just a few lines of code.
+[62:41 -> 62:45] In practice, we just use on Torx linear layer,
+[62:45 -> 62:47] which is called nn.linear.
+[62:47 -> 62:50] But here we want to implement our own linear.
+[62:50 -> 62:52] So let's see.
+[62:52 -> 62:55] So here first, let's print.
+[62:55 -> 63:00] First, let's create a layer, linear equal linear.
+[63:03 -> 63:05] Let's single example three by four.
+[63:05 -> 63:09] So three is the input features, four is the output features.
+[63:09 -> 63:11] And then here, let's just print it.
+[63:11 -> 63:13] Not, yes, print it.
+[63:13 -> 63:20] So for now, I think it's not going to print anything because we haven't implemented.
+[63:20 -> 63:27] But now what we need to do is, there are basically in initialization, we just need to do two things.
+[63:27 -> 63:31] One is we create the weights, which is this matrix.
+[63:31 -> 63:33] And also, linear layer has a bias term.
+[63:33 -> 63:36] So for each term, it would add it to the bias.
+[63:36 -> 63:42] The size of bias is equal to the number of outputs, because each of these terms after the matrix,
+[63:42 -> 63:47] the matrix multiplication, the bias term would just be added. So just to get a sense of the dimensions.
+[63:48 -> 63:56] So here, first we can create some random inputs. Let's call them weights equal torch has various
+[63:57 -> 64:04] methods. Brand n is basically creating a random tensor. So if I say random tensor of out features,
+[64:04 -> 64:11] numbers, number of output features and infitures.
+[64:11 -> 64:16] And then we write self.weight just linear that weights.
+[64:16 -> 64:26] It would now give us a random tensor of torch dot random.
+[64:26 -> 64:54] All right.
+[64:54 -> 64:58] So this is the random input that we created here.
+[64:58 -> 65:00] These are the initial weights.
+[65:00 -> 65:01] These are basically what we initially
+[65:01 -> 65:04] are going to assign to each of these edges.
+[65:04 -> 65:08] But later during training, they will get updated.
+[65:08 -> 65:10] So that's about weight, very simple.
+[65:10 -> 65:13] And now we need to just make sure that they are parameters.
+[65:13 -> 65:16] They are not just some random numbers.
+[65:16 -> 65:21] So we'll use N and dot parameter to make sure
+[65:21 -> 65:24] that these weights are trained during training.
+[65:24 -> 65:27] And self.bias, again, it's all about the dimension
+[65:27 -> 65:28] to make sure we are right.
+[65:28 -> 65:33] So it's going to be towards the rand and out features.
+[65:35 -> 65:39] So now we have these two weights of the linear layer.
+[65:39 -> 65:43] Now we just need to implement the forward.
+[65:43 -> 65:46] The forward is basically what it's just the terminology
+[65:46 -> 65:46] that PyTorch uses.
+[65:46 -> 65:51] It's basically specifying how the transformation should happen.
+[65:51 -> 65:55] Now, given some input x, how is it supposed to be transformed?
+[65:55 -> 65:58] So here we go from this input to output,
+[65:58 -> 66:00] and this is a linear transformation.
+[66:00 -> 66:03] So we just need to implement that kind of linear transformation,
+[66:03 -> 66:06] which is a matrix multiplication.
+[66:06 -> 66:08] But again, this is where we implement
+[66:08 -> 66:11] like how the transformation should happen for different layers.
+[66:11 -> 66:12] In this case, it's very simple.
+[66:12 -> 66:14] It's just a matrix multiplication,
+[66:14 -> 66:16] and torch already provides that.
+[66:16 -> 66:17] We do matmod.
+[66:17 -> 66:27] And then input is x, we just need to perform a matrix multiplication of that and the weights.
+[66:29 -> 66:34] So for the weight, I have to transpose it by calling this t because it's out in,
+[66:34 -> 66:37] we need in, that out, times out.
+[66:37 -> 66:43] So we'll do this and then we'll just add everything to with self.bias.
+[66:44 -> 66:45] Now, that's it.
+[66:45 -> 66:52] Now we have this linear, we have the weights.
+[66:52 -> 66:55] Now, if I create some random input,
+[66:55 -> 67:02] forch.brand1 of like 3,
+[67:02 -> 67:06] and I just pass this one by 3 is basically this guy.
+[67:06 -> 67:08] I'm creating this just randomly,
+[67:08 -> 67:12] and then I'm going to send it to this linear layer,
+[67:12 -> 67:14] and the output will going to inspect it.
+[67:14 -> 67:17] So I'll send this X to the linear layer,
+[67:17 -> 67:19] and then we're gonna print Y.
+[67:19 -> 67:23] Now Y is expected to be up size one by four,
+[67:23 -> 67:28] because here we have a specified four when we created this.
+[67:29 -> 67:30] So now if I run this,
+[67:39 -> 67:41] linear object has no attribute rate,
+[67:41 -> 67:44] Mrs. Pilling here, wait.
+[67:47 -> 67:50] All right, we are just getting the output, just four numbers.
+[67:50 -> 67:52] So that's how linear layer is implemented in practice,
+[67:52 -> 67:55] but we don't have to implement it, never.
+[67:55 -> 67:58] It just gives us, torch gives us this functionality.
+[68:00 -> 68:05] So we can just import torch.nn, which contains all the
+[68:06 -> 68:09] different implementations of different layers,
+[68:09 -> 68:12] including linear and then simply call nn.linear.
+[68:12 -> 68:14] And then here we specify the sizes, in this case,
+[68:14 -> 68:16] again, it's 3.2.
+[68:16 -> 68:18] And then we create a tensor, a random tensor here,
+[68:18 -> 68:20] just to see if it looks right.
+[68:22 -> 68:23] And we can just run it.
+[68:23 -> 68:26] So it's basically equivalent of what we just implemented here.
+[68:28 -> 68:33] And again, transforming is just a sequence of layers,
+[68:33 -> 68:35] linear layer, MLP layers, attention layers,
+[68:35 -> 68:37] and attention by itself as also a sequence
+[68:37 -> 68:42] of linear, a couple of different linear layers.
+[68:42 -> 68:45] So it's nothing, nothing special.
+[68:45 -> 68:49] It's just a sequence of layers and you can just print them.
+[68:49 -> 68:52] Now we are not gonna really implement any of those
+[68:52 -> 68:54] because again, transformers give us access
+[68:54 -> 68:57] to load these models and inspect them.
+[68:57 -> 68:59] And this is what we are gonna do here.
+[69:00 -> 69:03] So here we are gonna load GPT-2 and inspect it.
+[69:03 -> 69:10] I'm gonna write gpt2 equal gpt2 lm head model dot from pre-trained.
+[69:22 -> 69:24] And then I write gpt2 here.
+[69:27 -> 69:31] So now if I run this, it would give me the gpt2 model.
+[69:31 -> 69:33] Now I can inspect it.
+[69:33 -> 69:35] If I print GPT-2, we would see all the layers
+[69:35 -> 69:36] when it was created.
+[69:36 -> 69:38] It has a transformer layer.
+[69:38 -> 69:39] This is the module name.
+[69:39 -> 69:44] It has the position embedding and the word embeddings.
+[69:45 -> 69:48] And then it has also a sequence of modules,
+[69:48 -> 69:50] which is the transformer blocks.
+[69:50 -> 69:53] Now it has 12 blocks.
+[69:53 -> 69:56] Each block has layer norm, attention,
+[69:56 -> 69:58] and another layer norm, an MLP.
+[69:58 -> 70:01] And MLP is just again by itself a sequence of layers,
+[70:01 -> 70:03] convolution, convolution,
+[70:05 -> 70:07] some kind of nonlinear activation and dropout.
+[70:07 -> 70:09] Very simply, you can inspect other models,
+[70:09 -> 70:12] more recent advanced models to see how they look like.
+[70:12 -> 70:15] But we are not gonna do that for now.
+[70:15 -> 70:17] We are gonna stick to just,
+[70:17 -> 70:21] let's see a block of the GPT-2.
+[70:21 -> 70:23] So block equal GPT-2.
+[70:24 -> 70:28] Transformer, which is here,
+[70:28 -> 70:33] and then dot h, which is this module list, first block.
+[70:33 -> 70:35] So now if I print this block,
+[70:35 -> 70:38] it would give me the first block of the transformer.
+[70:39 -> 70:44] It is one block of this.
+[70:49 -> 70:52] And you can see it has attention linear transformation
+[70:52 -> 70:54] at MLP, so it's basically the attention
+[70:54 -> 70:55] and it's decoder only.
+[70:55 -> 70:59] So it's attention and then feed forward layer.
+[71:02 -> 71:04] So that's the block.
+[71:04 -> 71:07] And then after this, we are,
+[71:07 -> 71:10] it can just print some modules just to get the sense
+[71:10 -> 71:12] of everything inside it.
+[71:12 -> 71:17] We already saw, but just to show a more systematic way
+[71:19 -> 71:23] of printing this is to go over all the children of this block
+[71:23 -> 71:24] and just print them.
+[71:24 -> 71:38] print name and module.class.name, I guess it should be something like this. So it has these
+[71:38 -> 71:42] names and these classes. It has, each block has a layer known GPT to attention, layer known
+[71:42 -> 71:53] GPT to MLP, which exactly follows this setup. All right, so we'll go here, just a tiny example,
+[71:53 -> 71:55] to see how it works.
+[71:55 -> 71:56] We already have GPT-2.
+[71:56 -> 71:59] We can already access to its configs when it was trained.
+[71:59 -> 72:03] Let me print the config here, GPT-2.config.
+[72:05 -> 72:08] So these are the configs that we're used to train GPT-2.
+[72:08 -> 72:12] So you can see what activation function is being used there,
+[72:12 -> 72:14] the probability of drop for attention,
+[72:14 -> 72:18] different token IDs and a bunch of other things.
+[72:18 -> 72:26] And then basically the precision of the tensor that they're trained on vocabulary size,
+[72:26 -> 72:29] 50,000 we already cite, and so on.
+[72:29 -> 72:31] So that's GPT-2.
+[72:31 -> 72:35] We can get the vocabulary size and create some dummy random tokens as input.
+[72:35 -> 72:40] Just we want to test it and pass it through the GPT-2 and get some output.
+[72:40 -> 72:45] So here we are just assuming a sequence length of 8.
+[72:45 -> 72:53] So what this eight means is eight numbers.
+[72:53 -> 72:59] Basically, we want to generate eight numbers here and pass it to GPT2.
+[72:59 -> 73:02] And for now, we are just going to generate these random numbers.
+[73:02 -> 73:07] And it's important to make sure that these numbers are within the vocabulary size.
+[73:07 -> 73:11] So we don't want any of these numbers to be outside of the vocabulary.
+[73:11 -> 73:17] So that's why we set this just to say that all these numbers should be within the range.
+[73:17 -> 73:24] And then here we set the size of these dummy tokens. We are saying that it's just one example
+[73:24 -> 73:30] and we want eight tokens. So now if I print this dummy, it ends.
+[73:30 -> 73:44] And I mean, this will see this randomly generated IDs.
+[73:44 -> 73:50] So that's about it. Now we just need to pass it to the GPT.
+[73:50 -> 73:57] And there are different ways. I mean, first I would just convert each of these.
+[73:57 -> 74:00] Each of these dummy tokens to their embedding.
+[74:00 -> 74:05] So this is this step to go from these tokens to these vectors.
+[74:05 -> 74:07] This is called embedding layer.
+[74:07 -> 74:10] And embedding layer in GPT-2 is,
+[74:10 -> 74:13] let me delete this cell,
+[74:14 -> 74:21] is we print that GPT-2 is basically called WTE if you print it.
+[74:21 -> 74:23] So WTE is what it's called.
+[74:23 -> 74:26] And then here we can just simply pass our dummy tokens,
+[74:26 -> 74:31] a sequence of numbers to get a sequence of vectors.
+[74:31 -> 74:32] And now we need to also add this
+[74:32 -> 74:34] with the positional encoding.
+[74:34 -> 74:37] Positional encoding also converts each tokens
+[74:37 -> 74:39] and incorporate the position information.
+[74:39 -> 74:42] And then those are being added to form the input.
+[74:42 -> 74:43] This is the input.
+[74:43 -> 74:46] This visual is not showing the positional encoding,
+[74:46 -> 74:49] but we typically add the position information
+[74:49 -> 74:51] and add them to each token.
+[74:51 -> 74:56] So this plus GPT2.transformer.wp, they call it.
+[75:03 -> 75:05] And then here we just need to pass,
+[75:05 -> 75:06] we don't need to pass the tensor anymore,
+[75:06 -> 75:08] we just need the locations.
+[75:08 -> 75:10] So we want the locations to be added.
+[75:10 -> 75:14] So we use a range of segments there.
+[75:15 -> 75:18] So now this is forming our input or hidden
+[75:18 -> 75:22] based on the dummy tokens that we've created.
+[75:22 -> 75:23] And once we have this,
+[75:23 -> 75:26] we can now pass it to the first block of the transformer
+[75:26 -> 75:28] and see what happens.
+[75:28 -> 75:31] So we pass this hidden to this,
+[75:31 -> 75:34] and then we see if it works or not.
+[75:37 -> 75:40] Out, and then here we print,
+[75:40 -> 75:43] we then print the shape of the out.
+[75:43 -> 75:45] So what we expect is that the shape should be the same size.
+[75:45 -> 75:47] We created one example of sequence then,
+[75:47 -> 75:54] output should be one example of sequence length, but also includes the hidden size, because the
+[75:54 -> 76:01] output here is of same sequence length, but has this hidden dimension, which is the same
+[76:01 -> 76:07] as this hidden dimension. So basically, we are just passing this to one block of transformer
+[76:07 -> 76:14] to get this output, and we are going to print the shape of this output. So here, if we print
+[76:14 -> 76:22] this, we'll get the shape of 1,8,7,68, which is correct.
+[76:22 -> 76:25] 768 was the hidden dimension of GPT-2.
+[76:25 -> 76:34] 8 was the sequence length, and 8,1 is just because we created one example.
+[76:34 -> 76:36] So that's it.
+[76:36 -> 76:41] Then the next one is, I'm going to skip this because we already printed and saw all different
+[76:41 -> 76:47] modules. And then finally, we'll go over here. Now we want to pass this and get the
+[76:47 -> 76:55] logits. So for this one, I have the code here. I'm going to copy paste. It's very
+[76:55 -> 77:03] simple. It'll be already bent through most of them. The first we load them. We have
+[77:03 -> 77:09] already GPT-2. If it's not loaded, we say, hey, load it from this pre-trained GPT-2.
+[77:09 -> 77:17] also load the tokenizer. So first we load them. Then we tokenize this input text and
+[77:17 -> 77:25] it's just one line of code here. We pass this text to the tokenizer, we already
+[77:25 -> 77:29] decide and then we get the input IDs. So if we print this input IDs now,
+[77:29 -> 77:34] and input IDs and I comment everything else.
+[77:37 -> 77:40] We'll get the IDs corresponding to hello my name.
+[77:43 -> 77:44] So basically in this example,
+[77:44 -> 77:47] I want to pass this hello my name to GPT2
+[77:47 -> 77:49] and see if we can actually get the next token.
+[77:49 -> 77:52] So that's what we are trying to do.
+[77:52 -> 77:53] All right, so we have these tokens now.
+[77:53 -> 77:57] Now we need to pass these sequence of tokens to the GPT
+[77:57 -> 78:02] and get their output hidden vectors.
+[78:02 -> 78:06] And this is again, like two lines of code.
+[78:06 -> 78:10] We just do no grad because we are at inference time.
+[78:10 -> 78:13] We don't want to calculate the gradients
+[78:13 -> 78:15] and the write logits.
+[78:15 -> 78:17] So we write, we pass the input IDs,
+[78:17 -> 78:21] sequence of IDs to GPT2, and then we get their logits.
+[78:21 -> 78:24] So now if we print the shape of this logit,
+[78:24 -> 78:28] We should not be surprised.
+[78:28 -> 78:30] It's one because it's one example.
+[78:30 -> 78:35] The three is basically three tokens.
+[78:35 -> 78:38] And then this is basically the final output.
+[78:38 -> 78:41] So it's not this.
+[78:41 -> 78:43] It's after applying linear.
+[78:43 -> 78:49] So it's mapping this entire thing to the right dimension
+[78:49 -> 78:54] for over the entire sequence of vocabulary.
+[78:54 -> 78:55] that we have.
+[78:57 -> 78:59] So that's why we have this size here.
+[78:59 -> 79:01] Oh, actually we had this print already.
+[79:03 -> 79:06] So now how can we predict the next token?
+[79:06 -> 79:08] We saw that all we need to do, we have these logits
+[79:08 -> 79:11] and these logits are good.
+[79:11 -> 79:13] We just need to keep the last one and then apply a softmax
+[79:13 -> 79:16] to convert them to vocabulary and just print it.
+[79:16 -> 79:21] So this is the code.
+[79:21 -> 79:24] We have the logits.
+[79:24 -> 79:28] We get the first example because it's just,
+[79:28 -> 79:29] we have only one example.
+[79:29 -> 79:34] We get this, then we get the last hidden vector.
+[79:34 -> 79:36] So there are three hidden vectors.
+[79:36 -> 79:38] We indexed the last one.
+[79:38 -> 79:43] So this basically means that we are only keeping the vector
+[79:45 -> 79:49] the output of linear for this, the mapping of this.
+[79:49 -> 79:51] We are just discarding all of this.
+[79:51 -> 79:56] So we get this next token probabilities, but it's logits.
+[79:56 -> 79:58] Now we need to apply the softmax to convert them
+[79:58 -> 80:02] into probabilities.
+[80:02 -> 80:06] So here we would get a list of vocabulary of what caps
+[80:06 -> 80:08] as 50,000 something.
+[80:08 -> 80:11] And now we won't print it because it's just a lot of numbers.
+[80:11 -> 80:13] We would get the top k.
+[80:13 -> 80:14] Torch has also this top k.
+[80:14 -> 80:18] So we can just say, hey, give us the top k probabilities,
+[80:18 -> 80:20] and specify the k here.
+[80:20 -> 80:25] So here if I print top k, it comes with two values.
+[80:29 -> 80:32] Yes, so values.to list.
+[80:42 -> 80:44] So let's see what GPT do thinks that
+[80:44 -> 80:47] the top five probabilities would be.
+[80:49 -> 80:50] Okay.
+[80:50 -> 80:53] All right, it's just outputting the top probabilities.
+[80:53 -> 80:56] The first probability is 77%,
+[80:56 -> 80:59] so GPT2 seems confident about the next board.
+[80:59 -> 81:03] And the rest is very low.
+[81:03 -> 81:06] So now all we need to do is just we need to print
+[81:06 -> 81:11] their corresponding tokens.
+[81:11 -> 81:14] So I'm gonna print this here.
+[81:14 -> 81:18] Now for the top five, we go over all the indices
+[81:18 -> 81:19] and the values.
+[81:19 -> 81:21] And then for each, for the top value,
+[81:21 -> 81:24] we pass it to the tokenizer because they're just IDs.
+[81:24 -> 81:26] We pass them to the tokenizer decode
+[81:26 -> 81:28] to get their corresponding token.
+[81:28 -> 81:31] Now, if I print this, we would see the highest probability word
+[81:31 -> 81:34] is is with 77%.
+[81:34 -> 81:37] And that was expected because the input was hello, my name.
+[81:37 -> 81:39] If we change it to like hello,
+[81:39 -> 81:42] then the network that GPT-2 would be less confident
+[81:42 -> 81:43] about the next word.
+[81:43 -> 81:53] Somehow it crashed.
+[81:53 -> 82:12] So let me quickly run.
+[82:12 -> 82:15] All right, so I think we can pass this.
+[82:15 -> 82:17] It's going to run and then you
+[82:17 -> 82:19] be saw that for hello my name,
+[82:19 -> 82:20] the next token is Ace.
+[82:20 -> 82:23] Now, the next thing is we go to the generation.
+[82:23 -> 82:25] For generations, I mean, from this point forward,
+[82:25 -> 82:28] it's going to be much, much faster,
+[82:28 -> 82:31] because we just learned the high-level ideas,
+[82:31 -> 82:35] and I'm just going to copy the code and go over them.
+[82:35 -> 82:38] So we learned about greedy decoding.
+[82:38 -> 82:41] So we can easily load models that say GPT2,
+[82:41 -> 82:43] their tokenizer and model.
+[82:43 -> 82:46] And then hugging face also provides a way to generate.
+[82:46 -> 82:49] So we don't have to really implement all those things that we implemented here.
+[82:49 -> 82:53] Getting the logits and getting the last one, applying softmax, topk and anything.
+[82:54 -> 82:59] We can just ask hugging face and pass the parameters and then it would generate for us.
+[82:59 -> 83:07] So here.
+[83:02 -> 83:04] Let me copy paste this.
+[83:09 -> 83:10] All right, this is going to be super simple.
+[83:10 -> 83:12] We are not doing anything fancy.
+[83:12 -> 83:14] So we have just a list of models.
+[83:14 -> 83:16] It's just one example here.
+[83:16 -> 83:20] We are loading them, tokenizer and model.
+[83:20 -> 83:21] We saw earlier.
+[83:21 -> 83:24] Here we make sure that this particular model has already
+[83:24 -> 83:25] a pad token.
+[83:25 -> 83:26] If not, we just set it.
+[83:26 -> 83:29] It's just unnecessary detail.
+[83:29 -> 83:32] We don't have to worry about this.
+[83:32 -> 83:35] And then here we build our dictionary of tokenizers and models.
+[83:35 -> 83:38] In this case, we are just having one example.
+[83:39 -> 83:41] So, and then we generate.
+[83:41 -> 83:45] So, for generate again, it's a function.
+[83:45 -> 83:47] It comes with a model key prompt and a strategy.
+[83:47 -> 83:49] And we don't have to implement this.
+[83:49 -> 83:54] We just tune the parameters that the hugging phase expects.
+[83:54 -> 83:59] So if we search hugging phase LLM generate,
+[83:59 -> 84:06] generate, you would see text generation and how it works and what are the expected inputs.
+[84:06 -> 84:11] So here it's basically saying that these are model inputs and you can take a look at the
+[84:11 -> 84:16] different inputs that are in face expects and also in meme search if you want this to be
+[84:16 -> 84:20] sampled or greedy like deterministic and so on.
+[84:20 -> 84:24] So you can just read this at your own convenience.
+[84:24 -> 84:29] But here we have this generate and we just update these flags.
+[84:29 -> 84:35] We get the tokenizers and model, then we generate these arguments.
+[84:35 -> 84:38] So we send this sequence of tokens.
+[84:38 -> 84:41] We specify based on what the input strategy is.
+[84:41 -> 84:44] If it's greedy, we say don't sample, it's false.
+[84:44 -> 84:49] If it's top k, we say sample true and we provide top k and temperature values.
+[84:49 -> 84:50] And same for top p.
+[84:50 -> 84:52] And then we ask it to generate.
+[84:52 -> 84:57] just generate, use the generate method provided by the hugging face model since we loaded it.
+[84:57 -> 85:06] And if I run this, it says load at GPT 2, and then it already has this generate. So if
+[85:06 -> 85:23] If I run this now, so it would run if you run this on Google Cola, I guess for my Mac,
+[85:23 -> 85:32] I have to change it to use my accelerations.
+[85:32 -> 85:36] So here I run this again, it loads GPT2.
+[85:39 -> 85:40] I run this again.
+[85:43 -> 85:45] It's basically generating.
+[85:45 -> 85:47] So for this sentence, it started to generate
+[85:47 -> 85:50] and then here the continuation is like this.
+[85:50 -> 85:52] Once upon a time, the word was a place of great beauty
+[85:52 -> 85:54] and great danger and so on.
+[85:54 -> 85:58] So basically just continuing my sentence.
+[85:58 -> 86:01] And some more examples, I would share this notebook
+[86:01 -> 86:03] Anyway, after this session,
+[86:03 -> 86:06] so you can go over the outputs.
+[86:06 -> 86:07] And same goes for different strategies.
+[86:07 -> 86:11] So if we rerun this with top K and top B,
+[86:11 -> 86:15] we would perhaps see better and better outputs.
+[86:16 -> 86:21] Now, finally, the last part is the,
+[86:23 -> 86:26] the last part is now we want to switch to better models
+[86:26 -> 86:29] and perhaps like chat completion.
+[86:29 -> 86:34] So far, we see GPT2 and it's just a continuation.
+[86:34 -> 86:35] We want to see also the completion model.
+[86:35 -> 86:38] So we can actually ask questions.
+[86:38 -> 86:43] And the code is not really different from what we saw.
+[86:43 -> 86:45] I'm gonna copy paste.
+[86:48 -> 86:49] I'm here.
+[86:50 -> 86:53] Again, tokenizer's model, we set the device,
+[86:53 -> 86:56] and then we go over them and run it.
+[86:56 -> 86:58] Now, this was the default.
+[86:58 -> 86:59] It's gonna run on call app.
+[86:59 -> 87:01] It's not gonna run on my MacBook.
+[87:01 -> 87:02] I'm not gonna try it.
+[87:02 -> 87:03] I know it's gonna crash.
+[87:03 -> 87:05] So instead there are these two models
+[87:05 -> 87:07] that have previously loaded.
+[87:07 -> 87:12] Quen 3, 0.6 billion and Gemma 3 to 70 million.
+[87:13 -> 87:15] And then these would work.
+[87:15 -> 87:18] And again, you can see a list of hugging face models
+[87:18 -> 87:20] if you just search like hugging face when.
+[87:22 -> 87:24] You would see all different Quen models here
+[87:24 -> 87:25] in the model card.
+[87:27 -> 87:27] So if you click here,
+[87:27 -> 87:29] you would see all different models
+[87:29 -> 87:35] different number of parameters. We have 8 billion, we have 0.6, instruct 30 billion
+[87:35 -> 87:43] like everything. Like, instruct are the ones that are for chat for chats. But again, I just tried to
+[87:44 -> 87:50] pick these two and they're relatively new. Gemma is Google's Gemma 3027 million. It's extremely good
+[87:50 -> 87:56] and efficient and same for Quinn. And this one, you can also run it on Colab. So let me run this
+[87:56 -> 87:58] and see what the output might be.
+[88:03 -> 88:09] So loaded GPT-2, I hope it doesn't crash because there are three models now.
+[88:09 -> 88:15] All right, so one model, two model was loaded, third one was also loaded.
+[88:15 -> 88:18] So now if I run this, let's just do one. On quen,
+[88:18 -> 88:25] And it would use the Quim model and sample from it.
+[88:25 -> 88:32] I can also change it to Gemma to see what is the difference and what Gemma would produce.
+[88:32 -> 88:35] It's going to take longer because some of these models are now bigger.
+[88:35 -> 88:36] But all right, so it created.
+[88:36 -> 88:40] Once upon a time, there were 3,000 people in a town.
+[88:40 -> 88:44] So later, if you compare this, you would see that the quality is typically better and higher
+[88:44 -> 88:46] compared to GPT-2.
+[88:46 -> 88:50] Okay, we're almost done.
+[88:50 -> 88:56] And let's see, I think there is one more step.
+[88:56 -> 89:04] All right, so it just ran Quinn.
+[89:04 -> 89:08] Again, I'm using Quinn three.
+[89:08 -> 89:10] It's not a chat model.
+[89:10 -> 89:12] You can use this chat model in the Google Colac.
+[89:12 -> 89:17] or if you have a more powerful laptop or GPUs,
+[89:18 -> 89:19] it's not just gonna run on my laptop.
+[89:21 -> 89:23] And if you change this to JAMA now,
+[89:23 -> 89:27] it would use JAMA to sample from this
+[89:27 -> 89:29] using these three examples.
+[89:29 -> 89:31] I'm not gonna run it.
+[89:31 -> 89:32] So that's mostly it.
+[89:32 -> 89:35] The last part is just an LLM playground.
+[89:35 -> 89:38] That's not the focus of this course or this project.
+[89:38 -> 89:43] It's just the UI implementation to just get a good feeling
+[89:44 -> 89:45] of how it looks.
+[89:45 -> 89:48] I have something to copy paste here.
+[89:48 -> 89:52] It is the simplest UI possible.
+[89:54 -> 89:55] But let me run it.
+[89:55 -> 90:00] And also let me make sure that we are using the GPT2
+[90:00 -> 90:03] and Gemma, which is already loaded.
+[90:03 -> 90:06] All right, this is my UI.
+[90:06 -> 90:09] And it's, again, I'm going to share this code
+[90:09 -> 90:10] so you would have access to the code.
+[90:10 -> 90:13] But it's the most simple UI you can think of.
+[90:13 -> 90:17] And then you can choose GPT-2 and Gemma-3.
+[90:17 -> 90:20] And the strategy here, and you can also set the temperature.
+[90:20 -> 90:25] So let's try GPT-2 and tell me a joke.
+[90:27 -> 90:29] And I can press this generate.
+[90:29 -> 90:39] So again, this is a continuation, like it's a completion, it's not a chat model.
+[90:39 -> 90:40] So it's just continuing.
+[90:40 -> 90:41] Tell me a joke about it.
+[90:41 -> 90:44] I'm not sure if you are aware of it, but I'm not sure if you are aware of it.
+[90:44 -> 90:48] This is one of the typical issues of GPT-2 which we covered in the guided learning.
+[90:48 -> 90:52] It just gets stuck in a loop.
+[90:52 -> 90:57] If we change the strategy, I don't know if it's going to make any difference in this particular
+[90:57 -> 90:59] case, but let's see.
+[90:59 -> 91:01] Or it's better, at least it's not in a loop.
+[91:01 -> 91:02] It says, tell me a joke.
+[91:02 -> 91:04] I thought you'd have to get some help.
+[91:04 -> 91:06] So it's basically repeating or generating
+[91:06 -> 91:11] what it has been seen in its training data from internet.
+[91:11 -> 91:13] Now, if I change this to Gemma, it's still the same
+[91:13 -> 91:15] because it's not a chat model.
+[91:15 -> 91:19] But the output might sound more meaningful.
+[91:29 -> 91:37] I really don't know if it's working on, okay, it's working under the hook.
+[91:37 -> 91:39] Tell me a joke, but don't laugh.
+[91:39 -> 91:43] I could hear the voice saying don't, don't you are the most best person I've ever met and
+[91:43 -> 91:44] so on.
+[91:44 -> 91:48] So feel free to play around with it with the temperature to see how you when you increase
+[91:48 -> 91:54] the temperature, the results are more expected and deterministic.
+[91:54 -> 91:59] And when you increase the temperature, you would see more creativity and sometimes if
+[91:59 -> 92:02] if it's too high, the results would not just simply make sense.
+[92:03 -> 92:08] So, all right, so we covered everything.
+[92:09 -> 92:12] I'll just keep the code and we'll push it.
+[92:14 -> 92:19] Next, we'll gonna take some questions from raise hands.
+[92:19 -> 92:21] But before that, I wanna quickly share that.
+[92:21 -> 92:26] We have released the project and also the material
+[92:26 -> 92:32] material for week two. Week two is going to focus on the rack, so let me quickly
+[92:32 -> 92:36] show this and then we'll take questions.
+[92:41 -> 92:47] So week two is already available. The video has now captions and also it has
+[92:47 -> 92:54] the chapters for convenience. Also project two is, I tried to improve
+[92:54 -> 93:01] project two based on all the feedbacks that we've received for project one. So it's also focused on
+[93:01 -> 93:08] rack. It's less high level. It's less low level. It's more high level. And also it has a lot of links
+[93:08 -> 93:15] for you to go over and take a look and more comment for libraries. So you understand the purpose of each
+[93:15 -> 93:20] library. And also it comes with like some hints like two lines of code and you know like so you get
+[93:20 -> 93:28] get an idea of how much, you know, lines of code it's expected. It also comes with,
+[93:28 -> 93:35] yeah, a bunch of other things. So, yeah, like expected the steps. So you know how to implement
+[93:35 -> 93:39] it, what are the steps? You can just follow these. So if you have any feedback for Project
+[93:39 -> 93:45] 2, please also let us know. We can improve the Project 3. So, yeah, let's go to the questions
+[93:45 -> 93:49] Now, I'll start the Peter.
+[93:51 -> 93:56] Hey, first of all, I really appreciate the depth of what you've got over so far.
+[93:57 -> 94:11] But I'm wondering, I, I have a question about the inputs, the input size and the output size in your, in your presentation, you had this diagram.
+[94:11 -> 94:13] If you can pull it up, I might be able to point you to it,
+[94:13 -> 94:16] but it's like you have four input neurons and eight output neurons.
+[94:16 -> 94:20] And I just want to understand what your point is that you were making when you were saying
+[94:21 -> 94:23] that you have these four inputs and these four outputs.
+[94:23 -> 94:26] Could it be four inputs and two outputs or three outputs?
+[94:27 -> 94:32] Yes, basically you can decide any number of inputs and outputs and it depends on your design
+[94:32 -> 94:34] and the neural network that you are implementing.
+[94:35 -> 94:37] But these needs to be fixed.
+[94:37 -> 94:39] This needs to be decided ahead of time, right?
+[94:39 -> 94:44] because it cannot be adjusted, because the weight size needs to be determined and fixed,
+[94:44 -> 94:46] then we are building the neural network.
+[94:46 -> 94:49] So all we need to move.
+[94:49 -> 94:53] This is something that's very complicated and has to do with the structure of the neural network itself.
+[94:53 -> 94:57] It's not something that we could just decide arbitrarily.
+[94:57 -> 95:01] Of course, it's not super complicated.
+[95:01 -> 95:03] It depends on a couple of things.
+[95:03 -> 95:06] First is what tokenizer you are using.
+[95:06 -> 95:07] So like IDs.
+[95:07 -> 95:12] So, I mean, IDs is not important, but once you get the IDs and you want to go from your IDs,
+[95:12 -> 95:14] let me bring it here.
+[95:14 -> 95:16] You want to go from IDs to this embedding layer.
+[95:16 -> 95:23] So that's one thing that is important because whatever hidden dimension you decide, your LLM
+[95:23 -> 95:30] to work with, this embedding layer would just convert all your IDs into a vector of that length.
+[95:30 -> 95:35] And then every single layer would just operate at the hidden dimension size.
+[95:35 -> 95:37] So now based on that, you just need to walk through
+[95:37 -> 95:39] over all your layers when you are implementing
+[95:39 -> 95:43] your neural network and figure out the sizes.
+[95:43 -> 95:45] So that's one of the things that needs to be figured out
+[95:45 -> 95:46] always.
+[95:46 -> 95:53] So if you are also interested, I suggest you read the GPT2 code
+[95:53 -> 95:54] from OpenAI.
+[95:54 -> 95:56] So if you go to the source and model,
+[95:56 -> 95:58] you would see how these models and encoder,
+[95:58 -> 95:59] decoder are built.
+[95:59 -> 96:02] So you would see, like, these are some of the parameters,
+[96:02 -> 96:05] like an embed 768 number of heads,
+[96:05 -> 96:08] non-layer, so these are fixed and determined beforehand.
+[96:10 -> 96:15] You would see these MLP layers when they are creating this.
+[96:15 -> 96:19] They just specify all those shapes.
+[96:19 -> 96:20] I'm not going to go over it,
+[96:20 -> 96:24] just take a look and you would see how they specify
+[96:24 -> 96:27] those dimensions for each layer.
+[96:29 -> 96:31] I hope it was helpful,
+[96:31 -> 96:33] But yeah, just post it if you have any questions
+[96:33 -> 96:35] and I'll make sure to answer.
+[96:35 -> 96:38] So Tanvir, can you please go next?
+[96:40 -> 96:42] Hey, thank you, Ali.
+[96:42 -> 96:47] I love the content and the way, the depth you are going through.
+[96:47 -> 96:49] I have a quick question.
+[96:49 -> 96:54] In, I think in section 1.2, in data cleaning step,
+[96:56 -> 96:58] I think you have mentioned there,
+[96:58 -> 97:03] It says 15 trillion tokens, but after like we create,
+[97:03 -> 97:06] I think you are showing some 200K tokens or something.
+[97:06 -> 97:09] So I'm just trying to, I got confused.
+[97:09 -> 97:12] Okay, okay, that's a great question.
+[97:13 -> 97:14] 15 trillion tokens, right?
+[97:14 -> 97:19] So let's get first get to the tokenizer part, 15K or 100K.
+[97:20 -> 97:24] Those are all the unique tokens that we create
+[97:24 -> 97:27] and inject in the tokenizer.
+[97:27 -> 97:30] So basically, we have some data, and this data
+[97:30 -> 97:33] can have a lot of different words, a lot of duplicates.
+[97:33 -> 97:34] It could be anything, right?
+[97:34 -> 97:37] So we train a tokenizer on that token,
+[97:37 -> 97:40] and then we end up with some vocabulary.
+[97:40 -> 97:46] This vocabulary would have a size of 50,000 or 100,000, right?
+[97:46 -> 97:47] But when you look at the training data,
+[97:47 -> 97:49] the training data can be a lot more,
+[97:49 -> 97:52] just because there are a lot of duplicates.
+[97:52 -> 97:54] For example, whatever you, I mean, a lot of the content
+[97:54 -> 97:59] as just same and same tokens are being repeatedly
+[98:00 -> 98:02] appear in the training data.
+[98:02 -> 98:04] So that's why it's significantly higher.
+[98:04 -> 98:08] So if you look at the, so here, for instance,
+[98:08 -> 98:09] we have 15 trillion tokens.
+[98:09 -> 98:12] That means that if we use the find web
+[98:12 -> 98:15] and we crawl the web and we just use the find web to clean it
+[98:15 -> 98:18] and we use our tokenizer to tokenize it,
+[98:18 -> 98:21] we would end up with a very long sequence ID
+[98:21 -> 98:24] of 15 trillion tokens.
+[98:24 -> 98:27] Now, a lot of these tokens are repeated.
+[98:27 -> 98:29] For example, we have the same words over and over again
+[98:29 -> 98:31] and internet data.
+[98:31 -> 98:34] Now, each token is going to be in the range of zero
+[98:34 -> 98:35] to vocabulary size.
+[98:38 -> 98:40] So that's basically it.
+[98:43 -> 98:46] Santosh, would you go next please?
+[98:46 -> 98:47] Hi, Lee again.
+[98:47 -> 98:52] Thank you so much for the depth content session today.
+[98:52 -> 98:59] So my question is, so adding the, let's say, like a text and the image or the audio, the
+[98:59 -> 99:06] video modalities into the mix, especially for the tokenization, which models would work
+[99:06 -> 99:12] the best. So based on this, I think currently even today we focused on the text, right? So
+[99:12 -> 99:18] we like to play around with the image, the audio, video modalities as well.
+[99:18 -> 99:20] Sure, I think you are referring to vision language models, right?
+[99:20 -> 99:26] So that they are trained on both text tokens as well as visual tokens.
+[99:26 -> 99:30] So there are a lot of models that are good.
+[99:30 -> 99:34] Like Q3 VL is something came out very, very recently.
+[99:34 -> 99:38] And it seems it's awesome, it's open-source, it's open-bait.
+[99:38 -> 99:41] And you can just use it here.
+[99:41 -> 99:44] Yeah, there is a place that says you can have to use it.
+[99:44 -> 99:46] So Q3 VL is awesome,
+[99:46 -> 99:48] but there are a bunch of other vision language models.
+[99:48 -> 99:52] I think even the LMRNOS,
+[99:52 -> 99:55] they should have a leaderboard for vision language models.
+[99:56 -> 99:58] You are able to say this.
+[99:58 -> 99:59] You're able to say this.
+[99:59 -> 100:01] Hold the number 1.5 or 2.5.
+[100:03 -> 100:03] You recommend.
+[100:05 -> 100:09] Let's see, so if you go to vision,
+[100:09 -> 100:11] so here you would see the best models.
+[100:11 -> 100:15] So some are open source, some are closed.
+[100:15 -> 100:16] So yeah.
+[100:18 -> 100:18] Okay.
+[100:19 -> 100:20] Sounds good.
+[100:20 -> 100:21] Thank you, Ali.
+[100:21 -> 100:22] Sure.
+[100:24 -> 100:26] Travel please go next early.
+[100:27 -> 100:28] Very nice content.
+[100:28 -> 100:28] Thank you for this.
+[100:29 -> 100:30] I have a couple of questions.
+[100:31 -> 100:34] One is used in the last time you mentioned some of these
+[100:34 -> 100:38] companies, they do train or post train the models with a
+[100:38 -> 100:39] fine tuning.
+[100:39 -> 100:43] So can you just give us like what does it look like somewhere
+[100:43 -> 100:46] where to work on that field.
+[100:46 -> 100:48] The second one is, can you elaborate on that?
+[100:48 -> 100:49] I'm sorry to interrupt.
+[100:49 -> 100:51] So regarding your first, just to make sure I'm assigned.
+[100:51 -> 100:53] So your first question is,
+[100:53 -> 100:55] how companies typically do post training?
+[100:55 -> 100:57] What would be the like work look like
+[100:57 -> 100:58] if you were to do the post training?
+[100:58 -> 101:01] So you have examples there,
+[101:01 -> 101:03] but I don't think we have had any,
+[101:05 -> 101:08] exercises along on those side,
+[101:08 -> 101:10] but is it like, what would it,
+[101:10 -> 101:12] what's a typical work look like
+[101:12 -> 101:14] with the fine-tuning space.
+[101:15 -> 101:20] Sure, I can share some resources for fine-tuning
+[101:20 -> 101:21] but it's actually very simple.
+[101:21 -> 101:24] Let me very quickly write a pseudocode.
+[101:24 -> 101:28] So we have the tokenizer, right?
+[101:28 -> 101:30] And we have the internet data for training.
+[101:30 -> 101:33] This is for training, internet data.
+[101:33 -> 101:35] And we have our model laws.
+[101:35 -> 101:38] We use our torchNN, build our model or load it, right?
+[101:38 -> 101:40] Now we want to train it.
+[101:40 -> 101:44] Basically the way that we train is first we pass the internet data to the tokenizer.
+[101:44 -> 101:50] So, tokenizer, sorry, I mean it's just a pseudocode, but just to get an idea.
+[101:50 -> 101:53] Internet data go to the tokenizer, we get huge IDs.
+[101:53 -> 101:56] These IDs are, IDs equal 15 trillion.
+[102:00 -> 102:05] Now for batches of the smaller IDs for batch IDs, right, in IDs.
+[102:05 -> 102:08] So now we just go over them in a smaller pieces,
+[102:08 -> 102:12] like every like 1000 IDs.
+[102:12 -> 102:15] So it's just a sequence of 1000 numbers.
+[102:17 -> 102:19] We pass it to the model.
+[102:19 -> 102:22] So we do out equal model, which we have.
+[102:28 -> 102:30] We pass this batch of IDs.
+[102:31 -> 102:33] So now we have the out.
+[102:33 -> 102:35] We also know the ground truth.
+[102:35 -> 102:36] We get the ground truth.
+[102:36 -> 102:37] We know what is the right next token.
+[102:37 -> 102:40] We have this out and then we compute the loss.
+[102:42 -> 102:45] We basically pass this by this and ground truth
+[102:45 -> 102:50] to a loss function out and loss
+[102:50 -> 102:53] and ground truth to the loss function.
+[102:53 -> 102:56] And then we use torch.backward
+[102:56 -> 102:58] and then optimizer.estep.
+[103:02 -> 103:03] I'm going to share more so,
+[103:03 -> 103:04] but just wanted to give you a distance.
+[103:04 -> 103:08] That's it. I mean, it's nothing more. It's just very simple.
+[103:10 -> 103:12] Most of the problems and complexities are, you know,
+[103:12 -> 103:16] how to deal with these things at a scale, like making sure that there is no bugs,
+[103:16 -> 103:21] how to do it at distributed training, some minor things here, you know,
+[103:21 -> 103:24] different precision and so on. But at the very high level, that's it.
+[103:25 -> 103:25] There is nothing more.
+[103:26 -> 103:28] But that's for the training data, right? I mean, you,
+[103:28 -> 103:30] would you say the same thing for the post training too?
+[103:30 -> 103:34] So both pre-changing and SFD are exactly the same,
+[103:34 -> 103:36] just the training data is different.
+[103:36 -> 103:38] Just this is different.
+[103:38 -> 103:39] Okay, okay, I think, okay.
+[103:39 -> 103:41] So, okay.
+[103:41 -> 103:43] And then I just have one follow-up question.
+[103:43 -> 103:45] So when you talk about the batch IDs,
+[103:45 -> 103:48] like sending some certain data in terms of the batch,
+[103:48 -> 103:50] can you elaborate what does that mean?
+[103:50 -> 103:52] I think in your one of your exercises,
+[103:52 -> 103:55] we had a batch ID set to one.
+[103:55 -> 103:58] So what, I mean, would you like logically group
+[103:58 -> 104:01] a certain data set together to process it in a batch
+[104:01 -> 104:03] or is it just based on the length of the,
+[104:06 -> 104:08] I don't know, the maximum context
+[104:08 -> 104:10] that you want to provide for the model to learn.
+[104:12 -> 104:15] So basically instead of sending examples one by one,
+[104:15 -> 104:18] we typically batch them for efficiency
+[104:18 -> 104:21] and also for faster convergence in learning.
+[104:21 -> 104:22] So let's say on internet data,
+[104:22 -> 104:23] we have a bunch of things,
+[104:23 -> 104:27] two days, podcast is about,
+[104:27 -> 104:30] and then another one like, you know,
+[104:30 -> 104:35] let me share the cooking or something like that.
+[104:36 -> 104:37] So we just batch them.
+[104:37 -> 104:39] Like in this example, three examples,
+[104:39 -> 104:41] we batch them, we send all three to the model.
+[104:41 -> 104:44] So the model simultaneously learned from all these three.
+[104:46 -> 104:47] Okay.
+[104:47 -> 104:48] This is basically the batching.
+[104:48 -> 104:50] It just helps you to converge faster.
+[104:52 -> 104:53] Okay, thanks.
+[104:53 -> 104:54] Of course.
+[104:54 -> 105:01] So my question is how this embeddings is related to attention mechanism.
+[105:01 -> 105:03] You mean the embedding size?
+[105:03 -> 105:11] The embedding that we generate is that the same embedding that we use for RAG after tokenization.
+[105:11 -> 105:14] You already find today's embedding mechanism.
+[105:14 -> 105:16] So, you can see the embedding.
+[105:16 -> 105:18] So, you can see the embedding.
+[105:18 -> 105:20] use for RAG after tokenization?
+[105:23 -> 105:24] You are referring to this.
+[105:24 -> 105:25] This is a bad idea.
+[105:25 -> 105:26] Right?
+[105:26 -> 105:27] Mm-hmm.
+[105:27 -> 105:29] So this is basically the same dimension
+[105:29 -> 105:34] that the attention is going to operate at.
+[105:34 -> 105:36] So it would just process all of these
+[105:36 -> 105:38] and make sure some communication happens
+[105:38 -> 105:43] between all these vectors and just transform each of them.
+[105:43 -> 105:43] Got it.
+[105:43 -> 105:44] So the tokenization, right?
+[105:44 -> 105:48] After tokenization, it has to be converted into embeddings
+[105:48 -> 105:53] just tokenization directly. Oh, it's a sequence of IDs. It's just a sequence of IDs.
+[105:55 -> 106:00] It's for example here we have 5, 11, 25. These goes to the embedding layer. Now embedding layer
+[106:00 -> 106:09] just looks at its own lookup table to go from these IDs to a, it's corresponding vector
+[106:10 -> 106:15] and just replace similar research. It's not going to be similar research. No, it's just a lookup table.
+[106:15 -> 106:20] It's basically a lookup table that the neural network just keeps track of and update all the
+[106:20 -> 106:27] weights during training. So row one has a vector corresponding to token with ID zero.
+[106:28 -> 106:35] Row sorry, row zero. Row one has a vector corresponding to a token with ID one and so on.
+[106:35 -> 106:42] And all these weights are these are also weights or parameters of this model. They would get updated
+[106:42 -> 106:49] as we train the model. So these vectors become meaningful. For example, if we pass high or if we pass
+[106:49 -> 106:56] hey or hello, all of them would probably end up with vectors that are close by in the embedding space.
+[106:58 -> 107:04] I see. And then attention mechanism, right? Can you briefly cover that? How does this attention is
+[107:04 -> 107:09] materialize how does that capture?
+[107:09 -> 107:15] So basically attention, it tries to transform each vector by looking at all the other vectors,
+[107:15 -> 107:21] and then see, like, figure out the similarity and how relevant they are.
+[107:21 -> 107:26] For example, when it's trying to transform this middle vector, it looks at this vector,
+[107:26 -> 107:34] it also looks at this vector, and somehow it figures out how relevant each of these two
+[107:34 -> 107:36] two vectors are to this.
+[107:36 -> 107:39] And then based on that, it would update these vectors
+[107:39 -> 107:41] so that it also borrows some information
+[107:41 -> 107:42] from these two vectors.
+[107:45 -> 107:47] I can also share some resources for attention
+[107:47 -> 107:48] to better understand that.
+[107:53 -> 107:54] Nobel.
+[107:58 -> 107:59] Hi, Andy.
+[107:59 -> 108:00] Thank you.
+[108:00 -> 108:02] Thank you so much for the session.
+[108:02 -> 108:07] Question on the, how do we actually store the corpus
+[108:07 -> 108:08] when you train a model?
+[108:08 -> 108:12] For example, when say, open AI trains their LLM,
+[108:12 -> 108:14] how do they store the corpus?
+[108:14 -> 108:17] Is that in files or because it's around
+[108:17 -> 108:21] 44 TV of data, right, for the instruments that have elements?
+[108:21 -> 108:22] Yes, yes.
+[108:22 -> 108:26] So it's a, they're usually trying a lot of advanced things
+[108:26 -> 108:28] to store this.
+[108:28 -> 108:31] I mean, the simplest thing we can do generally
+[108:31 -> 108:34] is we chart the data into a smaller pieces
+[108:34 -> 108:35] so they become more manageable.
+[108:35 -> 108:37] And then each of those can be stored
+[108:37 -> 108:41] with some efficient format like Parquet or something.
+[108:41 -> 108:43] And then those can be stored on S3
+[108:43 -> 108:46] or some other storeages, right?
+[108:46 -> 108:47] So now during training,
+[108:47 -> 108:49] then the company is typically implement
+[108:49 -> 108:51] an efficient data pipeline.
+[108:51 -> 108:55] So basically the data pipeline is responsible
+[108:55 -> 108:58] for fetch data, read it, prepare the next batches
+[108:58 -> 109:02] and make sure it's ready for the next iteration of training.
+[109:02 -> 109:04] So the data pipeline is just a separate effort,
+[109:04 -> 109:08] and usually companies have teams of 10, 20,
+[109:08 -> 109:09] or even more people working on those.
+[109:09 -> 109:12] And make sure that at any given time data pipeline
+[109:12 -> 109:17] can just go read the files, fetch the next set of batches
+[109:18 -> 109:20] and make sure that's ready.
+[109:20 -> 109:22] So that as soon as the GPU's freeze up
+[109:22 -> 109:26] for the previous iteration and wants new data to learn from,
+[109:26 -> 109:28] the data pipeline will just pass it to them.
+[109:28 -> 109:30] Okay. Thank you.
+[109:30 -> 109:43] Yeah, yeah, yeah. A question on the multi head concept. Can you explain how does it work?
+[109:43 -> 109:57] Because I read that it looks at the different aspects of input tokens. And how is it trained? Also, is it like a trained separately? How do you decide on how many hands you need in the model?
+[109:57 -> 110:02] Okay, so the training is the same. I mean, we don't have to do anything specific for training.
+[110:02 -> 110:07] It's just this loop, right? It just takes care of it because part of the model is also all those
+[110:07 -> 110:12] attention layers and those parameters get just updated. So that's about the training. We don't need
+[110:12 -> 110:18] to do anything special when we have attention. About the multi-head aspect of it, even that we
+[110:18 -> 110:22] don't also need to worry about it because when we create the layer for attention, which is,
+[110:22 -> 110:27] let's say inside this model, it would have one additional dimension, so instead of one
+[110:28 -> 110:35] attention, it performs multiple attentions. And each attention is basically the hope is that each
+[110:35 -> 110:40] attention hit would focus on different things, which we don't know. And we won't know, you know,
+[110:40 -> 110:45] even at the after training. We don't know.
+[110:43 -> 110:47] really like each head is focusing on what?
+[110:47 -> 110:49] It's just, but they just figure out.
+[110:49 -> 110:52] I mean, just the attention just figures out,
+[110:52 -> 110:54] like each head should focus on certain things.
+[110:54 -> 110:58] So you can just think of it as a multiple,
+[110:58 -> 111:00] like a set of different attentions,
+[111:00 -> 111:02] each focusing on different aspects
+[111:02 -> 111:04] when they are going through this communication
+[111:04 -> 111:06] between these vectors.
+[111:06 -> 111:10] So is the number of sets decided by automatically decided
+[111:10 -> 111:14] or is it like a trial and error set by the who is designing this
+[111:14 -> 111:21] the algorithm? It is a hyper parameter so I think it is a hyper parameters let me
+[111:21 -> 111:24] I say okay
+[111:31 -> 111:35] so it's you know it starts from like 12 or something and it can go all the way like
+[111:35 -> 111:44] to 100, I guess. Let's quickly see if chat GPT also kind of frames this. So GPT-3, for instance,
+[111:44 -> 111:49] had 96 heads. GPT-3 has a small hat 12. So, yeah, it's within that range.
+[111:51 -> 111:59] Okay. Okay. One more quick question is, number of blocks. You mentioned that there are number of
+[111:59 -> 112:00] or transferable blocks.
+[112:02 -> 112:02] Again, the question is,
+[112:02 -> 112:06] how do you determine how many number of blocks
+[112:06 -> 112:07] you have to stack?
+[112:07 -> 112:09] And even in the training,
+[112:09 -> 112:11] do you train with all these blocks in sequence?
+[112:11 -> 112:14] And the back propagation goes all the way back
+[112:14 -> 112:17] to the embedded initial embeddings?
+[112:17 -> 112:19] So regarding our first question,
+[112:19 -> 112:21] it is a hyper parameter.
+[112:21 -> 112:23] So a lot of times when you want to make your models bigger
+[112:23 -> 112:26] and make it more capable and increase its capacity,
+[112:26 -> 112:28] it's gonna cost more, but if you wanna do that,
+[112:28 -> 112:31] you typically increase all your hyper parameters, right?
+[112:31 -> 112:34] Including the hidden dimensions, number of heads,
+[112:34 -> 112:35] and also number of blocks.
+[112:35 -> 112:38] So if you look at this here, GPT theory,
+[112:38 -> 112:40] a small, medium, large pixel, and so on,
+[112:40 -> 112:44] they keep increasing all of these hyper parameters, right?
+[112:44 -> 112:45] Including the number of layers.
+[112:45 -> 112:47] The number of layers is what you are referring to.
+[112:47 -> 112:49] So they start from 12,
+[112:49 -> 112:52] who train their smallest model, and then 24, 24,
+[112:52 -> 112:54] and each of these models are trained separately.
+[112:54 -> 112:57] So basically they just set the number of layers to 12
+[112:57 -> 113:00] when they're creating the model and just train it.
+[113:00 -> 113:02] So the training, it happens automatically.
+[113:02 -> 113:04] Again, just the optimizer and backward
+[113:04 -> 113:07] would just take care of calculating all the gradients
+[113:07 -> 113:11] and updating all the parameters of each transformer block.
+[113:13 -> 113:14] Okay, thanks.
+[113:14 -> 113:15] Thanks, Lee.
+[113:15 -> 113:16] Of course.
+[113:19 -> 113:21] Andrew, please, can you go next?
+[113:22 -> 113:23] Thanks, Holly.
+[113:23 -> 113:24] I appreciate the time.
+[113:24 -> 113:27] There's also a nice list of questions building up in chat.
+[113:27 -> 113:30] I had to question that's a little bit.
+[113:33 -> 113:35] Sorry, I lost your voice.
+[113:43 -> 113:44] I am not still hearing.
+[113:47 -> 113:50] So maybe in the meantime, I'll just take one more question
+[113:50 -> 113:51] and then come back.
+[113:54 -> 113:55] Deepan, Deepan, Mita.
+[113:55 -> 114:00] Hi, hey, thank you so much for the detailed course.
+[114:00 -> 114:05] I had a general question which I kind of face at work.
+[114:05 -> 114:09] So most of the time when we build some models with whatever data company data we have, we
+[114:09 -> 114:13] never really work on optimizing the tokenizer.
+[114:13 -> 114:15] It's always about building the model.
+[114:15 -> 114:20] But what happens in most of the cases, like you pointed out, was we don't end up with
+[114:20 -> 114:24] a lot of tokens because they are very specific to my work or my domain.
+[114:24 -> 114:29] So how, I mean, there are various ways to update the tokenizer.
+[114:29 -> 114:32] We can just add tokens or train the whole tokenizer.
+[114:32 -> 114:36] But how does that affect or when we should choose one over the other?
+[114:36 -> 114:41] And how does that affect the existing tokenization that already is there?
+[114:41 -> 114:44] How can we maintain that and add more tokens?
+[114:44 -> 114:47] And I just have one small follow up.
+[114:47 -> 114:49] And how does that affect the semantic drift?
+[114:49 -> 114:54] Like, what can mean something today in the existing tokenizer?
+[114:54 -> 114:55] and then I add something, it may mean something
+[114:55 -> 114:59] in my company's domain, so how to do that?
+[114:59 -> 115:02] Sure, that's a great question.
+[115:02 -> 115:03] To be honest, tokenizers, I think,
+[115:03 -> 115:06] is probably the most boring thing, right?
+[115:06 -> 115:08] So a lot of times, a lot of companies,
+[115:08 -> 115:09] they don't really spend much time
+[115:09 -> 115:12] on figuring out the tokenizer, or training their tokenizer,
+[115:12 -> 115:15] unless they are very big, or they're very advanced,
+[115:15 -> 115:17] and they want to do something very new,
+[115:17 -> 115:20] or drastically different in the tokenizer.
+[115:20 -> 115:22] So a lot of times, what is typical is that
+[115:22 -> 115:25] We just start from, let's say,
+[115:25 -> 115:27] the most recent OpenAI tokenizer,
+[115:27 -> 115:29] which has like 200K tokens,
+[115:29 -> 115:31] and that's typically sufficient.
+[115:31 -> 115:33] I mean, for most use cases,
+[115:33 -> 115:36] it's sufficient. It has different languages,
+[115:36 -> 115:40] it has all these different vocabulary.
+[115:40 -> 115:43] It's not also really valuable thing.
+[115:43 -> 115:45] I mean, so that's why OpenAI keeps releasing them.
+[115:45 -> 115:48] So it's not something that they want to keep it.
+[115:48 -> 115:49] I mean, they train something, it works great,
+[115:49 -> 115:50] they just release it,
+[115:50 -> 115:52] and then everybody can just start from them.
+[115:52 -> 115:57] Now, one thing to note is if you have a very, very, very
+[115:57 -> 116:00] specific and custom question, which, let's say,
+[116:00 -> 116:02] the language is you're inventing a language.
+[116:02 -> 116:05] It's not even existing on internet.
+[116:05 -> 116:07] Then you need to update your tokenizer.
+[116:07 -> 116:09] Basically, you need to come up with these new,
+[116:09 -> 116:12] special tokens that you have for your task.
+[116:12 -> 116:16] And then you continue, you basically add those to your tokenizer.
+[116:16 -> 116:18] And then when you want to train your model,
+[116:18 -> 116:21] you would end up with some new numbers, right,
+[116:21 -> 116:22] when you pass it to the tokenizer,
+[116:22 -> 116:26] because now you are adding new tokens, right,
+[116:26 -> 116:28] to your vocabulary.
+[116:28 -> 116:31] So that's possible, and that's also a very innovative way
+[116:31 -> 116:34] to do it, but it really requires a specific use cases.
+[116:34 -> 116:38] And actually, Google recently did this, not recently,
+[116:38 -> 116:41] but it's generally more recent in the recommendation system.
+[116:41 -> 116:45] So if you go to the semantic ID,
+[116:47 -> 116:48] so if you go to this paper,
+[116:48 -> 116:52] They are trying to continue training an LLM,
+[116:52 -> 116:54] but then they're also injecting a new vocabulary into it.
+[116:54 -> 116:57] And those vocabulary are coming from the videos.
+[116:57 -> 117:00] So I suggest you take a look at this paper.
+[117:00 -> 117:03] It's going exactly through the same thing
+[117:03 -> 117:04] that you just mentioned.
+[117:04 -> 117:06] They come up with the semanticitis
+[117:06 -> 117:08] and then they inject those into the tokenizer,
+[117:08 -> 117:10] and then they continue training the LLM.
+[117:10 -> 117:12] And then they show that after this process,
+[117:12 -> 117:15] they can get better and better video recommendations.
+[117:18 -> 117:28] So, Andrew, do you want to go next if your mic is fixed?
+[117:28 -> 117:30] Oh, sure.
+[117:30 -> 117:31] Thank you.
+[117:31 -> 117:32] I appreciate it.
+[117:32 -> 117:38] I was going to ask if it's possible to get a different interface on the videos, either embedded
+[117:38 -> 117:44] on the same platform or embedded from something like YouTube or Vimeo on mobile devices.
+[117:44 -> 117:47] It's kind of hard to skip around with the tracking.
+[117:47 -> 117:53] I also wanted to mention for anyone who's not watching chat, which is totally reasonable,
+[117:53 -> 117:57] paying attention to always why we're here, to read the Zoom chat afterwards.
+[117:57 -> 118:00] It's kind of like an FAQ that's building up.
+[118:00 -> 118:01] Thanks.
+[118:01 -> 118:02] Yep.
+[118:02 -> 118:04] Thank you so much, Andrew, for this instance.
+[118:04 -> 118:05] Any shit?
+[118:05 -> 118:19] My first question is like very fundamental is like with all these explanations, I want
+[118:19 -> 118:30] to understand how the hallucination happens and what are the techniques to control it.
+[118:30 -> 118:33] So hallucination is a very difficult topic.
+[118:33 -> 118:39] I mean, over time, companies like OpenAI try to reduce it, but still there is not a very
+[118:39 -> 118:42] systematic way to fix it.
+[118:42 -> 118:47] The problem is there is not also a systematic way to understand why it's happening.
+[118:47 -> 118:52] Very recently, OpenAI shared a paper about hallucination.
+[118:52 -> 118:55] Why language models hallucinate?
+[118:55 -> 119:00] I strongly encourage you to take a look if you are interested in this topic.
+[119:00 -> 119:03] But I can give you a summary, like a two-line summary.
+[119:03 -> 119:10] Basically what they found out that the hallucination is because we are not, basically it's
+[119:10 -> 119:13] because the way that we are evaluating the LLMs.
+[119:13 -> 119:18] We are penalizing the LLM when they produce something wrong.
+[119:18 -> 119:21] And then we are not going to introduce a penalty.
+[119:21 -> 119:27] So whenever an LLM is not confident about something, it just hallucinates, which is not good, but
+[119:27 -> 119:32] it hallucinates because it over during the training process, during the reinforcement learning
+[119:32 -> 119:39] process, the LLM learned that if it's not confident, it's just better to generate something.
+[119:39 -> 119:42] And in many cases, it hallucinates.
+[119:42 -> 119:44] It's like the exam tests.
+[119:44 -> 119:49] Sometimes if there is no negative point, if you are incorrect, even if you don't know an
+[119:49 -> 119:54] answer to some exams you would just make some selections. But if you know that there could be
+[119:54 -> 119:59] some penalty if you're wrong then you won't. Now the current LLMs are based on the former.
+[120:00 -> 120:06] This study and their paper is saying that the evaluation mechanism has to be different. So that
+[120:06 -> 120:14] then an LLM is not sure about something. It would, you should not just guess. There would be a penalty
+[120:14 -> 120:19] if it gets us and it's incorrect. So yeah, if you're interested, just take it. I mean,
+[120:19 -> 120:21] I really enjoyed when I read this. So yeah.
+[120:22 -> 120:28] Yeah, my concern to this was like, you know, I listen to the destination problem is like reduce
+[120:28 -> 120:34] or sort. So I mean, I don't think that the systems will be able to trust the LLMs completely.
+[120:34 -> 120:39] So one thing is like they should, I mean, I mean, is any progress being made that, you know, LLMs,
+[120:40 -> 120:43] while responding do know that, okay, I do not actually know the response rather than
+[120:43 -> 120:49] giving a wrong response, I should rather say that I don't have any knowledge about it or
+[120:49 -> 120:50] just stop.
+[120:50 -> 120:52] Is it really a focus being made?
+[120:52 -> 120:56] Yes, so there are two levels that this is trying to be solved.
+[120:56 -> 120:59] So one is at the LLM level, not at the system level, which is this paper.
+[120:59 -> 121:04] We are trying to, there are a lot of work that they are trying to just fix the LLM so
+[121:04 -> 121:05] it doesn't have a technique.
+[121:05 -> 121:09] But at the system level, yes, there has been a force and they've been quite successful.
+[121:09 -> 121:14] For example, Bragg, which is the next topic for this week.
+[121:14 -> 121:19] The many companies try to just search and ground their outputs to reliable facts.
+[121:19 -> 121:23] So that's one way that they make sure that the models are not hallucinib.
+[121:23 -> 121:27] The other, which is in our future weeks, is about reasoning and thinking models.
+[121:27 -> 121:28] They also do the same.
+[121:28 -> 121:31] So they increase the inference time compute.
+[121:31 -> 121:36] So the model think, and then it just keep trying, thinking different things and make sure
+[121:36 -> 121:37] and validate them.
+[121:37 -> 121:42] And if they're wrong, it goes back to some other directions and think about them and search
+[121:42 -> 121:43] the web and make sure they're correct.
+[121:43 -> 121:44] So that's more at the system.
+[121:44 -> 121:50] But again, both this week and the reasoning LLM week, we would see some methods that we would
+[121:50 -> 121:54] make sure that the LLM is like hallucinic less.
+[121:54 -> 122:03] Yeah, thankfully just like the next question, that is basically I'm curious about processing
+[122:03 -> 122:11] this trillions or trillion bytes of theta to train these models. So, yeah, I mean the GPU is
+[122:11 -> 122:17] like very centered to that training beyond the importance of GPU that the role that the GPU plays,
+[122:17 -> 122:24] but is there any like special like frameworks or like you know being on libraries being used,
+[122:24 -> 122:29] like we used to have this Hadoop and also the past. And I do know that this Python language
+[122:29 -> 122:33] like beyond the point, it's basically not that performance.
+[122:33 -> 122:35] So language-wise, they need choices.
+[122:35 -> 122:38] They have like, they go back to like,
+[122:38 -> 122:42] for the performance, they go back to implement something
+[122:42 -> 122:44] in C or Rust or something like that,
+[122:44 -> 122:47] if you have any idea on that.
+[122:47 -> 122:48] So just to make sure I understand your question,
+[122:48 -> 122:51] so your question is, what are some frameworks and tools
+[122:51 -> 122:53] that allow us in the language model, the space,
+[122:53 -> 122:56] that allows us to efficiently train at a scale
+[122:56 -> 122:58] and use distributed training and all those things, right?
+[122:59 -> 123:04] Yeah, the underlying the tech stack in terms of
+[123:04 -> 123:06] the tech stack.
+[123:06 -> 123:08] Sure. I mean, if it's okay,
+[123:08 -> 123:11] I can't share this because it's more about the links and some resources.
+[123:11 -> 123:13] I have some good resources in mind.
+[123:13 -> 123:18] So just ping me in DM or in the chat channel.
+[123:18 -> 123:20] So I'm going to share some resources for that.
+[123:20 -> 123:22] Yeah, that will help, Oli. Thank you.
+[123:22 -> 123:27] Sure. Good deal.
+[123:27 -> 123:31] Yes, thank you very much for your presentation.
+[123:31 -> 123:38] I was wondering when you mentioned the C4, so the big corpus from the internet.
+[123:38 -> 123:46] Indeed there are the vast majority of the info are embedded within text, but what about
+[123:46 -> 123:53] everything related to videos or images like how those different type of files are then
+[123:53 -> 123:58] incorporated within the process of tokenization.
+[123:58 -> 124:00] Okay, that's an awesome question.
+[124:00 -> 124:01] Both for images and videos,
+[124:01 -> 124:05] we'll go, we're gonna cover them in the last week in detail,
+[124:05 -> 124:07] including the tokenization,
+[124:07 -> 124:09] but I can briefly just share what's gonna happen.
+[124:09 -> 124:14] So let's say the input is image or video instead of raw text.
+[124:15 -> 124:16] Still it's the same process.
+[124:16 -> 124:18] We just need to build a different tokenization
+[124:18 -> 124:21] with a different process to convert the image pixels
+[124:21 -> 124:24] or video pixels into a sequence of IDs.
+[124:24 -> 124:26] If you are interested to learn about this ahead of time,
+[124:26 -> 124:29] you can just search like image organizer
+[124:29 -> 124:31] or there are a bunch of things.
+[124:31 -> 124:36] This is the first like VIT paper, but I think,
+[124:43 -> 124:44] you can also read some of these,
+[124:44 -> 124:47] but basically the key idea of image organizers
+[124:47 -> 124:51] is to go over the pixels and somehow convert them
+[124:51 -> 124:53] into IDs.
+[124:53 -> 124:55] And once it's IDs, the rest is the same.
+[124:55 -> 124:57] The rest is just training a language model.
+[124:57 -> 124:58] Nothing is different.
+[124:58 -> 125:01] You just need to replace this organizer
+[125:01 -> 125:03] so it works with images and IDs.
+[125:03 -> 125:07] Also this VQ, VQ, VQ VAE paper,
+[125:07 -> 125:08] I suggest you take a look.
+[125:08 -> 125:10] Again, we are gonna go over this in the last week,
+[125:10 -> 125:12] but in case you are interested to learn more,
+[125:12 -> 125:14] we can go over this paper,
+[125:14 -> 125:17] the train quantization process.
+[125:17 -> 125:20] And then here basically they are converting this image
+[125:20 -> 125:25] into a sequence of IDs, of course, in 2D, but yeah.
+[125:27 -> 125:29] All right, thank you very much.
+[125:31 -> 125:32] Sure.
+[125:35 -> 125:36] Rahul?
+[125:37 -> 125:42] Yeah, I just wanna come back to that batch question.
+[125:42 -> 125:46] So is it fair to assume that one batch usually would
+[125:46 -> 125:51] or should consist of words that are related to each other,
+[125:52 -> 125:54] meaning based on understanding,
+[125:54 -> 125:58] based on one batch, one batch would form a context
+[125:58 -> 126:00] for what we are training for.
+[126:00 -> 126:04] And based on how the sentence is formed,
+[126:04 -> 126:05] it will form the,
+[126:09 -> 126:14] based on the context, the next token will be predicted.
+[126:14 -> 126:18] So based on what's the last token is in that context,
+[126:18 -> 126:19] based on the positional encoding,
+[126:19 -> 126:21] it will try to predict the next token.
+[126:21 -> 126:26] So is it fair to assume while the training is being done,
+[126:27 -> 126:29] that the batch size will have a relative,
+[126:31 -> 126:34] the context would be for the relative content.
+[126:35 -> 126:37] So like in this example, like,
+[126:37 -> 126:40] hi, how are you, if you put everything in the same batch,
+[126:40 -> 126:43] then the model will not be able to accurately predict
+[126:43 -> 126:47] what should be the next logic to do?
+[126:47 -> 126:48] Yes, yes.
+[126:48 -> 126:49] So that's why in the first place,
+[126:49 -> 126:52] we are just separating them in a separate dimension, right?
+[126:52 -> 126:55] We are not just gonna pass a very, very huge sentence.
+[126:57 -> 127:00] So basically, the LMM would process each of these individually
+[127:00 -> 127:05] and then the attention happens across each sentence, right?
+[127:05 -> 127:07] So it's, yeah.
+[127:07 -> 127:08] Yeah, sorry.
+[127:08 -> 127:11] I was asking, is the high, how are you?
+[127:11 -> 127:13] would that be part of the one batch?
+[127:13 -> 127:15] And then today, part KSC is about,
+[127:15 -> 127:17] that will be a second batch in the training.
+[127:17 -> 127:22] So this is one batch, this entire list, right?
+[127:22 -> 127:25] The LLM would go over this example,
+[127:26 -> 127:28] converts the tokens into vectors,
+[127:28 -> 127:31] and the vectors are being transformed.
+[127:31 -> 127:34] And then based on the output loss,
+[127:34 -> 127:37] it would come up with some gradients to update the parameters.
+[127:38 -> 127:40] The same thing would happen simultaneously.
+[127:41 -> 127:42] for this sentence.
+[127:42 -> 127:45] And the same thing would happen continuously for this sentence.
+[127:45 -> 127:46] And then after all these three sentence,
+[127:46 -> 127:49] then the gradients would be kind of averaged or accumulated,
+[127:49 -> 127:53] and then would update all the parameters of the model
+[127:53 -> 127:54] based on this batch.
+[127:54 -> 127:58] But none of these examples are supposed to be relevant
+[127:58 -> 128:00] or semantically related to each other.
+[128:01 -> 128:05] Okay, and the way it is being split within that batch
+[128:05 -> 128:09] is based on where the context ends,
+[128:09 -> 128:16] starts and ends, right? Is that that fits in the codes? So like, hi, how are you would be processed
+[128:16 -> 128:23] once? Today's podcast is processed in parallel, the next, right? So the next token for hi, how are
+[128:23 -> 128:29] you would be based on the relative meaning of what the hi, how are you is right and what's the next
+[128:29 -> 128:37] best token is? Exactly, exactly. Yes. Okay, I'm just trying to get this in my head, but okay,
+[128:37 -> 128:42] I think. Yeah, also feel free to post questions if you have follow-up questions I can answer in the chat.
+[128:42 -> 128:45] In the chat, not this chat. The chat.
+[128:45 -> 128:46] Yeah, yeah.
+[128:46 -> 128:48] Vishnu?
+[128:48 -> 128:57] Hi, Ellie. My question is, so you mentioned so many decoding strategies, right? Like task,
+[128:57 -> 128:59] task, k top, p and learn.
+[128:59 -> 129:04] So how do we know which strategy to use during runtime?
+[129:04 -> 129:08] And how do you decide what are the right hyper parameters to use?
+[129:08 -> 129:13] Are there any techniques that will determine the success of the generation?
+[129:13 -> 129:19] What are the success metrics that we generally see to see this thing,
+[129:19 -> 129:23] whatever the gen A system that you would be fully successful or not?
+[129:23 -> 129:28] Yeah, okay. That's a great question also. There are some things that we know are not good.
+[129:28 -> 129:33] For example, we know grid is not good. So you never want to use it in production.
+[129:34 -> 129:41] We also know that top P is perhaps the best tool we have so far for generation.
+[129:41 -> 129:45] There are also some other decodings that are introduced more recently. So one is
+[129:45 -> 129:52] is speculative decoding by perplexity.
+[129:52 -> 129:53] I think it was introduced.
+[129:53 -> 129:56] But I mean, if you are interested, you can go over this.
+[129:56 -> 129:59] But basically, top P is the best.
+[129:59 -> 130:00] It's just about these parameters.
+[130:00 -> 130:02] And there is no correct number.
+[130:02 -> 130:04] I mean, there is no one size fits all.
+[130:04 -> 130:08] It really depends on the task and also your LLM.
+[130:08 -> 130:12] So what typically happens in companies is that we play with this.
+[130:12 -> 130:15] We play with this top P and we play with this temperature.
+[130:15 -> 130:19] And if, especially temperature, I mean,
+[130:19 -> 130:22] if you want more creativity, you can increase the temperature.
+[130:22 -> 130:25] If you want more certainty or you want the output
+[130:25 -> 130:29] to be more deterministic, you decrease the temperature.
+[130:29 -> 130:31] For example, let's say you want to use an LLM
+[130:31 -> 130:35] to create some data set or create some captions for images.
+[130:35 -> 130:37] You want to have a very low temperature
+[130:37 -> 130:39] because you don't want the model to be creative.
+[130:39 -> 130:43] You want basically the model to output the most deterministic,
+[130:43 -> 130:45] expected caption for the given image.
+[130:45 -> 130:48] So this is very empirical.
+[130:48 -> 130:50] And also open AI APIs, and also they also
+[130:50 -> 130:53] let you choose when you send your request
+[130:53 -> 130:58] to choose your temperature or some of those hyperparameters.
+[130:58 -> 131:00] I think there was a table in the lecture
+[131:00 -> 131:05] which just sharing some, let's see if I can find it quickly here.
+[131:05 -> 131:16] So these are just some empirical values, but again, you have to figure out what works best
+[131:16 -> 131:17] for your use case.
+[131:17 -> 131:22] But typically in quad-generation, we don't want creativity or we want more deterministic
+[131:22 -> 131:25] behavior, so temperature is low.
+[131:25 -> 131:29] Whereas in creative writing, it can be 0.7 or even more.
+[131:29 -> 131:30] So yes.
+[131:30 -> 131:32] Got it.
+[131:32 -> 131:35] So on what things they will basically benchmark it,
+[131:35 -> 131:39] like are they going to do some great search or random search
+[131:39 -> 131:42] to determine these values on a specific validation data set
+[131:42 -> 131:44] to come up with those numbers?
+[131:44 -> 131:46] Yeah, it's just an inference time thing, right?
+[131:46 -> 131:49] So it depends on if you have a systematic evaluation
+[131:49 -> 131:50] in place, for example, an image captioning.
+[131:50 -> 131:53] If you have ground truth, you can rely on some LLM
+[131:53 -> 131:57] as a judge systems to come up with the quality of your output.
+[131:57 -> 131:59] Then you can try different values, run evaluation,
+[131:59 -> 132:02] get the numbers and see which pair of value
+[132:02 -> 132:05] for which temperature basically is giving you the best numbers.
+[132:05 -> 132:07] Otherwise, other than that, if you don't have an evaluation,
+[132:07 -> 132:10] like a systematic evaluation mechanism,
+[132:10 -> 132:12] you can just, it's typical just to eyeball
+[132:12 -> 132:15] and see which of these are producing something better
+[132:15 -> 132:17] and then just stick to those.
+[132:17 -> 132:19] Or, thanks.
+[132:20 -> 132:21] Yeah, no worries.
+[132:25 -> 132:25] Can we?
+[132:27 -> 132:28] Hey, thank you, Ali.
+[132:28 -> 132:32] Thanks for all your patience in answering these questions.
+[132:32 -> 132:35] Quick question, I think when you were responding to someone,
+[132:35 -> 132:41] maybe I miss heard that we can train the tokenizer,
+[132:41 -> 132:47] I thought like tokenizer is basically the vocabulary, right?
+[132:47 -> 132:50] Or can we also train the tokenizer?
+[132:52 -> 132:54] It's just a terminology.
+[132:54 -> 132:57] I mean, in many cases, online you may see that they are
+[132:57 -> 133:00] referring to it as training, but basically this whole training,
+[133:00 -> 133:03] what it means is that they go over the corpus
+[133:03 -> 133:06] and then they create the vocabulary.
+[133:06 -> 133:08] That's it, what they mean by training.
+[133:08 -> 133:11] Okay, I have just one follow-up question.
+[133:13 -> 133:15] Regarding, I mean, when we,
+[133:16 -> 133:18] like you had mentioned that, hey,
+[133:18 -> 133:22] like we need to pass the neural layer,
+[133:22 -> 133:24] it can take only numbers, not the text.
+[133:24 -> 133:27] So that's why we have the tokenizer,
+[133:27 -> 133:30] which converts it to numbers.
+[133:30 -> 133:33] But what's the purpose of, I'm not able to understand,
+[133:34 -> 133:36] what's the purpose of embedding layer?
+[133:36 -> 133:38] What does it do?
+[133:38 -> 133:40] Like we already have the numbers,
+[133:40 -> 133:42] we can feed into the neural layer,
+[133:42 -> 133:44] then what's the purpose of embedding layer,
+[133:44 -> 133:46] and then it converts to vector?
+[133:47 -> 133:49] Yep, excellent question.
+[133:51 -> 133:54] Let me, okay.
+[133:54 -> 133:56] Let me now zoom out.
+[133:57 -> 134:03] It's just easier if I go over these videos.
+[134:03 -> 134:06] Okay.
+[134:06 -> 134:13] So the reason that we have this embedding layer is because if we don't have it and we just
+[134:13 -> 134:16] use these numbers, these numbers are not meaningful.
+[134:16 -> 134:17] Right?
+[134:17 -> 134:18] Like, how are we getting these numbers?
+[134:18 -> 134:22] We are just looking at the index of the word in the vocabulary, right?
+[134:22 -> 134:30] So high can be indexed 10, and then hello can be indexed like 2000, right?
+[134:30 -> 134:33] Although these two words are very similar.
+[134:33 -> 134:35] But their IDs are very, very different.
+[134:35 -> 134:41] So the neural network would have a very difficult time to figure out all these things and learn
+[134:41 -> 134:44] about the meaning, like the semantic meanings.
+[134:44 -> 134:49] The reason that we go from these just numbers, there's just random numbers, right?
+[134:49 -> 134:55] The reason we go from these random numbers to these vectors is that we want to over the course
+[134:55 -> 135:01] of the training, we want to update these parameters such that now each token has a vector which is
+[135:01 -> 135:06] meaningful if we visualize them in the embedding space.
+[135:06 -> 135:11] So then in that embedding space, hi and hello would end up nearby.
+[135:11 -> 135:16] So this can be very, very important and powerful for this transformer because if you replace this
+[135:16 -> 135:20] high without the embedding would be very similar and then the output is going to be
+[135:20 -> 135:25] likely very similar but if you just pass these numbers if you replace high without
+[135:25 -> 135:30] suddenly instead of 10 then transform it would see 2000 and they are no way
+[135:30 -> 135:36] related to each other so that's the main reason that we use this embedding layer
+[135:36 -> 135:41] Shashank?
+[135:41 -> 135:45] Yeah, thanks Ali.
+[135:45 -> 135:50] I have an extension to this question.
+[135:50 -> 135:55] When it comes to self attention, one piece of puzzle which is not clear to me is how the
+[135:55 -> 136:01] weights for the QK and V metrics are derived.
+[136:01 -> 136:06] They are just being updated by the,
+[136:06 -> 136:10] like through the back propagation mechanism, right?
+[136:10 -> 136:14] So basically initially there's some random weights.
+[136:14 -> 136:16] You pass some inputs based on the inputs,
+[136:16 -> 136:20] the neural network generates some probabilities,
+[136:20 -> 136:23] then from the probability we compare it with the ground truth,
+[136:23 -> 136:25] we come up with some loss function, right?
+[136:25 -> 136:26] Some loss function here.
+[136:26 -> 136:34] And is it while training the model, the Q, K, and like the V metric specifically, right,
+[136:34 -> 136:41] matrices, those get updated because they basically tell the meaning, right, like how the relationship
+[136:41 -> 136:47] between like, you know, the words basically, right, then from different aspects. So,
+[136:49 -> 136:55] I mean, the embeddings are derived at a time of training the model, but in order to derive those
+[136:55 -> 137:00] matrices, like you know we the embeddings are multiplied by the weights for qkv right so
+[137:03 -> 137:08] so not it's are also derived at that time i'm a little confused like you know how they will
+[137:08 -> 137:14] add the different aspects at the time of training so that's that's the whole thing right so it's not
+[137:14 -> 137:18] really we cannot really interpret the process what is hapcote is going to happen is that all
+[137:18 -> 137:23] these layers like embedding layer has some parameters it's just stored in a weight matrix
+[137:23 -> 137:29] attention as some parameters, KQ value, stored in some metrics, right?
+[137:29 -> 137:30] Fit forward the same.
+[137:30 -> 137:35] So initially, when we start this model, when we build this model,
+[137:35 -> 137:38] there are just a bunch of parameters and they're random numbers.
+[137:38 -> 137:42] Now, when we start training based on the loss function,
+[137:42 -> 137:47] we back propagate, meaning that we calculate the gradients for all the parameters.
+[137:47 -> 137:50] And then for each parameter, we try to tune it a little bit,
+[137:50 -> 137:56] such that for the same input, next time, the final output becomes more accurate.
+[137:56 -> 138:03] So during this process, all the parameters, including key values and, you know, every parameter
+[138:03 -> 138:10] in attention and feed forward would get updated. So was that helpful?
+[138:12 -> 138:20] Yeah, I mean somewhat, but is there a material or something that you could share,
+[138:20 -> 138:23] like just to go one level deeper and understand.
+[138:24 -> 138:29] like how the weights are at that work one piece is not clear to me basically the rest of the process
+[138:29 -> 138:38] I think I've got it. Sure yes please please just send a post and then I'll share resources. Sounds
+[138:38 -> 138:43] good thank you. Cassie?
+[138:43 -> 138:53] Yeah, first thank you so much for this course, it was, it was an eye opener. I don't know,
+[138:53 -> 138:59] like I should have learned so much within one week and you're patient and taking up questions
+[138:59 -> 139:01] and answering that was awesome.
+[139:01 -> 139:07] Answering to be question. So I have some one, one, one thought in my mind, I don't know,
+[139:07 -> 139:14] I'm not asking the right question, but normally we did encoding decoding on a one model, one
+[139:14 -> 139:16] base model basically.
+[139:16 -> 139:22] We used and then when we try to switch to a different model, the tokens change basically
+[139:22 -> 139:24] if I'm not wrong.
+[139:24 -> 139:30] They may not be the same, but they may change.
+[139:30 -> 139:35] Yes, when we switch to a different mother, it depends on what tokenizer was used to train
+[139:35 -> 139:41] that model. But in many cases, if the tokenizer is not the same, so what that means is that for
+[139:41 -> 139:47] the exact same input, you would get a different sequence of ideas understood. So basically, when
+[139:47 -> 139:51] we work on, we have to stick to a model where we are working on tomorrow, we change the model, our
+[139:53 -> 139:59] logic pattern changes out. So is it possible to use like multi models, somewhere down the line
+[139:59 -> 140:04] to see the best start of it or it's too complicated to think about it.
+[140:04 -> 140:09] Even if you want to use multi-model, I mean we would see some examples in the last week.
+[140:09 -> 140:14] Even if you want to use that, you still need to make sure that you use the same tokenizers.
+[140:14 -> 140:19] So that's why here for example in generation, in generate, we make sure to get the models
+[140:19 -> 140:21] and its corresponding tokenizers at the same time.
+[140:22 -> 140:28] If you just switch the different tokenizer, the model would not be able to accurately predict
+[140:28 -> 140:30] next tokens understood.
+[140:36 -> 140:41] Prasad please go next.
+[140:47 -> 140:47] Prasad.
+[140:47 -> 140:59] Okay, sorry, I was in mid. So you explain the embedding models that is text sentence embedding
+[140:59 -> 141:06] models. I have a question on follow up that but if you have any documents, I will go through
+[141:06 -> 141:16] and try to understand the question is, I understood the it embeddings which decides what are or
+[141:16 -> 141:24] give the context of LLM what is retrieved before the generation. So, what quality it is,
+[141:24 -> 141:33] how it is grounding. The grounding truth depends on the quality of reference or the text given
+[141:33 -> 141:40] tell. So, the quality of text given LLM depends on how the text is embedded and
+[141:40 -> 141:45] and transform and the similarities measured
+[141:46 -> 141:48] between the chunks or whatever.
+[141:48 -> 141:52] Yeah, so sure, regarding the grounding, right?
+[141:52 -> 141:55] So that's the main focus of RAGS, right?
+[141:55 -> 141:56] And VIC2.
+[141:56 -> 142:00] So we can perhaps cover those more in next project.
+[142:01 -> 142:02] So that's for grounding.
+[142:02 -> 142:04] But also, I mean, even for grounding,
+[142:04 -> 142:07] we would use, this embedding layer is still important.
+[142:07 -> 142:08] I mean, once after training,
+[142:08 -> 142:10] once we have a good embedding layer,
+[142:10 -> 142:13] so it would guarantee us that we go
+[142:13 -> 142:17] to almost similar vectors for similar words.
+[142:17 -> 142:19] Right? So, and that's gonna be used for grounding.
+[142:19 -> 142:22] So whenever we have external information,
+[142:22 -> 142:25] we can also use the embedding layer to convert them,
+[142:25 -> 142:28] let's say into vectors and then run some nearest neighbors.
+[142:28 -> 142:30] I mean, if you go over, if you get a chance
+[142:30 -> 142:33] and go over the guided learning of VIC2,
+[142:33 -> 142:34] we talk about this.
+[142:34 -> 142:35] Sure, sure.
+[142:35 -> 142:37] So the only concern here is,
+[142:37 -> 142:39] So how to choose this, maybe if you cover fine,
+[142:39 -> 142:42] how to choose this embedding models to
+[142:42 -> 142:47] for particular use case because data is a domain specific
+[142:48 -> 142:50] or the region specific.
+[142:52 -> 142:56] So this is just to clarify, this is not an embedding model.
+[142:56 -> 142:58] So we have also a concept of embedding models, right?
+[142:58 -> 143:01] So those are models that are specifically trained
+[143:01 -> 143:05] to be used as an embedding model.
+[143:05 -> 143:07] So, or different use case.
+[143:07 -> 143:08] This is an embedding layer.
+[143:08 -> 143:10] And a lot of times this layer is trained along
+[143:10 -> 143:12] with the rest of the transformer.
+[143:12 -> 143:16] So if you load any LLM and inspect it,
+[143:16 -> 143:19] like all the layers, you would see an embedding layer.
+[143:19 -> 143:20] So what that means is that basically
+[143:20 -> 143:23] all of these are being trained at the same time.
+[143:23 -> 143:25] This is different from embedding models.
+[143:26 -> 143:30] We have some examples of actually embedding models
+[143:30 -> 143:32] in project two, I believe.
+[143:32 -> 143:35] But again, if I mean, you can just search embedding models
+[143:35 -> 143:37] and then open it and some other companies,
+[143:37 -> 143:39] they do have their own embedding models.
+[143:39 -> 143:40] And also there is a leaderboard of that.
+[143:40 -> 143:45] So it's just an entire model being trained just to embed.
+[143:45 -> 143:47] Basically just you pass some sentence or anything,
+[143:47 -> 143:50] it will just return you a list of numbers.
+[143:52 -> 143:53] Oh, it makes sense.
+[143:53 -> 143:55] I did confuse it looks like, okay, fine.
+[143:55 -> 143:57] I understand.
+[143:57 -> 143:58] Okay, great.
+[143:59 -> 144:00] Fresh out.
+[144:02 -> 144:14] Thanks for your session. I was with you and writing on my code until 2.1 section. And
+[144:14 -> 144:23] then I felt like it went a little bit ahead. And I could not cope up with the pace of the
+[144:23 -> 144:29] course. I mean, I will take time to go over after this. The question is, like I am coming
+[144:29 -> 144:34] from finance and banking domain.
+[144:34 -> 144:37] I'm still not able to connect dots like whatever I'm learning,
+[144:37 -> 144:42] how I'm going to apply to my domain as such.
+[144:42 -> 144:45] So for example, in the diagram where
+[144:45 -> 144:50] we have this embedded layer where the inputs are being passed,
+[144:50 -> 144:55] for example, if I have the time series of Apple and Google
+[144:55 -> 145:00] and I want to predict next five days of prices, right?
+[145:00 -> 145:03] What will be the input they have to give
+[145:03 -> 145:05] from the finance perspective
+[145:05 -> 145:09] so that the generated output will be one vector
+[145:09 -> 145:12] with the next five days price.
+[145:14 -> 145:18] So I cannot have a, you know, definite answer
+[145:18 -> 145:19] for this, there are different ways
+[145:19 -> 145:23] and I'm sure there are lots of papers around it.
+[145:23 -> 145:31] Typically, a very good baseline or a straightforward solution for this type of thing is just to convert everything into a text to text
+[145:33 -> 145:42] Setup. So basically when you have just a sequence of prices, you can just train a transformer or an LLM.
+[145:43 -> 145:48] You pass this sequence along with all other events and metadata that you want to consider during training.
+[145:49 -> 145:51] And then the output is going to be the next
+[145:51 -> 145:55] the next price, like the price for the next day,
+[145:55 -> 145:56] or something like that,
+[145:56 -> 145:58] depending on what your granular it is.
+[145:58 -> 146:02] I really cannot comment more because there are lots
+[146:02 -> 146:04] of different ways, but I suggest you take a look
+[146:04 -> 146:07] at this paper, it's a T5 paper,
+[146:07 -> 146:10] it's not related to finance, but basically they are using
+[146:10 -> 146:14] a transformer and they are using it for different tasks,
+[146:14 -> 146:16] and they convert everything to texting,
+[146:16 -> 146:20] put text output, like a translation, sentiment and everything.
+[146:20 -> 146:24] So you may find it, you may get some ideas
+[146:24 -> 146:26] if you go over this.
+[146:26 -> 146:28] Okay, thanks, Ali.
+[146:28 -> 146:30] So it's called T5 paper.
+[146:30 -> 146:31] Yeah, sure.
+[146:31 -> 146:32] Okay.
+[146:32 -> 146:36] If you can put on chat or should I have to?
+[146:36 -> 146:37] I mean, it's going to be in the recording.
+[146:37 -> 146:39] I, I,
+[146:39 -> 146:40] Oh, yeah.
+[146:40 -> 146:41] Okay.
+[146:41 -> 146:42] If you don't find it just post in the channel,
+[146:42 -> 146:43] I will share it with you.
+[146:43 -> 146:44] Yeah, thanks, Ali.
+[146:47 -> 146:50] And just one comment, Ali, before I go.
+[146:50 -> 147:06] any suggestion like for the project to write do I have to do preparation before I come to the cohort or this time I thought like I'll go with your piece and learn side by side right.
+[147:06 -> 147:13] If there any preparation that I have to do before I go for project because this project I could not go up with the pace.
+[147:13 -> 147:16] Okay, so yes, I have some thoughts here.
+[147:16 -> 147:19] So for the project two,
+[147:19 -> 147:22] first I would strongly suggest to go over the guided learning,
+[147:22 -> 147:25] because that will set up a lot of the foundations and concepts.
+[147:25 -> 147:29] Project two, I also tried to improve it based on all the feedback.
+[147:29 -> 147:33] So now it comes with a lot of links that you can go and look at the documentation.
+[147:33 -> 147:36] So that's one thing that I expected it would be probably
+[147:36 -> 147:38] easier to follow and more intuitive.
+[147:38 -> 147:43] And second is that project two is also providing you like a step by step,
+[147:43 -> 147:48] like very clear, like steps to import.
+[147:48 -> 147:52] And the third thing is that it's more abstract.
+[147:52 -> 147:56] So I think from this project to forward,
+[147:56 -> 147:59] things are going to be more at application level and more abstract.
+[147:59 -> 148:03] So all, basically a typical process would be you want to,
+[148:03 -> 148:05] let's say load PDFs, you search a web,
+[148:05 -> 148:09] you see which libraries do provide that functionality.
+[148:09 -> 148:11] You read the documentation,
+[148:11 -> 148:13] it's going to be typically one or two lines of code.
+[148:13 -> 148:17] You just copy paste or you just write it to load your PDFs,
+[148:17 -> 148:18] and then that's it.
+[148:18 -> 148:21] So yes, starting from project two,
+[148:21 -> 148:23] perhaps things would be more abstract,
+[148:23 -> 148:26] like higher level just using some tools or libraries to
+[148:26 -> 148:28] load things and just connect things together,
+[148:28 -> 148:30] we start relying on
+[148:30 -> 148:32] the line chain and their functionalities.
+[148:32 -> 148:35] So yeah, and still if you have questions,
+[148:35 -> 148:37] feel free to post them in the channel.
+[148:37 -> 148:39] But I think if you first start with guided learning,
+[148:39 -> 148:41] and then you just follow the project
+[148:41 -> 148:45] and all the links provided, it should be intuitive.
+[148:45 -> 148:46] Okay, thank you, Alek.
+[148:48 -> 148:49] Bano?
+[148:53 -> 148:57] Hey, Alek, a quick few questions.
+[148:57 -> 149:01] How much of what we learned as a programmer in this week
+[149:01 -> 149:05] and could I reapply to building in a little
+[149:05 -> 149:06] other kinds of other ones?
+[149:06 -> 149:10] Like, right now we have seen a text generation model.
+[149:10 -> 149:13] If I were to do text speech to text,
+[149:13 -> 149:15] let's say document intelligence,
+[149:15 -> 149:18] or if I'm using anything other than GPT-2,
+[149:18 -> 149:20] how much of what I've learned in week one
+[149:20 -> 149:22] would I be able to reapply?
+[149:23 -> 149:27] Or what sort of changes you know that I could,
+[149:27 -> 149:31] we could expect when building other kinds of models
+[149:31 -> 149:33] with respect to at least building another.
+[149:34 -> 149:36] Yeah, that's an awesome question.
+[149:36 -> 149:39] So basically the sequence of chapters we have in the cohort,
+[149:39 -> 149:42] like the sequence of topics we have in the core,
+[149:42 -> 149:47] basically tries to gradually build on top of the previous guided learnings.
+[149:47 -> 149:49] So for example, in RAGs,
+[149:49 -> 149:53] we learn about other more advanced models and load them.
+[149:53 -> 149:56] And then we see more different things in the coding as well.
+[149:56 -> 150:00] By the end, perhaps we should be able to build something like very,
+[150:00 -> 150:04] a very simplified version of like a multi-model agent kind of a thing.
+[150:04 -> 150:06] So we load some reasoning model,
+[150:06 -> 150:08] we have some the rack based set up,
+[150:08 -> 150:11] we have image generation, video generation and the chatbot.
+[150:11 -> 150:15] So we can just print type something and then it would answer.
+[150:15 -> 150:20] But a lot of things are going to be helpful if you want to switch to other things also.
+[150:20 -> 150:24] So for example, I mean, once you learn how these things work,
+[150:24 -> 150:27] you can just switch to best,
+[150:27 -> 150:31] like most state of the art models and just play around with them.
+[150:31 -> 150:34] Whether it's LLM or whether it's a reasoning model, right?
+[150:34 -> 150:38] Once you learn about the rack and like a simple embedding model setup,
+[150:38 -> 150:41] you can just switch to the best embedding model out there and connect them.
+[150:41 -> 150:47] Then suddenly you would go from a very simple prototype to something a lot more
+[150:47 -> 150:49] stronger based on the best models out there.
+[150:49 -> 150:54] So yeah, the hope is to just build gradually on top of each week,
+[150:54 -> 150:56] on top of the previous week.
+[150:57 -> 151:04] Peter?
+[151:04 -> 151:05] Yes.
+[151:05 -> 151:07] Thank you again.
+[151:07 -> 151:12] I just want to make sure if I understand something correctly and then I have a follow up.
+[151:12 -> 151:23] LLM stack, if you want to call it that it has a tokenizer and embedding layer and then the hidden layers where all this stuff happens in the box.
+[151:23 -> 151:27] above, a tokenizer is fixed for a given model.
+[151:27 -> 151:31] You can't just use any tokenizer with any model because all the training is built around
+[151:31 -> 151:34] those token IDs that get generated. And then same thing with embedding layer, right? The
+[151:34 -> 151:41] vector output from embedding is fixed after you start training, right?
+[151:41 -> 151:42] Yes.
+[151:42 -> 151:50] Thank you. And then if you can, going back to the question I asked initially,
+[151:50 -> 151:57] Can you summarize your intention in including this content? I mean this in an honest way just
+[151:58 -> 152:04] I'm interested in what principles you are trying to emphasize in this first week, if you can share.
+[152:06 -> 152:09] Yeah, so first week is more focused on the foundations and
+[152:11 -> 152:17] like learning whatever is necessary to know like how like simpler versions of chat GPT work
+[152:17 -> 152:22] and how they can be really built or at least used
+[152:22 -> 152:23] in terms of coding.
+[152:24 -> 152:26] And it's basically the necessary knowledge
+[152:26 -> 152:27] for future weeks.
+[152:27 -> 152:29] You know, a lot of things like around RAG,
+[152:29 -> 152:31] RAG basically has two parts, right?
+[152:31 -> 152:34] One part is retrieval and then the other part is generation.
+[152:34 -> 152:35] And generation is entirely,
+[152:38 -> 152:40] relies on the LLM.
+[152:40 -> 152:44] And so that's why like week one is just about LLM,
+[152:44 -> 152:46] how they are trained, what are all the different pieces,
+[152:46 -> 152:49] how they actually generate text, token by token,
+[152:49 -> 152:51] so that when we switch to React,
+[152:51 -> 152:55] we don't have to worry about the generation, right?
+[152:55 -> 152:59] So then we can focus on the retrieval part only.
+[152:59 -> 153:02] And then the third week is, let's say, agents, right?
+[153:02 -> 153:04] Now for agents, still LLM is one piece of it,
+[153:04 -> 153:06] but it's just very a small piece of it.
+[153:06 -> 153:09] There is just now new concepts like function,
+[153:09 -> 153:13] calling, MCP, you know, all those things.
+[153:13 -> 153:15] And also the multi-step agents.
+[153:15 -> 153:18] So there is this loop that is being introduced.
+[153:18 -> 153:21] So basically the whole design was based on the fact
+[153:21 -> 153:22] that first we understand the foundations,
+[153:22 -> 153:26] and then slowly we build on top of each week.
+[153:26 -> 153:28] And then at the very end, we would,
+[153:28 -> 153:33] the hope was to cover the most important topics
+[153:35 -> 153:37] or concepts in AI engineering,
+[153:37 -> 153:39] like or relevant in AI engineering.
+[153:39 -> 153:43] And also we get a sense of all the popular features out there,
+[153:43 -> 153:43] like how they're built,
+[153:43 -> 153:48] like reasoning models or a feature like deep research
+[153:49 -> 153:50] by Andrew Pickler, or OpenEye,
+[153:50 -> 153:54] or even Google data providing image generation
+[153:54 -> 153:56] or video generation, how these things are happening,
+[153:56 -> 153:58] and also the multi-model agent.
+[153:58 -> 154:03] So that's how the thinking process was
+[154:05 -> 154:08] for coming up with these sequence of topics.
+[154:08 -> 154:10] I hope it clarifies a bit.
+[154:13 -> 154:15] Great.
+[154:15 -> 154:18] Time here.
+[154:18 -> 154:35] Thank you earlier once again. So quickly, the picture you are showing here. So is it correct to say that an L L M consists of tokenizer embedded embedded embedding layer and this transformer.
+[154:35 -> 154:40] Sorry, can you repeat your question again?
+[154:40 -> 154:42] And LLM consists of...
+[154:42 -> 154:46] Is this whole thing is LLM?
+[154:46 -> 154:47] Is it correct to say?
+[154:47 -> 154:50] I don't have a good answer for it.
+[154:50 -> 154:53] I mean, you would see different terminologies if you go online.
+[154:53 -> 154:59] But basically the LLM at the very core is the transformer.
+[154:59 -> 155:01] And transformer, it means basically the embedding layer
+[155:01 -> 155:04] and the transformer blocks and the linear layer.
+[155:04 -> 155:06] Even tokenization is not considered
+[155:06 -> 155:08] part of the transformer model.
+[155:08 -> 155:11] So, but again, there are different terminologies,
+[155:11 -> 155:15] different people have different levels of granularity
+[155:15 -> 155:16] when thinking about this.
+[155:17 -> 155:20] But I would say perhaps the LLM can be think of
+[155:20 -> 155:22] the embedding layer and the transformer blocks,
+[155:22 -> 155:23] and then of course the linear,
+[155:23 -> 155:25] like anything with the parameter.
+[155:26 -> 155:27] Okay, got it.
+[155:27 -> 155:32] And I have one more quick, I mean two more quick questions.
+[155:32 -> 155:35] So one, the exercise you did, the notebook with the core,
+[155:35 -> 155:37] how soon that can be available?
+[155:39 -> 155:40] Not too long.
+[155:40 -> 155:42] I mean, I'll just try to clean it up
+[155:42 -> 155:45] and then I will push it in the report.
+[155:45 -> 155:47] And where will, okay, in the report.
+[155:47 -> 155:48] Okay, that's good.
+[155:48 -> 155:49] Thank you.
+[155:49 -> 155:53] And last question, this parameter and hyper parameter,
+[155:53 -> 155:54] can you expand a little bit?
+[155:54 -> 155:58] I'm trying to wrap my head up.
+[155:58 -> 155:58] Sure.
+[155:58 -> 156:00] Parameters are the models, parameters.
+[156:00 -> 156:02] So they would be learned.
+[156:02 -> 156:04] You are not going to touch them.
+[156:04 -> 156:06] You basically let their training process.
+[156:06 -> 156:11] They would be updated until you come up with some optimal setup parameters.
+[156:11 -> 156:15] So these are things that would be automatically updated during the training.
+[156:15 -> 156:17] Hyper parameters are not really trainable.
+[156:17 -> 156:19] You just set them to some fixed values.
+[156:19 -> 156:22] For example, you set the hidden dimension here to four.
+[156:22 -> 156:28] It's going to remain four for the entire training process or the number of blocks.
+[156:28 -> 156:30] So yeah, that's basically the difference
+[156:30 -> 156:33] of hyperbarometer and parameters.
+[156:33 -> 156:36] They're just the naming goal might be a little bit confusing,
+[156:36 -> 156:39] but parameters is just anything about the model
+[156:39 -> 156:43] that is going to be learned during the training process.
+[156:45 -> 156:45] Thank you.
+[156:47 -> 156:52] So, all right, so I guess we'll have to end soon.
+[156:52 -> 156:55] So I'll take the three remaining questions
+[156:55 -> 156:56] and then we can end.
+[156:56 -> 157:17] Thank you so much. I appreciate it. One takes too much of time. I had put my private in your private chat. So there's this LLM's output. There's a section that is pasted passing a token sequence through LLM yields.
+[157:17 -> 157:22] This is in the solution notebook in 2.4.
+[157:22 -> 157:25] Yeah. So I'm trying to get some intuition
+[157:25 -> 157:28] that the first section first text that you have put in,
+[157:28 -> 157:30] which is a token of just above the code.
+[157:30 -> 157:31] Yeah.
+[157:34 -> 157:35] Any of the code.
+[157:35 -> 157:36] Last part of your question.
+[157:36 -> 157:39] So the text is here and then I don't know.
+[157:39 -> 157:43] No, the text or the words written above the code.
+[157:43 -> 157:45] So the sentence is written above the code.
+[157:45 -> 157:48] If you scroll up, yeah.
+[157:48 -> 157:52] Yeah, that's so I want to get that intuition on passing
+[157:52 -> 157:53] a token sequence real.
+[157:53 -> 157:56] Let me see the primitives of tensor, logits,
+[157:56 -> 157:58] and the shape of it.
+[157:58 -> 157:59] That's number one.
+[157:59 -> 158:01] I want to get some thoughts on how to interpret that,
+[158:01 -> 158:05] you know, tensor being a multi-dimensional array.
+[158:05 -> 158:08] Knowledge is being what is being predicted.
+[158:08 -> 158:12] And shape that, say, sequence, and understand
+[158:12 -> 158:13] what those are.
+[158:13 -> 158:16] And then also something on what's often I.
+[158:16 -> 158:18] Yeah, what's often?
+[158:18 -> 158:20] OK, so bad sequence lens work out.
+[158:20 -> 158:22] So this is what you want like.
+[158:22 -> 158:24] Yeah.
+[158:24 -> 158:27] So if you think of this output, what is the shape?
+[158:27 -> 158:30] So we have sequence length.
+[158:30 -> 158:31] Yeah.
+[158:31 -> 158:31] We have three.
+[158:31 -> 158:36] And then we have hidden dimension.
+[158:36 -> 158:40] Now, when we apply linear, we are going to apply the linear,
+[158:40 -> 158:41] I mean, in the code.
+[158:41 -> 158:44] in the code we are applying linear on all of these,
+[158:44 -> 158:46] and then discarding the rest.
+[158:46 -> 158:48] So that's a minor detail.
+[158:48 -> 158:50] But let's say after you apply this linear,
+[158:50 -> 158:53] you are mapping the dimension to the vocabulary size, right?
+[158:53 -> 158:56] Because you want to treat those as the probabilities
+[158:56 -> 158:58] associated to each token, right?
+[158:58 -> 159:01] So if you see the output of the linear,
+[159:01 -> 159:05] we would still have if I do something like this, right,
+[159:05 -> 159:06] and repass more of this tree to linear.
+[159:06 -> 159:11] The output would be sequence length times vocabulary size.
+[159:12 -> 159:13] Now this is one example.
+[159:13 -> 159:17] In practice, we send multiple examples in each round.
+[159:17 -> 159:20] And that's what backsoil refers to.
+[159:20 -> 159:23] So in each round of training, we don't send one example.
+[159:23 -> 159:27] We send like 10 examples or 1,000 examples.
+[159:27 -> 159:31] And each examples is being processed simultaneously
+[159:31 -> 159:32] and independently.
+[159:34 -> 159:36] So that's where this comes from.
+[159:36 -> 159:40] And softmax, softmax we apply it because if you don't have
+[159:40 -> 159:42] softmax, these are going to be just numbers,
+[159:42 -> 159:44] negative numbers, positive numbers.
+[159:44 -> 159:46] You cannot really treat them as probability.
+[159:46 -> 159:50] So softmax is a function, which is just doing that.
+[159:50 -> 159:54] You pass a bunch of numbers, it just exponentiate them,
+[159:54 -> 159:57] and then make sure that they sum up to one.
+[159:57 -> 160:00] So this way, since it ensures that everything is positive
+[160:00 -> 160:03] and sums up to one, you can treat them as probabilities.
+[160:03 -> 160:08] So, completely unrelated question on use cases.
+[160:08 -> 160:14] So, given that this is already probabilistic, I could see the use cases being used in chat
+[160:14 -> 160:16] paths and coming up with responses.
+[160:16 -> 160:24] Because enterprises typically we build systems based on deterministic outcomes.
+[160:24 -> 160:29] So what are the use cases that people use this in other than laggy interpretation chat
+[160:29 -> 160:30] paths, etc.?
+[160:30 -> 160:35] So we would see a lot of use cases.
+[160:35 -> 160:36] I mean, for example, in week two,
+[160:36 -> 160:41] the main project is building a chatbot, for instance.
+[160:41 -> 160:45] So we start from some LLM and we try to customize it to a chatbot
+[160:45 -> 160:50] for some imaginary retailers or something like that.
+[160:50 -> 160:53] So I can also share more,
+[160:53 -> 160:55] if I can think of more use cases,
+[160:55 -> 160:58] I can definitely share more in the channel.
+[161:00 -> 161:05] So, yeah.
+[161:05 -> 161:06] Yes.
+[161:06 -> 161:07] Yes.
+[161:07 -> 161:09] Hi, hi, Ali.
+[161:09 -> 161:16] So just to request that when you push it, you know, you just said you're going to push it to get her.
+[161:16 -> 161:24] Could you, could you push it in a way that we can open it in Git collab because I don't have my local setup yet.
+[161:24 -> 161:25] Oh, yeah.
+[161:25 -> 161:26] Yeah.
+[161:26 -> 161:27] Of course.
+[161:27 -> 161:28] I mean, it's still the same thing works.
+[161:28 -> 161:31] you can just open it and go get called up and just running.
+[161:31 -> 161:38] Yeah. And somebody gave, you know, we have one error happening, right? So somebody gave
+[161:38 -> 161:44] a script. So did you, you're going to review it before we use it so that, you know, that
+[161:44 -> 161:52] error in when we open it in a GitHub after we push it, we are on some of cells, we are
+[161:52 -> 161:55] getting an error, a few people reported it.
+[161:55 -> 162:00] So will you review that script and then we can use it?
+[162:00 -> 162:01] I mean, I didn't try it yet.
+[162:01 -> 162:03] Yeah, so yeah, I think the same day,
+[162:03 -> 162:05] like the same day was fixed.
+[162:05 -> 162:08] I mean, try it if it doesn't work, just let me know.
+[162:08 -> 162:09] But it should be fixed.
+[162:09 -> 162:12] No, no, it is like when we push this code,
+[162:12 -> 162:17] Google Collab to GitHub and we open it,
+[162:19 -> 162:19] there is some.
+[162:19 -> 162:20] Oh, that one.
+[162:20 -> 162:21] Yeah.
+[162:21 -> 162:31] Yeah, I can't look into it. I have to say, I mean, so when you want to push the code in your own git, you face better.
+[162:31 -> 162:34] I can look into it and see what the issue is.
+[162:34 -> 162:45] Yeah, it's like when I once I push it and on GitHub and then I try to open it, it says there is some rendering error that it doesn't,
+[162:45 -> 162:54] like it's for TikToken, it's for TikToken one I know and it's for one two two of them I faced that issue.
+[162:54 -> 163:01] So then somebody posted that they use the script so I didn't so if you can look at it.
+[163:01 -> 163:07] But maybe you can also try the same script because it may work. I mean if it's shared because
+[163:07 -> 163:15] basically this is something that is happening on when you want to push on your own G3P all right.
+[163:15 -> 163:19] So this is not something that I can push today to the main G-Tribble.
+[163:19 -> 163:22] So I would suggest try that if you still face the issue,
+[163:22 -> 163:25] just post an or DM me and then we will figure it out together.
+[163:25 -> 163:28] Okay, okay. All right.
+[163:28 -> 163:31] And just one thing, please,
+[163:31 -> 163:35] if you can make sure that everybody is muted during the lecture,
+[163:35 -> 163:38] because I think I was hearing some background sound
+[163:38 -> 163:42] during the while you are giving something, giving the training.
+[163:42 -> 163:50] Today, um, sure. I think everyone was muted by default, but sure I look I looked up and I kind of saw
+[163:50 -> 163:56] like four or five people. So I don't know some little sound. It was a little disturbing. So
+[163:56 -> 164:03] I'm like one guy said who was from finance background. He was saying that he lost you. I also kind of,
+[164:03 -> 164:08] you know, I did the whole thing by myself, but I just wanted to share that. Okay, I lost you
+[164:08 -> 164:13] you after some time and I'll take some, I'll now go through the code that you will give
+[164:13 -> 164:20] in all your explanation to understand better. So sure. Yeah, thanks. Yeah, sure. Thanks
+[164:20 -> 164:25] for the feedback. Sure. Thank you. Yeah. I mean, from when I started copying the code,
+[164:25 -> 164:29] basically the purpose was to not repeat basically the same thing. So I think if you watch the
+[164:29 -> 164:34] recording, it should become more intuitive that boy, that was the case. So a lot of the code
+[164:34 -> 164:38] that was pasted are basically the exact same,
+[164:38 -> 164:40] like for loops to load the model and tokenizer
+[164:40 -> 164:43] from the previous cells that we already discussed.
+[164:43 -> 164:45] But yeah, thanks for letting me know.
+[164:49 -> 164:52] Yeah, I try to make sure that it's going to be more.
+[164:52 -> 164:55] Yeah, yeah, even like, like,
+[164:55 -> 164:58] like see everybody's at a different level.
+[164:58 -> 165:00] So, you know, I'm sure.
+[165:00 -> 165:08] So like when you explain it, it really adds, like to me, it really adds a lot of value.
+[165:08 -> 165:12] Like when somebody was asking and recently somebody asked and then you explained that
+[165:12 -> 165:16] oh, that linear is over there and batch is over there.
+[165:16 -> 165:20] So I could not earlier make the connection that you know, all that batch and sequence
+[165:20 -> 165:22] length is that thing.
+[165:22 -> 165:27] But now during the question when somebody asked and then you pointed to the diagram, then I
+[165:27 -> 165:29] could connect the two.
+[165:29 -> 165:30] It's that same thing.
+[165:30 -> 165:34] So it's just, you know, just like,
+[165:34 -> 165:37] because I mean, yeah, that's awesome.
+[165:37 -> 165:39] And that's awesome.
+[165:39 -> 165:41] And that's great to hear that, you know.
+[165:41 -> 165:43] So I think that's one of the main values
+[165:43 -> 165:45] of the question I'm saying.
+[165:45 -> 165:47] So I think there's some questions
+[165:47 -> 165:49] and then he would help clarify more.
+[165:49 -> 165:53] I'll also try to make things as clear as possible
+[165:53 -> 165:55] in the project, but still I'm sure that there would be
+[165:55 -> 165:59] a lot of questions that would also add value to everyone else.
+[165:59 -> 166:01] So, but great to hear that.
+[166:01 -> 166:03] Okay, thank you.
+[166:03 -> 166:04] And you will make some announcements.
