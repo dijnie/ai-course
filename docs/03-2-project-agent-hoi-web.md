@@ -1,60 +1,46 @@
-# Deep Dive Project 3: Build an Ask-the-Web Agent — Hướng dẫn chi tiết
+# Project 3: Xây dựng Ask-the-Web Agent, từ tool calling tự viết đến LangChain
 
 [← Bài trước](03-1-ly-thuyet-agent.md) · [Mục lục](README.md) · [Bài tiếp →](04-1-ly-thuyet-reasoning-model.md)
 
-- **Nguồn:** video `Session 3: Build an Ask-the-Web Agent P2.mp4` (3 giờ 5 phút), buổi live sau bài giảng tuần 3 (giảng viên mở đầu bằng "welcome to week four" vì buổi này diễn ra đầu tuần kế tiếp). Giảng viên chạy notebook `ask_the_web_agent.ipynb` của Project 3: tự viết tool calling từ đầu, chuẩn hoá bằng `to_schema`, chuyển sang agent ReAct của LangChain, thêm tool tìm kiếm web và chạy UI FastAPI + React. Phần hỏi đáp bắt đầu từ phút 90 và kéo dài đến cuối buổi.
-- **Lý thuyết liên quan:** bài giảng tuần 3 nằm ở [Week 3: Agentic Systems](03-1-ly-thuyet-agent.md). Bài này chỉ nhắc lại ngắn gọn và dẫn link khi cần.
-- **Slide:** 43 ảnh chụp màn hình trong thư mục `slides/`, tên file có dạng `số thứ tự - mốc thời gian trong video`, sắp theo mạch bài học. Vài ảnh lấy từ lúc giảng viên mở lại notebook trong phần hỏi đáp nên mốc thời gian không tăng dần. Đã bỏ các khung hình có webcam của học viên.
-- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `tai-lieu/03-2-project-agent-hoi-web/transcript.txt` và `tai-lieu/03-2-project-agent-hoi-web/transcript.json` (có mốc thời gian). Nhiều từ bị nghe sai, ví dụ "getCurrentBetter/better" là `get_current_weather`/weather, "Olama" là Ollama, "Gemma 31 billion/geometry one billion/JAMA" là Gemma3 1B, "gem theory" là Gemma3, "line chain/Lanchain/Langshan" là LangChain, "Langruff" là LangGraph, "per-pilexity/Perpilexity" là Perplexity, "dgs/.doc.doc.go/doc.com's API" là DDGS/DuckDuckGo, "Quen/Quinn" là Qwen, "toola spec/tooler spec" là `TOOLS_SPEC`, "Twiskima/tooler schema" là `to_schema`/`tool_schema`, "Docker string" là docstring, "in-book/inwoke" là `invoke`, "React" là ReAct, "Lama to 7 billion" là Llama 2 7B, "Unda and list" là `conda env list`, "barmer/Varmir" là warmer, "stream lead" là Streamlit, "Chad Japiti" là ChatGPT, "tick to organize" là Tiktokenizer, "NCP" là MCP, "low-dylancer" là load balancer, "Monte Carlo's research" là Monte Carlo tree search. Bài này đã sửa theo màn hình.
-- **Code:** các đoạn code dưới đây được dựng lại từ màn hình và lời giảng. Giảng viên code trực tiếp, gặp lỗi và sửa ngay trong buổi, nên bài ghi lại phiên bản cuối đã chạy được và nêu các lỗi đáng chú ý. Chỗ nào màn hình chỉ thấy một phần thì có ghi chú.
+Trong bài này các bạn sẽ xây một **Ask-the-Web agent**: một phiên bản rất đơn giản của Perplexity, nhận câu hỏi, tự tìm kiếm trên web và trả lời. Trọng tâm là **tool calling**. Các bạn đã gặp nó ở phần lý thuyết tuần 3 ([Week 3: Agentic Systems](03-1-ly-thuyet-agent.md)), giờ là lúc xem nó trông thế nào trong code thật.
+
+Bài đi theo hai giai đoạn. Ở giai đoạn đầu, các bạn tự viết tool calling từ con số không để thấy rằng nó không có gì bí ẩn. Ở giai đoạn sau, các bạn chuyển sang LangChain để khỏi phải tự lo phần định dạng, trích schema và parse output, rồi gắn thêm tool tìm kiếm web và một giao diện FastAPI + React. Mọi thứ chạy cục bộ với Ollama.
 
 ## Mục lục
 
-1. [Bối cảnh và lộ trình](#1-bối-cảnh-và-lộ-trình) (00:00)
-2. [Chuẩn bị môi trường](#2-chuẩn-bị-môi-trường) (02:30)
-3. [Tool calling từ đầu](#3-tool-calling-từ-đầu) (06:00)
-4. [Chuẩn hoá tool calling với `to_schema`](#4-chuẩn-hoá-tool-calling-với-to_schema) (26:30)
-5. [LangChain cho tool calling: agent ReAct](#5-langchain-cho-tool-calling-agent-react) (49:00)
-6. [Perplexity-style web search](#6-perplexity-style-web-search) (68:00)
-7. [UI tối giản: FastAPI và React](#7-ui-tối-giản-fastapi-và-react) (79:30)
-8. [Hỏi đáp](#8-hỏi-đáp) (90:00)
-9. [Tóm tắt nhanh](#9-tóm-tắt-nhanh)
+- [Mục tiêu](#mục-tiêu)
+- [Chuẩn bị](#chuẩn-bị)
+- [Tool calling hoạt động thế nào](#tool-calling-hoạt-động-thế-nào)
+- [Bước 1: Viết tool đầu tiên](#bước-1-viết-tool-đầu-tiên)
+- [Bước 2: Viết system prompt và mô tả tool](#bước-2-viết-system-prompt-và-mô-tả-tool)
+- [Bước 3: Gọi LLM qua Ollama](#bước-3-gọi-llm-qua-ollama)
+- [Bước 4: Parse output và gọi tool](#bước-4-parse-output-và-gọi-tool)
+- [Bước 5: Chuẩn hoá tool bằng `to_schema`](#bước-5-chuẩn-hoá-tool-bằng-to_schema)
+- [Bước 6: Khép vòng lặp agent](#bước-6-khép-vòng-lặp-agent)
+- [Bước 7: Agent ReAct với LangChain](#bước-7-agent-react-với-langchain)
+- [Bước 8: Thêm tool tìm kiếm web](#bước-8-thêm-tool-tìm-kiếm-web)
+- [Bước 9: UI tối giản với FastAPI và React](#bước-9-ui-tối-giản-với-fastapi-và-react)
+- [Lỗi thường gặp và mẹo](#lỗi-thường-gặp-và-mẹo)
+- [Câu hỏi thường gặp](#câu-hỏi-thường-gặp)
+- [Tóm tắt](#tóm-tắt)
 
----
+## Mục tiêu
 
-## 1. Bối cảnh và lộ trình
+![Learning objectives và roadmap của notebook Project 3](tai-lieu/03-2-project-agent-hoi-web/slides/01-02m24s.jpg)
 
-Tuần trước học về agent. Buổi này đi qua project của tuần đó. Giảng viên thông báo Project 4 (deep research) đã được phát hành, cùng với nội dung guided learning mới về **reasoning và thinking model**, chủ đề của tuần tiếp theo.
+*Mục tiêu học và lộ trình 6 phần của notebook `ask_the_web_agent.ipynb`.*
 
-Project 3 xây một **Ask-the-Web agent**, tức một phiên bản rất đơn giản của Perplexity. Trọng tâm là **tool calling**: đã học trong video lý thuyết, giờ xem nó trông thế nào trong thực tế.
+Sau bài này các bạn sẽ:
 
-![Learning objectives và roadmap của notebook](tai-lieu/03-2-project-agent-hoi-web/slides/01-02m24s.jpg)
-
-**Mục tiêu học** (theo notebook):
-
-- Hiểu vì sao tool calling hữu ích và LLM gọi tool bên ngoài như thế nào.
-- Viết một vòng lặp tối giản để parse output của LLM và chạy một hàm Python.
+- Hiểu vì sao tool calling hữu ích và LLM "gọi" một tool bên ngoài như thế nào.
+- Tự viết một vòng tối giản để parse output của LLM và chạy một hàm Python.
 - Thấy cách **function schema** (docstring và type hint) giúp mở rộng ra nhiều tool.
-- Dùng **LangChain** để có sẵn khả năng function calling (ReAct reasoning, memory, multi-step planning).
-- Kết hợp LLM với tool tìm kiếm web để làm một ask-the-web agent đơn giản.
+- Dùng **LangChain** để có sẵn function calling cùng ReAct reasoning, memory, multi-step planning.
+- Kết hợp LLM với tool tìm kiếm web để làm một ask-the-web agent đơn giản, có giao diện web.
 
-**Lộ trình 6 bước:**
+Lộ trình của notebook gồm 6 phần: chuẩn bị môi trường; viết tool đơn giản và nối với LLM; chuẩn hoá tool calling bằng `to_schema`; dùng LangChain để bổ sung tool cho LLM; xây agent tìm kiếm web kiểu Perplexity; và (tuỳ chọn) backend, frontend tối giản. Trong bài này, các phần đó được chia nhỏ thành 9 bước.
 
-1. Environment setup.
-2. Viết các tool đơn giản và nối chúng với LLM.
-3. Chuẩn hoá tool calling bằng cách viết `to_schema`.
-4. Dùng LangChain để bổ sung tool cho LLM.
-5. Xây agent tìm kiếm web kiểu Perplexity.
-6. (Optional) Backend và frontend UI tối giản.
-
-Project có **hai giai đoạn**:
-
-- **Giai đoạn 1: tự viết tool calling từ đầu.** Việc này có chủ đích: để thấy tool calling không phức tạp. Theo giảng viên, một agent có tool calling chỉ là **một LLM + một vòng lặp + một tập hàm**. Vòng lặp lo phần "multi-step". Hệ thống nâng cao hơn có thêm memory, mà memory về cơ bản chỉ là lưu lịch sử hội thoại.
-- **Giai đoạn 2: dùng abstraction.** Dựa vào LangChain (hoặc công cụ khác) để khỏi tự viết phần format, trích schema từ hàm, parse output…
-
----
-
-## 2. Chuẩn bị môi trường
+## Chuẩn bị
 
 ### File `environment.yml`
 
@@ -80,10 +66,12 @@ dependencies:
       - ipykernel==6.29.5
 ```
 
-- Thay đổi duy nhất so với bản phát hành đầu: `ddgs` (thư viện tìm kiếm DuckDuckGo) đã được nâng lên bản mới, nhờ một PR của học viên. Repo đã cập nhật.
-- LangChain vừa ra **phiên bản 1.0**, nhưng project cố ý giữ bản 0.3.x. Chừng nào bản cũ còn chạy thì nó giúp tập trung vào nội dung chính, không phải lo xung đột phụ thuộc. Bản mới cũng chưa được kiểm thử kỹ.
+Hai điều cần để ý:
 
-### Conda và Ollama
+- `ddgs` là thư viện tìm kiếm DuckDuckGo. Hãy dùng đúng bản trong file (9.4.0), bản cũ hơn đã được thay.
+- LangChain đã có **phiên bản 1.0**, nhưng project cố ý giữ bản 0.3.x. Chừng nào bản cũ còn chạy tốt, nó giúp các bạn tập trung vào nội dung chính thay vì xử lý xung đột phụ thuộc. Bản mới cũng chưa được kiểm thử kỹ với project này.
+
+### Tạo môi trường conda và cài model qua Ollama
 
 ![Lệnh tạo môi trường conda và cài model qua Ollama](tai-lieu/03-2-project-agent-hoi-web/slides/03-04m00s.jpg)
 
@@ -104,27 +92,32 @@ ollama list           # xem các model đã pull
 ollama pull gemma3:1b
 ```
 
-Sau đó chọn kernel `web_agent` trong VS Code. Giảng viên tiếp tục dùng **Ollama** vì nó rất tốt cho prototype (xem lại phần Ollama và vLLM ở [Project 2](02-2-project-chatbot-rag.md#7-generation-engine-ollama-và-gemma-3)). Notebook gợi ý bắt đầu với `gemma3:1b` và thử thêm `mistral:7b`, `phi3:mini`, `llama3.2:1b` để so sánh.
+Sau đó chọn kernel `web_agent` trong VS Code (hoặc Jupyter). Project tiếp tục dùng **Ollama** vì nó rất tiện cho prototype; xem lại phần Ollama và vLLM ở [Project 2](02-2-project-chatbot-rag.md). Notebook gợi ý bắt đầu với `gemma3:1b`, rồi thử thêm `mistral:7b`, `phi3:mini`, `llama3.2:1b` để so sánh.
 
-> **Ý chính của giảng viên:** Gemma3 1B sẽ **không** chạy tốt, và đó là một phần của bài học. Bắt đầu với nó, hiểu các điểm yếu, rồi mới đổi sang model khác.
+> **Mẹo:** Gemma3 1B sẽ **không** chạy tốt ở các bước sau, và đó là một phần của bài học. Hãy bắt đầu với nó, quan sát nó hỏng ở đâu, rồi mới đổi sang model lớn hơn. Các bạn nên pull sẵn `llama3.2:3b`, `llama2:7b` và `gemma3` (bản `latest`) để so sánh.
 
----
+## Tool calling hoạt động thế nào
 
-## 3. Tool calling từ đầu
+![Phần Tool Calling của notebook và 4 bước thực hiện](tai-lieu/03-2-project-agent-hoi-web/slides/04-07m04s.jpg)
 
-![Phần 2 của notebook: Tool Calling và 4 bước](tai-lieu/03-2-project-agent-hoi-web/slides/04-07m04s.jpg)
+LLM trả lời câu hỏi giỏi nhưng không tự truy cập được dữ liệu bên ngoài như kết quả web, API hay phép tính. Tool calling lấp khoảng trống đó: ta mô tả giao diện của từng tool trong prompt (tool làm gì, nhận tham số nào). Khi model thấy cần tool, nó sinh ra output có cấu trúc, ví dụ `TOOL_CALL: {"name": "get_current_weather", "args": {"city": "San Francisco"}}`. Code của ta phát hiện output này, chạy hàm tương ứng và đưa kết quả lại cho LLM để hội thoại tiếp tục.
 
-LLM trả lời câu hỏi giỏi nhưng không tự truy cập được dữ liệu bên ngoài như kết quả web, API hay phép tính. Tool calling lấp khoảng trống đó: ta mô tả giao diện của từng tool trong prompt (tool làm gì, nhận tham số nào). Khi model thấy cần tool, nó sinh ra output có cấu trúc như `TOOL_CALL: {"name": "get_current_weather", "args": {"city": "San Francisco"}}`. Code của ta phát hiện output này, chạy hàm tương ứng và đưa kết quả lại cho LLM để hội thoại tiếp tục.
+Cốt lõi rất đơn giản: **một LLM, một tập hàm, và giới thiệu các hàm đó cho LLM qua system prompt**. Bản thân LLM không gọi được hàm nào, nó chỉ sinh token. Nó chỉ có thể **bày tỏ ý định** gọi tool, còn phần mềm bao quanh mới thực sự chạy hàm. Vì phần mềm phải parse output của LLM, điều quan trọng nhất là bắt LLM theo một **định dạng rất chặt**. Lệch định dạng là parse hỏng. Lý thuyết đầy đủ nằm ở mục "Mức 3: Tool calling" của [bài giảng tuần 3](03-1-ly-thuyet-agent.md).
 
-Cốt lõi rất đơn giản: **một LLM, một tập hàm, và giới thiệu các hàm đó cho LLM qua system prompt**. Điều quan trọng là bắt LLM theo một **định dạng rất chặt**, vì sau đó ta phải parse output của nó. Nếu không theo đúng định dạng thì việc parse sẽ hỏng. Lý thuyết đầy đủ ở [Mức 3: Tool calling](03-1-ly-thuyet-agent.md#6-mức-3-tool-calling) của bài giảng tuần 3.
+Mở rộng ra, một agent có tool calling chỉ là **một LLM + một vòng lặp + một tập hàm**. Vòng lặp lo phần "nhiều bước". Hệ thống nâng cao hơn có thêm memory, mà memory về cơ bản chỉ là lưu lịch sử hội thoại.
 
-Notebook chia làm 4 bước: (1) viết tool, (2) tạo chỉ dẫn cho LLM, (3) gọi LLM với prompt, (4) parse output và gọi tool.
+Tool calling tự viết đi qua 4 bước, tương ứng Bước 1 đến Bước 4 bên dưới:
 
-### Bước 1: viết tool
+1. Viết tool.
+2. Tạo chỉ dẫn cho LLM (system prompt và mô tả tool).
+3. Gọi LLM với prompt đó.
+4. Parse output và gọi tool.
 
-![Bản đầu của get_current_weather, gõ nhầm uppper nên bị AttributeError](tai-lieu/03-2-project-agent-hoi-web/slides/05-09m12s.jpg)
+## Bước 1: Viết tool đầu tiên
 
-Có hai lựa chọn: gọi một weather API thật (ví dụ OpenWeatherMap, nhiều API cần kinh độ, vĩ độ), hoặc viết một hàm giả trả về câu cố định. Project cố ý chọn cách thứ hai cho đơn giản.
+Với tool thời tiết, các bạn có hai lựa chọn: gọi một weather API thật (ví dụ OpenWeatherMap; nhiều API cần kinh độ, vĩ độ), hoặc viết một hàm giả trả về câu cố định. Ở đây ta chọn cách thứ hai cho đơn giản, vì mục tiêu là hiểu cơ chế tool calling chứ không phải tích hợp API.
+
+![Hàm get_current_weather đầu tiên trong notebook](tai-lieu/03-2-project-agent-hoi-web/slides/05-09m12s.jpg)
 
 ```python
 def get_current_weather(city, unit="celsius"):
@@ -134,9 +127,9 @@ get_current_weather("San Diego")
 # 'It is 23 C and sunny in San Diego'
 ```
 
-`unit[0].upper()` chỉ để lấy chữ cái đầu (C hoặc F). Lần chạy đầu giảng viên gõ nhầm `uppper` nên bị `AttributeError`, sửa lại thì chạy.
+`unit[0].upper()` chỉ lấy chữ cái đầu của đơn vị (C hoặc F). Hàm luôn trả 23 độ và trời nắng, bất kể thành phố nào. Hãy nhớ chi tiết này, nó sẽ giúp các bạn kiểm tra câu trả lời của agent ở Bước 7.
 
-### Bước 2: system prompt và mô tả tool
+## Bước 2: Viết system prompt và mô tả tool
 
 ![SYSTEM_PROMPT, TOOLS_SPEC và USER_QUESTION](tai-lieu/03-2-project-agent-hoi-web/slides/06-13m12s.jpg)
 
@@ -159,15 +152,15 @@ You can call exactly one tool:
 USER_QUESTION = "What is the weather in San Diego today?"
 ```
 
-- Câu đầu cho LLM biết nó có tool. Bản thân LLM không gọi được tool, nó chỉ sinh token. Nó chỉ có thể **bày tỏ ý định** gọi tool.
-- Câu thứ hai quy định **định dạng chính xác** khi muốn gọi tool: chuỗi `TOOL_CALL:` rồi tên hàm và tham số. Nếu LLM làm hỏng phần này thì rất khó parse.
-- `TOOLS_SPEC` được tách riêng khỏi system prompt cho gọn: muốn thêm tool (ví dụ `web_search`) thì chỉ thêm vào đây, không cần sửa system prompt. Thực tế gần như luôn có nhiều hơn một tool.
+- Câu đầu của `SYSTEM_PROMPT` cho LLM biết nó có tool.
+- Câu thứ hai quy định **định dạng chính xác** khi muốn gọi tool: chuỗi `TOOL_CALL:` rồi tên hàm và tham số dạng JSON. Nếu LLM làm sai phần này thì rất khó parse.
+- `TOOLS_SPEC` được tách riêng khỏi system prompt: muốn thêm tool (ví dụ `web_search`) thì chỉ cần thêm vào đây, không đụng đến system prompt. Thực tế gần như luôn có nhiều hơn một tool.
 
-### Bước 3: gọi LLM qua Ollama
+## Bước 3: Gọi LLM qua Ollama
+
+Ollama có endpoint tương thích OpenAI, nên các bạn dùng luôn client của thư viện `openai`, chỉ cần trỏ `base_url` vào server Ollama:
 
 ![Tạo OpenAI client trỏ vào server Ollama](tai-lieu/03-2-project-agent-hoi-web/slides/07-13m36s.jpg)
-
-Ollama có endpoint tương thích OpenAI, nên dùng luôn client của thư viện `openai`:
 
 ```python
 from openai import OpenAI
@@ -188,22 +181,22 @@ raw = response.choices[0].message.content
 print("\n Model output:\n", raw)
 ```
 
-- Định dạng `messages` (mỗi message có `role` và `content`) là chuẩn chung, tìm "messages LLM" là thấy. `TOOLS_SPEC` được nối vào system prompt lúc gửi đi.
-- `temperature=0.1` để output nhất quán, đáng tin cậy.
+- Định dạng `messages` (mỗi message có `role` và `content`) là chuẩn chung của các chat model. `TOOLS_SPEC` được nối vào system prompt lúc gửi đi.
+- `temperature=0.1` giúp output nhất quán, đáng tin cậy, đúng thứ ta cần khi phải parse.
 - `response` là một object `ChatCompletion`. Nội dung thật nằm ở `response.choices[0].message.content`.
-- Mỗi lần gọi mất khoảng 1–3 giây. Terminal Ollama hiện request với mã 200.
+- Mỗi lần gọi mất khoảng 1–3 giây. Terminal chạy `ollama serve` sẽ hiện request với mã 200.
 
 ![Gemma3 1B trả về đúng định dạng TOOL_CALL](tai-lieu/03-2-project-agent-hoi-web/slides/08-18m48s.jpg)
 
-Kết quả:
+Kết quả mong đợi:
 
 ```text
 TOOL_CALL:{"name": "get_current_weather", "args": { "city": "San Diego", "unit": "celsius" }}
 ```
 
-Với LLM đây chỉ là một chuỗi token, nhưng model đã nhận ra cần tool nào, đúng định dạng, đúng thành phố. Đổi câu hỏi sang Boston, rồi "What is the weather in Boston today in Fahrenheit?", Gemma3 1B vẫn làm đúng. Với ví dụ đơn giản này, 1B là đủ.
+Với LLM đây chỉ là một chuỗi token, nhưng model đã nhận ra cần tool nào, theo đúng định dạng, đúng thành phố. Các bạn có thể đổi câu hỏi sang Boston, rồi "What is the weather in Boston today in Fahrenheit?": Gemma3 1B vẫn làm đúng. Với ví dụ một tool đơn giản như thế này, model 1B là đủ.
 
-### Bước 4: parse output và gọi tool
+## Bước 4: Parse output và gọi tool
 
 ![Parse TOOL_CALL bằng regex rồi gọi hàm](tai-lieu/03-2-project-agent-hoi-web/slides/09-26m00s.jpg)
 
@@ -225,20 +218,18 @@ result
 # 'It is 23 F and sunny in Boston'
 ```
 
-- Phần regex không liên quan đến AI nên giảng viên không đi sâu: pattern bắt chuỗi bắt đầu bằng `TOOL_CALL:` và phần JSON sau đó. Có thể tự đọc thêm về thư viện `re`.
+- Regex bắt chuỗi bắt đầu bằng `TOOL_CALL:` và phần JSON phía sau. Phần này là Python thuần, không liên quan đến AI; nếu cần, các bạn tra thêm thư viện `re`.
 - `match.group(1)` là chuỗi JSON. `json.loads` biến nó thành dict có `name` và `args`.
 - `globals()[fn_name](**args)` tìm hàm theo tên rồi truyền dict tham số dưới dạng keyword argument.
-- Nhánh `else` là cơ chế dự phòng khi không có tool call.
+- Nhánh `else` là đường dự phòng khi model không gọi tool.
 
-> **Ý chính của giảng viên:** đây là toàn bộ cách giới thiệu hàm cho LLM và dùng nó. Mọi thư viện hay framework về sau đều làm tương tự, chỉ nâng cao và chi tiết hơn.
+Đây là toàn bộ cách giới thiệu một hàm cho LLM và dùng nó. Mọi thư viện, framework về sau đều làm đúng việc này, chỉ chi tiết và chắc chắn hơn.
 
----
+## Bước 5: Chuẩn hoá tool bằng `to_schema`
 
-## 4. Chuẩn hoá tool calling với `to_schema`
+### Quy ước: type hint và docstring
 
-### Vấn đề: mọi thứ đang làm thủ công
-
-Muốn thêm tool `web_search`, ta phải viết hàm mới rồi **tự tay** thêm tên, mô tả và tham số vào `TOOLS_SPEC`. Lý tưởng là trích tự động mọi thông tin cần thiết **chỉ từ chính hàm**. Muốn vậy phải thống nhất một quy ước: **tham số có type hint** và **luôn có docstring** mô tả hàm làm gì. Giảng viên sửa lại hàm (logic không đổi, chỉ thêm thông tin):
+Đến giờ mọi thứ vẫn thủ công. Muốn thêm tool `web_search`, các bạn phải viết hàm mới rồi **tự tay** thêm tên, mô tả và tham số vào `TOOLS_SPEC`. Cách tốt hơn là trích tự động mọi thông tin cần thiết **chỉ từ chính hàm**. Muốn vậy phải thống nhất một quy ước: **mọi tham số có type hint** và **hàm luôn có docstring** mô tả nó làm gì. Logic của hàm không đổi, chỉ thêm thông tin:
 
 ```python
 def get_current_weather(city: str, unit: str = "celsius"):
@@ -246,9 +237,9 @@ def get_current_weather(city: str, unit: str = "celsius"):
     return f"It is 23 {unit[0].upper()} and sunny in {city}"
 ```
 
-(Chữ "curernt" là lỗi gõ trên màn hình, được giữ nguyên vì nó xuất hiện cả trong output phía dưới.)
+*Lưu ý:* docstring có lỗi gõ "curernt". Nó được giữ nguyên để khớp với output schema bên dưới.
 
-### Hàm `to_schema`
+### Viết hàm `to_schema`
 
 ![Hàm to_schema dùng inspect để đọc signature](tai-lieu/03-2-project-agent-hoi-web/slides/10-35m52s.jpg)
 
@@ -292,11 +283,13 @@ pprint(tool_schema)
 ```
 
 - `inspect.signature(fn)` trả về object signature chứa tên và kiểu của từng tham số. Từ đó dựng `props`: mỗi tham số có `type` và `description`.
-- `name` lấy từ `fn.__name__`, `description` lấy từ docstring (`fn.__doc__`), có xử lý trường hợp rỗng và chỉ lấy dòng đầu.
+- `name` lấy từ `fn.__name__`; `description` lấy dòng đầu của docstring (`fn.__doc__`), có xử lý trường hợp không có docstring.
 - `required` là các tham số không có giá trị mặc định (`inspect._empty`), ở đây chỉ có `city`.
-- Một số trường (như `'type': 'object'`) không thật sự cần trong bản đơn giản này. Giảng viên thêm vào để cho thấy có thể đưa vào bất cứ thứ gì, vì cuối cùng tất cả chỉ là một phần của system prompt.
+- Một số trường như `'type': 'object'` không thật sự cần trong bản đơn giản này. Chúng được thêm vào để cho thấy các bạn có thể đưa vào bất cứ thông tin gì, vì cuối cùng tất cả chỉ là một phần của system prompt.
 
-> **Ý chính của giảng viên:** code có hai loại. Phần thuần Python (`inspect`, regex…) thì chỉ cần hiểu trực giác, khi cần thì tra thư viện. Phần liên quan đến AI mới là phần cần hiểu sâu. `to_schema` chỉ viết một lần, rồi chạy cho bao nhiêu hàm cũng được: nó chính là `TOOLS_SPEC` đã được tự động hoá. Ý tưởng này tương ứng với phần auto-formatting ở [bài giảng tuần 3](03-1-ly-thuyet-agent.md#7-chuẩn-hoá-tool-auto-formatting-và-mcp).
+`to_schema` viết một lần, chạy cho bao nhiêu hàm cũng được: nó chính là `TOOLS_SPEC` đã được tự động hoá. Ý tưởng này tương ứng với phần auto-formatting trong mục "Chuẩn hoá tool: auto-formatting và MCP" ở [bài giảng tuần 3](03-1-ly-thuyet-agent.md).
+
+> **Mẹo đọc code:** code trong project có hai loại. Phần thuần Python (`inspect`, regex…) các bạn chỉ cần hiểu trực giác, khi cần thì tra tài liệu thư viện. Phần liên quan đến AI (prompt, định dạng, vòng lặp) mới là phần cần hiểu sâu.
 
 ### Gửi schema cho model
 
@@ -315,9 +308,11 @@ messages = [
 ]
 ```
 
-Tool schema là một **list** vì thực tế có nhiều tool. Vòng lặp duyệt qua các hàm, gọi `to_schema` và gom vào list, rồi `json.dumps` thành chuỗi. (Màn hình lúc đầu ghi `json.dumps([tool_schema])` khi `tool_schema` còn là một dict. Sau khi đổi sang list thì bỏ cặp ngoặc vuông.)
+Tool schema là một **list** vì thực tế có nhiều tool. Vòng lặp duyệt qua các hàm, gọi `to_schema` cho từng hàm và gom vào list, rồi `json.dumps` thành chuỗi để đưa vào system message.
 
-### Model nhỏ bắt đầu hỏng
+### So sánh các model
+
+Giờ các bạn gửi `messages` cho vài model khác nhau để so sánh:
 
 ```python
 # MODEL = "gemma3:1b"
@@ -341,15 +336,15 @@ print(raw2.choices[0].message.content)
 
 ![Llama 3.2 3B sinh hai TOOL_CALL cho câu hỏi so sánh](tai-lieu/03-2-project-agent-hoi-web/slides/13-45m52s.jpg)
 
-Lý do Gemma3 1B hỏng: model chỉ có 1 tỷ tham số và không được huấn luyện cho tool calling, nên dễ rối và sinh output không parse được. Thêm hàm thì còn hỏng nhiều hơn.
+Gemma3 1B hỏng vì model chỉ có 1 tỷ tham số và không được huấn luyện cho tool calling, nên dễ rối khi prompt có schema phức tạp hơn và sinh output không parse được. Thêm hàm thì còn hỏng nhiều hơn.
 
-> **Ý chính của giảng viên:** số tham số rất quan trọng. Thực tế hiếm khi dùng model 1B hay 3B cho agent. Chúng ổn cho hội thoại thường ngày, nhưng khi xây hệ agent nâng cao thì nên vượt xa 1B. Giảng viên cũng khuyên thử **họ model Qwen**, hoạt động khá tốt và ổn định cho tool calling.
+Bài học ở đây: **số tham số rất quan trọng**. Thực tế hiếm khi dùng model 1B hay 3B cho agent. Chúng ổn cho hội thoại thường ngày, nhưng khi xây hệ agent thì nên dùng model lớn hơn nhiều. Mình khuyên các bạn thử thêm **họ model Qwen**, hoạt động khá tốt và ổn định cho tool calling.
 
-### Phần còn thiếu: vòng lặp
+## Bước 6: Khép vòng lặp agent
 
-Đến đây mới có tool call. Một agent còn phải parse nó, chạy hàm, **đưa output trở lại LLM** (thêm vào context), rồi để LLM sinh tiếp. Với câu hỏi Boston/Seattle, sau khi có hai kết quả thì gửi lại để LLM trả lời bên nào ấm hơn. Giai đoạn 1 không viết phần này vì phần parse đã làm rồi, phần còn lại chỉ là một vòng lặp, và thực tế sẽ dùng thư viện đáng tin cậy hơn. Trong phần hỏi đáp (phút 93), giảng viên ghi pseudocode vòng lặp ngay dưới cell này:
+Đến đây các bạn mới có tool call. Một agent còn phải parse nó, chạy hàm, **đưa output trở lại LLM** (thêm vào context), rồi để LLM sinh tiếp. Với câu hỏi Boston/Seattle, sau khi có hai kết quả thì gửi lại để LLM trả lời bên nào ấm hơn. Phần parse các bạn đã có ở Bước 4; phần còn lại chỉ là một vòng lặp:
 
-![Pseudocode vòng lặp agent, viết trong phần hỏi đáp](tai-lieu/03-2-project-agent-hoi-web/slides/14-93m12s.jpg)
+![Pseudocode vòng lặp agent](tai-lieu/03-2-project-agent-hoi-web/slides/14-93m12s.jpg)
 
 ```python
 # for i in range(K):
@@ -358,31 +353,59 @@ Lý do Gemma3 1B hỏng: model chỉ có 1 tỷ tham số và không được hu
 #     context = context + observation
 ```
 
-Vòng lặp dừng khi đạt số lần lặp tối đa hoặc khi LLM xuất ra *final answer*. Nếu có nhiều action thì chạy lần lượt từng cái.
+Vòng lặp dừng khi đạt số lần lặp tối đa `K` hoặc khi LLM xuất ra *final answer*. Nếu một lượt có nhiều action thì chạy lần lượt từng cái. Trong ReAct, mỗi lượt gồm **Thought** (LLM suy nghĩ về câu hỏi), **Action** (nếu cần gọi tool), rồi việc sinh token tạm dừng để phần mềm gọi tool và lấy kết quả, gọi là **Observation**. Observation được nối vào context và toàn bộ được gửi lại cho LLM.
 
----
+Project không tự viết vòng lặp này, vì thực tế các bạn sẽ dùng một thư viện đáng tin cậy hơn. Đó là việc của Bước 7.
 
-## 5. LangChain cho tool calling: agent ReAct
+![Sơ đồ phần mềm đứng giữa LLM và tool](tai-lieu/03-2-project-agent-hoi-web/slides/38-123m20s.jpg)
 
-Giai đoạn 2: chuyển sang LangChain. Không cần tự dựng `TOOLS_SPEC`, không cần tự viết `to_schema`, cũng không cần tự parse output. Chỉ cần viết hàm. Notebook dùng **ReAct agent** (Reasoning + Acting): xen kẽ bước suy luận và bước dùng tool. Xem lại lý thuyết ở [Mức 4: Multi-step agents](03-1-ly-thuyet-agent.md#8-mức-4-multi-step-agents).
+*Agent chính là ô Software: nó đứng giữa LLM và các tool và chỉ làm việc điều phối.*
+
+Phần mềm yêu cầu LLM sinh token. Khi LLM muốn gọi tool, phần mềm tạm dừng, parse, gọi hàm, lấy kết quả, cập nhật context bằng observation rồi gửi lại. Khi LLM xuất final answer, phần mềm dừng và trả kết quả cho người dùng. Vì phần mềm chỉ điều phối nên nó thường rất đơn giản. **Bộ não vẫn là LLM.** Các bạn sẽ thấy rõ điều này ở các bước sau: agent, code, vòng lặp đều đúng, nhưng chỉ cần dùng model nhỏ là cả hệ thống hỏng. Mỗi khi có LLM mới tốt hơn, các bạn thay ô LLM trong sơ đồ bằng thứ mạnh hơn.
+
+## Bước 7: Agent ReAct với LangChain
+
+Giờ chuyển sang LangChain. Các bạn không cần tự dựng `TOOLS_SPEC`, không cần tự viết `to_schema`, cũng không cần tự parse output hay viết vòng lặp. Chỉ cần viết hàm. Notebook dùng **ReAct agent** (Reasoning + Acting): xen kẽ bước suy luận và bước dùng tool. Xem lại lý thuyết ở mục "Mức 4: Multi-step agents" của [bài giảng tuần 3](03-1-ly-thuyet-agent.md).
 
 ### Đăng ký tool bằng `@tool`
 
 ![get_current_weather đã có type hint và docstring](tai-lieu/03-2-project-agent-hoi-web/slides/15-50m00s.jpg)
 
-Đăng ký một hàm làm tool rất đơn giản: import `tool` từ `langchain.tools` và đặt decorator `@tool` trước hàm. LangChain sẽ thêm hàm vào danh sách tool, trích các thông tin cần thiết và đưa vào tool schema. Đây là một cách, còn có các cách khác.
+Cách đơn giản nhất để đăng ký một hàm làm tool: import `tool` từ `langchain.tools` và đặt decorator `@tool` trước hàm. LangChain sẽ thêm hàm vào danh sách tool, trích các thông tin cần thiết (tên, docstring, tham số) và đưa vào tool schema, đúng việc `to_schema` đã làm ở Bước 5.
 
-![Thử @tool trực tiếp lên hàm hai tham số](tai-lieu/03-2-project-agent-hoi-web/slides/16-57m28s.jpg)
+Có một ràng buộc quan trọng: kiểu agent dùng ở đây mong mỗi tool nhận **đúng một tham số**, trong khi `get_current_weather` có hai (`city` và `unit`). Đặt `@tool` thẳng lên nó sẽ lỗi.
 
-Giảng viên báo trước cách đầu sẽ hỏng: `get_current_weather` có **hai** tham số.
+![Đặt @tool trực tiếp lên hàm hai tham số](tai-lieu/03-2-project-agent-hoi-web/slides/16-57m28s.jpg)
 
-### Tạo agent
+Cách giải là viết một **hàm bọc** `get_weather(city)` chỉ nhận một tham số, gọi `get_current_weather(city)` với `unit` mặc định, và đăng ký hàm bọc làm tool. Hàm bọc phải có docstring (LangChain bắt buộc); hàm bên trong không đăng ký làm tool thì không cần, vì LangChain chỉ nhìn thấy `get_weather`.
+
+![Hàm bọc get_weather được đăng ký bằng @tool](tai-lieu/03-2-project-agent-hoi-web/slides/23-102m08s.jpg)
+
+```python
+from langchain.tools import tool
+
+def get_current_weather(city: str, unit: str = "celsius") -> str:
+    return f"It is 23°{unit[0].upper()} and sunny in {city}."
+
+@tool
+def get_weather(city: str) -> str:
+    """Return the current weather as a human-readable sentence."""
+    return get_current_weather(city)
+```
+
+### Tạo agent với `initialize_agent`
 
 ![Danh sách AgentType trong tài liệu LangChain](tai-lieu/03-2-project-agent-hoi-web/slides/17-55m04s.jpg)
 
-`initialize_agent` nhận tool, LLM và kiểu agent. Trang tài liệu `AgentType` liệt kê nhiều kiểu: `ZERO_SHOT_REACT_DESCRIPTION` (zero-shot, suy luận trước khi hành động, hiểu tool qua mô tả), `REACT_DOCSTORE` (có document store để tra cứu), `SELF_ASK_WITH_SEARCH` (tách câu hỏi phức tạp thành các câu hỏi đơn giản rồi dùng search)… Trang này có ghi chú rằng các API này đã deprecated. Bản mới hơn có `create_react_agent` (giảng viên nói "create agent"), chữ ký khác nhưng bên dưới vẫn như nhau, không đổi gì về mặt kiến thức.
+`initialize_agent` nhận danh sách tool, LLM và kiểu agent. Tài liệu `AgentType` liệt kê nhiều kiểu, ví dụ:
 
-![Agent ReAct với Gemma3 1B, gọi invoke sai cú pháp](tai-lieu/03-2-project-agent-hoi-web/slides/18-60m24s.jpg)
+- `ZERO_SHOT_REACT_DESCRIPTION`: zero-shot, suy luận trước khi hành động, hiểu tool qua mô tả.
+- `REACT_DOCSTORE`: có document store để tra cứu.
+- `SELF_ASK_WITH_SEARCH`: tách câu hỏi phức tạp thành các câu hỏi đơn giản rồi dùng search.
+
+Các API này đã được đánh dấu deprecated. Bản mới hơn dùng `create_react_agent`, chữ ký khác nhưng bên dưới vẫn là cùng một cơ chế, kiến thức không đổi.
+
+![Agent ReAct với ChatOllama và ZERO_SHOT_REACT_DESCRIPTION](tai-lieu/03-2-project-agent-hoi-web/slides/18-60m24s.jpg)
 
 ```python
 from langchain_community.chat_models import ChatOllama
@@ -402,41 +425,22 @@ agent = initialize_agent(
 agent.invoke({"input": "Do I need an umbrella in Seattle today?"})
 ```
 
-`tools` chỉ là một list hàm, `llm` là một object `ChatOllama`. Đến lúc này mới chỉ tạo instance. Agent, nói đơn giản, chỉ là **vòng lặp quanh LLM**: nhận LLM và tool, lặp một số lần. `verbose=True` để thấy vòng lặp diễn ra thế nào.
+- `tools` chỉ là một list hàm đã đăng ký (`get_weather`, không phải `get_current_weather`). `llm` là một object `ChatOllama`.
+- Agent, nói đơn giản, là **vòng lặp quanh LLM**: nhận LLM và tool, lặp một số lần. `verbose=True` để các bạn thấy từng vòng diễn ra thế nào.
+- `agent.invoke` nhận một **dict** `{"input": ...}`.
 
-### Chuỗi lỗi và cách sửa
-
-1. **Tool nhận nhiều tham số:** `initialize_agent` báo lỗi vì kiểu agent này mong mỗi tool nhận **một** tham số. Cách sửa là viết **hàm bọc** `get_weather(city)` gọi `get_current_weather(city)` với `unit` mặc định, và đăng ký hàm bọc làm tool.
-2. **Thiếu docstring:** LangChain báo tool phải có docstring. Đây đúng là quy ước chuẩn hoá đã nói ở trên. Hàm bên trong không đăng ký làm tool thì không cần docstring. LangChain chỉ thấy `get_weather`, miễn nó có type hint và docstring.
-3. **Quên đổi danh sách tool:** vẫn để `tools = [get_current_weather]`, đổi thành `[get_weather]` thì hết lỗi.
-4. **`agent.invoke("input": ...)`:** lỗi cú pháp, phải truyền một dict `{"input": ...}`.
-
-Bản cuối của cell tool:
-
-![Bản cuối: hàm bọc get_weather được đăng ký bằng @tool](tai-lieu/03-2-project-agent-hoi-web/slides/23-102m08s.jpg)
-
-```python
-from langchain.tools import tool
-
-def get_current_weather(city: str, unit: str = "celsius") -> str:
-    return f"It is 23°{unit[0].upper()} and sunny in {city}."
-
-@tool
-def get_weather(city: str) -> str:
-    """Return the current weather as a human-readable sentence."""
-    return get_current_weather(city)
-```
-
-In `agent` ra thì thấy một object `AgentExecutor` với **prompt template có sẵn**: "Answer the following questions as best you can. You have access to the following tools: …". Ta không hề đụng đến system prompt, mọi thứ đã được tự động hoá đúng như những gì đã tự làm ở giai đoạn 1.
+Nếu in `agent` ra, các bạn sẽ thấy một object `AgentExecutor` với **prompt template có sẵn**: "Answer the following questions as best you can. You have access to the following tools: …". Các bạn không hề viết system prompt; LangChain đã tự động hoá đúng những gì các bạn tự làm ở Bước 2 đến Bước 5. Nói cách khác, LangChain "không làm phép màu": nó duyệt danh sách hàm, trích mô tả để dựng system prompt, rồi chạy vòng ReAct khi sinh câu trả lời.
 
 ### Chọn model cho agent
+
+Nếu các bạn chạy cell trên với các model khác nhau, kết quả sẽ như sau:
 
 ![Lỗi output parsing với Gemma3 1B](tai-lieu/03-2-project-agent-hoi-web/slides/19-60m56s.jpg)
 
 - **`gemma3:1b`:** `ValueError: An output parsing error occurred`. Output của model không theo đúng định dạng mà parser của LangChain (`MRKLOutputParser`) cần.
-- **`llama3.2:3b`:** có tiến bộ. Model nghĩ đúng hướng, nhưng viết action thành `get_weather(city: "Seattle")` thay vì tên tool rồi `Action Input` riêng. Agent báo "is not a valid tool" và lặp lại.
+- **`llama3.2:3b`:** tiến bộ hơn. Model nghĩ đúng hướng, nhưng viết action thành `get_weather(city: "Seattle")` thay vì tên tool rồi `Action Input` riêng. Agent báo "is not a valid tool" và lặp lại.
 - **`llama2:7b`:** cũng không ổn.
-- **`gemma3` (tag `latest`, bản lớn hơn, 3.3 GB):** chạy được.
+- **`gemma3`** (tag `latest`, bản 4B, khoảng 3.3 GB): chạy được.
 
 ![Llama 3.2 3B lặp lại vì action sai định dạng](tai-lieu/03-2-project-agent-hoi-web/slides/20-63m36s.jpg)
 
@@ -453,21 +457,25 @@ Final Answer: No, you don't need an umbrella in Seattle today.
 > Finished chain.
 ```
 
-Đây chính là ReAct: model sinh **Thought**, rồi **Action**. Lúc đó agent dừng tương tác với LLM, parse action, gửi sang hàm, nhận kết quả. Kết quả được đặt sau `Observation:` và đưa vào context để gửi lại LLM, rồi LLM sinh Thought tiếp theo.
+Đây chính là ReAct: model sinh **Thought**, rồi **Action**. Lúc đó agent dừng tương tác với LLM, parse action, gửi sang hàm, nhận kết quả. Kết quả được đặt sau `Observation:` và đưa vào context để gửi lại LLM, rồi LLM sinh Thought tiếp theo, cho đến khi có `Final Answer:`.
 
-(Ghi chú của người biên soạn: theo thư viện Ollama, tag `gemma3:latest` là bản 4B. Giảng viên chỉ nói đây là bản lớn hơn mặc định.)
+Mỗi framework đòi một định dạng output nhất định từ LLM. LangChain luôn tìm `Final Answer:` và cần `Action:` theo đúng mẫu. Nếu LLM không theo, agent có thể lỗi parsing, lặp mãi, hoặc cho câu trả lời sai. Kiểu agent chỉ quy định khung ReAct (viết sẵn trong system prompt); hành vi thực tế là của model.
 
-> **Ý chính của giảng viên:** mỗi framework đòi một định dạng output nhất định từ LLM. LangChain luôn tìm `Final Answer:`, và cũng cần `Action:` theo đúng mẫu. Nếu LLM không theo, agent có thể lỗi parsing, lặp mãi, hoặc cho câu trả lời sai. Trang thư viện của Ollama có bộ lọc **Tools** để xem model nào được huấn luyện cho tool calling. Llama 3.2 có trong danh sách nhưng vẫn hỏng, vì kích thước.
-
-Câu hỏi phức tạp hơn: "Is boston warmer today or bay area?" Vì hàm luôn trả 23°C, đáp án đúng phải là bằng nhau:
+Nếu các bạn hỏi một câu khó hơn như "Is boston warmer today or bay area?", hãy nhớ rằng hàm luôn trả 23°C, đáp án đúng phải là bằng nhau.
 
 ![Agent gọi tool hai lần và kết luận hai nơi bằng nhau](tai-lieu/03-2-project-agent-hoi-web/slides/22-91m20s.jpg)
 
-Agent gọi `get_weather` cho Boston rồi cho Bay Area, và trả lời "They are the same." Đúng.
+Agent sẽ gọi `get_weather` cho Boston, rồi cho Bay Area, và trả lời "They are the same." Đúng.
+
+> **Mẹo chọn model:** trên trang thư viện của Ollama, chọn bộ lọc **Tools** để chỉ xem các model được huấn luyện cho tool calling (ví dụ Llama 3.1 có bản 8B, 70B, 405B).
+>
+> ![Ollama: lọc các model hỗ trợ tools](tai-lieu/03-2-project-agent-hoi-web/slides/39-125m20s.jpg)
+>
+> Nhãn Tools là điều kiện cần chứ chưa đủ: Llama 3.2 có trong danh sách nhưng bản 3B vẫn hỏng vì quá nhỏ. Lời khuyên của mình: chọn model lớn nhất mà máy các bạn chạy được. `gemma3` latest và `llama3` latest (khoảng 4.7 GB) đều chạy tốt trên máy không có GPU, và đều dưới 10 tỷ tham số.
 
 ### Tool cần nhiều tham số thì sao?
 
-Trong lúc chờ UI chạy (phút 85–88), giảng viên giải thích cách "lách" giới hạn một tham số:
+Nếu tool thật sự cần nhiều tham số, các bạn có thể "lách" giới hạn một tham số bằng cách cho hàm bọc nhận một chuỗi `query` theo định dạng cố định, ví dụ `"Boston, Celsius"`, rồi tự parse trong hàm:
 
 ![Hàm bọc nhận một chuỗi query rồi tự parse](tai-lieu/03-2-project-agent-hoi-web/slides/24-87m20s.jpg)
 
@@ -479,15 +487,13 @@ def get_weather(query: str) -> str:
     return get_current_weather(city)   # sau khi parse ra city và unit
 ```
 
-Cho hàm bọc nhận một chuỗi `query` theo định dạng cố định, ví dụ `"Boston, Celsius"`. Trong hàm, tự parse chuỗi đó ra `city` và `unit` rồi truyền cho `get_current_weather`. Quan trọng là **docstring phải nói rõ định dạng** mà query cần theo, phần còn lại LangChain lo. (Màn hình chỉ có dòng chú thích, chưa có code parse.)
+Đây là khung sườn: phần parse `query` ra `city` và `unit` các bạn tự viết. Quan trọng là **docstring phải nói rõ định dạng** mà query cần theo, để LLM sinh đúng chuỗi; phần còn lại LangChain lo.
 
----
+## Bước 8: Thêm tool tìm kiếm web
 
-## 6. Perplexity-style web search
+![Phần Perplexity-Style Web Search của notebook](tai-lieu/03-2-project-agent-hoi-web/slides/25-69m12s.jpg)
 
-![Phần 5 của notebook: Perplexity-Style Web Search](tai-lieu/03-2-project-agent-hoi-web/slides/25-69m12s.jpg)
-
-Đến giờ tool vẫn là hàm giả. Giờ thêm một tool tìm kiếm web thật. Mục tiêu không phải làm giống Perplexity (vốn phức tạp hơn nhiều), mà để thấy thêm tool web search vào những gì đã có dễ thế nào: người dùng đặt câu hỏi, agent tương tác với LLM và tool web search, LLM quyết định tìm gì, agent điều phối việc tìm, đưa kết quả vào khung ReAct, cho đến khi LLM đủ tự tin để trả lời.
+Đến giờ tool vẫn là hàm giả. Giờ thêm một tool tìm kiếm web thật. Mục tiêu không phải làm giống Perplexity (vốn phức tạp hơn nhiều), mà để thấy thêm web search vào những gì đã có dễ thế nào: người dùng đặt câu hỏi, LLM quyết định tìm gì, agent thực hiện việc tìm và đưa kết quả vào khung ReAct, lặp lại cho đến khi LLM đủ tự tin để trả lời.
 
 ### Tool `web_search` dùng DDGS
 
@@ -511,9 +517,8 @@ def web_search(query: str) -> str:
     return search_web(query)
 ```
 
-- Cách dùng DDGS chỉ cần tra tài liệu, không liên quan đến AI. Hàm trả về top 10 kết quả (tiêu đề và link) gộp thành một chuỗi.
-- `search_web` có hai tham số nên lại cần hàm bọc `web_search` một tham số để đăng ký với LangChain.
-- Lần chạy đầu bị lỗi `result is not defined` do đặt tên biến không khớp, sửa lại thì chạy.
+- Cách dùng DDGS chỉ cần tra tài liệu, không liên quan đến AI. `search_web` trả về top 10 kết quả (tiêu đề và link) gộp thành một chuỗi.
+- `search_web` có hai tham số, nên lại cần một hàm bọc `web_search` nhận một tham số để đăng ký với LangChain, giống `get_weather` ở Bước 7.
 
 ### Agent tìm kiếm web
 
@@ -534,22 +539,22 @@ agent.invoke({"input": "Is boston warmer today or bay area?"})
 ```
 
 - Dùng `gemma3` bản lớn vì các model nhỏ hơn sẽ lỗi parsing.
-- **Temperature:** với hệ thống cần dựa vào dữ kiện (lấy kết quả tìm kiếm thật rồi trả lời) thì nên để thấp cho chắc chắn. Với brainstorm hay viết sáng tạo thì có thể thử cao hơn, nhưng chấp nhận output bất thường.
-- Lần này agent **không** có `get_weather`, chỉ có `web_search`.
+- Lần này agent **chỉ** có `web_search`, không có `get_weather`.
+- **Temperature:** với hệ thống dựa vào dữ kiện (lấy kết quả tìm kiếm thật rồi trả lời), hãy để thấp cho chắc chắn. Với brainstorm hay viết sáng tạo, các bạn có thể thử cao hơn, nhưng phải chấp nhận output bất thường.
 
 ![Vòng ReAct với kết quả tìm kiếm thật](tai-lieu/03-2-project-agent-hoi-web/slides/28-168m08s.jpg)
 
-Agent tìm "current temperature boston", nhận 10 kết quả (AccuWeather, Weather Underground, National Weather Service…) làm Observation, rồi nghĩ: "I now have the current temperature for Boston from multiple sources. I need to find the current temperature for the Bay Area." Nó tìm tiếp "current temperature bay area", rồi kết luận "Boston (around 78°F) and San Francisco (around 68°F)", **Final Answer: Boston is warmer today.**
+Agent sẽ tìm "current temperature boston", nhận 10 kết quả (AccuWeather, Weather Underground, National Weather Service…) làm Observation, rồi nghĩ: "I now have the current temperature for Boston from multiple sources. I need to find the current temperature for the Bay Area." Nó tìm tiếp "current temperature bay area", rồi đưa ra kết luận kiểu "Boston (around 78°F) and San Francisco (around 68°F)", **Final Answer: Boston is warmer today.**
 
-Trước khi chạy, giảng viên vừa tra thấy Boston hôm đó khoảng 57°F, nên con số 78°F trong câu trả lời không đáng tin, dù kết luận có thể đúng hay sai tuỳ nguồn. Theo giảng viên, code không sai: vấn đề là các nguồn tìm được không cung cấp đúng ngữ cảnh. Ví dụ có link là dự báo 7 ngày, trong khi câu hỏi về hôm nay.
+### Vì sao kết quả chưa đáng tin: context engineering
 
-> **Ý chính của giảng viên:** đây là lý do **context engineering** ngày càng quan trọng. Khác biệt giữa project này và một hệ thống như Perplexity là họ thêm nhiều thành phần để kiểm chứng kết quả có đúng và liên quan không. Model lớn hơn cũng sẽ tự nhận ra nguồn nào ít liên quan.
+Nếu các bạn đối chiếu, nhiệt độ thực tế ở Boston có thể khác xa (ví dụ thực tế chỉ khoảng 57°F trong khi câu trả lời nói 78°F). Con số trong câu trả lời vì vậy không đáng tin, dù kết luận cuối có thể đúng hay sai tuỳ nguồn. Code không sai: vấn đề là các nguồn tìm được không cung cấp đúng ngữ cảnh. Ví dụ có link là dự báo 7 ngày, trong khi câu hỏi là về hôm nay. Hơn nữa `search_web` chỉ trả tiêu đề và link, nên LLM có rất ít dữ kiện thật để dựa vào.
 
----
+Đây là lý do **context engineering** ngày càng quan trọng. Khác biệt giữa project này và một hệ thống như Perplexity là họ thêm nhiều thành phần để kiểm chứng kết quả có đúng và liên quan không. Model lớn hơn cũng tự nhận ra nguồn nào ít liên quan tốt hơn.
 
-## 7. UI tối giản: FastAPI và React
+## Bước 9: UI tối giản với FastAPI và React
 
-Giảng viên luôn để UI ở cuối: nó không tốn nhiều thời gian, code không phải production-ready, chỉ để xem hệ thống trông thế nào trên giao diện thật. Lần này dùng **FastAPI + React** thay vì Streamlit như Project 2, để mọi người làm quen với nhiều cách tổ chức project khác nhau.
+UI luôn để cuối: nó không tốn nhiều thời gian, code không nhằm production, chỉ để xem hệ thống trông thế nào trên một giao diện thật. Lần này dùng **FastAPI + React** thay vì Streamlit như Project 2, để các bạn làm quen với một cách tổ chức project khác: backend Python và frontend Node tách riêng.
 
 ### Backend `app.py`
 
@@ -557,7 +562,7 @@ Giảng viên luôn để UI ở cuối: nó không tốn nhiều thời gian, c
 
 ```python
 agent = initialize_agent(
-    # ... tools, llm (phần này bị khuất trên màn hình)
+    # ... tools, llm
     agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION,
     verbose=True,
 )
@@ -582,9 +587,10 @@ async def ask(req: AskRequest):
     return {"answer": result["output"]}
 ```
 
-- Mọi thứ nằm trong một file `app.py`: hàm `search_web`, tool `web_search`, LLM (dùng `llama3` bản latest, mạnh hơn) và agent. Dòng `return` cuối chỉ thấy một phần trên màn hình.
-- Giảng viên gợi ý tự viết thêm tool, thêm vào danh sách và xem chất lượng có cải thiện không.
-- **FastAPI** rất tốt cho prototype và chạy cục bộ, là một lựa chọn khác ngoài Streamlit. Giảng viên có thấy công ty dùng FastAPI cho production nhưng không dám khuyên, chỉ chia sẻ những gì quan sát được.
+- Mọi thứ nằm trong một file `backend/app.py`: hàm `search_web`, tool `web_search`, LLM và agent, giống hệt Bước 8. Đoạn trên chỉ trích phần cuối; `tools` và `llm` truyền vào `initialize_agent` như ở Bước 8. LLM trong file dùng `llama3` bản latest, mạnh hơn.
+- CORS cho phép frontend ở `http://localhost:5173` gọi sang backend.
+- Endpoint `POST /ask` nhận `{"question": ...}`, chuyển cho `agent.invoke` và trả về `{"answer": ...}` lấy từ `result["output"]`.
+- **FastAPI** rất tiện cho prototype và chạy cục bộ, là một lựa chọn ngoài Streamlit. Có công ty dùng FastAPI cho production, nhưng hãy tự đánh giá theo yêu cầu của hệ thống các bạn.
 
 ### Chạy UI
 
@@ -603,92 +609,66 @@ cd frontend && npm run dev
 # mở http://localhost:5173/
 ```
 
-Bản hướng dẫn phát hành ban đầu có một lỗi: bảo chạy `uvicorn` trong thư mục **frontend**, trong khi `app.py` nằm ở **backend** (frontend chỉ có các file Node). Giảng viên đã sửa và xin lỗi.
+`uvicorn` phải chạy trong thư mục **backend** (nơi có `app.py`); thư mục frontend chỉ chứa các file Node.
 
 ![Câu trả lời cho câu hỏi về sự kiện thể thao ở Boston](tai-lieu/03-2-project-agent-hoi-web/slides/31-89m28s.jpg)
 
-Hỏi "What are the sport events this weekend in Boston?". Hệ thống chạy chậm vì mọi thứ chạy cục bộ, không có GPU. Perplexity dùng nhiều máy và GPU mạnh hơn nên nhanh hơn nhiều. Trong lúc chờ, terminal Ollama liên tục nhận request, terminal backend in ra vòng Thought → Action → Observation. Kết quả: các trận Boston Red Sox ở Fenway Park, có thể có bóng rổ, bóng bầu dục, khúc côn cầu; agent cũng ghi chú rằng kết quả tìm kiếm không cho thấy sự kiện cụ thể nào khác và gợi ý xem các link.
+Khi các bạn hỏi "What are the sport events this weekend in Boston?" trên máy cục bộ không có GPU, câu trả lời sẽ mất khá lâu. Trong lúc chờ, terminal Ollama liên tục nhận request, còn terminal backend in ra vòng Thought → Action → Observation. Kết quả mong đợi: các trận Boston Red Sox ở Fenway Park, có thể có bóng rổ, bóng bầu dục, khúc côn cầu; agent cũng ghi chú rằng kết quả tìm kiếm không cho thấy sự kiện cụ thể nào khác và gợi ý xem các link.
+
+### Hướng mở rộng
 
 ![Phần tổng kết của notebook](tai-lieu/03-2-project-agent-hoi-web/slides/32-83m20s.jpg)
 
-Tổng kết của notebook: đã xây một **web-enabled agent** theo chuỗi tool calling → JSON schema → LangChain ReAct → web search → UI đơn giản. Có thể thử thêm tool (tin tức, tài chính), thử nhiều tool, nhiều model, và đo độ chính xác so với hallucination. Giảng viên kỳ vọng các project sẽ ngày càng dễ hơn, vì phần nền (Ollama, framework) đã có. Từ giờ trọng tâm là hiểu cách deep research hoạt động, còn code chỉ là ghép các mảnh lại.
+Các bạn đã xây một **web-enabled agent** theo chuỗi tool calling → JSON schema → LangChain ReAct → web search → UI đơn giản. Một số hướng để tự thử tiếp:
 
----
+- Viết thêm tool (tin tức, tài chính…), thêm vào danh sách `tools` và xem chất lượng có cải thiện không.
+- Thử kết hợp nhiều tool trong cùng một agent, thử nhiều model.
+- Đo độ chính xác so với tỉ lệ hallucination.
 
-## 8. Hỏi đáp
+Từ các project sau, phần nền (Ollama, framework) đã có sẵn, nên code chủ yếu là ghép các mảnh lại. Trọng tâm chuyển sang hiểu cách các hệ phức tạp hơn như deep research hoạt động.
 
-### Vòng lặp nằm ở đâu?
+## Lỗi thường gặp và mẹo
 
-Agent multi-step về bản chất là **một vòng lặp**. Trong ReAct, mỗi lượt có **Thought** (LLM suy nghĩ về câu hỏi), **Action** (nếu cần gọi tool), rồi mọi thứ tạm dừng để phần mềm gửi yêu cầu sang tool và lấy kết quả, gọi là **Observation**. Phần mềm đưa Observation vào context và gửi toàn bộ lại cho LLM. LangChain lo vòng lặp này bên trong (xem pseudocode ở [mục 4](#phần-còn-thiếu-vòng-lặp)).
+- **`ValueError: An output parsing error occurred`** hoặc **`Invalid Format: Missing 'Action Input:' after 'Action:'`**: gần như luôn do model quá nhỏ (ví dụ Gemma3 1B), không theo được định dạng ReAct mà `MRKLOutputParser` cần. Đổi sang model mạnh hơn về tool calling (`gemma3` latest, `llama3`, họ Qwen). Nếu vẫn lỗi, chạy lời giải mẫu của project để so sánh.
+- **Agent lặp mãi với "is not a valid tool"**: model viết action kiểu gọi hàm (`get_weather(city: "Seattle")`) thay vì tên tool rồi `Action Input` riêng. Cũng là dấu hiệu model chưa đủ mạnh.
+- **Lỗi khi đặt `@tool` lên hàm nhiều tham số**: `ZERO_SHOT_REACT_DESCRIPTION` mong tool nhận một tham số. Viết hàm bọc một tham số (`get_weather`, `web_search`).
+- **LangChain báo tool thiếu docstring**: mọi hàm đăng ký bằng `@tool` phải có docstring, vì đó là mô tả LLM sẽ đọc.
+- **Vẫn lỗi sau khi viết hàm bọc**: kiểm tra `tools = [...]` đã đổi sang hàm bọc (`[get_weather]`) chưa, không phải hàm gốc.
+- **`agent.invoke` báo lỗi cú pháp**: phải truyền dict, `agent.invoke({"input": "..."})`.
+- **`NameError` trong `search_web`**: tên biến gom kết quả phải khớp nhau (`result` khi khai báo, khi `append` và khi `join`).
+- **`AttributeError` trong `get_current_weather`**: kiểm tra chính tả `unit[0].upper()`.
+- **`uvicorn` không tìm thấy `app`**: chạy lệnh trong thư mục `backend`, không phải `frontend`.
+- **Model trả lời sai dù code đúng**: trước khi nghi code, hãy nghi model và context. Thử model lớn hơn, và kiểm tra Observation có chứa đúng thông tin cần thiết không.
 
-Khi dùng LangChain, ta **không** viết system prompt kiểu `TOOL_CALL` nữa: kiểu agent `ZERO_SHOT_REACT_DESCRIPTION` có system prompt cố định viết sẵn bên trong, in `agent` ra là thấy. Định dạng `TOOL_CALL` ở giai đoạn 1 là do chính system prompt của ta quy định. Nó quan trọng vì khi tự làm từ đầu, ta phải dừng việc sinh token ngay khi gặp `TOOL_CALL`, trích tham số, gọi tool. Vì vậy cần một cấu trúc rất cụ thể, và LLM phải đủ mạnh để theo được.
+## Câu hỏi thường gặp
 
-Giai đoạn 1 để hiểu rằng LangChain "không làm phép màu": nó cũng duyệt danh sách hàm, trích mô tả để dựng system prompt (giống `to_schema`), rồi chạy vòng ReAct khi sinh câu trả lời.
+### Khi dùng LangChain, định dạng `TOOL_CALL` đi đâu?
 
-### MCP server có hàng nghìn method thì có phải đọc hết tài liệu?
+Các bạn không viết system prompt kiểu `TOOL_CALL` nữa. Kiểu agent `ZERO_SHOT_REACT_DESCRIPTION` có system prompt cố định viết sẵn bên trong (in `agent` ra là thấy), dùng định dạng `Action:` / `Action Input:` / `Final Answer:`. Định dạng `TOOL_CALL` ở Bước 2 là do chính system prompt của các bạn quy định. Nó quan trọng vì khi tự làm từ đầu, các bạn phải dừng việc sinh token ngay khi gặp `TOOL_CALL`, trích tham số, gọi tool. Vì vậy cần một cấu trúc rất cụ thể, và LLM phải đủ mạnh để theo được.
 
-![servers.json: giới thiệu MCP server cho LLM](tai-lieu/03-2-project-agent-hoi-web/slides/33-99m28s.jpg)
+### Định nghĩa agent là gì, và ai chọn tool?
 
-Dù dùng MCP thì cuối cùng vẫn có file `servers.json`, và luôn phải có cách cho LLM biết có những hàm nào, mô tả ra sao. Không có thì LLM phải đoán từ tên. Nhưng tuỳ vai trò:
+Agent là **một LLM được đặt trong vòng lặp, có quyền dùng tool và có thể có memory** (hội thoại cũ, dữ liệu từ hệ retrieval…). Việc chọn tool đến từ "bộ não" của LLM: mọi thứ được đưa vào context, LLM xử lý tất cả token và quyết định tool nào là ứng viên tốt. Về mặt kỹ thuật, quyết định này nằm ở phân phối xác suất của token tiếp theo: khi model thấy đến lúc gọi tool, token tương ứng có xác suất cao.
 
-- **Người dùng AI:** vào trang MCP server, xem cần thêm gì vào file JSON, thêm vào là xong. MCP client tự lo phần còn lại. Đó là sức mạnh của MCP.
-- **Người xây AI:** nếu tự làm tool thì phải tự viết mô tả. Nếu dùng MCP server có sẵn nhưng cần tuỳ biến thì phải vào code sửa.
+Phần các bạn đóng góp là quản lý lịch sử hội thoại: bắt đầu bằng system prompt, tool spec, câu hỏi; mỗi lần LLM xuất gì thì nối vào lịch sử; và lịch sử luôn được gửi kèm mỗi request. Về API, chuẩn phổ biến là OpenAI chat completions. Tự định nghĩa API riêng cũng được nếu use case đặc thù, nhưng các bạn phải tự lo hạ tầng.
 
-![README của một Slack MCP server](tai-lieu/03-2-project-agent-hoi-web/slides/34-99m52s.jpg)
+### LangChain và Ollama có giống nhau không?
 
-Giảng viên mở ví dụ một Slack MCP server trên GitHub, có bảng biến môi trường cấu hình. Xem thêm phần MCP ở [bài giảng tuần 3](03-1-ly-thuyet-agent.md#mcp-model-context-protocol).
-
-### Đăng ký MCP server làm tool thế nào? Server đổi tool thì sao?
-
-Thường giống nhau, tuỳ client host. Anthropic có hướng dẫn nhanh để cài MCP cho Claude client. Nếu server thay đổi **tương thích ngược** thì không sao. Nếu đổi chữ ký hay tham số đầu vào thì hệ thống sẽ hỏng vì không gửi request thành công được nữa.
-
-### Công ty có tự viết vòng lặp agent không?
-
-Các **lab tiên tiến** gần như chắc chắn có cài đặt riêng, dùng kỹ thuật chưa công bố, thậm chí không theo ReAct: họ thêm compute lúc inference và thêm verifier để liên tục sửa lỗi. **Startup** làm ứng dụng trên nền có sẵn thì phần lớn dùng thư viện như LangChain. Nếu chỉ thu thập thông tin từ web, nén lại và trả lời thì không có lý do để tự viết. Nếu use case rất đặc thù (như hỏi đáp y khoa) cần nhiều tuỳ biến thì nhiều khả năng sẽ tự làm.
-
-### Gửi prompt tới nhiều model rồi chọn câu trả lời tốt nhất?
-
-![Tìm "monte carlo tree search for inference time scaling"](tai-lieu/03-2-project-agent-hoi-web/slides/35-110m00s.jpg)
-
-Làm được. Đó là một cách đơn giản để tăng **ngân sách compute lúc inference**: gửi tới nhiều model, giữ câu trả lời tốt nhất, bỏ phần còn lại. Có những kỹ thuật thông minh hơn, đều nằm trong guided learning mới (reasoning và thinking model), tập trung vào các kỹ thuật đã được chứng minh hiệu quả ở quy mô lớn, cả lúc training lẫn inference. Giảng viên nhắc đến hướng **Monte Carlo tree search** cho inference-time scaling.
+Không. **Ollama** chỉ là framework mã nguồn mở để tải và chạy LLM, nó không biết gì về ReAct. **LangChain** cung cấp các khả năng agentic phổ biến (ReAct, tool, memory…) và làm việc với nhiều nguồn LLM, trong đó có Ollama.
 
 ### LangGraph khác LangChain thế nào?
 
 ![LangGraph FAQs](tai-lieu/03-2-project-agent-hoi-web/slides/36-114m08s.jpg)
 
-Khoá học không dạy LangGraph. Giảng viên trả lời trước theo hiểu biết của mình (LangGraph hợp với người ít code, xây agent qua giao diện; LangChain cho code và linh hoạt hơn), rồi hỏi ChatGPT để kiểm tra. Câu trả lời của ChatGPT khác: dùng LangChain cho pipeline tuyến tính hoặc rẽ nhánh nhẹ, dùng LangGraph khi cần agent **multi-step có trạng thái**. LangChain là thư viện các khối xây dựng, LangGraph là engine thực thi đồ thị, mỗi node là một hàm. Giảng viên thừa nhận mình chưa hoàn toàn đúng và sẽ đọc thêm.
+LangChain là thư viện các khối xây dựng, hợp với pipeline tuyến tính hoặc rẽ nhánh nhẹ. LangGraph là engine thực thi đồ thị, mỗi node là một hàm, hợp khi các bạn cần agent **nhiều bước có trạng thái**. Khoá học không dùng LangGraph; nếu cần, hãy đọc trang FAQ chính thức của LangGraph.
 
-### Framework nào cho production thay cho LangChain?
+### Công ty có tự viết vòng lặp agent không?
 
-Một số công ty nhỏ dùng LangChain, có thể cả trong production, nhưng có những thư viện hiệu quả hơn, được tối ưu cho production. Giảng viên đã liệt kê vài framework trong một thread trên portal và sẽ tag học viên.
-
-### Agent có hỏi lại khi câu hỏi thiếu thông tin?
-
-![ChatGPT trả lời "my car is not starting" mà không hỏi lại](tai-lieu/03-2-project-agent-hoi-web/slides/37-115m52s.jpg)
-
-Giảng viên không chắc. Thử với ChatGPT ("my car is not starting", không nêu hãng xe): nó tự giả định và trả lời luôn, nên model của ta nhiều khả năng cũng vậy. Các cách để có câu hỏi follow-up:
-
-- **Lúc huấn luyện:** dạy model trên dữ liệu có câu hỏi, câu trả lời và câu hỏi follow-up liên quan; trong reinforcement learning thì thưởng cho những lần model đưa ra câu hỏi phù hợp.
-- **Thêm một model nhẹ** (Gemma3 1B, thậm chí 270M): sau khi có câu trả lời, gửi riêng cho model này để sinh một hai câu hỏi follow-up rồi nối vào output.
-- Học viên gợi ý thêm ví dụ hỏi đáp vào context với chatbot chuyên một lĩnh vực. Giảng viên đồng ý đó là hướng đáng thử, vì ta có toàn quyền với phần lõi.
+Tuỳ loại. Các **lab tiên tiến** gần như chắc chắn có cài đặt riêng, dùng kỹ thuật chưa công bố, thậm chí không theo ReAct: họ thêm compute lúc inference và thêm verifier để liên tục sửa lỗi. **Startup** làm ứng dụng trên nền có sẵn thì phần lớn dùng thư viện như LangChain. Nếu chỉ thu thập thông tin từ web, nén lại và trả lời thì không có lý do để tự viết. Nếu use case rất đặc thù (như hỏi đáp y khoa) cần nhiều tuỳ biến thì nhiều khả năng các bạn sẽ tự làm. Với production, ngoài LangChain còn có những framework được tối ưu hơn, đáng để tìm hiểu.
 
 ### API có nhiều endpoint phải gọi theo thứ tự thì LLM biết thế nào?
 
-LLM luôn chỉ có **context** và nhiệm vụ nối thêm token vào cuối. Context gồm toàn bộ hội thoại, các tool có sẵn, các observation… và cả tài liệu về API (endpoint nào cho mục đích gì). Nếu model đủ tốt, nó biết lúc nào cần gọi tool nào với tham số gì. Nếu không đủ tốt thì như đã thấy, context càng phức tạp càng kém.
-
-### Model đóng băng thì "suy nghĩ" kiểu gì? Phần mềm làm hết việc à?
-
-![Sơ đồ phần mềm đứng giữa LLM và tool](tai-lieu/03-2-project-agent-hoi-web/slides/38-123m20s.jpg)
-
-Agent chính là ô **Software** trong sơ đồ: nó đứng giữa LLM và các tool, chỉ điều phối. Nó yêu cầu LLM sinh token. Khi LLM muốn gọi tool, phần mềm tạm dừng, parse, gọi hàm, lấy kết quả, cập nhật context bằng observation rồi gửi lại. Khi LLM xuất final answer, phần mềm dừng và gửi kết quả cho người dùng.
-
-> **Ý chính của giảng viên:** phần mềm chỉ làm việc **điều phối**, nên thường rất đơn giản. **Bộ não vẫn là LLM.** Trong project, agent, code, vòng lặp đều đúng, nhưng chỉ cần dùng model nhỏ là cả hệ thống hỏng. Mỗi khi có LLM mới tốt hơn, ô màu xanh trong sơ đồ được thay bằng thứ mạnh hơn.
-
-### Nên dùng model nào với LangChain?
-
-![Ollama: lọc các model hỗ trợ tools](tai-lieu/03-2-project-agent-hoi-web/slides/39-125m20s.jpg)
-
-Kiểu agent chỉ quy định khung ReAct, được viết sẵn trong system prompt. Hành vi là của model. Trên Ollama, chọn bộ lọc **Tools** để thấy các model được huấn luyện cho tool calling (Llama 3.1 có bản 8B, 70B, 405B…). Lời khuyên: chọn model lớn nhất mà máy chạy được. Trên máy giảng viên, `gemma3` latest và `llama3` latest (4.7 GB, nhiều khả năng nhiều tham số hơn) đều chạy tốt, và đều dưới 10 tỷ tham số.
+LLM luôn chỉ có **context** và nhiệm vụ nối thêm token vào cuối. Context gồm toàn bộ hội thoại, các tool có sẵn, các observation, và cả tài liệu về API (endpoint nào cho mục đích gì, gọi theo thứ tự nào). Nếu model đủ tốt, nó biết lúc nào cần gọi tool nào với tham số gì. Nếu không, như các bạn đã thấy ở Bước 5 và Bước 7, context càng phức tạp model càng kém.
 
 ### Các role system, user là gì? Có role nào khác?
 
@@ -696,46 +676,55 @@ Kiểu agent chỉ quy định khung ReAct, được viết sẵn trong system p
 
 Gần như mọi chat model được huấn luyện để hiểu **system prompt** và **user prompt**, một số còn có developer prompt. **Assistant** là câu trả lời của model, dùng để giữ lịch sử hội thoại. Trên Tiktokenizer (chọn `gpt-4-1106-preview`), system "You are a helpful assistant" và user "what is your name?" được chuyển thành chuỗi có token đặc biệt `<|im_start|>system<|im_sep|>…<|im_end|>`. Model không nhìn thấy list `messages`, nó thấy chuỗi đã định dạng này, và vì được huấn luyện trên dữ liệu như vậy nên phân biệt được từng phần.
 
-System prompt thường **tĩnh**, user prompt là yêu cầu mới nhất. Có thể đổi system prompt mỗi lượt nếu cần, nhưng không khuyến khích. Hãy coi nó là ngữ cảnh bổ sung mà model luôn cần biết, ví dụ "your name is Gemma".
+System prompt thường **tĩnh**, user prompt là yêu cầu mới nhất. Các bạn có thể đổi system prompt mỗi lượt nếu cần, nhưng không nên. Hãy coi nó là ngữ cảnh bổ sung mà model luôn cần biết, ví dụ "your name is Gemma".
 
-### Có hàng nghìn tool thì system prompt có quá dài?
+### Context window là gì?
 
-Đúng là có trade-off: mỗi tool chiếm một phần context window. Cách làm trong production là thêm **thành phần retrieval** riêng (giống bài RAG): dựa vào câu hỏi và context hiện tại, lấy top 10–20 tool liên quan nhất và chỉ đưa những tool đó vào context của lượt đó. Bước retrieval này không làm chậm đáng kể, vì nút thắt thường vẫn là phần generation của LLM. Với LangChain, mỗi lần có danh sách tool mới thì khởi tạo lại agent (giữ context riêng), hoặc dùng cơ chế cập nhật tool động nếu thư viện hỗ trợ.
+Khi huấn luyện, model được train trên chuỗi có độ dài cố định, ví dụ 4.096 token. Đó là context length hay context window: độ dài input tối đa model xử lý hiệu quả. Nhiều model hiện nay được train ở khoảng 100.000 token. System prompt, câu hỏi, tool spec, lịch sử chat, và cả các chunk truy hồi được trong RAG (tham số k), tất cả gộp lại thành context đưa vào LLM.
 
-Học viên hỏi có nên tách spec theo từng tool (weather, traffic, event) không. Tổ chức thế nào cũng được, cuối cùng tất cả phải thành **một chuỗi** đưa vào context window.
+### Có hàng nghìn tool thì system prompt có quá dài không?
 
-### Streaming token hoạt động thế nào?
+Có trade-off thật: mỗi tool chiếm một phần context window. Cách làm trong production là thêm một **thành phần retrieval** riêng (giống RAG ở Project 2): dựa vào câu hỏi và context hiện tại, lấy top 10–20 tool liên quan nhất và chỉ đưa những tool đó vào context của lượt đó. Bước retrieval này không làm chậm đáng kể, vì nút thắt thường vẫn là phần generation của LLM. Với LangChain, mỗi lần có danh sách tool mới thì khởi tạo lại agent (giữ context riêng), hoặc dùng cơ chế cập nhật tool động nếu thư viện hỗ trợ.
 
-Đơn giản nhất là sinh xong hết rồi mới hiện. Streaming (như ChatGPT) là hiện từng token ngay khi model sinh ra, với điều kiện không phải thinking model. Đây là chuyện UI, không đổi logic. Giảng viên đoán ChatGPT hiện từng token từ đầu vì model vốn sinh từng token một, và trông thú vị.
+Các bạn tổ chức spec theo kiểu nào cũng được (ví dụ tách theo nhóm weather, traffic, event); cuối cùng tất cả vẫn phải thành **một chuỗi** đưa vào context window.
 
-### Làm sao giảm độ trễ (10 giây trở lên)?
+### Tool do nhiều team quản lý và thay đổi riêng rẽ thì sao? Unit test thế nào?
 
-Chậm vì máy giảng viên không có GPU. Chuyển sang GPU như H100 sẽ nhanh hơn rất nhiều (có thể thử model nhỏ trên Google Colab để thấy). Khi có nhiều request thì cần thêm GPU và một load balancer để phân phối. Agent và thinking model vốn chậm hơn vì có vòng lặp: deep research có thể mất 20 phút trở lên, nút thắt là việc qua lại giữa tìm kiếm web, thu kết quả, gửi cho LLM và LLM suy nghĩ.
+Khi tool thay đổi, các bạn phải cập nhật agent: cập nhật tool nếu thư viện cho phép, hoặc khởi tạo lại agent với tool mới. Bên dưới không có gì khác: chỉ là cập nhật phần system prompt chứa spec của tool. Unit test cho ứng dụng AI là một mô thức khác với kỹ thuật phần mềm truyền thống, ví dụ một test kiểm tra prompt (cộng tool spec) không vượt context window của LLM.
 
-### Có cache context không?
+### MCP server có hàng nghìn method thì có phải đọc hết tài liệu?
 
-![vLLM: Automatic Prefix Caching](tai-lieu/03-2-project-agent-hoi-web/slides/41-141m12s.jpg)
+![servers.json: giới thiệu MCP server cho LLM](tai-lieu/03-2-project-agent-hoi-web/slides/33-99m28s.jpg)
 
-Hệ thống production gần như luôn có caching. Hệ thống giữ cache các context hay gặp. Nếu một phần context đã thấy trước đó thì không phải tính lại key, value, mà lấy từ cache, nên nhanh hơn. Dùng API cũng rẻ hơn vì phần được cache tính giá thấp hơn. Để hiểu cách hệ thống nhận ra phần trùng, giảng viên gợi ý đọc trang **vLLM Automatic Prefix Caching**: vLLM băm mỗi block KV cache theo token trong block và token của phần prefix trước nó.
+Dù dùng MCP thì cuối cùng vẫn có một file cấu hình như `servers.json`, và luôn phải có cách cho LLM biết có những hàm nào, mô tả ra sao; nếu không, LLM chỉ đoán được từ tên. Việc các bạn phải làm tuỳ vai trò:
 
-### Agent đã được dùng thực tế ở đâu?
+- **Người dùng AI:** vào trang của MCP server, xem cần thêm gì vào file JSON, thêm vào là xong. MCP client tự lo phần còn lại. Đó là sức mạnh của MCP.
+- **Người xây AI:** nếu tự làm tool thì phải tự viết mô tả. Nếu dùng MCP server có sẵn nhưng cần tuỳ biến thì phải sửa code của nó.
 
-Giảng viên không chắc về ứng dụng phân tích dữ liệu. Ví dụ rõ ràng: **deep research** (Anthropic, OpenAI, Google, Grok đều có), về bản chất là hệ multi-agent; **agent mode** kết hợp deep research với GUI; các trợ lý lên kế hoạch du lịch. NotebookLM thì giảng viên không chắc có dùng agent không.
+![README của một Slack MCP server](tai-lieu/03-2-project-agent-hoi-web/slides/34-99m52s.jpg)
 
-### Vì sao MCP giảm từ N×M xuống N+M?
+*Ví dụ README của một Slack MCP server trên GitHub, có bảng biến môi trường cấu hình.* Xem thêm mục "MCP: Model Context Protocol" ở [bài giảng tuần 3](03-1-ly-thuyet-agent.md).
+
+### Đăng ký MCP server làm tool thế nào? Server đổi tool thì sao?
+
+Cách đăng ký thường giống nhau và tuỳ client host; ví dụ Anthropic có hướng dẫn nhanh để cài MCP server cho Claude client. Nếu server thay đổi **tương thích ngược** thì không sao. Nếu đổi chữ ký hay tham số đầu vào thì hệ thống sẽ hỏng vì không gửi request thành công được nữa.
+
+### Vì sao MCP giảm tích hợp từ N×M xuống N+M?
 
 ![After MCP: M + N integrations](tai-lieu/03-2-project-agent-hoi-web/slides/42-144m48s.jpg)
 
-Học viên thắc mắc: mỗi công ty vẫn phải viết MCP client, sao không vẫn là N×M? Giải thích:
+Câu hỏi hay gặp: mỗi công ty vẫn phải viết MCP client, sao không vẫn là N×M?
 
-- **Trước MCP:** mỗi công ty muốn dùng Slack phải tự viết hàm gọi Slack API. Một Slack đã có N tích hợp khác nhau, nhân với M dịch vụ.
+- **Trước MCP:** mỗi công ty muốn dùng Slack phải tự viết hàm gọi Slack API. Riêng Slack đã có N tích hợp khác nhau, nhân với M dịch vụ.
 - **Sau MCP:** mỗi dịch vụ viết MCP server **một lần** (M phần việc), mỗi công ty viết **một** MCP client (N phần việc). Một client kết nối được với nhiều server. Tổng cộng là M + N.
 
 MCP server thay cho API, và quan trọng hơn là **chuẩn hoá** cách tương tác. MCP không hoàn hảo: nó thêm khái niệm (client, server, host) và có overhead, nhưng nhìn chung lợi nhiều hơn hại.
 
-![langchain-mcp-adapters: load_mcp_tools rồi create_react_agent](tai-lieu/03-2-project-agent-hoi-web/slides/43-151m20s.jpg)
+### Dùng MCP tool trong LangChain thế nào?
 
-Vì sao project không có phần MCP? Vì một khi hiểu khái niệm thì phần còn lại chỉ là cú pháp, và thay đổi liên tục. Với LangChain, dùng thư viện `langchain-mcp-adapters`:
+Project không có phần MCP vì một khi hiểu khái niệm thì phần còn lại chỉ là cú pháp, và cú pháp thay đổi liên tục. Với LangChain, dùng thư viện `langchain-mcp-adapters`:
+
+![langchain-mcp-adapters: load_mcp_tools rồi create_react_agent](tai-lieu/03-2-project-agent-hoi-web/slides/43-151m20s.jpg)
 
 ```python
 # Create server parameters for stdio connection
@@ -764,59 +753,71 @@ async with stdio_client(server_params) as (read, write):
         agent_response = await agent.ainvoke({"messages": "what's (3 + 5) x 12?"})
 ```
 
-Chỉ cần `load_mcp_tools` rồi tạo ReAct agent như trước với các tool đó.
-
-### LangChain và Ollama có giống nhau không?
-
-Không. **Ollama** chỉ là framework mã nguồn mở để tải và gọi LLM, nó không biết gì về ReAct. **LangChain** cung cấp các khả năng agentic phổ biến (ReAct, tool, memory…) cho cả hệ sinh thái agent.
-
-### Định nghĩa agent và ai chọn tool?
-
-Agent là **một LLM được đặt trong vòng lặp, có quyền dùng tool và có thể có memory** (hội thoại cũ, dữ liệu từ hệ retrieval…). Việc chọn tool đến từ "bộ não" của LLM: mọi thứ được đưa vào context, LLM xử lý tất cả token và quyết định tool nào trong context là ứng viên tốt. Ta thêm giá trị bằng cách quản lý lịch sử hội thoại: bắt đầu bằng system prompt, tool spec, câu hỏi, rồi mỗi lần LLM xuất gì thì nối vào lịch sử, và lịch sử luôn được gửi kèm mỗi request. Về API, chuẩn phổ biến là OpenAI chat completions. Tự viết API riêng cũng được nếu use case đặc thù, nhưng phải tự lo hạ tầng.
-
-### Đánh giá hệ thống nhiều bước thế nào?
-
-Học viên ví dụ một hệ lập kế hoạch học tập (nhận điểm các môn và mục tiêu, phân tích điểm mạnh yếu, lập kế hoạch). Giảng viên thừa nhận rất khó, có nhiều paper về việc vì sao đánh giá agent và multi-agent khó. Không biết lỗi do LLM chọn tool kém, không đủ mạnh, kém với context dài, không theo chỉ dẫn hay không an toàn. Một quyết định gọi tool sai sẽ **tích luỹ lỗi** qua các vòng sau, vì mọi thứ quay lại context window. Chưa có kết luận về cách đánh giá có hệ thống. Cách tốt nhất hiện nay là **đánh giá riêng từng năng lực** của LLM: chọn tool, suy luận, an toàn, nhớ lại từ context. Xem thêm phần đánh giá agent ở [bài giảng tuần 3](03-1-ly-thuyet-agent.md#10-đánh-giá-agent-và-các-framework).
-
-### Context window là gì?
-
-Khi huấn luyện, model được train trên chuỗi có độ dài cố định, ví dụ 4.096 token. Đó là context length hay context window: model xử lý hiệu quả input dài tối đa chừng đó. Nhiều model hiện nay train ở khoảng 100.000 token. System prompt, câu hỏi, tool spec, lịch sử chat, và cả các chunk truy hồi được trong RAG (tham số k), tất cả gộp lại thành context đưa vào LLM.
+Chỉ cần `load_mcp_tools` để biến các method của MCP server thành tool, rồi tạo ReAct agent với các tool đó như trước.
 
 ### Ưu tiên nguồn đáng tin (như AccuWeather) thế nào?
 
-Câu thứ hai của học viên hiểu đúng: việc chọn tool dựa trên phân phối xác suất của token tiếp theo; khi model thấy đến lúc gọi tool thì token đó có xác suất cao. Về ưu tiên nguồn, giảng viên chưa gặp use case này, chỉ chia sẻ suy nghĩ cá nhân:
+Hai hướng đáng thử:
 
-- Ghi trong system prompt bằng tiếng Anh thông thường những nguồn nên ưu tiên.
-- Trước khi đưa observation vào context, gửi riêng phần đó cho một **LLM nhẹ** với system prompt phù hợp để **xếp hạng lại** theo tiêu chí của mình, chỉ giữ top 2–3 kết quả.
+- Ghi trong system prompt, bằng tiếng Anh thông thường, những nguồn nên ưu tiên.
+- Trước khi đưa observation vào context, gửi riêng phần đó cho một **LLM nhẹ** với system prompt phù hợp để **xếp hạng lại** theo tiêu chí của các bạn, chỉ giữ top 2–3 kết quả.
 
-Với vai trò developer thì hoàn toàn chen vào được giữa vòng lặp, vì lúc đó tương tác với LLM đang tạm dừng và kết quả DDGS đang trong tay mình.
+Là developer, các bạn hoàn toàn chen vào được giữa vòng lặp, vì lúc đó tương tác với LLM đang tạm dừng và kết quả DDGS đang nằm trong tay các bạn.
 
-### Lỗi "Invalid Format: Missing 'Action Input:' after 'Action:'"
+### Agent có hỏi lại khi câu hỏi thiếu thông tin không?
 
-Học viên gặp lỗi này khi dùng Gemma3 1B. Giảng viên đoán là do model. Lời khuyên: đổi sang model mạnh hơn về tool calling; chạy thử lời giải đã phát hành để so sánh; và đăng câu hỏi lên portal để người khác cùng hỗ trợ.
+![ChatGPT trả lời "my car is not starting" mà không hỏi lại](tai-lieu/03-2-project-agent-hoi-web/slides/37-115m52s.jpg)
+
+Thường là không. Nếu các bạn hỏi ChatGPT "my car is not starting" mà không nêu hãng xe, nó sẽ tự giả định và trả lời luôn; model của các bạn nhiều khả năng cũng vậy. Các cách để có câu hỏi follow-up:
+
+- **Lúc huấn luyện:** dạy model trên dữ liệu có câu hỏi, câu trả lời và câu hỏi follow-up liên quan; trong reinforcement learning thì thưởng cho những lần model đưa ra câu hỏi phù hợp.
+- **Thêm một model nhẹ** (Gemma3 1B, thậm chí 270M): sau khi có câu trả lời, gửi riêng cho model này để sinh một hai câu hỏi follow-up rồi nối vào output.
+- **Thêm ví dụ vào context:** với chatbot chuyên một lĩnh vực, đưa các ví dụ hỏi đáp có câu hỏi làm rõ vào context. Đây là hướng đáng thử vì các bạn có toàn quyền với phần lõi.
+
+### Gửi prompt tới nhiều model rồi chọn câu trả lời tốt nhất có được không?
+
+![Tìm "monte carlo tree search for inference time scaling"](tai-lieu/03-2-project-agent-hoi-web/slides/35-110m00s.jpg)
+
+Được. Đó là một cách đơn giản để tăng **ngân sách compute lúc inference**: gửi tới nhiều model, giữ câu trả lời tốt nhất, bỏ phần còn lại. Có những kỹ thuật thông minh hơn, đã được chứng minh hiệu quả ở quy mô lớn cả lúc training lẫn inference, ví dụ dùng **Monte Carlo tree search** cho inference-time scaling. Các kỹ thuật này thuộc chủ đề reasoning và thinking model ở [tuần 4](04-1-ly-thuyet-reasoning-model.md).
 
 ### Dữ liệu lai (hoá đơn PDF có bảng và mô tả): embed gì, route thế nào?
 
-- **Embed gì:** embed những gì muốn ảnh hưởng đến retrieval. Nếu chỉ phần mô tả, ghi chú là trọng tâm thì chỉ embed phần đó (số liệu đã có tool database lo). Embed khối lớn thì mất độ chi tiết. Không có đáp án duy nhất, phải thử nghiệm, vì vậy cần một **hệ thống eval** tốt trước. Nhiều công ty giờ xây framework đánh giá trước rồi mới thử các cấu hình.
-- **Route câu hỏi:** mô tả trong system prompt khi nào gửi tới tool nào và để LLM quyết định, hoặc thêm một bước riêng với LLM nhẹ làm **router**. Project 5 có làm một router tương tự.
+- **Embed gì:** embed những gì các bạn muốn ảnh hưởng đến retrieval. Nếu chỉ phần mô tả, ghi chú là trọng tâm thì chỉ embed phần đó (số liệu đã có tool database lo). Embed khối quá lớn thì mất độ chi tiết. Không có đáp án duy nhất, phải thử nghiệm, nên các bạn cần một **hệ thống eval** tốt trước. Nhiều công ty giờ xây framework đánh giá trước rồi mới thử các cấu hình.
+- **Route câu hỏi:** mô tả trong system prompt khi nào gửi tới tool nào và để LLM quyết định, hoặc thêm một bước riêng với một LLM nhẹ làm **router**. Project 5 có làm một router tương tự.
 
-### Tool do nhiều team quản lý, thay đổi riêng rẽ thì sao? Viết unit test thế nào?
+### Đánh giá hệ thống agent nhiều bước thế nào?
 
-Khi tool thay đổi, phải cập nhật agent: cập nhật nếu LangChain cho phép, hoặc khởi tạo lại agent với tool mới. Bên dưới không có gì khác: chỉ là cập nhật system prompt chứa spec của tool. Unit test cho ứng dụng AI là một mô thức khác với kỹ thuật phần mềm truyền thống, ví dụ một test kiểm tra prompt không vượt context window của LLM. Giảng viên hứa tìm và chia sẻ bài viết về chủ đề này.
+Rất khó, và có nhiều paper bàn về việc vì sao đánh giá agent và multi-agent khó. Lấy ví dụ một hệ lập kế hoạch học tập (nhận điểm các môn và mục tiêu, phân tích điểm mạnh yếu, lập kế hoạch): khi kết quả sai, các bạn không biết lỗi do LLM chọn tool kém, không đủ mạnh, kém với context dài, không theo chỉ dẫn hay không an toàn. Một quyết định gọi tool sai sẽ **tích luỹ lỗi** qua các vòng sau, vì mọi thứ quay lại context window. Chưa có cách đánh giá hệ thống nào được thống nhất. Cách tốt nhất hiện nay là **đánh giá riêng từng năng lực** của LLM: chọn tool, suy luận, an toàn, nhớ lại từ context. Xem thêm mục "Đánh giá agent và các framework" ở [bài giảng tuần 3](03-1-ly-thuyet-agent.md).
 
----
+### Làm sao giảm độ trễ (10 giây trở lên)?
 
-## 9. Tóm tắt nhanh
+Khi các bạn chạy cục bộ trên CPU, hệ thống sẽ chậm. Chuyển sang GPU như H100 sẽ nhanh hơn rất nhiều (các bạn có thể thử model nhỏ trên Google Colab có GPU để thấy khác biệt). Perplexity nhanh vì dùng nhiều máy và GPU mạnh. Khi có nhiều request đồng thời thì cần thêm GPU và một load balancer để phân phối. Agent và thinking model vốn chậm hơn vì có vòng lặp: deep research có thể mất 20 phút trở lên, nút thắt là việc qua lại giữa tìm kiếm web, thu kết quả, gửi cho LLM và LLM suy nghĩ.
 
-- **Project 3** xây một Ask-the-Web agent kiểu Perplexity đơn giản, chạy cục bộ với môi trường conda `web_agent` (LangChain 0.3.x cố định, `ddgs`, `openai`, FastAPI) và Ollama.
+### Streaming token hoạt động thế nào?
+
+Cách đơn giản nhất là sinh xong hết rồi mới hiện. Streaming (như ChatGPT) là hiện từng token ngay khi model sinh ra, với điều kiện không phải thinking model đang ở pha suy nghĩ. Đây là chuyện UI, không đổi logic của agent. Nó tự nhiên vì model vốn sinh từng token một.
+
+### Có cache context không?
+
+![vLLM: Automatic Prefix Caching](tai-lieu/03-2-project-agent-hoi-web/slides/41-141m12s.jpg)
+
+Hệ thống production gần như luôn có caching. Hệ thống giữ cache các phần context hay gặp. Nếu một phần context đã thấy trước đó thì không phải tính lại key, value mà lấy từ cache, nên nhanh hơn. Dùng API cũng rẻ hơn vì phần được cache tính giá thấp hơn. Để hiểu cách hệ thống nhận ra phần trùng, hãy đọc trang **vLLM Automatic Prefix Caching**: vLLM băm mỗi block KV cache theo token trong block và token của phần prefix trước nó.
+
+### Agent đã được dùng thực tế ở đâu?
+
+Ví dụ rõ ràng nhất là **deep research** (Anthropic, OpenAI, Google, Grok đều có), về bản chất là hệ multi-agent. Ngoài ra có **agent mode** kết hợp deep research với thao tác trên giao diện đồ hoạ, và các trợ lý lên kế hoạch du lịch.
+
+## Tóm tắt
+
 - **Agent = LLM + vòng lặp + tập hàm** (thêm memory là lịch sử hội thoại). Bộ não là LLM, phần mềm chỉ điều phối.
-- **Tool calling từ đầu:** viết hàm → system prompt quy định định dạng `TOOL_CALL:{"name": ..., "args": {...}}` + `TOOLS_SPEC` → gọi `client.chat.completions.create` qua endpoint OpenAI của Ollama (`http://localhost:11434/v1`) → parse bằng regex, `json.loads`, gọi `globals()[fn_name](**args)`.
-- **Chuẩn hoá:** quy ước type hint và docstring, `to_schema(fn)` dùng `inspect.signature` để sinh schema (name, description, parameters, required) cho mọi hàm, gửi `json.dumps(list_schema)` trong system message.
-- **Kích thước model quyết định:** Gemma3 1B làm được ví dụ đơn giản nhưng hỏng khi schema phức tạp hơn; Llama 3.2 3B tốt hơn và gọi được hai tool; với agent LangChain cần `gemma3` bản lớn hơn hoặc `llama3`. Nên thử họ Qwen và lọc model có nhãn **Tools** trên Ollama.
-- **LangChain:** `@tool` + `ChatOllama` + `initialize_agent(tools, llm, agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION, verbose=True)` + `agent.invoke({"input": ...})`. Tool phải nhận một tham số và có docstring, nên dùng hàm bọc (`get_weather`, `web_search`). LangChain tự dựng system prompt ReAct và tìm `Action:`, `Final Answer:`; model yếu sẽ gây lỗi output parsing.
+- **Môi trường:** conda `web_agent` (LangChain 0.3.x cố định, `ddgs`, `openai`, FastAPI) và Ollama chạy cục bộ.
+- **Tool calling tự viết:** viết hàm → system prompt quy định định dạng `TOOL_CALL:{"name": ..., "args": {...}}` + `TOOLS_SPEC` → gọi `client.chat.completions.create` qua endpoint OpenAI của Ollama (`http://localhost:11434/v1`) → parse bằng regex, `json.loads`, gọi `globals()[fn_name](**args)`.
+- **Chuẩn hoá:** quy ước type hint và docstring; `to_schema(fn)` dùng `inspect.signature` để sinh schema (name, description, parameters, required) cho mọi hàm, gửi `json.dumps(list_schema)` trong system message.
+- **Kích thước model quyết định:** Gemma3 1B làm được ví dụ đơn giản nhưng hỏng khi schema phức tạp hơn; Llama 3.2 3B tốt hơn và gọi được hai tool; agent LangChain cần `gemma3` latest hoặc `llama3`. Thử họ Qwen và lọc model có nhãn **Tools** trên Ollama, chọn model lớn nhất máy chạy được.
+- **LangChain:** `@tool` + `ChatOllama` + `initialize_agent(tools, llm, agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION, verbose=True)` + `agent.invoke({"input": ...})`. Tool phải nhận một tham số và có docstring, nên dùng hàm bọc (`get_weather`, `web_search`). LangChain tự dựng system prompt ReAct và tìm `Action:`, `Final Answer:`; model yếu gây lỗi output parsing.
 - **Web search:** `DDGS().text(query, max_results=10)` trả tiêu đề và link. Agent tìm, quan sát, tìm tiếp rồi trả lời, nhưng chất lượng phụ thuộc vào nguồn: context engineering và bước kiểm chứng là điều làm nên khác biệt của Perplexity.
-- **UI:** backend FastAPI (`POST /ask` gọi `agent.invoke`, CORS cho `localhost:5173`) chạy bằng `uvicorn app:app --reload --port 8000` trong thư mục `backend`, frontend React chạy bằng `npm run dev`.
-- **Hỏi đáp:** MCP giảm tích hợp từ N×M xuống N+M nhờ chuẩn hoá; nhiều tool thì dùng retrieval chọn top tool; production cần GPU, load balancer, prefix caching; đánh giá agent nhiều bước còn khó, nên đánh giá riêng từng năng lực của LLM.
+- **UI:** backend FastAPI (`POST /ask` gọi `agent.invoke`, CORS cho `localhost:5173`) chạy bằng `uvicorn app:app --reload --port 8000` trong thư mục `backend`; frontend React chạy bằng `npm run dev`.
+- **Mở rộng:** MCP giảm tích hợp từ N×M xuống N+M nhờ chuẩn hoá, dùng trong LangChain qua `langchain-mcp-adapters`; nhiều tool thì dùng retrieval chọn top tool; production cần GPU, load balancer, prefix caching; đánh giá agent nhiều bước còn khó, nên đánh giá riêng từng năng lực của LLM.
 
 ---
 

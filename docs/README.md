@@ -12,11 +12,11 @@ Mọi bài học (file `.md`) nằm chung trong thư mục này. Đầu và cu�
 Tài liệu đi kèm từng bài nằm trong `tai-lieu/<tên bài>/`:
 
 - `slides/` chứa ảnh slide và màn hình code cắt từ video, tên file ghi mốc thời gian trong video.
-- `transcript.txt` là lời giảng tiếng Anh do máy tự phiên âm nên có chỗ sai. `transcript.json` là bản có mốc thời gian.
+- `transcript.txt` / `transcript.json` là bản ghi lời giảng gốc (tiếng Anh) để tra cứu khi cần.
 
 | Bước | Bài | Nội dung chính |
 |---|---|---|
-| 0 | [Giới thiệu khoá học](00-gioi-thieu-khoa-hoc.md) | Cách khoá học vận hành, lịch học, mẹo học tốt |
+| 0 | [Cách học khoá này hiệu quả](00-gioi-thieu-khoa-hoc.md) | Nguyên tắc học, các chủ đề nối với nhau thế nào, tech stack, mẹo học |
 | **Tuần 1** | | |
 | 1.1 | [Lý thuyết: nền tảng LLM](01-1-ly-thuyet-nen-tang-llm.md) | Tokenization, Transformer, pre-training, SFT, RLHF, đánh giá LLM |
 | 1.2 | [Project: LLM Playground](01-2-project-llm-playground.md) | Tokenization, từ linear layer đến GPT-2, logits và top-k, sinh văn bản với Hugging Face |
@@ -33,4 +33,4 @@ Tài liệu đi kèm từng bài nằm trong `tai-lieu/<tên bài>/`:
 | 5.1 | [Lý thuyết: sinh ảnh và video](05-1-ly-thuyet-sinh-anh-video.md) | VAE, GAN, diffusion, U-Net/DiT, text-to-image, text-to-video |
 | 5.2 | [Project: agent sinh ảnh và video](05-2-project-agent-sinh-anh-video.md) | Stable Diffusion XL, text-to-video, agent chọn model phù hợp, giao diện Gradio |
 | **Cuối khoá** | | |
-| 6 | [Demo capstone](06-demo-capstone.md) | 10 dự án cuối khoá của học viên, để lấy ý tưởng |
+| 6 | [Học từ 10 dự án capstone](06-demo-capstone.md) | Bài toán, kiến trúc, tech stack và bài học từ 10 dự án thực tế |

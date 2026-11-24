@@ -1,46 +1,62 @@
-# Week 1: LLM Foundations — Tổng hợp slide và bài học
+# Tuần 1: Nền tảng LLM — từ dữ liệu Internet đến chatbot
 
 [← Bài trước](00-gioi-thieu-khoa-hoc.md) · [Mục lục](README.md) · [Bài tiếp →](01-2-project-llm-playground.md)
 
-- **Nguồn:** video `llm_foundation.mp4` (3 giờ 16 phút), transcript tiếng Anh trong `tai-lieu/01-1-ly-thuyet-nen-tang-llm/transcript.txt`.
-- **Slide:** 87 ảnh chụp màn hình trong thư mục `slides/`, tên file có dạng `số thứ tự - mốc thời gian trong video`.
-- **Lưu ý:** transcript được phiên âm tự động nên có vài chỗ sai chính tả (ví dụ "SFD" là SFT, "grid research" là greedy search). Bài này đã sửa theo nội dung slide.
+Mọi thứ các bạn sẽ làm trong khoá này (agent, reasoning model, công cụ viết code, công cụ năng suất) đều xây trên một nền móng chung: mô hình ngôn ngữ lớn (LLM). Bài này đi trọn vòng đời của một LLM: dữ liệu được thu thập và làm sạch ra sao, văn bản biến thành số thế nào, mô hình được cấu tạo và huấn luyện ra sao, làm sao để nó sinh văn bản, làm sao để nó biết trả lời câu hỏi, cách đánh giá nó, và cuối cùng một chatbot như ChatGPT được ghép từ những thành phần nào. Hiểu chắc phần này, các bạn sẽ thấy các bài sau (prompt, RAG, agent, reasoning) chỉ là những lớp xây thêm lên trên.
 
 ## Mục lục
 
-1. [Tổng quan về LLM](#1-tổng-quan-về-llm) (00:00)
-2. [Pre-training: chuẩn bị dữ liệu](#2-pre-training-chuẩn-bị-dữ-liệu) (12:50)
-3. [Tokenization](#3-tokenization) (34:30)
-4. [Kiến trúc mô hình](#4-kiến-trúc-mô-hình) (64:40)
-5. [Huấn luyện mô hình](#5-huấn-luyện-mô-hình) (96:00)
-6. [Sinh văn bản](#6-sinh-văn-bản-text-generation) (109:30)
-7. [Post-training: SFT](#7-post-training-supervised-fine-tuning-sft) (139:30)
-8. [Post-training: RL và RLHF](#8-post-training-reinforcement-learning-và-rlhf) (156:30)
-9. [Đánh giá LLM](#9-đánh-giá-llm) (176:00)
-10. [Thiết kế hệ thống chatbot](#10-thiết-kế-hệ-thống-chatbot) (188:50)
-11. [Tóm tắt nhanh](#11-tóm-tắt-nhanh)
+- [Mục tiêu](#mục-tiêu)
+- [Chuẩn bị](#chuẩn-bị)
+- [1. LLM là gì và được xây dựng như thế nào](#1-llm-là-gì-và-được-xây-dựng-như-thế-nào)
+- [2. Pre-training, bước 1: chuẩn bị dữ liệu](#2-pre-training-bước-1-chuẩn-bị-dữ-liệu)
+- [3. Tokenization: biến văn bản thành số](#3-tokenization-biến-văn-bản-thành-số)
+- [4. Kiến trúc mô hình: từ mạng nơ-ron đến Transformer](#4-kiến-trúc-mô-hình-từ-mạng-nơ-ron-đến-transformer)
+- [5. Huấn luyện: dạy mô hình dự đoán token kế tiếp](#5-huấn-luyện-dạy-mô-hình-dự-đoán-token-kế-tiếp)
+- [6. Sinh văn bản: từ xác suất đến câu chữ](#6-sinh-văn-bản-từ-xác-suất-đến-câu-chữ)
+- [7. Post-training, bước 1: Supervised Fine-Tuning (SFT)](#7-post-training-bước-1-supervised-fine-tuning-sft)
+- [8. Post-training, bước 2: Reinforcement Learning và RLHF](#8-post-training-bước-2-reinforcement-learning-và-rlhf)
+- [9. Đánh giá LLM](#9-đánh-giá-llm)
+- [10. Thiết kế hệ thống chatbot](#10-thiết-kế-hệ-thống-chatbot)
+- [Lỗi thường gặp và mẹo](#lỗi-thường-gặp-và-mẹo)
+- [Câu hỏi thường gặp](#câu-hỏi-thường-gặp)
+- [Tài liệu đọc thêm](#tài-liệu-đọc-thêm)
+- [Tóm tắt](#tóm-tắt)
+
+## Mục tiêu
+
+Sau bài này, các bạn sẽ:
+
+- Phân biệt được hai giai đoạn **pre-training** và **post-training**, biết mỗi giai đoạn cần dữ liệu, tài nguyên gì và cho ra mô hình nào.
+- Hiểu pipeline dữ liệu (crawl, làm sạch, tokenization) và vì sao mọi LLM hiện đại dùng **subword tokenizer** như BPE.
+- Nắm được cấu tạo của một LLM: mạng nơ-ron, linear layer, **decoder-only Transformer**, embedding và lớp đầu ra.
+- Giải thích được cách huấn luyện (loss và optimization) và các thuật toán sinh văn bản (greedy, beam, top-k, **top-p**, temperature).
+- Hiểu SFT, RL và **RLHF** biến một base model chỉ biết viết tiếp thành một trợ lý biết trả lời.
+- Biết các cách đánh giá LLM và các thành phần chính của một hệ thống chatbot.
+
+## Chuẩn bị
+
+- Kiến thức Python cơ bản để đọc được các đoạn code minh hoạ.
+- Một môi trường notebook (Jupyter hoặc Colab) nếu các bạn muốn tự chạy thử: cài `tiktoken` để thử tokenizer, và `transformers` để thử sinh văn bản với GPT-2.
+- Không cần nền tảng toán sâu: bài này giải thích các khái niệm ở mức trực giác.
 
 ---
 
-## 1. Tổng quan về LLM
+## 1. LLM là gì và được xây dựng như thế nào
 
-![Mục lục tuần 1](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/01-00m32s.jpg)
+![Định nghĩa LLM và các chatbot phổ biến](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/02-02m00s.jpg)
 
-Tuần 1 đặt nền móng cho cả khoá: agent, reasoning model, công cụ viết code, công cụ năng suất đều xây trên LLM. Nội dung gồm tổng quan, pre-training, post-training, đánh giá, thiết kế hệ thống và Project 1 (tự dựng một LLM playground bằng Python).
+**LLM là một mô hình AI có thể hiểu và sinh văn bản.** Khi được huấn luyện tốt, các bạn có thể hỏi nó, hỏi tiếp, và trò chuyện với nó qua nhiều lượt. Các chatbot phổ biến: ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Grok (xAI), Meta AI (Meta).
 
-![LLM là gì](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/02-02m00s.jpg)
+![ChatGPT trả lời câu hỏi "Where is Paris?"](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/03-04m24s.jpg)
 
-**LLM là một mô hình AI có thể hiểu và sinh văn bản.** Khi được huấn luyện tốt, ta có thể hỏi, hỏi tiếp, và trò chuyện với nó. Các chatbot phổ biến: ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Grok (xAI), Meta AI (Meta).
+![Claude trả lời cùng câu hỏi "Where is Paris?"](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/04-05m36s.jpg)
 
-![ChatGPT trả lời "Where is Paris?"](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/03-04m24s.jpg)
+Nếu các bạn gõ cùng một câu "Where is Paris?" vào nhiều chatbot, tất cả đều trả lời đúng, nhưng chúng sẽ khác nhau về giọng văn, cấu trúc và mức chi tiết. Với câu hỏi khó hơn, một số mô hình sẽ trả lời sai, đó là lý do có mô hình mạnh hơn mô hình khác, và thứ hạng thay đổi liên tục khi các công ty ra mô hình mới.
 
-![Claude trả lời cùng câu hỏi](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/04-05m36s.jpg)
+### Hai giai đoạn: pre-training và post-training
 
-Giảng viên gõ cùng một câu "Where is Paris?" vào nhiều chatbot. Tất cả đều trả lời đúng, nhưng khác nhau về giọng văn, cấu trúc và mức chi tiết. Với câu hỏi khó hơn, một số mô hình sẽ trả lời sai, đó là lý do có mô hình mạnh hơn mô hình khác, và thứ hạng thay đổi liên tục khi các công ty ra mô hình mới.
-
-### LLM được xây dựng như thế nào
-
-![Hai giai đoạn: pre-training và post-training](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/05-09m20s.jpg)
+![Hai giai đoạn xây dựng LLM: pre-training và post-training](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/05-09m20s.jpg)
 
 | | Pre-training | Post-training |
 |---|---|---|
@@ -50,23 +66,25 @@ Giảng viên gõ cùng một câu "Where is Paris?" vào nhiều chatbot. Tất
 | Chi phí | Rất đắt | Rẻ hơn nhiều |
 | Kết quả | **Base model**: có kiến thức ngầm về thế giới | **Final model**: dùng để triển khai chatbot |
 
-![Chi phí huấn luyện theo báo cáo Stanford AI Index](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/06-11m36s.jpg)
+![Chi phí huấn luyện các mô hình theo báo cáo Stanford AI Index](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/06-11m36s.jpg)
 
-Theo báo cáo AI Index của Stanford, huấn luyện GPT-3 (175 tỷ tham số) tốn dưới 10 triệu USD, còn GPT-4 và Gemini Ultra tốn cỡ hàng trăm triệu USD. Vì vậy chỉ các công ty lớn hoặc startup được rót vốn mạnh mới làm được pre-training.
+Theo báo cáo AI Index của Stanford, huấn luyện GPT-3 (175 tỷ tham số) tốn dưới 10 triệu USD, còn GPT-4 và Gemini Ultra tốn cỡ hàng trăm triệu USD. Vì vậy chỉ các công ty lớn hoặc startup được rót vốn mạnh mới làm được pre-training. Post-training thì rẻ hơn nhiều, nằm trong tầm tay của nhiều tổ chức hơn.
 
-![Final model trả lời người dùng](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/07-12m48s.jpg)
+![Final model trả lời yêu cầu của người dùng](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/07-12m48s.jpg)
 
 Sau hai giai đoạn, final model là thứ được triển khai để trả lời người dùng (ví dụ: "Tell me a short joke" → "Why was the math book sad? Too many problems.").
 
+Các phần 2 đến 6 đi qua pre-training (dữ liệu, kiến trúc, huấn luyện, sinh văn bản); phần 7 và 8 đi qua post-training.
+
 ---
 
-## 2. Pre-training: chuẩn bị dữ liệu
+## 2. Pre-training, bước 1: chuẩn bị dữ liệu
 
-Chuẩn bị dữ liệu có ba bước: **crawl Internet → làm sạch dữ liệu → tokenization**.
+Chuẩn bị dữ liệu có ba bước: **crawl Internet → làm sạch dữ liệu → tokenization**. Phần này nói về hai bước đầu; tokenization có phần riêng ngay sau.
 
 ### 2.1 Crawl Internet
 
-![Web crawler đơn giản bằng Python](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/08-17m04s.jpg)
+![Web crawler đơn giản viết bằng Python](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/08-17m04s.jpg)
 
 Web crawler là phần mềm bắt đầu từ một vài URL gốc, tải nội dung, tìm các link đi ra, rồi lặp lại với các link đó. Logic cốt lõi chỉ gồm:
 
@@ -76,18 +94,18 @@ Web crawler là phần mềm bắt đầu từ một vài URL gốc, tải nội
 
 Crawler thực tế phức tạp hơn nhiều, nhưng đều dựa trên logic này.
 
-![Hai cách crawl](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/09-18m08s.jpg)
+![Hai cách lấy dữ liệu: tự crawl hoặc dùng kho crawl công khai](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/09-18m08s.jpg)
 
-Có hai cách:
+Có hai cách lấy dữ liệu:
 
 - **Tự crawl** (OpenAI, Anthropic): linh hoạt hơn, phù hợp công ty lớn.
 - **Dùng kho dữ liệu crawl công khai** như Common Crawl: phù hợp thử nghiệm nhanh, startup, công ty nhỏ.
 
-![Bài báo GPT-2 mô tả việc tự crawl](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/10-18m48s.jpg)
+![Đoạn trong bài báo GPT-2 mô tả việc OpenAI tự crawl](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/10-18m48s.jpg)
 
 Bài báo GPT-2 viết rõ OpenAI tự tạo một bản web scrape chú trọng chất lượng tài liệu (bộ WebText).
 
-![Trang tải dữ liệu Common Crawl](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/11-19m52s.jpg)
+![Trang tải dữ liệu của Common Crawl](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/11-19m52s.jpg)
 
 **Common Crawl** là tổ chức phi lợi nhuận crawl web từ 2007, mỗi đợt khoảng 2,7 tỷ trang, 200–400 TiB nội dung HTML, và phát hành đợt mới mỗi 1–2 tháng.
 
@@ -95,7 +113,7 @@ Bài báo GPT-2 viết rõ OpenAI tự tạo một bản web scrape chú trọng
 
 ![HTML thô chứa nhiều thẻ không cần thiết](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/12-22m00s.jpg)
 
-![Data cleaning: từ HTML sang văn bản sạch](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/13-23m36s.jpg)
+![Data cleaning: từ HTML thô sang văn bản sạch](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/13-23m36s.jpg)
 
 HTML thô có nhiều vấn đề cần xử lý:
 
@@ -103,19 +121,19 @@ HTML thô có nhiều vấn đề cần xử lý:
 - **Trùng lặp**: cùng một tin được đăng lại ở rất nhiều trang. Nếu mô hình thấy đi thấy lại, nó sẽ học thuộc lòng thay vì học kiến thức.
 - **Nội dung không an toàn hoặc không hữu ích** cần loại bỏ.
 
-Các bộ dữ liệu đã làm sạch từ Common Crawl: **C4** (Google), **Dolma**, **RefinedWeb**, **FineWeb**.
+Các bạn không phải tự làm từ đầu: đã có nhiều bộ dữ liệu làm sạch từ Common Crawl như **C4** (Google), **Dolma**, **RefinedWeb**, **FineWeb**.
 
-![C4 trên Hugging Face](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/14-25m36s.jpg)
+![Bộ dữ liệu C4 trên Hugging Face](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/14-25m36s.jpg)
 
 C4 là phiên bản làm sạch của Common Crawl, từng là điểm khởi đầu của nhiều LLM đời đầu. Sau khi làm sạch, dữ liệu là một bảng gồm cột `text` và cột `url`.
 
-![Thành phần của Dolma](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/15-27m44s.jpg)
+![Thành phần các nguồn dữ liệu của Dolma](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/15-27m44s.jpg)
 
 Dolma có khoảng 3 nghìn tỷ token, lấy không chỉ từ Common Crawl mà còn từ GitHub (code), Reddit, Semantic Scholar (bài báo), sách và Wikipedia.
 
-![Pipeline của FineWeb](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/16-29m20s.jpg)
+![Pipeline làm sạch dữ liệu của FineWeb](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/16-29m20s.jpg)
 
-**Pipeline FineWeb** (Hugging Face, công khai toàn bộ chi tiết):
+**Pipeline FineWeb** (Hugging Face, công khai toàn bộ chi tiết) là ví dụ tốt để hiểu một pipeline làm sạch thực tế:
 
 1. **URL filtering**: loại URL thuộc danh sách chặn.
 2. **Text extraction**: rút văn bản thật từ HTML.
@@ -127,32 +145,32 @@ Dolma có khoảng 3 nghìn tỷ token, lấy không chỉ từ Common Crawl mà
 
 Kết quả: 44 TB dung lượng, khoảng 15 nghìn tỷ token.
 
-![Danh sách chặn URL theo danh mục](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/17-29m44s.jpg)
+![Danh sách chặn URL chia theo danh mục](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/17-29m44s.jpg)
 
 Danh sách chặn chia theo danh mục (ví dụ nội dung người lớn). Việc chọn danh mục nào khá chủ quan, mỗi công ty một khác.
 
-![FineWeb sau khi làm sạch](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/18-32m24s.jpg)
+![Dữ liệu FineWeb sau khi làm sạch](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/18-32m24s.jpg)
 
-Dữ liệu sạch cuối cùng chỉ là một khối văn bản khổng lồ, đủ mọi chủ đề. Ta không cần tự viết pipeline; có thể bắt đầu từ một bộ mã nguồn mở như FineWeb.
+Dữ liệu sạch cuối cùng chỉ là một khối văn bản khổng lồ, đủ mọi chủ đề. Nếu cần dữ liệu pre-training, mình khuyên các bạn bắt đầu từ một bộ mã nguồn mở như FineWeb thay vì tự viết pipeline.
 
 ---
 
-## 3. Tokenization
+## 3. Tokenization: biến văn bản thành số
 
 ![Tokenization: từ văn bản sang dãy số](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/19-33m20s.jpg)
 
 Mô hình học máy không nhận văn bản, chỉ nhận số. **Tokenization** chuyển văn bản sạch thành một dãy số rời rạc.
 
-### Hai pha của tokenizer
+### 3.1 Hai pha của tokenizer
 
-![Pha huấn luyện tokenizer](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/20-35m44s.jpg)
+![Pha huấn luyện tokenizer: text splitting và building vocabulary](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/20-35m44s.jpg)
 
 **Pha huấn luyện** (chạy một lần trên dữ liệu):
 
 - **Text splitting**: áp dụng một logic để cắt văn bản thành đơn vị nhỏ, gọi là **token**.
 - **Building vocabulary**: liệt kê mọi token duy nhất và gán cho mỗi token một ID.
 
-![Pha suy luận](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/21-40m16s.jpg)
+![Pha suy luận: encode và decode](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/21-40m16s.jpg)
 
 **Pha suy luận**:
 
@@ -161,11 +179,11 @@ Mô hình học máy không nhận văn bản, chỉ nhận số. **Tokenization
 
 Các thuật toán tokenization khác nhau chủ yếu ở logic cắt văn bản.
 
-### Ba loại tokenizer
+### 3.2 Ba loại tokenizer
 
-![Word-level, character-level, subword-level](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/22-45m28s.jpg)
+![Word-level, character-level và subword-level tokenization](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/22-45m28s.jpg)
 
-![So sánh vocabulary của ba loại](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/24-52m48s.jpg)
+![So sánh kích thước vocabulary của ba loại tokenizer](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/24-52m48s.jpg)
 
 | Loại | Cách cắt | Vocabulary | Hạn chế |
 |---|---|---|---|
@@ -175,9 +193,9 @@ Các thuật toán tokenization khác nhau chủ yếu ở logic cắt văn bả
 
 Subword-level giữ các từ phổ biến ("the", "of", "home") thành token riêng, và tách các phần lặp lại nhiều ("ing", "ed", "able") thành token riêng, nên "walking" thành "walk" + "ing".
 
-### Byte Pair Encoding (BPE)
+### 3.3 Byte Pair Encoding (BPE)
 
-![Minh hoạ thuật toán BPE](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/23-49m36s.jpg)
+![Minh hoạ thuật toán BPE gộp dần các cặp token](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/23-49m36s.jpg)
 
 BPE là thuật toán subword phổ biến nhất (GPT-2, Llama 3 đều dùng biến thể của nó):
 
@@ -186,17 +204,17 @@ BPE là thuật toán subword phổ biến nhất (GPT-2, Llama 3 đều dùng b
 3. Gộp cặp đó thành token mới (ví dụ "u" + "g" → "ug").
 4. Lặp lại đến khi vocabulary đạt kích thước mong muốn (ví dụ 50.000).
 
-Nhờ đó ta kiểm soát hoàn toàn kích thước vocabulary.
+Vì ta tự quyết khi nào dừng gộp, BPE cho phép kiểm soát hoàn toàn kích thước vocabulary.
 
-### Công cụ thực hành
+### 3.4 Thực hành với tokenizer
 
-![Tiktokenizer trực quan hoá token](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/25-58m08s.jpg)
+![Tiktokenizer trực quan hoá cách một câu bị cắt thành token](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/25-58m08s.jpg)
 
-Trang **tiktokenizer.vercel.app** cho thấy một câu được cắt thành token nào và ID gì. Chuỗi ký tự vô nghĩa sẽ bị cắt thành nhiều mảnh nhỏ vì không có token nào ứng với nó.
+Trang **tiktokenizer.vercel.app** cho thấy một câu được cắt thành những token nào và mỗi token có ID gì. Nếu các bạn gõ một chuỗi ký tự vô nghĩa, các bạn sẽ thấy nó bị cắt thành nhiều mảnh nhỏ vì không có token nào ứng với cả chuỗi.
 
-![Thư viện tiktoken](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/26-59m12s.jpg)
+![Thư viện tiktoken của OpenAI](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/26-59m12s.jpg)
 
-![Dùng tiktoken trong notebook](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/27-62m16s.jpg)
+![Dùng tiktoken để encode và decode trong notebook](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/27-62m16s.jpg)
 
 Thư viện **tiktoken** của OpenAI là một BPE tokenizer nhanh (nhanh hơn 3–6 lần so với các lựa chọn khác) và đi kèm tokenizer đã huấn luyện sẵn:
 
@@ -208,17 +226,23 @@ tokenizer.decode([40, 3047, 7342, 7524, 0])
 tokenizer.n_vocab                                     # khoảng 200.000
 ```
 
-Mỗi mô hình dùng tokenizer khác nhau, nên cùng một câu cho ra dãy ID khác nhau. Trong thực tế ta hiếm khi phải tự cài BPE hay tự huấn luyện tokenizer.
+- `encoding_for_model("gpt-4o")` lấy đúng tokenizer mà GPT-4o dùng (encoding `o200k_base`).
+- `encode` trả về dãy ID; `decode` đi ngược lại, khôi phục câu gốc.
+- `n_vocab` cho biết kích thước vocabulary, khoảng 200.000 token, nằm đúng trong khoảng điển hình của subword tokenizer.
+
+Mỗi mô hình dùng tokenizer khác nhau, nên cùng một câu cho ra dãy ID khác nhau. Trong thực tế các bạn hiếm khi phải tự cài BPE hay tự huấn luyện tokenizer; chỉ cần dùng đúng tokenizer của mô hình.
 
 ---
 
-## 4. Kiến trúc mô hình
+## 4. Kiến trúc mô hình: từ mạng nơ-ron đến Transformer
 
-![Bước 2: kiến trúc mô hình](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/28-65m36s.jpg)
+![Vị trí của kiến trúc mô hình trong pipeline pre-training](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/28-65m36s.jpg)
+
+Có dữ liệu dạng số rồi, bước tiếp theo là chọn mô hình sẽ học từ nó. Ta đi từ khái niệm mạng nơ-ron cơ bản lên đến kiến trúc của một LLM hoàn chỉnh.
 
 ### 4.1 Mạng nơ-ron là gì
 
-![Mục tiêu của mô hình ML: học ánh xạ từ đầu vào sang đầu ra](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/29-68m48s.jpg)
+![Mục tiêu của mô hình học máy: học ánh xạ từ đầu vào sang đầu ra](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/29-68m48s.jpg)
 
 Hầu hết mô hình học máy đều **học một ánh xạ từ đầu vào x sang đầu ra y**:
 
@@ -228,9 +252,9 @@ Hầu hết mô hình học máy đều **học một ánh xạ từ đầu vào
 
 Mọi thứ đều quy về số. **Mạng nơ-ron là một chuỗi các phép biến đổi có tham số, ánh xạ đầu vào thành đầu ra.** Tham số được học trong quá trình huấn luyện.
 
-![Ví dụ phép biến đổi: tổng có trọng số](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/30-70m48s.jpg)
+![Ví dụ phép biến đổi đơn giản: tổng có trọng số](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/30-70m48s.jpg)
 
-![Mạng nơ-ron gồm nhiều layer nối tiếp](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/31-71m36s.jpg)
+![Mạng nơ-ron gồm nhiều layer nối tiếp nhau](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/31-71m36s.jpg)
 
 Phép biến đổi đơn giản nhất là tổng có trọng số: `w1*x1 + w2*x2 + w3*x3 + w4*x4`. Thực tế mạng có nhiều layer, mỗi layer biến đầu vào thành một biểu diễn trung gian rồi chuyển cho layer sau.
 
@@ -238,21 +262,21 @@ Phép biến đổi đơn giản nhất là tổng có trọng số: `w1*x1 + w2
 
 ![Linear layer: y = xW + b](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/32-72m24s.jpg)
 
-![Bên trong linear layer](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/33-75m44s.jpg)
+![Bên trong linear layer: mỗi đường nối là một trọng số](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/33-75m44s.jpg)
 
 **Linear layer** là khối xây dựng cơ bản nhất: `y = xW + b`, với `W` (weights) và `b` (bias) là tham số học được. Đầu vào 4 số, đầu ra 1 số thì `W` có kích thước 1×4. Nếu vẽ đầu vào và đầu ra thành các vòng tròn (nơ-ron) thì mỗi đường nối là một trọng số, đó là nguồn gốc cái tên "neural network". Về bản chất, linear layer chỉ là một biểu thức toán học.
 
-![Các loại layer khác](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/34-76m32s.jpg)
+![Các loại layer khác trong mạng nơ-ron](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/34-76m32s.jpg)
 
 Còn nhiều loại layer khác: convolution (hợp với ảnh), activation, normalization, attention, embedding, softmax. Chúng chỉ khác nhau ở công thức biến đổi.
 
-### 4.3 Mạng nơ-ron là một biểu thức toán học dài
+### 4.3 Cả mạng là một biểu thức toán học dài
 
-![Chuỗi các linear layer](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/35-77m52s.jpg)
+![Chuỗi các linear layer xếp chồng](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/35-77m52s.jpg)
 
-![Cả mạng viết thành một biểu thức](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/36-80m00s.jpg)
+![Cả mạng nơ-ron viết thành một biểu thức duy nhất](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/36-80m00s.jpg)
 
-Xếp chồng nhiều layer thì cả mạng vẫn chỉ là một biểu thức toán học dài gồm các phép nhân và cộng, tính y từ x và mọi trọng số.
+Xếp chồng nhiều layer thì cả mạng vẫn chỉ là một biểu thức toán học dài gồm các phép nhân và cộng, tính y từ x và mọi trọng số. Đây là trực giác quan trọng: dù LLM có hàng trăm tỷ tham số, nó vẫn chỉ là một hàm số rất lớn.
 
 ### 4.4 Transformer và decoder-only Transformer
 
@@ -260,20 +284,20 @@ Xếp chồng nhiều layer thì cả mạng vẫn chỉ là một biểu thức
 
 Năm 2017, Google công bố bài báo "Attention Is All You Need", giới thiệu **Transformer**: một cách kết hợp các layer đặc biệt hiệu quả. Bài toán ban đầu là dịch máy.
 
-![Encoder và decoder](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/38-82m48s.jpg)
+![Encoder và decoder trong Transformer](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/38-82m48s.jpg)
 
 - **Encoder** (nửa trái): mã hoá câu ở ngôn ngữ nguồn.
 - **Decoder** (nửa phải): giải mã thành câu ở ngôn ngữ đích.
 
-Tài liệu nên đọc: "The Illustrated Transformer" của Jay Alammar.
+Nếu muốn hiểu sâu từng thành phần, hãy đọc "The Illustrated Transformer" của Jay Alammar.
 
-![Decoder-only Transformer](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/39-84m16s.jpg)
+![Decoder-only Transformer: một block lặp lại N lần](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/39-84m16s.jpg)
 
 Sau này người ta nhận ra **chỉ giữ phần decoder** là đã rất mạnh cho việc sinh văn bản. Một Transformer block được lặp lại N lần. **Mọi LLM hiện đại đều là decoder-only Transformer được huấn luyện trên dữ liệu Internet.**
 
-### 4.5 Điều chỉnh Transformer để sinh văn bản
+### 4.5 Ghép Transformer thành một LLM
 
-![Kiến trúc LLM hoàn chỉnh](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/40-90m16s.jpg)
+![Kiến trúc LLM hoàn chỉnh: tokenization, embedding, Transformer, linear](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/40-90m16s.jpg)
 
 Transformer nhận một dãy vector và trả ra một dãy vector cùng độ dài. LLM thì cần nhận một dãy ID token và dự đoán token kế tiếp. Cách ghép:
 
@@ -283,13 +307,15 @@ Transformer nhận một dãy vector và trả ra một dãy vector cùng độ 
 4. Chỉ giữ **vector cuối cùng**.
 5. **Linear layer** (và softmax): biến vector đó thành một vector có độ dài bằng kích thước vocabulary, mỗi ô là xác suất của một token.
 
-![Đầu ra của LLM: phân phối xác suất token kế tiếp](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/41-91m44s.jpg)
+![Đầu ra của LLM: phân phối xác suất cho token kế tiếp](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/41-91m44s.jpg)
 
-Với đầu vào "I hope you are", mô hình cho "well" xác suất 86%, hợp lý nhất về nghĩa.
+Ví dụ, với đầu vào "I hope you are", mô hình cho "well" xác suất 86%, hợp lý nhất về nghĩa.
 
 ### 4.6 Các LLM khác nhau ở siêu tham số
 
-![Các biến thể GPT-2](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/42-93m20s.jpg)
+![Các biến thể kích thước của GPT-2](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/42-93m20s.jpg)
+
+Kiến trúc thì giống nhau; điều làm các LLM khác nhau chủ yếu là siêu tham số như số layer và chiều vector:
 
 | Mô hình | Tham số | Số layer | Chiều vector |
 |---|---|---|---|
@@ -302,27 +328,27 @@ Tăng số layer và chiều vector thì mô hình có nhiều tham số hơn, c
 
 ---
 
-## 5. Huấn luyện mô hình
+## 5. Huấn luyện: dạy mô hình dự đoán token kế tiếp
 
-![Bước 3: huấn luyện mô hình](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/43-97m20s.jpg)
+![Vị trí của bước huấn luyện trong pipeline pre-training](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/43-97m20s.jpg)
 
-Trước khi huấn luyện, mọi trọng số là ngẫu nhiên, nên xác suất đầu ra vô nghĩa. Huấn luyện là quá trình điều chỉnh các tham số để mô hình dự đoán token kế tiếp chính xác.
+Trước khi huấn luyện, mọi trọng số là ngẫu nhiên, nên xác suất đầu ra vô nghĩa. Huấn luyện là quá trình điều chỉnh các tham số để mô hình dự đoán token kế tiếp chính xác. Mỗi vòng huấn luyện gồm hai bước.
 
-![Loss: đo chất lượng dự đoán](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/44-100m08s.jpg)
+![Loss: đo chất lượng dự đoán so với token đúng](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/44-100m08s.jpg)
 
-**Bước 1 — Loss.** Lấy mẫu một đoạn văn từ dữ liệu, ví dụ "Albert Einstein was a German-born", đưa vào LLM. Ta biết token đúng tiếp theo là "physicist". **Cross-entropy loss** so sánh phân phối xác suất mô hình đưa ra với token đúng: xác suất càng lệch thì loss càng cao.
+**Bước 1 — Tính loss.** Lấy mẫu một đoạn văn từ dữ liệu, ví dụ "Albert Einstein was a German-born", đưa vào LLM. Ta biết token đúng tiếp theo là "physicist". **Cross-entropy loss** so sánh phân phối xác suất mô hình đưa ra với token đúng: xác suất càng lệch thì loss càng cao.
 
-![Optimization: cập nhật tham số](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/45-101m28s.jpg)
+![Optimization: dùng loss để cập nhật tham số](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/45-101m28s.jpg)
 
 **Bước 2 — Optimization.** Thuật toán tối ưu dùng giá trị loss để cập nhật mọi tham số, sao cho lần sau gặp cùng đầu vào, mô hình dự đoán tốt hơn.
 
-![Kết quả: một mô hình dự đoán token kế tiếp tốt](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/46-103m28s.jpg)
+![Kết quả huấn luyện: một mô hình dự đoán token kế tiếp tốt](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/46-103m28s.jpg)
 
 Lặp hai bước này rất nhiều lần trên toàn bộ dữ liệu Internet, ta được một mô hình **dự đoán token kế tiếp** rất tốt. Vì dự đoán tốt đòi hỏi phải nắm được thống kê và quan hệ giữa các token ở mọi lĩnh vực, mô hình có **kiến thức ngầm về thế giới**.
 
 ### Thách thức kỹ thuật
 
-![Tài nguyên để huấn luyện mô hình 405 tỷ tham số](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/47-105m28s.jpg)
+![Tài nguyên cần để huấn luyện mô hình 405 tỷ tham số](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/47-105m28s.jpg)
 
 Lý thuyết thì đơn giản, nhưng về kỹ thuật thì rất khó. Với mô hình 405 tỷ tham số:
 
@@ -330,21 +356,21 @@ Lý thuyết thì đơn giản, nhưng về kỹ thuật thì rất khó. Với 
 - Không GPU đơn lẻ nào chứa nổi, thực tế cần từ 2.000 GPU trở lên và huấn luyện phân tán.
 - Mỗi checkpoint chiếm 2–5 TB lưu trữ.
 
-![Báo cáo kỹ thuật Llama 3](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/48-106m24s.jpg)
+![Báo cáo kỹ thuật Llama 3 của Meta](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/48-106m24s.jpg)
 
 ![Hạ tầng huấn luyện Llama 3](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/49-108m24s.jpg)
 
-Báo cáo kỹ thuật Llama 3 của Meta (rất đáng đọc) đi đúng trình tự đã học: làm sạch dữ liệu, kiến trúc Transformer chuẩn, rồi huấn luyện. Llama 3 405B được huấn luyện trên tới 16.000 GPU H100, kèm nhiều kỹ thuật song song hoá để đưa mọi thứ vừa bộ nhớ.
+Báo cáo kỹ thuật Llama 3 của Meta rất đáng đọc, vì nó đi đúng trình tự các bạn vừa học: làm sạch dữ liệu, kiến trúc Transformer chuẩn, rồi huấn luyện. Llama 3 405B được huấn luyện trên tới 16.000 GPU H100, kèm nhiều kỹ thuật song song hoá để đưa mọi thứ vừa bộ nhớ.
 
 ---
 
-## 6. Sinh văn bản (text generation)
+## 6. Sinh văn bản: từ xác suất đến câu chữ
 
-LLM chỉ trả ra xác suất của token kế tiếp. Để có văn bản, ta cần một quá trình lặp.
+LLM chỉ trả ra xác suất của token kế tiếp. Để có một đoạn văn bản, ta cần một quá trình lặp.
 
-![Sinh văn bản là quá trình lặp](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/50-112m16s.jpg)
+![Sinh văn bản là quá trình lặp từng token](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/50-112m16s.jpg)
 
-![Dừng khi gặp token EOS](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/51-112m48s.jpg)
+![Quá trình sinh dừng khi gặp token EOS](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/51-112m48s.jpg)
 
 Mỗi vòng: đưa chuỗi hiện tại vào LLM, chọn một token từ phân phối xác suất, nối vào chuỗi, lặp lại. Dừng khi:
 
@@ -360,61 +386,68 @@ Thuật toán chọn token gọi là **decoding** hay **sampling algorithm**, ch
 - **Deterministic** (không ngẫu nhiên, cùng đầu vào luôn cho cùng đầu ra): greedy search, beam search.
 - **Stochastic** (có ngẫu nhiên): multinomial sampling, top-k sampling, top-p sampling.
 
-### Greedy search
+### 6.1 Greedy search
 
-![Greedy: chọn token xác suất cao nhất](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/54-115m44s.jpg)
+![Greedy search: luôn chọn token xác suất cao nhất](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/54-115m44s.jpg)
 
-![Greedy trên cây lựa chọn](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/55-116m40s.jpg)
+![Greedy search trên cây lựa chọn](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/55-116m40s.jpg)
 
 Luôn chọn token có xác suất cao nhất ở mỗi bước. Đơn giản và nhanh, nhưng:
 
 - **Không nhìn trước**: có thể bỏ lỡ nhánh khác có xác suất tổng thể cao hơn.
 - **Lặp lại**: dễ sinh ra cùng một chuỗi token lặp đi lặp lại.
 
-![Greedy trong notebook: hiện tượng lặp](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/56-121m12s.jpg)
+![Greedy search với GPT-2 sinh ra văn bản lặp](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/56-121m12s.jpg)
 
 Ví dụ với GPT-2: "I enjoy walking with my cute dog, but I'm not sure if I'll ever be able to walk with my dog. I'm not sure if I'll ever be able to walk with my dog..."
 
-### Beam search
+### 6.2 Beam search
 
 ![Beam search: giữ k đường đi tốt nhất](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/57-124m32s.jpg)
 
 Thay vì chỉ giữ một lựa chọn, beam search theo dõi **k đường đi có xác suất tích luỹ cao nhất** ở mỗi bước, cuối cùng chọn đường tốt nhất. Thường cho kết quả tốt hơn greedy, nhưng vẫn bị lặp.
 
-### Multinomial sampling
+### 6.3 Multinomial sampling
 
 Lấy mẫu ngẫu nhiên theo đúng phân phối xác suất (token 37% được chọn với khả năng 37%). Nhược điểm: đôi khi chọn phải token rất khó xảy ra, thậm chí sai ngữ pháp.
 
-### Top-k sampling
+### 6.4 Top-k sampling
 
-![Top-k sampling](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/58-129m12s.jpg)
+![Top-k sampling: chỉ lấy mẫu trong k token tốt nhất](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/58-129m12s.jpg)
 
 Giữ lại k token xác suất cao nhất, bỏ phần còn lại, rồi lấy mẫu trong k token đó. Nhược điểm: **k cố định**, không quan tâm hình dạng phân phối. Khi mô hình rất chắc chắn (một token 89%), top-k vẫn xét thêm các token kém; khi mô hình phân vân giữa nhiều token tốt, top-k lại cắt bớt.
 
-### Top-p sampling
+### 6.5 Top-p sampling
 
-![Top-p sampling](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/59-131m28s.jpg)
+![Top-p sampling: chọn tập token có xác suất tích luỹ vượt ngưỡng p](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/59-131m28s.jpg)
 
 Chọn tập token nhỏ nhất có **xác suất tích luỹ vượt ngưỡng p**, rồi lấy mẫu trong tập đó. Với p = 0,88:
 
 - "Thanks a ___": riêng "lot" đã 89%, nên chỉ xét một token.
 - "How ___": cần bốn token (31% + 29% + 24% + 7%) mới vượt ngưỡng.
 
-Top-p chính là top-k với k thay đổi linh hoạt. **Đây là phương pháp được dùng phổ biến nhất trong LLM hiện nay.**
+Top-p chính là top-k với k thay đổi linh hoạt theo hình dạng phân phối. **Đây là phương pháp được dùng phổ biến nhất trong LLM hiện nay.**
 
-![Top-p trong notebook](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/60-135m20s.jpg)
+![Top-p sampling với GPT-2 trong notebook](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/60-135m20s.jpg)
+
+Với thư viện `transformers`, các bạn bật top-p như sau:
 
 ```python
 model.generate(**model_inputs, max_new_tokens=40, do_sample=True, top_p=0.92, top_k=0)
 ```
 
-Kết quả không còn lặp, và mỗi lần chạy cho ra một đoạn khác. Đoạn văn chưa hay là do GPT-2 yếu, không phải do thuật toán.
+- `do_sample=True` chuyển từ greedy sang lấy mẫu.
+- `top_p=0.92` đặt ngưỡng xác suất tích luỹ.
+- `top_k=0` tắt top-k để chỉ còn top-p quyết định.
+- `max_new_tokens=40` giới hạn độ dài, tương ứng điều kiện dừng thứ hai ở trên.
 
-### Temperature và giá trị gợi ý
+Kết quả không còn lặp, và mỗi lần chạy cho ra một đoạn khác. Nếu đoạn văn chưa hay, đó là do GPT-2 yếu, không phải do thuật toán.
 
-![Temperature và top-p theo từng loại tác vụ](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/61-138m40s.jpg)
+### 6.6 Temperature và giá trị gợi ý
 
-**Temperature** làm phân phối xác suất nhọn hơn hoặc phẳng hơn. Không có giá trị tối ưu chung, phải thử theo mô hình và tác vụ:
+![Gợi ý temperature và top-p theo từng loại tác vụ](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/61-138m40s.jpg)
+
+**Temperature** làm phân phối xác suất nhọn hơn hoặc phẳng hơn. Không có giá trị tối ưu chung, các bạn phải thử theo mô hình và tác vụ. Bảng sau là điểm xuất phát tốt:
 
 | Tác vụ | Temperature | Top-p | Lý do |
 |---|---|---|---|
@@ -424,30 +457,32 @@ Kết quả không còn lặp, và mỗi lần chạy cho ra một đoạn khác
 
 ---
 
-## 7. Post-training: Supervised Fine-Tuning (SFT)
+## 7. Post-training, bước 1: Supervised Fine-Tuning (SFT)
 
-![Hai bước của post-training](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/62-140m40s.jpg)
+![Hai bước của post-training: SFT và RL](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/62-140m40s.jpg)
 
 Base model chỉ biết **viết tiếp** văn bản, không trả lời câu hỏi. Post-training điều chỉnh để mô hình trả lời câu hỏi, hữu ích và an toàn hơn. Có hai bước: **SFT** và **Reinforcement Learning** (với các thuật toán PPO, GRPO, DPO).
 
-### Base model chỉ viết tiếp
+### 7.1 Base model chỉ viết tiếp
 
-![GPT-2 viết tiếp thay vì trả lời](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/63-144m00s.jpg)
+![GPT-2 viết tiếp câu hỏi thay vì trả lời](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/63-144m00s.jpg)
 
-![Llama 3.1 405B base trên Hyperbolic](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/64-145m28s.jpg)
+![Llama 3.1 405B bản base chạy trên Hyperbolic](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/64-145m28s.jpg)
 
 - GPT-2 với "How is the weather?" viết tiếp thành "Weather is one of the most common problems for people who are tired and stressed..."
 - Llama 3.1 405B **base** viết tiếp mạch lạc và đúng chủ đề hơn nhiều (mô hình lớn có kiến thức ngầm tốt hơn), nhưng khi hỏi "What is the best way to learn machine learning?" nó vẫn chỉ viết tiếp ("originally appeared on Quora...") chứ không trả lời.
 
-### Mục tiêu của SFT
+Nếu các bạn chạy một base model qua một dịch vụ như Hyperbolic, các bạn sẽ thấy đúng hành vi viết tiếp này.
 
-![SFT: từ viết tiếp sang làm theo chỉ dẫn](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/65-148m48s.jpg)
+### 7.2 Mục tiêu của SFT
+
+![SFT: chuyển mô hình từ viết tiếp sang làm theo chỉ dẫn](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/65-148m48s.jpg)
 
 SFT (còn gọi là instruction fine-tuning) chuyển mô hình từ **viết tiếp** sang **làm theo chỉ dẫn**. Hỏi "I want to learn ML, what should I do?": base model hỏi thêm ("Where should I begin? Is it even easy?"), còn SFT model trả lời ("Take Andrew Ng's course on Coursera.").
 
-### Dữ liệu
+### 7.3 Dữ liệu demonstration
 
-![Dữ liệu demonstration dạng prompt và response](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/66-150m08s.jpg)
+![Dữ liệu demonstration dạng cặp prompt và response](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/66-150m08s.jpg)
 
 Dữ liệu có dạng cặp **(prompt, response)**, gọi là **demonstration data**, do chuyên gia soạn thủ công.
 
@@ -458,13 +493,13 @@ Dữ liệu có dạng cặp **(prompt, response)**, gọi là **demonstration d
 
 ![Bộ dữ liệu Alpaca](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/67-151m20s.jpg)
 
-Các bộ dữ liệu: InstructGPT (OpenAI, khoảng 14.500 cặp, không công khai), Alpaca (Stanford, 52.000), Dolly-15K (Databricks), FLAN 2022 (Google, khoảng 104.000).
+Các bộ dữ liệu tiêu biểu: InstructGPT (OpenAI, khoảng 14.500 cặp, không công khai), Alpaca (Stanford, 52.000), Dolly-15K (Databricks), FLAN 2022 (Google, khoảng 104.000).
 
-![Bài báo InstructGPT](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/68-152m32s.jpg)
+![Bài báo InstructGPT của OpenAI](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/68-152m32s.jpg)
 
 Bài báo "Training language models to follow instructions with human feedback" (OpenAI, 3/2022) áp dụng SFT rồi RL lên GPT-3. ChatGPT ra mắt vài tháng sau đó.
 
-### Huấn luyện
+### 7.4 Huấn luyện SFT
 
 ![SFT dùng cùng thuật toán với pre-training](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/69-155m28s.jpg)
 
@@ -472,21 +507,21 @@ Thuật toán **giống hệt pre-training**: cùng loss, cùng bộ tối ưu, 
 
 ---
 
-## 8. Post-training: Reinforcement Learning và RLHF
+## 8. Post-training, bước 2: Reinforcement Learning và RLHF
 
-### Vấn đề sau SFT
+### 8.1 Vấn đề còn lại sau SFT
 
 ![Hai câu trả lời đều đúng nhưng chất lượng khác nhau](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/70-158m00s.jpg)
 
 SFT model trả lời đúng ngữ cảnh, nhưng chưa chắc trả lời **tốt**. "Take Andrew Ng's course on Coursera" đúng, nhưng một câu trả lời chi tiết (nền tảng Python, đại số tuyến tính, xác suất, rồi khoá học, rồi làm dự án nhỏ) tốt hơn hẳn.
 
-![Bốn phản hồi có thể có cho một prompt](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/71-159m28s.jpg)
+![Bốn kiểu phản hồi có thể có cho cùng một prompt](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/71-159m28s.jpg)
 
 Với "What are some effective ways to reduce my stress?", mô hình có thể sinh ra câu không chính xác, câu tốt, câu bất lịch sự, hoặc câu vô ích. **Mục tiêu của RL là làm mô hình sinh ra phản hồi mà con người ưa thích hơn: đúng, chính xác, an toàn, hữu ích, lịch sự.**
 
-### Ý tưởng: cho mô hình luyện tập
+### 8.2 Ý tưởng: cho mô hình luyện tập
 
-![RL là thuật toán luyện tập](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/72-161m28s.jpg)
+![RL là thuật toán cho mô hình luyện tập](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/72-161m28s.jpg)
 
 Cho SFT model sinh nhiều phản hồi cho cùng một prompt. Ta chỉ ra phản hồi nào tốt (xanh) và phản hồi nào kém (đỏ). Thuật toán cập nhật tham số để lần sau mô hình dễ sinh ra phản hồi giống loại tốt hơn.
 
@@ -497,48 +532,48 @@ Câu hỏi then chốt là làm sao biết phản hồi nào tốt. Tác vụ ch
 - **Verifiable** (kiểm chứng được): toán, lập trình. Có đáp án đúng, hoặc chạy code là biết.
 - **Unverifiable** (không kiểm chứng được): viết lách, brainstorm. Chủ quan và tương đối.
 
-### Tác vụ kiểm chứng được
+### 8.3 Tác vụ kiểm chứng được
 
-![Tự động chấm đúng sai](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/74-164m08s.jpg)
+![Tự động chấm đúng sai cho từng phản hồi](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/74-164m08s.jpg)
 
-![Cập nhật mô hình bằng PPO](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/75-164m56s.jpg)
+![Cập nhật mô hình bằng PPO dựa trên nhãn đúng sai](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/75-164m56s.jpg)
 
 1. SFT model sinh nhiều phản hồi cho "what is 2+2?".
 2. Một đoạn code tự động kiểm tra đáp án cuối, gán nhãn đúng (1) hoặc sai (0).
 3. Thuật toán RL (PPO, gần đây là GRPO) cập nhật tham số để củng cố các phản hồi đúng.
 
-### Tác vụ không kiểm chứng được: RLHF
+### 8.4 Tác vụ không kiểm chứng được: RLHF
 
-![Cần một mô hình riêng để chấm điểm](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/76-166m24s.jpg)
+![Cần một mô hình riêng để chấm điểm phản hồi](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/76-166m24s.jpg)
 
 Không tự động gán nhãn được, nên phải huấn luyện một mô hình riêng để chấm điểm phản hồi. Đây là **RLHF — Reinforcement Learning from Human Feedback**, gồm hai bước.
 
 **Bước 1: Huấn luyện reward model**
 
-![Thu thập dữ liệu cho reward model](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/77-167m36s.jpg)
+![Thu thập dữ liệu xếp hạng cho reward model](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/77-167m36s.jpg)
 
 1. Thu thập các prompt.
 2. SFT model sinh nhiều phản hồi cho mỗi prompt.
 3. Người chấm (annotator) **xếp hạng** các phản hồi (ví dụ "Paris" > "It's in Europe" > "Eiffel Tower").
 4. Từ xếp hạng, tạo các bộ ba (prompt, phản hồi thắng, phản hồi thua).
 
-![Mục tiêu huấn luyện reward model](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/78-170m24s.jpg)
+![Mục tiêu huấn luyện reward model: margin ranking loss](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/78-170m24s.jpg)
 
 Reward model nhận (prompt, response) và trả ra một điểm số. Huấn luyện bằng **margin ranking loss**: tối đa hoá hiệu `s_win − s_lose`, tức đẩy điểm phản hồi thắng lên và điểm phản hồi thua xuống. Sau khi huấn luyện, reward model là **người đại diện cho con người** trong việc chấm điểm.
 
 **Bước 2: Tối ưu SFT model bằng RL**
 
-![Tối ưu SFT model với reward model](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/79-172m08s.jpg)
+![Tối ưu SFT model với điểm từ reward model](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/79-172m08s.jpg)
 
 Giống hệt trường hợp kiểm chứng được, chỉ thay bộ kiểm tra tự động bằng reward model: SFT model sinh nhiều phản hồi, reward model chấm điểm, PPO cập nhật tham số để mô hình sinh ra phản hồi điểm cao hơn.
 
-### Kết quả thực tế
+### 8.5 Kết quả: từ base model đến trợ lý
 
-![Llama 3.1 405B đã post-train trả lời câu hỏi](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/80-176m00s.jpg)
+![Llama 3.1 405B bản đã post-train trả lời câu hỏi chi tiết](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/80-176m00s.jpg)
 
 Cùng mô hình Llama 3.1 405B nhưng bản đã post-train: với "I want to learn ML. What should I do?" nó trả lời từng bước, chi tiết, có định dạng (danh sách, chữ đậm), thay vì viết tiếp như bản base.
 
-### Bảng tóm tắt các giai đoạn huấn luyện
+### 8.6 Bảng tổng hợp các giai đoạn huấn luyện
 
 ![Tóm tắt các giai đoạn huấn luyện LLM](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/81-178m24s.jpg)
 
@@ -555,20 +590,22 @@ Cùng mô hình Llama 3.1 405B nhưng bản đã post-train: với "I want to le
 
 ## 9. Đánh giá LLM
 
-![Các cách đánh giá LLM](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/82-180m08s.jpg)
+![Các cách đánh giá LLM: offline và online](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/82-180m08s.jpg)
 
-- **Offline** (trên dữ liệu đánh giá, trước khi triển khai): truyền thống, theo tác vụ, con người chấm.
+Có hai nhóm cách đánh giá:
+
+- **Offline** (trên dữ liệu đánh giá, trước khi triển khai): chỉ số truyền thống, theo tác vụ, con người chấm.
 - **Online** (mô hình đang phục vụ người dùng): phản hồi người dùng, nền tảng crowdsourcing.
 
-### Offline — chỉ số truyền thống
+### 9.1 Offline — chỉ số truyền thống
 
-![Perplexity](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/83-180m48s.jpg)
+![Perplexity: đo khả năng dự đoán chuỗi token có sẵn](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/83-180m48s.jpg)
 
 **Perplexity** đo mô hình dự đoán chính xác đến đâu một chuỗi token có sẵn trong dữ liệu đánh giá: lấy xác suất của từng token đúng, lấy log, cộng lại. Chỉ số này giờ ít ý nghĩa, vì nó chỉ cho biết mô hình tái tạo được một chuỗi, còn điều ta muốn là mô hình trả lời đúng và hữu ích.
 
-### Offline — đánh giá theo tác vụ
+### 9.2 Offline — đánh giá theo tác vụ
 
-![Đánh giá theo tác vụ](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/84-183m04s.jpg)
+![Đánh giá theo tác vụ bằng các benchmark](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/84-183m04s.jpg)
 
 Dùng **benchmark** (bộ câu hỏi kèm đáp án đúng) cho từng lĩnh vực ta quan tâm. Đây là cách phổ biến nhất:
 
@@ -579,13 +616,13 @@ Dùng **benchmark** (bộ câu hỏi kèm đáp án đúng) cho từng lĩnh v�
 - **Sinh code**: viết hàm Python kiểm tra số nguyên tố.
 - **Benchmark tổng hợp**.
 
-### Offline — con người chấm
+### 9.3 Offline — con người chấm
 
 Thuê chuyên gia đặt câu hỏi khó và chấm câu trả lời. Ưu điểm: con người hiểu và kiểm chứng tốt. Nhược điểm: có thể thiên lệch và chủ quan.
 
-### Online
+### 9.4 Online
 
-![Phản hồi của người dùng](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/85-186m32s.jpg)
+![Nút phản hồi của người dùng trong giao diện chatbot](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/85-186m32s.jpg)
 
 - **Human feedback**: nút thích hoặc không thích trong giao diện chatbot. Vừa là tín hiệu đánh giá, vừa có thể dùng để fine-tune hoặc RL tiếp.
 
@@ -597,7 +634,7 @@ Thuê chuyên gia đặt câu hỏi khó và chấm câu trả lời. Ưu điể
 
 ## 10. Thiết kế hệ thống chatbot
 
-![Thiết kế hệ thống tổng thể](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/87-194m16s.jpg)
+![Thiết kế hệ thống tổng thể của một chatbot](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/87-194m16s.jpg)
 
 LLM đã huấn luyện chỉ là một phần nhỏ của một dịch vụ như ChatGPT. Luồng xử lý một prompt:
 
@@ -607,11 +644,55 @@ LLM đã huấn luyện chỉ là một phần nhỏ của một dịch vụ nh�
 4. **Response safety evaluator** (output guardrails): kiểm tra phản hồi có nguy hiểm, có hại, thiên lệch không. Nếu không an toàn, quay về sinh câu từ chối.
 5. **Session management**: lưu **chat history** và nối toàn bộ tin nhắn trước đó vào prompt mới, nhờ vậy mô hình "nhớ" được cuộc trò chuyện và xử lý được câu hỏi nối tiếp.
 
-Thực tế còn nhiều thành phần khác, và mỗi công ty thiết kế một kiểu.
+Thực tế còn nhiều thành phần khác, và mỗi công ty thiết kế một kiểu. Nhưng khung này đủ để các bạn bắt đầu dựng chatbot của riêng mình ở các project tiếp theo.
 
 ---
 
-## 11. Tóm tắt nhanh
+## Lỗi thường gặp và mẹo
+
+- **Dùng nhầm tokenizer.** Mỗi mô hình có tokenizer riêng, cùng một câu cho ra dãy ID khác nhau. Luôn lấy tokenizer đi kèm mô hình (ví dụ `tiktoken.encoding_for_model(...)`) thay vì tự chọn một encoding bất kỳ.
+- **Chuỗi lạ tốn nhiều token.** Chuỗi ký tự vô nghĩa hoặc hiếm bị cắt thành nhiều mảnh nhỏ. Khi ước lượng chi phí hay độ dài ngữ cảnh, hãy kiểm tra số token thật bằng tiktokenizer hoặc tiktoken thay vì đếm từ.
+- **Văn bản bị lặp khi sinh.** Đó là dấu hiệu các bạn đang dùng greedy hoặc beam search. Bật `do_sample=True` và dùng top-p.
+- **Đừng trách thuật toán khi mô hình yếu.** Với GPT-2, top-p hết lặp nhưng văn vẫn chưa hay; chất lượng nội dung phụ thuộc vào mô hình, còn thuật toán decoding chỉ quyết định cách chọn token.
+- **Không có temperature "chuẩn".** Bắt đầu từ bảng gợi ý ở phần 6.6 (code thấp, sáng tạo cao, chatbot ở giữa) rồi thử theo mô hình và tác vụ của các bạn.
+- **Base model không trả lời câu hỏi.** Nếu các bạn gửi câu hỏi cho một base model và nhận về một đoạn viết tiếp, đó là hành vi đúng của nó. Muốn hỏi đáp, hãy dùng bản đã post-train (instruct/chat).
+- **Đừng dựa vào perplexity để chọn mô hình cho sản phẩm.** Hãy dùng benchmark theo tác vụ các bạn quan tâm, và tham khảo LMArena cho chất lượng tổng thể.
+
+## Câu hỏi thường gặp
+
+**Vì sao không dùng word-level hay character-level tokenizer cho đơn giản?**
+Word-level tạo vocabulary rất lớn (hàng trăm nghìn mục, nhiều từ rác từ Internet), tốn kém khi huấn luyện. Character-level thì vocabulary nhỏ nhưng dãy token quá dài, mô hình khó học quan hệ giữa các token. Subword cân bằng cả hai, nên mọi LLM hiện đại đều dùng nó.
+
+**Một mô hình chỉ dự đoán token kế tiếp thì lấy đâu ra "kiến thức"?**
+Để dự đoán tốt token kế tiếp trên toàn bộ dữ liệu Internet, mô hình buộc phải nắm được thống kê và quan hệ giữa các token ở mọi lĩnh vực. Kiến thức ngầm về thế giới là hệ quả của việc tối ưu mục tiêu đơn giản đó trên lượng dữ liệu khổng lồ.
+
+**SFT khác gì pre-training về mặt thuật toán?**
+Không khác: cùng loss, cùng bộ tối ưu, cùng mục tiêu dự đoán token kế tiếp. Khác biệt duy nhất là dữ liệu (cặp prompt, response chất lượng cao thay vì văn bản Internet) và điểm khởi đầu (tiếp tục từ base model).
+
+**Đã có SFT rồi, sao còn cần RL?**
+SFT dạy mô hình trả lời đúng ngữ cảnh, nhưng câu trả lời có thể đúng mà chưa tốt. RL cho mô hình luyện tập trên chính các phản hồi của nó và củng cố những phản hồi con người ưa thích hơn: chính xác, an toàn, hữu ích, lịch sự.
+
+**Khi nào RL cần reward model, khi nào không?**
+Với tác vụ kiểm chứng được (toán, code), một đoạn code tự động chấm đúng sai là đủ. Với tác vụ không kiểm chứng được (viết lách, brainstorm), phải huấn luyện reward model từ xếp hạng của con người, đó là RLHF.
+
+**Chatbot "nhớ" cuộc trò chuyện bằng cách nào?**
+Bản thân LLM không có bộ nhớ giữa các lần gọi. Thành phần session management lưu lịch sử chat và nối toàn bộ tin nhắn trước đó vào prompt mới, nên mô hình luôn thấy đủ ngữ cảnh để trả lời câu hỏi nối tiếp.
+
+**Top-k và top-p khác nhau thế nào, nên chọn cái nào?**
+Top-k luôn giữ đúng k token, bất kể mô hình chắc chắn hay phân vân. Top-p giữ số token vừa đủ để xác suất tích luỹ vượt ngưỡng p, nên tự co giãn theo phân phối. Top-p là lựa chọn mặc định phổ biến nhất hiện nay.
+
+## Tài liệu đọc thêm
+
+- Báo cáo AI Index của Stanford: `hai.stanford.edu/news/ai-index-state-ai-13-charts`
+- Bài báo GPT-2: "Language Models are Unsupervised Multitask Learners"
+- Bài báo Dolma (arXiv 2402.00159) và blog FineWeb của Hugging Face
+- Hướng dẫn BPE trong LLM Course của Hugging Face (chương 6)
+- "Attention Is All You Need" (arXiv 1706.03762) và "The Illustrated Transformer" của Jay Alammar
+- Báo cáo kỹ thuật Llama 3 (arXiv 2407.21783)
+- Hai bài hướng dẫn về chiến lược sinh văn bản của Hugging Face
+- Bài báo InstructGPT (arXiv 2203.02155)
+
+## Tóm tắt
 
 1. **LLM** là mô hình hiểu và sinh văn bản, được xây qua hai giai đoạn: pre-training (đắt, lâu, cho ra base model) và post-training (rẻ, nhanh, cho ra final model).
 2. **Dữ liệu**: crawl Internet (tự làm hoặc dùng Common Crawl), làm sạch qua pipeline nhiều bước lọc (FineWeb: 15 nghìn tỷ token), rồi tokenize.
@@ -623,17 +704,6 @@ Thực tế còn nhiều thành phần khác, và mỗi công ty thiết kế m�
 8. **RL**: cho mô hình luyện tập, củng cố phản hồi tốt. Tác vụ kiểm chứng được thì chấm tự động; tác vụ không kiểm chứng được thì dùng RLHF (huấn luyện reward model từ xếp hạng của con người, rồi tối ưu bằng PPO).
 9. **Đánh giá**: benchmark theo tác vụ là cách chính; perplexity ít ý nghĩa; online có phản hồi người dùng và LMArena.
 10. **Hệ thống**: guardrails đầu vào, prompt enhancer, response generator, guardrails đầu ra, session management.
-
-### Tài liệu giảng viên khuyên đọc
-
-- Báo cáo AI Index của Stanford: `hai.stanford.edu/news/ai-index-state-ai-13-charts`
-- Bài báo GPT-2: "Language Models are Unsupervised Multitask Learners"
-- Bài báo Dolma (arXiv 2402.00159) và blog FineWeb của Hugging Face
-- Hướng dẫn BPE trong LLM Course của Hugging Face (chương 6)
-- "Attention Is All You Need" (arXiv 1706.03762) và "The Illustrated Transformer" của Jay Alammar
-- Báo cáo kỹ thuật Llama 3 (arXiv 2407.21783)
-- Hai bài hướng dẫn về chiến lược sinh văn bản của Hugging Face
-- Bài báo InstructGPT (arXiv 2203.02155)
 
 ---
 
