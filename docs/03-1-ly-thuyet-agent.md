@@ -1,8 +1,10 @@
 # Week 3: Agentic Systems — Workflows, Tool Calling, MCP và Multi-step Agents
 
+[← Bài trước](02-2-project-chatbot-rag.md) · [Mục lục](README.md) · [Bài tiếp →](03-2-project-agent-hoi-web.md)
+
 - **Nguồn:** video `Session 3: Build an Ask-the-Web Agent.mp4` (2 giờ 25 phút), bài giảng guided learning của tuần 3. Dù tên file nhắc đến Project 3 (Ask-the-Web agent), video chỉ có phần lý thuyết về agent; giảng viên chỉ giới thiệu Project 3 ở đầu buổi và hẹn thực hành trong project. Video không có phần hỏi đáp.
 - **Slide:** 73 ảnh chụp màn hình trong thư mục `slides/`, tên file có dạng `số thứ tự - mốc thời gian trong video`. Đã bỏ các khung hình có thông tin tài khoản cá nhân (lịch sử chat, trang mạng xã hội).
-- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `transcript.txt` và `transcript.json` (có mốc thời gian). Nhiều từ bị nghe sai, ví dụ "React" là ReAct, "reflection" (ở phần multi-step agent) là Reflexion, "Revu/review" là ReWOO, "A to A/eight way" là A2A, "tool colors" là tool caller, "better" là weather, "taught" là Thought, "Braggs" là RAG, "codecs" là Codex, "OpenAI S operator" là OpenAI's Operator, "Chagepiti/TragedPT" là ChatGPT, "Perpilexity" là Perplexity, "slag" là Slack, "lot" là lon (kinh độ), "entropy codebook" là Anthropic Cookbook, "gene AI and recs" là GenAI và RecSys, "Walner abilities" là vulnerabilities, "llama 3.18 billion" là Llama 3.1 8B. Bài này đã sửa theo màn hình.
+- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `tai-lieu/03-1-ly-thuyet-agent/transcript.txt` và `tai-lieu/03-1-ly-thuyet-agent/transcript.json` (có mốc thời gian). Nhiều từ bị nghe sai, ví dụ "React" là ReAct, "reflection" (ở phần multi-step agent) là Reflexion, "Revu/review" là ReWOO, "A to A/eight way" là A2A, "tool colors" là tool caller, "better" là weather, "taught" là Thought, "Braggs" là RAG, "codecs" là Codex, "OpenAI S operator" là OpenAI's Operator, "Chagepiti/TragedPT" là ChatGPT, "Perpilexity" là Perplexity, "slag" là Slack, "lot" là lon (kinh độ), "entropy codebook" là Anthropic Cookbook, "gene AI and recs" là GenAI và RecSys, "Walner abilities" là vulnerabilities, "llama 3.18 billion" là Llama 3.1 8B. Bài này đã sửa theo màn hình.
 - **Code:** các đoạn code dưới đây được chép lại từ slide Excalidraw và trang tài liệu LangChain mà giảng viên mở trên màn hình. Chỗ nào màn hình chỉ thấy một phần thì có ghi chú.
 
 ## Mục lục
@@ -23,7 +25,7 @@
 
 ## 1. Agent là gì và vì sao cần agent
 
-![Agenda tuần 3: Agentic AI](slides/01-00m24s.jpg)
+![Agenda tuần 3: Agentic AI](tai-lieu/03-1-ly-thuyet-agent/slides/01-00m24s.jpg)
 
 Tuần 3 có lẽ là tuần thú vị nhất từ đầu khoá, vì nói về **agent**, thuật ngữ rất phổ biến trong năm qua mà nhiều team, startup và công ty đang xây dựng. Nội dung gồm:
 
@@ -35,20 +37,20 @@ Tuần 3 có lẽ là tuần thú vị nhất từ đầu khoá, vì nói về *
 - **Agentic frameworks:** LangChain, LangGraph, Rivet, Vellum…
 - **Project 3:** xây một **Ask-the-Web agent**, tức một hệ thống giống Perplexity nhưng đơn giản hơn nhiều, để thấy cách tận dụng các framework và kiến thức trong tuần.
 
-![Billboard quảng cáo AI agent ở San Francisco](slides/02-02m00s.jpg)
+![Billboard quảng cáo AI agent ở San Francisco](tai-lieu/03-1-ly-thuyet-agent/slides/02-02m00s.jpg)
 
 Agent xuất hiện khắp nơi: trên mạng xã hội, YouTube, quảng cáo, và cả trên các billboard ở San Francisco ("Put AI agents to work for people").
 
 ### LLM so với agent
 
-![LLM vs. Agent: thêm năng lực cho LLM thì có agent](slides/03-02m32s.jpg)
+![LLM vs. Agent: thêm năng lực cho LLM thì có agent](tai-lieu/03-1-ly-thuyet-agent/slides/03-02m32s.jpg)
 
 Hiểu trực giác: **thêm năng lực cho LLM thì ta có agent**, tức agent là một LLM "mạnh hơn", có thêm tool, thêm các thành phần khác và một phần mềm điều phối chúng.
 
 - **LLM là tĩnh:** chúng chỉ sinh output dựa trên tham số đã học, tức dự đoán token tiếp theo sao cho giống dữ liệu internet.
 - LLM **không có tính tự chủ (autonomy) hay agency** để lập kế hoạch, thực hiện hành động hay chia nhiệm vụ phức tạp thành nhiệm vụ con. Đó lại chính là những gì ta muốn, để hệ thống có thể làm việc thay người dùng.
 
-![Ví dụ prompt đơn giản và prompt phức tạp, cùng các ví dụ agent](slides/04-05m04s.jpg)
+![Ví dụ prompt đơn giản và prompt phức tạp, cùng các ví dụ agent](tai-lieu/03-1-ly-thuyet-agent/slides/04-05m04s.jpg)
 
 Ví dụ:
 
@@ -74,11 +76,11 @@ Giảng viên mở ChatGPT để minh hoạ:
 - **Operator:** agent dùng trình duyệt riêng, tự mở web, tìm kiếm, quyết định vào thêm trang nào, rồi chia sẻ kết quả.
 - **Agent mode** (mới ra mắt): hỏi bất kỳ điều gì, agent tự lập kế hoạch, tìm web, dùng nhiều tool. Thường mất vài phút đến 10–20 phút hoặc hơn.
 
-![Kết quả agent mode: khách sạn 5 sao ở Bora Bora và chuyến bay từ San Francisco](slides/05-09m12s.jpg)
+![Kết quả agent mode: khách sạn 5 sao ở Bora Bora và chuyến bay từ San Francisco](tai-lieu/03-1-ly-thuyet-agent/slides/05-09m12s.jpg)
 
 Giảng viên thử yêu cầu (chỉ để thử, không thật sự đi): liệt kê khách sạn 5 sao còn phòng ở Bora Bora cho chuyến đi 5 ngày (ngày linh hoạt ±1, trong khoảng tuần 2 đến tuần 4 của tháng 8), kèm chuyến bay từ San Francisco, không bay đêm, không quá dài, không quá đắt nhưng vẫn cao cấp. Agent làm việc **10 phút** (35 lượt tìm kiếm, 44 nguồn) và trả về bảng khách sạn với điểm nổi bật, giá, các lựa chọn chuyến bay và nguồn tham khảo.
 
-![Agent tự mở trình duyệt, vào trip.com tìm chuyến bay SFO → BOB](slides/06-10m56s.jpg)
+![Agent tự mở trình duyệt, vào trip.com tìm chuyến bay SFO → BOB](tai-lieu/03-1-ly-thuyet-agent/slides/06-10m56s.jpg)
 
 Bấm vào "Worked for 10 minutes" sẽ thấy toàn bộ quá trình: agent dựng môi trường, mở trình duyệt, vào booking.com, united.com, trip.com…, đôi khi gặp "Access Denied" rồi tìm cách khác. Tự làm việc này sẽ mất ít nhất một giờ. Kết quả ít nhất cũng là điểm khởi đầu tốt, giúp rút ngắn nhiều phần khám phá ban đầu.
 
@@ -88,7 +90,7 @@ Bấm vào "Worked for 10 minutes" sẽ thấy toàn bộ quá trình: agent d�
 
 Câu hỏi trung tâm khi xây agent là: **làm sao để LLM có năng lực hơn?**
 
-![How to make LLMs more capable?](slides/07-12m24s.jpg)
+![How to make LLMs more capable?](tai-lieu/03-1-ly-thuyet-agent/slides/07-12m24s.jpg)
 
 Mỗi loại câu hỏi cần một thành phần bổ sung:
 
@@ -103,11 +105,11 @@ Mỗi loại câu hỏi cần một thành phần bổ sung:
 
 ### Demo trên Hyperbolic
 
-![Llama-3.3-70B-Instruct biết mình không có dữ liệu thời tiết trực tiếp](slides/08-13m36s.jpg)
+![Llama-3.3-70B-Instruct biết mình không có dữ liệu thời tiết trực tiếp](tai-lieu/03-1-ly-thuyet-agent/slides/08-13m36s.jpg)
 
 Giảng viên dùng playground của Hyperbolic với **Llama-3.3-70B-Instruct** (max tokens 60, temperature 0.1). Hỏi "How is the weather in San Francisco today?", model trả lời rằng nó là LLM, không có quyền truy cập thời tiết thời gian thực, và gợi ý xem AccuWeather, Weather.com. Model không hallucinate là tốt, nhưng điều ta muốn là một model *trả lời được* thời tiết.
 
-![Phép nhân nhỏ đúng, phép nhân lớn sai](slides/09-16m48s.jpg)
+![Phép nhân nhỏ đúng, phép nhân lớn sai](tai-lieu/03-1-ly-thuyet-agent/slides/09-16m48s.jpg)
 
 Với toán:
 
@@ -123,7 +125,7 @@ Với con người, bài này rất dễ vì ta có công cụ: mở calculator 
 
 Tìm Google "what is an AI agent" sẽ thấy rất nhiều định nghĩa từ Google Cloud, IBM, Microsoft, Databricks, AWS, NVIDIA, Salesforce… với thuật ngữ khác nhau nhưng cốt lõi giống nhau. Ví dụ Google Cloud: *"AI agents are software systems that use AI to pursue goals and complete tasks on behalf of users."*
 
-![What is an agent?](slides/10-20m32s.jpg)
+![What is an agent?](tai-lieu/03-1-ly-thuyet-agent/slides/10-20m32s.jpg)
 
 **Định nghĩa của bài:** agent là *một hệ thống phần mềm dùng LLM để theo đuổi mục tiêu và hoàn thành nhiệm vụ thay người dùng*. Agent **lập kế hoạch, suy luận, gọi tool và dựa vào memory** để hoàn thành nhiệm vụ phức tạp.
 
@@ -135,7 +137,7 @@ Sơ đồ (theo khoá Agents của Hugging Face):
 - **Memory:** lưu và truy xuất thông tin (store/retrieve). Có thể thêm các thành phần khác như RAG.
 - Prompt đi vào agent. Agent điều phối một chuỗi tác vụ, khi tin rằng nhiệm vụ đã xong thì trả response. Toàn bộ khung chấm chấm là **agentic system**.
 
-![Các mức agency](slides/11-22m56s.jpg)
+![Các mức agency](tai-lieu/03-1-ly-thuyet-agent/slides/11-22m56s.jpg)
 
 **Agent có tính tự chủ, LLM thì không.** Trao toàn quyền tự chủ ngay từ đầu thì rất phức tạp, nên nên tăng dần từng bước. Có 5 mức agency, từ thấp đến cao:
 
@@ -153,11 +155,11 @@ Có nhiều tranh luận về việc từ mức nào trở đi mới gọi là "
 
 Mức thấp nhất: phần mềm chỉ tương tác với LLM để trả lời prompt, tức chỉ lấy mẫu (sampling, ví dụ top-k) từ LLM. Prompt vào phần mềm, phần mềm gửi sang LLM (có thể kèm chút prompt engineering), LLM sinh token từng cái một trong vòng lặp, xong thì phần mềm trả response. Hệ thống này **không lập kế hoạch** và coi mọi việc là quy trình một bước, nên **không được coi là agentic system**.
 
-![LLM chỉ dự đoán token tiếp theo; phần mềm cài đặt vòng lặp sinh](slides/12-26m00s.jpg)
+![LLM chỉ dự đoán token tiếp theo; phần mềm cài đặt vòng lặp sinh](tai-lieu/03-1-ly-thuyet-agent/slides/12-26m00s.jpg)
 
 Nhắc lại: LLM chỉ dự đoán **token tiếp theo**. "How is the weather today in San Francisco?" → "It", rồi "… It" → "is", → "sunny", → ".", → `<EOS>`. Trong thực tế luôn có một **phần mềm** cài đặt vòng lặp này và lo các việc khác: tokenization, prompt engineering, tạo template `<user, assistant>` đúng như lúc model được huấn luyện. Trong bài giảng, để hình vẽ gọn, đôi khi vẽ câu đi thẳng vào LLM và ra câu trả lời, nhưng thực tế luôn có phần mềm này.
 
-![Hàm generate: vòng lặp sinh token](slides/13-26m40s.jpg)
+![Hàm generate: vòng lặp sinh token](tai-lieu/03-1-ly-thuyet-agent/slides/13-26m40s.jpg)
 
 Phần mềm đó trông như sau (chép từ slide):
 
@@ -193,20 +195,20 @@ def generate(self, messages: list[dict]) -> str:
 
 ## 5. Mức 2: Workflows
 
-![Workflows: chuỗi bước cố định do developer định nghĩa](slides/14-27m44s.jpg)
+![Workflows: chuỗi bước cố định do developer định nghĩa](tai-lieu/03-1-ly-thuyet-agent/slides/14-27m44s.jpg)
 
 **AI workflow là một chuỗi bước cố định**, quy định cách thông tin chảy qua hệ thống.
 
 - **Developer:** thiết kế sẵn một đường đi trong code (predefined code path) và cài đặt một **orchestrator** để chuyển thông tin theo đường đó.
 - **Lúc runtime:** **không có planning**. Mỗi bước chạy theo thứ tự đã biết và xác định (deterministic). Mỗi bước có thể là một lần gọi LLM, một bước code cổ điển, một model ML hay một heuristic.
 
-![Các mẫu workflow phổ biến](slides/15-29m20s.jpg)
+![Các mẫu workflow phổ biến](tai-lieu/03-1-ly-thuyet-agent/slides/15-29m20s.jpg)
 
 Hầu hết workflow hiện nay thuộc 5 mẫu: **prompt chaining**, **routing**, **parallelization**, **reflection** và **orchestrator-workers**.
 
 ### 5.1. Prompt chaining
 
-![Prompt chaining: một prompt phức tạp làm LLM quá tải](slides/16-30m08s.jpg)
+![Prompt chaining: một prompt phức tạp làm LLM quá tải](tai-lieu/03-1-ly-thuyet-agent/slides/16-30m08s.jpg)
 
 Với nhiệm vụ phức tạp, một prompt duy nhất có thể làm LLM quá tải (cognitive load cao):
 
@@ -217,7 +219,7 @@ Với nhiệm vụ phức tạp, một prompt duy nhất có thể làm LLM quá
 
 Ví dụ một hệ thống nghiên cứu thị trường nhận prompt: *"Analyze housing market, summarize findings, identify trends, and share current opportunities."* Quá nhiều việc cho một LLM.
 
-![Chia nhiệm vụ thành các bước cố định, chạy tuần tự](slides/17-34m08s.jpg)
+![Chia nhiệm vụ thành các bước cố định, chạy tuần tự](tai-lieu/03-1-ly-thuyet-agent/slides/17-34m08s.jpg)
 
 **Prompt chaining** chia nhiệm vụ thành các **nhiệm vụ con đơn giản, cố định**, xử lý tuần tự: output của bước trước là input của bước sau. Nếu thiết kế cẩn thận, workflow này xử lý được các nhiệm vụ cần suy luận và lập kế hoạch nhiều bước, vì phần lập kế hoạch đã được làm trước, lúc thiết kế workflow.
 
@@ -232,7 +234,7 @@ Với ví dụ thị trường nhà đất (phần mềm tự dựng prompt và 
 
 Output của LLM cuối cùng là response cho người dùng.
 
-![Khi nào dùng prompt chaining](slides/18-36m32s.jpg)
+![Khi nào dùng prompt chaining](tai-lieu/03-1-ly-thuyet-agent/slides/18-36m32s.jpg)
 
 **Khi nào dùng:**
 
@@ -253,7 +255,7 @@ Routing vượt ra ngoài xử lý tuần tự và xác định của prompt cha
 1. **Phân tích** truy vấn đến để xác định ý định (intent).
 2. **Chuyển** luồng điều khiển sang nhánh chuyên biệt phù hợp. Output cuối đến từ nhánh được chọn.
 
-![Routing: router chuyển truy vấn đến model hoặc chương trình chuyên biệt](slides/19-39m44s.jpg)
+![Routing: router chuyển truy vấn đến model hoặc chương trình chuyên biệt](tai-lieu/03-1-ly-thuyet-agent/slides/19-39m44s.jpg)
 
 **Bốn cách xây router:**
 
@@ -266,7 +268,7 @@ Routing vượt ra ngoài xử lý tuần tự và xác định của prompt cha
 
 Các nhánh chuyên biệt không nhất thiết là LLM: có thể là model truyền thống, hoặc **con người** (ví dụ router thấy yêu cầu cần escalation thì chuyển cho bộ phận xử lý thủ công).
 
-![Khi nào dùng routing: ví dụ customer support](slides/20-42m56s.jpg)
+![Khi nào dùng routing: ví dụ customer support](tai-lieu/03-1-ly-thuyet-agent/slides/20-42m56s.jpg)
 
 **Khi nào dùng:** nhiệm vụ gồm các nhóm khác biệt, nên xử lý riêng, và việc phân loại có thể làm chính xác.
 
@@ -277,17 +279,17 @@ Các nhánh chuyên biệt không nhất thiết là LLM: có thể là model tr
 
 ### 5.3. Reflection (Evaluator-Optimizer)
 
-![Reflection: đặt sinh và đánh giá vào một vòng lặp](slides/21-46m08s.jpg)
+![Reflection: đặt sinh và đánh giá vào một vòng lặp](tai-lieu/03-1-ly-thuyet-agent/slides/21-46m08s.jpg)
 
 Output đầu tiên của LLM có thể chưa tối ưu, chưa chính xác hoặc chưa đầy đủ, và các workflow trước không có cách sửa. **Reflection** đặt **sinh (generate)** và **đánh giá (evaluate/critique)** vào một vòng lặp phản hồi: LLM sinh câu trả lời, LLM đánh giá và đưa feedback, LLM dựa vào feedback để đề xuất câu trả lời mới. Vòng lặp tiếp tục cho đến khi câu trả lời đủ tốt. Đây là một dạng **tự sửa lỗi / tự cải thiện**, làm workflow linh động hơn: số vòng được quyết định lúc runtime.
 
-![Vai trò của generator và critic; hai LLM chuyên biệt tốt hơn một](slides/22-47m44s.jpg)
+![Vai trò của generator và critic; hai LLM chuyên biệt tốt hơn một](tai-lieu/03-1-ly-thuyet-agent/slides/22-47m44s.jpg)
 
 - **Generator:** xử lý hội thoại và sinh lời giải đúng. Nên **giữ memory** của hội thoại: từ lời giải và feedback đầu tiên đến lời giải và feedback gần nhất, đưa hết vào context.
 - **Critic:** xem xét lời giải, tìm vấn đề và đưa feedback. Kiểm tra: tính chính xác về sự kiện, mạch lạc và văn phong, tính đầy đủ, mức tuân thủ chỉ dẫn.
 - **Hai LLM chuyên biệt tốt hơn một LLM.** Một LLM có thể đóng cả hai vai bằng prompt khác nhau, nhưng LLM tự đánh giá lời giải của chính mình dễ bị thiên lệch. Tách thành hai LLM thì đánh giá ít thiên lệch và vững hơn.
 
-![Khi nào dùng reflection](slides/23-49m20s.jpg)
+![Khi nào dùng reflection](tai-lieu/03-1-ly-thuyet-agent/slides/23-49m20s.jpg)
 
 **Khi nào dùng:** có tiêu chí đánh giá rõ ràng và việc tinh chỉnh lặp lại có ích (giống con người viết bài: viết, đọc lại, sửa).
 
@@ -299,14 +301,14 @@ Output đầu tiên của LLM có thể chưa tối ưu, chưa chính xác hoặ
 
 ### 5.4. Parallelization
 
-![Parallelization: xử lý đồng thời các nhiệm vụ con rồi gộp kết quả](slides/24-51m20s.jpg)
+![Parallelization: xử lý đồng thời các nhiệm vụ con rồi gộp kết quả](tai-lieu/03-1-ly-thuyet-agent/slides/24-51m20s.jpg)
 
 Một số nhiệm vụ có thể xử lý **đồng thời** các nhiệm vụ con, rồi **aggregator** gộp kết quả bằng code. Mỗi nhánh tự làm việc của mình (dùng tool, tìm web, thu thập thông tin) rồi sinh output.
 
 - **Hiệu quả hơn:** không phải chờ nhiệm vụ này xong mới bắt đầu nhiệm vụ kia.
 - **Vững hơn nhờ kiểm chứng:** nếu một nhánh sai hoặc bỏ sót, aggregator nhận ra nhờ các nhánh khác.
 
-![Hai biến thể: sectioning và voting](slides/25-54m24s.jpg)
+![Hai biến thể: sectioning và voting](tai-lieu/03-1-ly-thuyet-agent/slides/25-54m24s.jpg)
 
 Hai biến thể:
 
@@ -315,7 +317,7 @@ Hai biến thể:
 | **Sectioning** | Chia nhiệm vụ thành các nhiệm vụ con độc lập, chạy song song | "Help me learn about GenAI and RecSys": một nhánh lo GenAI, một nhánh lo RecSys |
 | **Voting** | Chạy cùng một nhiệm vụ nhiều lần để có output đa dạng | "Research and give me a summary of current state of the art image generators": cùng prompt vào hai nhánh, nhánh này bỏ sót thì nhánh kia có thể bù |
 
-![Khi nào dùng parallelization](slides/26-55m04s.jpg)
+![Khi nào dùng parallelization](tai-lieu/03-1-ly-thuyet-agent/slides/26-55m04s.jpg)
 
 **Khi nào dùng:** nhiệm vụ con có thể chạy song song để tăng tốc, hoặc cần nhiều góc nhìn/nhiều lần thử để có kết quả tin cậy hơn.
 
@@ -323,11 +325,11 @@ Hai biến thể:
 
 ### 5.5. Orchestrator-workers và tài liệu tham khảo
 
-![Bài viết "Building effective agents" của Anthropic: orchestrator-workers](slides/27-57m52s.jpg)
+![Bài viết "Building effective agents" của Anthropic: orchestrator-workers](tai-lieu/03-1-ly-thuyet-agent/slides/27-57m52s.jpg)
 
 Giảng viên giới thiệu bài viết **"Building effective agents"** của Anthropic, có thảo luận hay về **workflows so với agents** và gần như đầy đủ các mẫu đã học. Mẫu **orchestrator-workers**: một LLM trung tâm chia nhiệm vụ một cách linh động, giao cho các LLM worker, rồi tổng hợp kết quả. Theo giảng viên, mẫu này ít phổ biến hơn các mẫu đã học nên không đi sâu. Bài viết cũng nói về evaluator-optimizer và agent.
 
-![Building Effective Agents Cookbook của Anthropic](slides/28-58m40s.jpg)
+![Building Effective Agents Cookbook của Anthropic](tai-lieu/03-1-ly-thuyet-agent/slides/28-58m40s.jpg)
 
 Có code mẫu trong **Anthropic Cookbook** (`patterns/agents`): basic workflows (prompt chaining, routing, multi-LLM parallelization), orchestrator-subagents, evaluator-optimizer. Project 3 cũng sẽ xây một số workflow.
 
@@ -337,7 +339,7 @@ Có code mẫu trong **Anthropic Cookbook** (`patterns/agents`): basic workflows
 
 Workflow vẫn không trả lời được câu hỏi về thời tiết, phép tính lớn hay thông tin trực tiếp (ai ghi bàn trận Barcelona hôm nay), vì gọi LLM bao nhiêu lần cũng vậy: trong reflection, cả generator lẫn evaluator đều không biết thời tiết. **Tool caller** sửa điều này bằng cách trang bị **tool** cho LLM.
 
-![Ví dụ tool calling: phần mềm nối LLM với các tool](slides/29-62m00s.jpg)
+![Ví dụ tool calling: phần mềm nối LLM với các tool](tai-lieu/03-1-ly-thuyet-agent/slides/29-62m00s.jpg)
 
 Phần mềm (cũng có thể gọi là agent) có quyền truy cập LLM và **tools** (calculator, web search, weather API, database nội bộ, code interpreter…). Với "1482493 + 183753", phần mềm trao đổi với LLM, LLM bảo "dùng calculator với hai số này", calculator trả kết quả chính xác, phần mềm đưa lại cho LLM và trả lời "1482493 + 183753 = 1666246".
 
@@ -349,7 +351,7 @@ Các câu hỏi mở: ai thực thi tool? Ai quyết định dùng tool nào? To
 
 ### Bước 1: định nghĩa tool
 
-![Bước 1: định nghĩa tool add](slides/30-64m32s.jpg)
+![Bước 1: định nghĩa tool add](tai-lieu/03-1-ly-thuyet-agent/slides/30-64m32s.jpg)
 
 Định nghĩa tool chỉ là **viết một hàm Python**. Ví dụ thêm khả năng cộng:
 
@@ -363,7 +365,7 @@ Kết quả luôn đúng vì được tính bằng code chứ không phải đo�
 
 ### Bước 2: cho LLM biết về tool (demo)
 
-![Mô tả tool add trong prompt; Llama 3.1 8B biết cách gọi tool](slides/31-67m28s.jpg)
+![Mô tả tool add trong prompt; Llama 3.1 8B biết cách gọi tool](tai-lieu/03-1-ly-thuyet-agent/slides/31-67m28s.jpg)
 
 Giảng viên chuyển sang **Llama 3.1 8B** trên Hyperbolic. Hỏi trực tiếp tổng của hai số rất lớn thì model trả kết quả **sai**. Sau đó ông thêm vào đầu prompt phần mô tả tool:
 
@@ -382,15 +384,15 @@ rồi mới đặt câu hỏi. Model trả lời: "Let me use the "add" tool to 
 
 Với câu không liên quan ("How is the weather?"), model không dùng tool (dù ở lần thử này nó còn nói thêm sẽ dùng add để trả lời câu hỏi cũ, do giảng viên quên giảm max tokens).
 
-![Đưa mô tả tool vào system prompt](slides/32-70m16s.jpg)
+![Đưa mô tả tool vào system prompt](tai-lieu/03-1-ly-thuyet-agent/slides/32-70m16s.jpg)
 
 Như tuần trước, prompt có hai phần: **system prompt** (định nghĩa một lần, áp dụng cho mọi request) và **user prompt** (câu hỏi của người dùng). Đưa mô tả tool vào user prompt mỗi lần là không thực tế, nên chuyển nó vào **system prompt**. Kết quả: dù user prompt chỉ có câu hỏi, model vẫn xuất `<tool> add(...) </tool>` rồi dừng, đúng như mong muốn.
 
-![Bước 2: system prompt chứa tool, user prompt chứa câu hỏi](slides/33-71m36s.jpg)
+![Bước 2: system prompt chứa tool, user prompt chứa câu hỏi](tai-lieu/03-1-ly-thuyet-agent/slides/33-71m36s.jpg)
 
 ### Bước 3: gọi tool và trả kết quả
 
-![Bước 3: phần mềm dừng vòng sinh, gọi add, đưa kết quả lại cho LLM](slides/34-72m40s.jpg)
+![Bước 3: phần mềm dừng vòng sinh, gọi add, đưa kết quả lại cho LLM](tai-lieu/03-1-ly-thuyet-agent/slides/34-72m40s.jpg)
 
 1. Phần mềm gửi system prompt + user prompt ("What is 1482493 + 183753") và bắt đầu lấy mẫu từ LLM từng token như bình thường.
 2. Đến lúc nào đó LLM sinh token đặc biệt: `The answer is <tool> add(1482493, 183753) </tool>`.
@@ -400,7 +402,7 @@ Như tuần trước, prompt có hai phần: **system prompt** (định nghĩa m
 
 ### Thêm tool: weather API
 
-![Demo: thêm tool get_forecast vào system prompt](slides/35-78m48s.jpg)
+![Demo: thêm tool get_forecast vào system prompt](tai-lieu/03-1-ly-thuyet-agent/slides/35-78m48s.jpg)
 
 Giảng viên thêm vào system prompt một tool thứ hai, mô tả bằng tiếng Anh thường: *"Additionally, you have another tool called get_forecast. It takes latitude, longitude and returns the weather forecast. Args: lat float, lon float. Returns a dictionary of weather predictions for the next few days."* kèm cách gọi `<tool> get_forecast(lat, lon) </tool>`.
 
@@ -408,7 +410,7 @@ Giảng viên thêm vào system prompt một tool thứ hai, mô tả bằng ti�
 - Hỏi tổng hai số → model đề xuất dùng `add`.
 - "How is the weather in San Francisco today?" → câu khó hơn vì tool nhận vĩ độ/kinh độ chứ không nhận tên thành phố. Model tự điền toạ độ San Francisco: `<tool> get_forecast(37.7749, -122.4194) </tool>` (lần đầu bị cắt vì max tokens 60, tăng lên 90 thì đủ). Model mạnh hơn có thể dùng thêm tool khác như web search để tra toạ độ.
 
-![More tools: Add.py và weather API](slides/36-79m36s.jpg)
+![More tools: Add.py và weather API](tai-lieu/03-1-ly-thuyet-agent/slides/36-79m36s.jpg)
 
 Hàm weather API trên slide (dùng `api.weather.gov`; `HEADERS` được định nghĩa ở chỗ khác, không có trên slide):
 
@@ -426,7 +428,7 @@ def get_forecast(lat, lon):
     return resp.json()
 ```
 
-![Web search tool](slides/37-80m24s.jpg)
+![Web search tool](tai-lieu/03-1-ly-thuyet-agent/slides/37-80m24s.jpg)
 
 Thêm **web search tool** vẫn đơn giản, và rất mạnh: LLM bỗng có quyền truy cập toàn bộ dữ liệu trực tiếp trên thế giới. Khi cần dữ liệu mới hoặc thêm ngữ cảnh, LLM quyết định dùng search tool với một query.
 
@@ -436,13 +438,13 @@ Thêm **web search tool** vẫn đơn giản, và rất mạnh: LLM bỗng có q
 
 ### Vấn đề: viết system prompt thủ công không mở rộng được
 
-![Standardize: tự viết system prompt cho từng tool không scalable](slides/38-81m20s.jpg)
+![Standardize: tự viết system prompt cho từng tool không scalable](tai-lieu/03-1-ly-thuyet-agent/slides/38-81m20s.jpg)
 
 Mỗi tool mới lại phải sửa system prompt, và mỗi người mô tả theo giọng văn riêng, rất chủ quan. Khi có hàng trăm tool hoặc khi đổi model phải viết lại, cách này **không scalable, không chuẩn, không phải best practice**.
 
 ### Auto-formatting
 
-![Auto-formatting: viết hàm theo quy ước, formatter tự sinh mô tả](slides/39-83m44s.jpg)
+![Auto-formatting: viết hàm theo quy ước, formatter tự sinh mô tả](tai-lieu/03-1-ly-thuyet-agent/slides/39-83m44s.jpg)
 
 Ý tưởng: mọi người thống nhất **cách viết hàm**, khi đó có thể tự động hoá.
 
@@ -486,27 +488,27 @@ Với auto-formatter, có thể mở rộng lên hàng trăm, hàng nghìn tool:
 
 ### Vấn đề tiếp theo: tích hợp thủ công
 
-![Manual integration: mỗi công ty tự viết wrapper cho Slack API](slides/40-86m32s.jpg)
+![Manual integration: mỗi công ty tự viết wrapper cho Slack API](tai-lieu/03-1-ly-thuyet-agent/slides/40-86m32s.jpg)
 
 Dù đã chuẩn hoá ở mức system prompt, phần **tích hợp** vẫn thủ công. Ví dụ ai cũng muốn dùng Slack API làm tool: công ty 1 viết wrapper `Slack_tools.py`, công ty 2 viết `Slack_integration.py`, startup X viết `Slack_calling.py`… rồi mỗi bên tự tích hợp vào bộ tool của mình. N công ty là N bản tích hợp cho cùng một việc, rất lãng phí.
 
 ### MCP: Model Context Protocol
 
-![Trước MCP: N × M tích hợp](slides/41-89m12s.jpg)
+![Trước MCP: N × M tích hợp](tai-lieu/03-1-ly-thuyet-agent/slides/41-89m12s.jpg)
 
 **Trước MCP:** N công ty, M dịch vụ/API (Slack, Google Drive, database nội bộ…) → tổng cộng **N × M** tích hợp, mỗi mũi tên là một wrapper phải tự viết.
 
 **MCP** do Anthropic giới thiệu ngày 25/11/2024, theo định nghĩa của họ là *"a universal, open standard for connecting AI systems with data sources"*: một chuẩn mở, một giao thức để nối hệ thống AI (bên trái) với nguồn dữ liệu và tool (bên phải). Khác với auto-formatting, MCP chuẩn hoá ở **mức tích hợp**.
 
-![Tạo MCP server và MCP client](slides/42-92m32s.jpg)
+![Tạo MCP server và MCP client](tai-lieu/03-1-ly-thuyet-agent/slides/42-92m32s.jpg)
 
 Cách làm: thay vì mỗi công ty tự viết wrapper, **chính nhà cung cấp dịch vụ** viết các hàm (ví dụ Slack viết `slack_list_channels.py`, `slack_get_channel_history.py`…) rồi theo giao thức MCP **expose chúng thành MCP server** cho mọi người dùng. Phía công ty tạo một **MCP client** (có thể là host, IDE, ứng dụng LLM, tức một phần mềm theo cùng giao thức). Client gửi request đến server, server gọi hàm, trả kết quả. Công ty 1 không bao giờ phải tự viết hàm gọi Slack API.
 
-![Sau MCP: N + M tích hợp](slides/43-94m24s.jpg)
+![Sau MCP: N + M tích hợp](tai-lieu/03-1-ly-thuyet-agent/slides/43-94m24s.jpg)
 
 **Sau MCP:** Slack có Slack MCP server, Google Drive có một hoặc nhiều Drive MCP server, công ty cũng tự tạo DB MCP server theo cùng giao thức để nối database nội bộ. Mỗi công ty chỉ gửi request đến server cần dùng → còn **N + M** tích hợp.
 
-![Hình minh hoạ kiến trúc MCP tìm trên Google](slides/44-96m00s.jpg)
+![Hình minh hoạ kiến trúc MCP tìm trên Google](tai-lieu/03-1-ly-thuyet-agent/slides/44-96m00s.jpg)
 
 Giảng viên thích một hình minh hoạ tìm trên Google: laptop (host, ứng dụng LLM, IDE, tức MCP client) và các dịch vụ ngoài (Slack, Gmail, Google Calendar…). MCP nằm ở giữa như một cổng chuẩn: dịch vụ nào cũng tự nối vào và expose thành server, client nào cũng nối vào và dùng được.
 
@@ -516,7 +518,7 @@ Giảng viên thích một hình minh hoạ tìm trên Google: laptop (host, ứ
 2. **Local MCP servers:** tự viết server theo cùng giao thức để nối database nội bộ (ví dụ trả lời "đơn hàng của tôi đâu?" cho cửa hàng bán lẻ).
 3. **Giới thiệu tool (MCP servers) cho LLM** bằng một file cấu hình:
 
-![Bước 3: servers.json liệt kê các MCP server](slides/45-100m56s.jpg)
+![Bước 3: servers.json liệt kê các MCP server](tai-lieu/03-1-ly-thuyet-agent/slides/45-100m56s.jpg)
 
 ```json
 "mcpServers": {
@@ -536,7 +538,7 @@ Phần mềm chỉ cần viết một lần để biết đọc `servers.json`. 
 
 ### Fine-tune cho function calling
 
-![OpenAI Cookbook: Fine tuning for function calling](slides/46-102m48s.jpg)
+![OpenAI Cookbook: Fine tuning for function calling](tai-lieu/03-1-ly-thuyet-agent/slides/46-102m48s.jpg)
 
 LLM gốc được huấn luyện trên dữ liệu internet, nơi hiếm có ví dụ gọi hàm. Nó làm theo được là nhờ khả năng học từ few-shot và định dạng trong prompt, nhưng không phải lúc nào cũng tin cậy. Vì vậy nhiều công ty **fine-tune cho function calling**: thêm dữ liệu có gọi hàm vào tập huấn luyện rồi huấn luyện tiếp, để model biết khi nào gọi tool và tuân thủ định dạng tốt hơn. Nhiều LLM hiện đại đã được huấn luyện theo hướng này. OpenAI có notebook "Fine tuning for function calling" trong Cookbook để tham khảo.
 
@@ -544,7 +546,7 @@ LLM gốc được huấn luyện trên dữ liệu internet, nơi hiếm có v�
 
 Lý thuyết có nhiều chi tiết, nhưng thực tế chỉ cần vài dòng code. Ví dụ với **LangChain** (thư viện đơn giản hoá phát triển ứng dụng LLM):
 
-![LangChain: tạo tool bằng decorator @tool](slides/47-104m48s.jpg)
+![LangChain: tạo tool bằng decorator @tool](tai-lieu/03-1-ly-thuyet-agent/slides/47-104m48s.jpg)
 
 ```python
 from langchain_core.tools import tool
@@ -555,7 +557,7 @@ def multiply(a: int, b: int) -> int:
     return a * b
 ```
 
-![LangChain: gọi tool trực tiếp và xem schema](slides/48-105m20s.jpg)
+![LangChain: gọi tool trực tiếp và xem schema](tai-lieu/03-1-ly-thuyet-agent/slides/48-105m20s.jpg)
 
 ```python
 multiply.invoke({"a": 2, "b": 3})
@@ -572,7 +574,7 @@ print(multiply.args)
 
 Lưu ý `name`, `description`, `args` chính là những gì "auto-formatter" ở trên làm: LangChain tự trích từ tên hàm, docstring và type hints.
 
-![LangChain: bind_tools gắn tool vào model](slides/49-106m24s.jpg)
+![LangChain: bind_tools gắn tool vào model](tai-lieu/03-1-ly-thuyet-agent/slides/49-106m24s.jpg)
 
 Trang "How to do tool/function calling" của LangChain: định nghĩa các tool `add`, `multiply`, khởi tạo model, rồi `bind_tools` để có một LLM mới biết mọi tool và có thể gọi chúng:
 
@@ -585,7 +587,7 @@ llm_with_tools = llm.bind_tools(tools)
 
 Khi LLM trả về lời gọi tool, chúng nằm trong thuộc tính `.tool_calls` của message (tên tool, đối số, và có thể có id).
 
-![Bảng search tool có sẵn trong LangChain](slides/50-107m12s.jpg)
+![Bảng search tool có sẵn trong LangChain](tai-lieu/03-1-ly-thuyet-agent/slides/50-107m12s.jpg)
 
 LangChain còn có sẵn rất nhiều tool tích hợp chỉ cần đổi vài dòng: search (Bing, Brave, DuckDuckGo, Exa, Google Search, Google Serper, Jina, Mojeek, SearchApi, SearxNG, SerpAPI…, có loại miễn phí, có loại trả phí hoặc có hạn mức miễn phí), code interpreter, productivity tools (GitHub, Gmail, Jira, Office365…).
 
@@ -593,24 +595,24 @@ LangChain còn có sẵn rất nhiều tool tích hợp chỉ cần đổi vài 
 
 ## 8. Mức 4: Multi-step agents
 
-![Workflows: xử lý được nhiệm vụ phức tạp nhưng cố định và không có thông tin trực tiếp](slides/51-108m48s.jpg)
+![Workflows: xử lý được nhiệm vụ phức tạp nhưng cố định và không có thông tin trực tiếp](tai-lieu/03-1-ly-thuyet-agent/slides/51-108m48s.jpg)
 
 Workflow mạnh vì xử lý được nhiệm vụ phức tạp qua kế hoạch định sẵn, nhưng có hai hạn chế:
 
 1. **Cố định:** luồng thông tin được định sẵn.
 2. **Không có thông tin trực tiếp:** workflow phức tạp đến đâu (kể cả có reflection) cũng không trả lời được thời tiết hôm nay.
 
-![Workflow + tools: có thông tin trực tiếp nhưng vẫn cố định](slides/52-109m36s.jpg)
+![Workflow + tools: có thông tin trực tiếp nhưng vẫn cố định](tai-lieu/03-1-ly-thuyet-agent/slides/52-109m36s.jpg)
 
 **Workflow + tools** giải quyết hạn chế thứ hai: vẫn giữ workflow định sẵn, nhưng mỗi LLM được cấp system prompt mô tả tool nó có thể dùng. Hệ thống có thông tin trực tiếp, truy cập dịch vụ và API ngoài, nhưng workflow vẫn cố định, không đổi theo prompt.
 
-![Multi-step agent: từ workflow cố định sang workflow động](slides/53-110m24s.jpg)
+![Multi-step agent: từ workflow cố định sang workflow động](tai-lieu/03-1-ly-thuyet-agent/slides/53-110m24s.jpg)
 
 **Multi-step agent: từ workflow cố định sang workflow động**, được quyết định lúc runtime. Ta trao cho hệ thống quyền tự chủ ra quyết định thay vì định sẵn. Ví dụ agent phân tích tin nhắn của khách, quyết định lấy thông tin từ database, rồi sinh câu trả lời, mà không có kịch bản cố định nào.
 
 ### Plan → Act → Adapt
 
-![Plan → Act → Adapt](slides/54-111m12s.jpg)
+![Plan → Act → Adapt](tai-lieu/03-1-ly-thuyet-agent/slides/54-111m12s.jpg)
 
 - **Hiểu** tình huống hiện tại và mục tiêu (dựa trên prompt và ngữ cảnh đi kèm).
 - **Lập và thực thi kế hoạch:** nghĩ ra chuỗi hành động đi từ hiện trạng đến mục tiêu, chọn tool phù hợp lúc runtime.
@@ -620,7 +622,7 @@ Sơ đồ: prompt → **Agent**, agent có quyền truy cập **LLM**, **Tools**
 
 ### Agent lập kế hoạch thế nào: Think → Action → Observation
 
-![How agents plan: vòng Think → Action → Observation](slides/55-113m36s.jpg)
+![How agents plan: vòng Think → Action → Observation](tai-lieu/03-1-ly-thuyet-agent/slides/55-113m36s.jpg)
 
 Agent làm việc trong một vòng liên tục gồm **suy nghĩ (Thought) → hành động (Act) → quan sát (Observe)**. Ví dụ:
 
@@ -635,7 +637,7 @@ Action :
 
 Module action parse và chạy tool, output đi vào observation. Observation (gồm thought, action và kết quả thật của tool) được đưa lại cho module think để quyết định cần thêm bước hay đã đủ để trả lời. Slide dẫn link `github.com/anthropics/anthropic-cookbook/tree/main/patterns/agents`.
 
-![Think: các loại suy nghĩ](slides/56-114m24s.jpg)
+![Think: các loại suy nghĩ](tai-lieu/03-1-ly-thuyet-agent/slides/56-114m24s.jpg)
 
 **Think:** LLM lập kế hoạch và quyết định bước tiếp theo. Đây là nơi suy luận và lập kế hoạch thật sự diễn ra, là lõi của agent: chia vấn đề phức tạp thành bước nhỏ, rút kinh nghiệm từ các lần gọi tool trước, liên tục chỉnh kế hoạch theo thông tin mới.
 
@@ -662,7 +664,7 @@ Ba bước lặp đến khi LLM cho rằng đã hoàn thành nhiệm vụ.
 
 ### Vòng lặp trong thực tế: tất cả nằm trong system prompt
 
-![Vòng lặp LLM ↔ Environment và system prompt cho multi-step agent](slides/57-118m40s.jpg)
+![Vòng lặp LLM ↔ Environment và system prompt cho multi-step agent](tai-lieu/03-1-ly-thuyet-agent/slides/57-118m40s.jpg)
 
 Trong thực tế, vòng lặp kết hợp **reasoning và acting**: prompt (system + user) vào LLM, LLM suy luận và yêu cầu hành động gửi đến **Environment**, environment thực thi và trả **feedback** cho LLM, lặp cho đến khi có kết quả cuối. Mọi quy tắc của vòng lặp được **viết thẳng vào system prompt**:
 
@@ -686,14 +688,14 @@ Agent vẫn chỉ là một phần mềm giao tiếp với LLM và tool. LLM đ�
 
 ### Các kỹ thuật: ReAct, Reflexion, ReWOO, Tree search
 
-![ReAct: kết hợp reasoning và action trong một vòng lặp](slides/58-121m04s.jpg)
+![ReAct: kết hợp reasoning và action trong một vòng lặp](tai-lieu/03-1-ly-thuyet-agent/slides/58-121m04s.jpg)
 
 **ReAct (Reason + Act)** là kỹ thuật phổ biến nhất: một **kỹ thuật prompting đơn giản**, xen kẽ suy luận và hành động trong một vòng lặp.
 
 - **Reasoning:** giúp model suy ra, theo dõi và cập nhật kế hoạch hành động.
 - **Act:** hành động giúp thu thập thêm thông tin từ nguồn ngoài như knowledge base hay môi trường.
 
-![Hình 1 của paper ReAct: so sánh Standard, CoT, Act-only và ReAct](slides/59-122m24s.jpg)
+![Hình 1 của paper ReAct: so sánh Standard, CoT, Act-only và ReAct](tai-lieu/03-1-ly-thuyet-agent/slides/59-122m24s.jpg)
 
 Paper (arXiv 2210.03629) so sánh 4 cách: **Standard**, **CoT (Reason Only)**, **Act-only** (gọi tool, xem observation, lặp lại, rồi trả lời) và **ReAct** (thêm một bước suy luận trước mỗi hành động). Ví dụ HotpotQA, câu hỏi về thiết bị nào khác điều khiển được chương trình mà Apple Remote ban đầu được thiết kế để tương tác:
 
@@ -704,15 +706,15 @@ Paper (arXiv 2210.03629) so sánh 4 cách: **Standard**, **CoT (Reason Only)**, 
 
 Giảng viên nói paper xuất bản năm 2023. Theo arXiv ID, bản đầu tiên lên arXiv tháng 10/2022 (năm 2023 là năm paper được trình bày ở ICLR, theo hiểu biết của người biên soạn).
 
-![Reflexion: tự phản tỉnh dựa trên feedback ngôn ngữ](slides/60-125m36s.jpg)
+![Reflexion: tự phản tỉnh dựa trên feedback ngôn ngữ](tai-lieu/03-1-ly-thuyet-agent/slides/60-125m36s.jpg)
 
 **Reflexion** (arXiv 2303.11366), dựa trên **linguistic feedback**: cải thiện agent bằng cách để LLM chuyển feedback từ các lần thất bại (lỗi, cảnh báo, output của tool) thành bản tóm tắt bằng ngôn ngữ tự nhiên, rồi dùng làm context cho các lần thử sau. Ví dụ trên slide: câu hỏi nghề chung của John Lanchester và Alan Dean Foster; lần đầu trả lời sai "novelist, screenwriter", nhận reward 0, tự phản tỉnh rằng đã sai khi giả định cả hai có nhiều nghề, lần sau trả lời "novelist".
 
-![ReWOO: tách planner, worker và solver](slides/61-126m48s.jpg)
+![ReWOO: tách planner, worker và solver](tai-lieu/03-1-ly-thuyet-agent/slides/61-126m48s.jpg)
 
 **ReWOO (Reasoning WithOut Observation)** (arXiv 2305.18323): đề xuất kiến trúc **mô-đun**, tách quá trình suy luận khỏi các observation bên ngoài. Thay vì một LLM vừa suy luận vừa nhận observation (như ReAct), ReWOO có ba thành phần **Planner**, **Worker** và **Solver**, và paper báo cáo hoạt động tốt hơn ReAct.
 
-![Tree search for language model agents](slides/62-127m36s.jpg)
+![Tree search for language model agents](tai-lieu/03-1-ly-thuyet-agent/slides/62-127m36s.jpg)
 
 **Tree search for agents** (arXiv 2407.01476): chạy tìm kiếm kiểu **best-first search** trong không gian môi trường để khám phá và lập kế hoạch nhiều bước một cách tường minh. Mỗi trạng thái có điểm (value), mở rộng các nhánh có điểm cao, có backtracking. Ví dụ trên hình: GPT-4o agent thường thất bại, GPT-4o agent + search thì thành công.
 
@@ -722,7 +724,7 @@ Tất cả đều có chung lõi: các thành phần đặt trong một **vòng 
 
 ### Workflows so với multi-step agents
 
-![Workflows vs. Multi-step agents](slides/63-129m12s.jpg)
+![Workflows vs. Multi-step agents](tai-lieu/03-1-ly-thuyet-agent/slides/63-129m12s.jpg)
 
 | Khía cạnh | Workflows | Multi-step agents |
 |---|---|---|
@@ -731,13 +733,13 @@ Tất cả đều có chung lõi: các thành phần đặt trong một **vòng 
 
 Nguồn: bài "agents vs workflows" trên blog Hugging Face.
 
-![Bài viết "Many AI Agents are actually AI Workflows or Automations in disguise!"](slides/64-129m44s.jpg)
+![Bài viết "Many AI Agents are actually AI Workflows or Automations in disguise!"](tai-lieu/03-1-ly-thuyet-agent/slides/64-129m44s.jpg)
 
 Một bài viết khác cho rằng nhiều startup quảng cáo "agent" thật ra là AI workflow. Theo giảng viên, đó cũng là tín hiệu tốt, vì cho thấy chỉ với workflow đã làm được rất nhiều.
 
 ### Khi nào dùng multi-step agent
 
-![When to use multi-step agents](slides/65-131m12s.jpg)
+![When to use multi-step agents](tai-lieu/03-1-ly-thuyet-agent/slides/65-131m12s.jpg)
 
 - Tính tự chủ của agent kéo theo **chi phí cao hơn** và nguy cơ **lỗi cộng dồn**.
 - Agent khó làm vì bản chất động: có thể không tin cậy, phi logic, hoặc **mắc kẹt trong vòng lặp vô hạn**.
@@ -754,7 +756,7 @@ Một bài viết khác cho rằng nhiều startup quảng cáo "agent" thật r
 
 ## 9. Mức 5: Multi-agent systems và giao thức A2A
 
-![Multi-agent system: manager agent điều phối các agent chuyên biệt](slides/66-134m08s.jpg)
+![Multi-agent system: manager agent điều phối các agent chuyên biệt](tai-lieu/03-1-ly-thuyet-agent/slides/66-134m08s.jpg)
 
 **Động lực:** một agent có thể không đủ năng lực, có thể thất bại hoặc đi sai hướng → nhiều agent có thể **sửa và kiểm chứng lẫn nhau**. Nhiều agent cùng làm việc để hoàn thành nhiệm vụ một cách tin cậy hơn.
 
@@ -762,7 +764,7 @@ Một bài viết khác cho rằng nhiều startup quảng cáo "agent" thật r
 - Các agent con (**Deep research agent**, **Web search agent**, **Coding agent**…) tự chúng là multi-step agent đầy đủ: bên trong web search agent vẫn có LLM, tools, memory và vòng lặp liên tục.
 - Nguồn hình: khoá Agents của Hugging Face (`unit2/smolagents/multi_agent_systems`).
 
-![Thách thức của multi-agent systems](slides/67-136m16s.jpg)
+![Thách thức của multi-agent systems](tai-lieu/03-1-ly-thuyet-agent/slides/67-136m16s.jpg)
 
 Multi-agent cho agency cao nhất nhưng khó làm. Các lab lớn xây chúng rất thận trọng và tốn nhiều công kỹ thuật. Thách thức chính:
 
@@ -770,7 +772,7 @@ Multi-agent cho agency cao nhất nhưng khó làm. Các lab lớn xây chúng r
 - **Memory management:** mỗi agent có memory riêng và không thấy memory của agent khác, dù đôi khi thông tin đó hữu ích.
 - **Compounding errors:** lỗi cộng dồn qua vòng lặp, và khi nhiều agent làm việc cùng nhau thì lỗi có thể còn khuếch đại.
 
-![Anthropic: kiến trúc multi-agent research system](slides/68-136m56s.jpg)
+![Anthropic: kiến trúc multi-agent research system](tai-lieu/03-1-ly-thuyet-agent/slides/68-136m56s.jpg)
 
 **Ví dụ thực tế:**
 
@@ -780,11 +782,11 @@ Multi-agent cho agency cao nhất nhưng khó làm. Các lab lớn xây chúng r
 
 ### Giao thức A2A
 
-![Agent2Agent (A2A): giao thức mở để các agent giao tiếp](slides/69-139m04s.jpg)
+![Agent2Agent (A2A): giao thức mở để các agent giao tiếp](tai-lieu/03-1-ly-thuyet-agent/slides/69-139m04s.jpg)
 
 Giống như tool cần MCP, các agent cũng cần một giao thức chuẩn để giao tiếp với nhau. **Agent2Agent (A2A)** là *giao thức mở cho phép các AI agent (bất kể ai xây) giao tiếp với nhau*, do Google công bố. Hình "How A2A works" có client agent, remote agent, và các khối secure collaboration, task and state management, user experience negotiation, capability discovery. Slide cũng có danh sách đối tác đóng góp cho giao thức.
 
-![Bài công bố Agent2Agent Protocol của Google](slides/70-139m36s.jpg)
+![Bài công bố Agent2Agent Protocol của Google](tai-lieu/03-1-ly-thuyet-agent/slides/70-139m36s.jpg)
 
 Giảng viên nói A2A công bố "April 25th", nhưng trang công bố trên màn hình ghi ngày **9/4/2025** (có lẽ ý ông là tháng 4 năm 2025). Bài viết trình bày lợi ích, nguyên tắc thiết kế, cách agent khám phá và nói chuyện với nhau. Giảng viên còn giới thiệu bài survey **"A Survey of AI Agent Protocols"** (Shanghai Jiao Tong University, 2025), so sánh MCP, A2A, ANP, Agora… và có timeline các giao thức.
 
@@ -792,7 +794,7 @@ Giảng viên nói A2A công bố "April 25th", nhưng trang công bố trên m�
 
 ## 10. Đánh giá agent và các framework
 
-![Agent evaluation và frameworks](slides/71-141m52s.jpg)
+![Agent evaluation và frameworks](tai-lieu/03-1-ly-thuyet-agent/slides/71-141m52s.jpg)
 
 **Các độ đo quan trọng khi đánh giá agent:**
 
@@ -803,7 +805,7 @@ Giảng viên nói A2A công bố "April 25th", nhưng trang công bố trên m�
 | **Observability** | Khi có sự cố, có quan sát được thành phần nào gây lỗi và sửa thế nào |
 | **Task success rate** | Trên một benchmark có lời giải đúng (ví dụ benchmark phát triển phần mềm), agent có hoàn thành nhiệm vụ không |
 
-![Galileo Agent Leaderboard trên Hugging Face](slides/72-142m32s.jpg)
+![Galileo Agent Leaderboard trên Hugging Face](tai-lieu/03-1-ly-thuyet-agent/slides/72-142m32s.jpg)
 
 Giống LLM, agent cũng có leaderboard. Giảng viên mở **Galileo Agent Leaderboard v2** (repo `rungalileo/agent-leaderboard`), có các cột action completion, tool selection quality, chi phí, thời gian, số lượt, và chia theo lĩnh vực (ngân hàng, y tế, bảo hiểm…). Vài dòng đầu trên màn hình lúc quay:
 
@@ -815,7 +817,7 @@ Giống LLM, agent cũng có leaderboard. Giảng viên mở **Galileo Agent Lea
 | 4 | kimi-k2-instruct | 0.530 | 0.900 | 0.039 | 163.6 | 2.8 |
 | 5 | qwen2.5-72b-instruct | 0.510 | 0.800 | 0.036 | 34.7 | 2.6 |
 
-![The AI Agent Stack (2025 Jan)](slides/73-143m12s.jpg)
+![The AI Agent Stack (2025 Jan)](tai-lieu/03-1-ly-thuyet-agent/slides/73-143m12s.jpg)
 
 **Frameworks:** hình "The AI Agent Stack (2025 Jan)" (blog The Nuanced Perspective) tổng hợp các lớp: model serving & inference (Ollama, together.ai, OpenAI, Anthropic…), storage (Chroma, Qdrant, Pinecone…), agent development (Letta, LangGraph, AutoGen, CrewAI, DSPy, Semantic Kernel…), observability (Langfuse, LangSmith, Arize…), tool execution (Composio, Exa…), memory management (Zep, Cognee, mem0…).
 
@@ -840,3 +842,7 @@ Lý thuyết có nhiều chi tiết, nhưng triển khai thực tế thường �
 - **Workflow hay agent?** Lời giải rõ, lặp lại được thì dùng workflow (dự đoán được, rẻ). Bài toán mở, khó đoán số bước thì dùng agent (coding agent, robotics, deep research). Agent tốn hơn, có thể lỗi cộng dồn hoặc lặp vô hạn.
 - **Multi-agent:** manager agent điều phối các agent con. Thách thức: coordination, memory, lỗi cộng dồn. Ví dụ: multi-agent research system của Anthropic. **A2A** (Google, 4/2025) là giao thức cho agent nói chuyện với nhau.
 - **Đánh giá agent:** token consumption, tool execution success rate, observability, task success rate, cùng các leaderboard như Galileo. **Framework:** LangChain/LangGraph, OpenAI Agents SDK, SDK của Google…
+
+---
+
+[← Bài trước](02-2-project-chatbot-rag.md) · [Mục lục](README.md) · [Bài tiếp →](03-2-project-agent-hoi-web.md)

@@ -1,8 +1,10 @@
 # Deep Dive Project 2: Build a Customer Support Chatbot — Hướng dẫn chi tiết
 
+[← Bài trước](02-1-ly-thuyet-finetune-prompt-rag.md) · [Mục lục](README.md) · [Bài tiếp →](03-1-ly-thuyet-agent.md)
+
 - **Nguồn:** video `Session 2: Build a Customer Support Chatbot P2.mp4` (2 giờ 17 phút), buổi live sau bài giảng tuần 2. Giảng viên chạy lại notebook `rag_chatbot.ipynb` của Project 2 từng cell một (load PDF, chunking, embedding, FAISS, Ollama, RAG chain, Streamlit), sau đó trả lời câu hỏi từ phút 82.
 - **Slide:** 33 ảnh chụp màn hình trong thư mục `slides/`, tên file có dạng `số thứ tự - mốc thời gian trong video`. Hai ảnh trong phần hỏi đáp đã che webcam của học viên.
-- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `transcript.txt` và `transcript.json` (có mốc thời gian). Nhiều từ bị nghe sai, ví dụ "face/Phias" là FAISS, "Langchand/line chain" là LangChain, "Olama/Alama" là Ollama, "extremely/streamlet" là Streamlit, "geometry" là Gemma 3, "GTSM/GT is small" là gte-small, "rat/Rack chatbot" là `rag-chatbot`, "Kanda" là conda, "Pi PDF loader" là `PyPDFLoader`, "Rodox" là `raw_docs`, "coin three" là Qwen3, "MTA leaderboard" là MTEB, "scan" là ScaNN, "Open Air" là OpenAI, "Raft/RAC" là RAFT, "Tindai Book Book" là OpenAI Cookbook. Bài này đã sửa theo màn hình.
+- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `tai-lieu/02-2-project-chatbot-rag/transcript.txt` và `tai-lieu/02-2-project-chatbot-rag/transcript.json` (có mốc thời gian). Nhiều từ bị nghe sai, ví dụ "face/Phias" là FAISS, "Langchand/line chain" là LangChain, "Olama/Alama" là Ollama, "extremely/streamlet" là Streamlit, "geometry" là Gemma 3, "GTSM/GT is small" là gte-small, "rat/Rack chatbot" là `rag-chatbot`, "Kanda" là conda, "Pi PDF loader" là `PyPDFLoader`, "Rodox" là `raw_docs`, "coin three" là Qwen3, "MTA leaderboard" là MTEB, "scan" là ScaNN, "Open Air" là OpenAI, "Raft/RAC" là RAFT, "Tindai Book Book" là OpenAI Cookbook. Bài này đã sửa theo màn hình.
 - **Code:** các đoạn code dưới đây được dựng lại từ màn hình và lời giảng. Giảng viên code trực tiếp và sửa lỗi ngay trong buổi, nên bài ghi lại phiên bản cuối đã chạy được. Chỗ nào màn hình chỉ thấy một phần thì có ghi chú.
 
 ## Mục lục
@@ -26,7 +28,7 @@
 
 Nội dung tuần 2 (fine-tuning, prompt engineering, RAG) hợp nhất với công ty nhỏ và startup, tức những nơi không muốn tự huấn luyện foundation model. Các startup làm ứng dụng thường bắt đầu bằng RAG, rồi mới chuyển sang parameter-efficient fine-tuning nếu RAG chưa đủ. Project 2 cho thấy việc này đơn giản thế nào trong thực tế khi dựa vào các thư viện có sẵn. Giảng viên nói trước rằng thỉnh thoảng sẽ cố ý làm lệch khỏi lời giải chuẩn để thử nghiệm trực tiếp, và buổi này sẽ ngắn hơn tuần trước vì dùng nhiều thư viện hơn.
 
-![Learning objectives và roadmap 6 bước của notebook](slides/01-01m52s.jpg)
+![Learning objectives và roadmap 6 bước của notebook](tai-lieu/02-2-project-chatbot-rag/slides/01-01m52s.jpg)
 
 **Mục tiêu học** (theo notebook):
 
@@ -55,7 +57,7 @@ Giảng viên tự tạo 4 file PDF cho cửa hàng thương mại điện tử 
 - `Everstorm_Return_and_exchange_policy.pdf`: chính sách đổi trả.
 - `Everstorm_Shipping_and_Delivery_Policy.pdf`: nơi giao hàng, thời gian xử lý, phí ship, đổi địa chỉ, mất hàng, liên hệ.
 
-![Một trang trong chính sách giao hàng của Everstorm](slides/02-03m52s.jpg)
+![Một trang trong chính sách giao hàng của Everstorm](tai-lieu/02-2-project-chatbot-rag/slides/02-03m52s.jpg)
 
 Các file có bảng biểu và định dạng không hoàn toàn sạch. Điều này là cố ý, để thấy việc load PDF hoạt động thế nào và có những hạn chế gì. Thực tế, công ty có hàng trăm file, không chỉ PDF mà còn ảnh, URL trỏ đến trang có nội dung… Đó là knowledge base nội bộ mà họ muốn "bơm" vào LLM.
 
@@ -65,7 +67,7 @@ Các file có bảng biểu và định dạng không hoàn toàn sạch. Điề
 
 ### File `environment.yml`
 
-![environment.yml với các phiên bản thư viện cố định](slides/03-05m04s.jpg)
+![environment.yml với các phiên bản thư viện cố định](tai-lieu/02-2-project-chatbot-rag/slides/03-05m04s.jpg)
 
 ```yaml
 name: rag-chatbot
@@ -98,7 +100,7 @@ Sau đó chọn kernel `rag-chatbot` trong Jupyter (VS Code).
 
 ### Import thư viện
 
-![Cell import, có chú thích lý do dùng từng thư viện](slides/04-10m08s.jpg)
+![Cell import, có chú thích lý do dùng từng thư viện](tai-lieu/02-2-project-chatbot-rag/slides/04-10m08s.jpg)
 
 ```python
 import os, pathlib, textwrap, glob
@@ -137,7 +139,7 @@ Chuẩn bị dữ liệu nghĩa là đưa dữ liệu từ nơi lưu trữ vào 
 
 ### Lấy danh sách file
 
-![glob lấy đường dẫn 4 file PDF](slides/05-13m20s.jpg)
+![glob lấy đường dẫn 4 file PDF](tai-lieu/02-2-project-chatbot-rag/slides/05-13m20s.jpg)
 
 ```python
 pdf_paths = glob.glob("data/Everstorm_*.pdf")
@@ -161,7 +163,7 @@ print(tmp[0].page_content)
 
 Kết quả `load()` là một list các `Document`. Mỗi `Document` có `metadata` (producer, creator, title, `source`, `total_pages`… lấy từ chính file) và `page_content` là văn bản thật. Mỗi trang PDF là một `Document`, vì thế dùng `extend` thay vì `append`.
 
-![Vòng lặp load toàn bộ PDF: 8 trang từ 4 file](slides/06-17m36s.jpg)
+![Vòng lặp load toàn bộ PDF: 8 trang từ 4 file](tai-lieu/02-2-project-chatbot-rag/slides/06-17m36s.jpg)
 
 ```python
 for path in pdf_paths:
@@ -178,7 +180,7 @@ Vài dòng cảnh báo `Ignoring wrong pointing object …` của thư viện PD
 
 Phần này không bắt buộc, chỉ để cho thấy cách làm tương tự với URL. Giảng viên lấy vài trang tài liệu ngẫu nhiên về shipping và refund (BigCommerce). Có thể thay bằng URL của cửa hàng mình.
 
-![WebBaseLoader: lấy 2 tài liệu từ web](slides/07-21m20s.jpg)
+![WebBaseLoader: lấy 2 tài liệu từ web](tai-lieu/02-2-project-chatbot-rag/slides/07-21m20s.jpg)
 
 ```python
 URLS = [
@@ -202,7 +204,7 @@ Mẫu giống hệt PDF: tạo object loader rồi gọi `load()`. Lời giải 
 
 ## 4. Data preparation: chunking
 
-![RecursiveCharacterTextSplitter: 8 trang thành 42 chunk](slides/08-26m32s.jpg)
+![RecursiveCharacterTextSplitter: 8 trang thành 42 chunk](tai-lieu/02-2-project-chatbot-rag/slides/08-26m32s.jpg)
 
 ```python
 chunks = []
@@ -229,7 +231,7 @@ Embedding model biến dữ liệu phi cấu trúc (text, ảnh) thành vector t
 
 OpenAI có các embedding model như `text-embedding-3-small`. Để so sánh các model, có bảng xếp hạng **MTEB** trên Hugging Face.
 
-![MTEB leaderboard (Multilingual, v2)](slides/09-29m52s.jpg)
+![MTEB leaderboard (Multilingual, v2)](tai-lieu/02-2-project-chatbot-rag/slides/09-29m52s.jpg)
 
 Trên màn hình lúc đó: `gemini-embedding-001` đứng đầu, tiếp theo là `Qwen3-Embedding-8B`, `Qwen3-Embedding-4B`, `Qwen3-Embedding-0.6B`. Embedding model nhỏ hơn LLM rất nhiều, vì nhiệm vụ đơn giản hơn: chỉ cần học cách ánh xạ input vào không gian embedding. Model tốt thứ hai chỉ có khoảng 8 tỷ tham số (số tham số của Gemini thì không công bố). Càng xuống dưới bảng, model càng nhỏ và kém hơn nhưng hiệu quả hơn, như `gte-base`, `gte-small`.
 
@@ -244,7 +246,7 @@ print(embeddings)   # có max_seq_length = 512
 - `max_seq_length = 512` chính là context window của embedding model. Input dài hơn 512 token sẽ không được xử lý hiệu quả. Các chunk 300 ký tự ở đây đủ ngắn.
 - Nên tách cell load model riêng để khỏi phải load lại mỗi lần chạy.
 
-![Thử embed: vector có 384 chiều](slides/10-34m48s.jpg)
+![Thử embed: vector có 384 chiều](tai-lieu/02-2-project-chatbot-rag/slides/10-34m48s.jpg)
 
 ```python
 text = "Hello world!"
@@ -267,7 +269,7 @@ Theo tài liệu `langchain_community.vectorstores.faiss.FAISS`, `FAISS.from_doc
 
 FAISS không phải lựa chọn duy nhất. Google có **ScaNN** (Scalable Nearest Neighbors) làm cùng việc.
 
-![Benchmark ScaNN so với các thư viện ANN khác trên glove-100-angular](slides/11-38m24s.jpg)
+![Benchmark ScaNN so với các thư viện ANN khác trên glove-100-angular](tai-lieu/02-2-project-chatbot-rag/slides/11-38m24s.jpg)
 
 Biểu đồ trong README của ScaNN so tốc độ (queries per second) theo độ chính xác (Recall@10). ScaNN đứng trên cùng, FAISS (`faiss-ivf`) cũng có mặt. Theo giảng viên, FAISS là thư viện ông thấy được dùng nhiều nhất ở các công ty.
 
@@ -275,7 +277,7 @@ Biểu đồ trong README của ScaNN so tốc độ (queries per second) theo �
 
 Mục đích của việc embed là để truy vấn sau này: khi có query (ví dụ "red car"), hệ thống ánh xạ nó vào cùng không gian, tìm các điểm gần nhất và trả lại nội dung gốc của chúng.
 
-![FAISS.from_documents, as_retriever với k=8: 42 embedding](slides/12-42m16s.jpg)
+![FAISS.from_documents, as_retriever với k=8: 42 embedding](tai-lieu/02-2-project-chatbot-rag/slides/12-42m16s.jpg)
 
 ```python
 vectordb = FAISS.from_documents(chunks, embeddings)
@@ -296,7 +298,7 @@ print("✅ Vector store with", vectordb.index.ntotal, "embeddings")
 
 Lõi của mọi hệ RAG là một **LLM**. Retriever tìm thông tin liên quan, LLM dùng thông tin đó để sinh câu trả lời mạch lạc theo ngữ cảnh.
 
-![Phần 4 của notebook: Gemma 3 (1B) và Ollama](slides/13-46m08s.jpg)
+![Phần 4 của notebook: Gemma 3 (1B) và Ollama](tai-lieu/02-2-project-chatbot-rag/slides/13-46m08s.jpg)
 
 ### Chọn model
 
@@ -318,7 +320,7 @@ Không cần API key hay Internet sau khi model đã tải về. **vLLM** làm c
 
 ### Cài đặt và chạy server
 
-![Các bước cài Ollama, chạy server và pull model](slides/14-48m40s.jpg)
+![Các bước cài Ollama, chạy server và pull model](tai-lieu/02-2-project-chatbot-rag/slides/14-48m40s.jpg)
 
 ```bash
 # macOS
@@ -339,7 +341,7 @@ Khi chạy `ollama pull`, terminal của server hiện request `POST /api/pull` 
 
 ### Sanity check
 
-![Gọi Gemma 3 1B qua Ollama: model tự giới thiệu](slides/15-52m08s.jpg)
+![Gọi Gemma 3 1B qua Ollama: model tự giới thiệu](tai-lieu/02-2-project-chatbot-rag/slides/15-52m08s.jpg)
 
 ```python
 llm = Ollama(model="gemma3:1b", temperature=0.1)
@@ -360,7 +362,7 @@ response
 
 ### System prompt
 
-![SYSTEM_TEMPLATE trước khi sửa lỗi {source}](slides/16-54m48s.jpg)
+![SYSTEM_TEMPLATE trước khi sửa lỗi {source}](tai-lieu/02-2-project-chatbot-rag/slides/16-54m48s.jpg)
 
 ```python
 SYSTEM_TEMPLATE = """
@@ -391,7 +393,7 @@ USER:
 
 Theo tài liệu LangChain, `PromptTemplate` là object biết cách format template. Ví dụ trong tài liệu: `PromptTemplate.from_template("Say {foo}")` rồi `prompt.format(foo="bar")`.
 
-![Tạo PromptTemplate và thử format](slides/17-60m00s.jpg)
+![Tạo PromptTemplate và thử format](tai-lieu/02-2-project-chatbot-rag/slides/17-60m00s.jpg)
 
 ```python
 prompt = PromptTemplate(input_variables=["context", "question"], template=SYSTEM_TEMPLATE)
@@ -407,11 +409,11 @@ Lúc đầu giảng viên gõ nhầm `"questions"` nên bị lỗi thiếu biế
 
 ### Ghép thành chain
 
-![Sơ đồ RAG: retrieval và generation được bọc trong một chain](slides/18-63m20s.jpg)
+![Sơ đồ RAG: retrieval và generation được bọc trong một chain](tai-lieu/02-2-project-chatbot-rag/slides/18-63m20s.jpg)
 
 `ConversationalRetrievalChain.from_llm` nhận LLM, retriever và prompt template, rồi trả về một **chain**: một object chứa toàn bộ hệ thống trong sơ đồ. Khi biết câu hỏi của người dùng, chỉ cần đưa vào chain, mọi việc còn lại nó lo. Giảng viên nhắc: các API này có thể bị deprecate và thay bằng cách mới theo thời gian, nhưng nếu giữ đúng môi trường conda với các phiên bản đã cố định thì vẫn chạy.
 
-![Code tạo chain hoàn chỉnh](slides/19-66m56s.jpg)
+![Code tạo chain hoàn chỉnh](tai-lieu/02-2-project-chatbot-rag/slides/19-66m56s.jpg)
 
 ```python
 prompt = PromptTemplate(input_variables=["context", "question"], template=SYSTEM_TEMPLATE)
@@ -431,7 +433,7 @@ chain = ConversationalRetrievalChain.from_llm(
 
 ### Kiểm thử với 3 câu hỏi
 
-![Vòng lặp kiểm thử với chat_history](slides/20-70m16s.jpg)
+![Vòng lặp kiểm thử với chat_history](tai-lieu/02-2-project-chatbot-rag/slides/20-70m16s.jpg)
 
 ```python
 test_questions = [
@@ -449,7 +451,7 @@ for q in test_questions:
 
 Lần thử đầu chỉ truyền `question` thì chain báo thiếu `chat_history`. Chain bắt buộc có lịch sử hội thoại, nên truyền cả hai trong một dict. Với Gemma 3 1B trên máy của giảng viên, mỗi lần chạy mất khoảng 17–19 giây. Trên Colab sẽ nhanh hơn nhiều.
 
-![Câu trả lời của chatbot cho 3 câu hỏi](slides/21-70m48s.jpg)
+![Câu trả lời của chatbot cho 3 câu hỏi](tai-lieu/02-2-project-chatbot-rag/slides/21-70m48s.jpg)
 
 Đánh giá câu trả lời:
 
@@ -471,7 +473,7 @@ Theo giảng viên, đây là vấn đề của model. Đổi sang model 8B tr�
 
 Streamlit là thư viện rất dễ dùng để làm UI không dành cho production, tiện cho prototype và demo. Cài bằng `pip install streamlit`. Giảng viên dán sẵn code UI và nói lời giải sẽ được phát hành sau buổi học. Cell này ghi code vào `app.py` (bằng heredoc, kết thúc bằng `PY` và `echo "app.py written"`). Phần đầu file gồm import, `st.set_page_config` và `st.title("Customer Support Chatbot")` không hiện đầy đủ trên màn hình.
 
-![Hàm init_chain trong app.py](slides/22-75m04s.jpg)
+![Hàm init_chain trong app.py](tai-lieu/02-2-project-chatbot-rag/slides/22-75m04s.jpg)
 
 ```python
 @st.cache_resource
@@ -499,7 +501,7 @@ def init_chain():
 
 `ConversationBufferMemory` là một cách đưa memory vào hệ thống. Có thể tìm đọc thêm nếu quan tâm.
 
-![Vòng hội thoại Streamlit](slides/23-75m36s.jpg)
+![Vòng hội thoại Streamlit](tai-lieu/02-2-project-chatbot-rag/slides/23-75m36s.jpg)
 
 ```python
 chain = init_chain()
@@ -532,11 +534,11 @@ streamlit run app.py      # mở http://localhost:8501
 
 ### Lỗi khi chạy và cách sửa
 
-![Lỗi: không mở được faiss_index/index.faiss](slides/24-77m12s.jpg)
+![Lỗi: không mở được faiss_index/index.faiss](tai-lieu/02-2-project-chatbot-rag/slides/24-77m12s.jpg)
 
 Lần chạy đầu báo `RuntimeError: … could not open faiss_index/index.faiss for reading: No such file or directory`. Nguyên nhân: app gọi `FAISS.load_local("faiss_index", …)`, nhưng notebook chưa bao giờ lưu index. Trong notebook không gặp lỗi vì `vectordb` vẫn nằm trong bộ nhớ.
 
-![Thêm vectordb.save_local("faiss_index")](slides/25-79m04s.jpg)
+![Thêm vectordb.save_local("faiss_index")](tai-lieu/02-2-project-chatbot-rag/slides/25-79m04s.jpg)
 
 ```python
 vectordb = FAISS.from_documents(chunks, embeddings)
@@ -552,11 +554,11 @@ Thư mục `faiss_index/` xuất hiện với hai file `index.faiss` và `index.
 - Hỏi "What is your name?": model **không trả lời**, đúng như system prompt yêu cầu chỉ trả lời dựa trên tài liệu của cửa hàng. Giảng viên khá bất ngờ vì Gemma 1B làm được điều này.
 - Hỏi "What is your refund policy?": chain truy hồi chunk, đưa vào LLM và sinh câu trả lời.
 
-![Câu trả lời về chính sách hoàn tiền trên giao diện Streamlit](slides/26-80m40s.jpg)
+![Câu trả lời về chính sách hoàn tiền trên giao diện Streamlit](tai-lieu/02-2-project-chatbot-rag/slides/26-80m40s.jpg)
 
 Câu trả lời liệt kê nhiều mục (Same-Day Scan, Banking Days 5–7 ngày, PayPal, Klarna 2–5 ngày, Shop-Pay tới 10 ngày, ngoại lệ mùa lễ…). Theo giảng viên, nhiều chỗ có lẽ là hallucination. Ông đã thử với Llama 8B và kết quả tốt hơn hẳn.
 
-![Tổng kết của notebook](slides/27-82m00s.jpg)
+![Tổng kết của notebook](tai-lieu/02-2-project-chatbot-rag/slides/27-82m00s.jpg)
 
 Kết thúc notebook: đã chuẩn bị tài liệu chính sách (load và chunk), dựng vector store FAISS, cắm Gemma 3 qua LangChain thành một chain RAG có prompt, và kiểm thử đầu-cuối với câu hỏi về hoàn tiền, giao hàng, liên hệ. **Project 3 đã được phát hành.** Tuần tới học agents, workflows và function calling, tuần mà giảng viên thích nhất vì rất sát với các hệ thống startup đang xây.
 
@@ -566,7 +568,7 @@ Kết thúc notebook: đã chuẩn bị tài liệu chính sách (load và chunk
 
 ### Dữ liệu trong SQL hoặc NoSQL database thì làm sao?
 
-![Tìm "embedding model for sql"](slides/28-83m04s.jpg)
+![Tìm "embedding model for sql"](tai-lieu/02-2-project-chatbot-rag/slides/28-83m04s.jpg)
 
 Công thức không đổi: load dữ liệu, chuyển thành embedding bằng một model phù hợp với loại dữ liệu đó (có cả embedding model cho SQL, cho ảnh…), rồi chunk, embed, và lúc truy vấn retriever sẽ lấy phần liên quan. Ví dụ hỏi "5 giao dịch gần nhất của tôi", nếu các model đủ mạnh thì retrieval sẽ lấy đúng phần đó từ bảng. NoSQL cũng vậy, và có cả các công trình embed bảng.
 
@@ -574,7 +576,7 @@ Cách khác là cho model **sinh truy vấn**: cấp cho model quyền truy cậ
 
 ### Từ "Hello world" ra vector 384 chiều như thế nào?
 
-![Hai câu "Hello world!" và "Hi world." được embed](slides/29-90m32s.jpg)
+![Hai câu "Hello world!" và "Hi world." được embed](tai-lieu/02-2-project-chatbot-rag/slides/29-90m32s.jpg)
 
 Ta mã hoá vì không thể tìm kiếm hiệu quả bằng so khớp chuỗi. Embedding model là model chuyên biệt, thường dựa trên Transformer: chuỗi token đi qua các layer, ở cuối model chỉ lấy **một** vector output làm embedding. Khi huấn luyện, loss được thiết kế để các câu giống nghĩa có vector cuối gần nhau. Vì thế dù câu ngắn ("Hello world") hay dài, cả câu đều được ánh xạ thành một vector 384 chiều. "Hello world!" và "Hi world." sẽ cho hai vector rất gần nhau.
 
@@ -598,7 +600,7 @@ RAFT là phương pháp huấn luyện: fine-tune tiếp LLM để nó phân bi�
 
 ### FAISS dùng độ đo nào? Có nên chọn cosine hay dot product?
 
-![Bảng độ đo khoảng cách vector trong tài liệu Google Cloud Spanner](slides/30-96m48s.jpg)
+![Bảng độ đo khoảng cách vector trong tài liệu Google Cloud Spanner](tai-lieu/02-2-project-chatbot-rag/slides/30-96m48s.jpg)
 
 Giảng viên chia sẻ trang tài liệu Google Cloud so sánh ba hàm: **dot product** (càng lớn càng giống), **cosine distance** = 1 − cosine similarity (càng nhỏ càng giống), **Euclidean distance** (càng nhỏ càng giống). Trang này cũng ghi: nếu các embedding đã chuẩn hoá (độ dài 1), cả ba cho cùng thứ tự kết quả và dot product rẻ nhất. Nếu biết model được huấn luyện với hàm khoảng cách nào thì nên dùng hàm đó.
 
@@ -612,7 +614,7 @@ Có nên đưa metadata (trang, chương, tác giả, ISBN) vào index riêng ng
 
 ### Debug khi kết quả sai thế nào?
 
-![Tìm "retrieval metrics"](slides/31-102m00s.jpg)
+![Tìm "retrieval metrics"](tai-lieu/02-2-project-chatbot-rag/slides/31-102m00s.jpg)
 
 **Đánh giá từng phần riêng biệt.** Với retrieval, kiểm tra xem nó có trả về item liên quan không *trước khi* nối với LLM, dùng các độ đo information retrieval quen thuộc (precision, recall, MRR…). Khi đã ghép thành chain thì khó biết lỗi do retrieval hay do LLM yếu, phải kiểm tra thủ công từng trường hợp hỏng. Về logging trong LangChain, giảng viên chưa có nhu cầu đó nên chưa thử, nhưng tin là có, vì LangChain được dùng cả trong production.
 
@@ -630,7 +632,7 @@ Mỗi lượt, cả câu hỏi và câu trả lời được thêm vào lịch s
 
 ### Ở công ty có được dùng thoải mái các thư viện, model mã nguồn mở?
 
-![LMArena: cột license của từng model](slides/32-111m12s.jpg)
+![LMArena: cột license của từng model](tai-lieu/02-2-project-chatbot-rag/slides/32-111m12s.jpg)
 
 Tuỳ license. Có model open-weight không cho phép dùng thương mại, khi đó không được dùng để làm sản phẩm có doanh thu. Ở công ty, bộ phận pháp lý quyết định model nào được dùng. Bảng xếp hạng LMArena có cột license (Proprietary, Apache 2.0, MIT…).
 
@@ -654,7 +656,7 @@ Nhiều khả năng là vấn đề phiên bản. Giảng viên đề nghị đ�
 
 ### Chat history có giới hạn không? Kiểm soát giới hạn token thế nào?
 
-![OpenAI Cookbook: Context Engineering, Short-Term Memory Management with Sessions](slides/33-121m52s.jpg)
+![OpenAI Cookbook: Context Engineering, Short-Term Memory Management with Sessions](tai-lieu/02-2-project-chatbot-rag/slides/33-121m52s.jpg)
 
 Có. Cứ thêm mãi thì sẽ vượt context window của Gemma 3 1B và model hỏng. Phải quản lý: nén lại, hoặc định kỳ cắt bớt (chỉ giữ 100 lượt gần nhất chẳng hạn). Giảng viên gợi ý đọc bài **Context Engineering** trong OpenAI Cookbook (Short-Term Memory Management with Sessions from OpenAI Agents SDK), nói về hai kỹ thuật **trimming** và **compression**.
 
@@ -694,3 +696,7 @@ Bản thân LLM chỉ dự đoán token tiếp theo, không thể tự kích ho�
 - **Chain:** `ConversationalRetrievalChain.from_llm(llm, retriever, combine_docs_chain_kwargs={"prompt": prompt}, return_source_documents=True)`, gọi với `question` và `chat_history`. RAG thực chất chỉ là object chain giữ LLM, retriever và prompt template.
 - **UI:** Streamlit `app.py` với `@st.cache_resource`, `FAISS.load_local`, `ConversationBufferMemory`, `st.chat_input`, chạy bằng `streamlit run app.py`.
 - **Bài học:** model 1B hallucinate (sai số ngày, số điện thoại). Đánh giá từng thành phần riêng để biết lỗi ở retrieval hay LLM, giữ hệ thống đơn giản và chỉ tăng độ phức tạp khi cần. Chat history cần cắt hoặc nén để không vượt context window.
+
+---
+
+[← Bài trước](02-1-ly-thuyet-finetune-prompt-rag.md) · [Mục lục](README.md) · [Bài tiếp →](03-1-ly-thuyet-agent.md)

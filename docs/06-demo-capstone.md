@@ -1,8 +1,10 @@
 # Capstone Project Demo Day — 10 dự án cuối khoá của học viên
 
+[← Bài trước](05-2-project-agent-sinh-anh-video.md) · [Mục lục](README.md)
+
 - **Nguồn:** video `introduction.mp4` (2 giờ 18 phút), buổi demo capstone project ngày 9/11 của khoá "Become an AI Engineer". Giảng viên Ali Aminian điều phối, học viên lần lượt chia sẻ màn hình và trình bày dự án. Đây không phải bài giảng lý thuyết, nên bài này ghi lại từng dự án: bài toán, kiến trúc, tech stack, demo, bài học kinh nghiệm và phần hỏi đáp.
 - **Slide:** 37 ảnh chụp màn hình trong thư mục `slides/`, tên file có dạng `số thứ tự - mốc thời gian trong video`. Thứ tự ảnh theo mạch bài học. Dự án Compliance Officer bị gián đoạn rồi trình bày lại sau, nên có vài chỗ mốc thời gian không tăng dần. Hai ảnh 30 và 31 được cắt bỏ phần terminal để không lộ thông tin tài khoản cá nhân.
-- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `transcript.txt` và `transcript.json` (có mốc thời gian). Một số từ bị nghe sai (ví dụ "fast CPI" là FastAPI, "byte" là Vite, "SERP" là SerpAPI, "quadrant/coderint" là Qdrant, "Langruff" là LangGraph, "O llama/Alama/OlaMah" là Ollama, "VV8" là Weaviate, "face" là FAISS, "fee/feed" là Phi-4, "schema" là Gemma, "Mr. Seven" là Mistral 7B, "five, three minutes" là Phi-3 mini, "remote to" là Remotive, "React Retry" là ReAct retry, "security at-girl" là SEC EDGAR, "rack" là RAG). Bài này đã sửa theo màn hình.
+- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `tai-lieu/06-demo-capstone/transcript.txt` và `tai-lieu/06-demo-capstone/transcript.json` (có mốc thời gian). Một số từ bị nghe sai (ví dụ "fast CPI" là FastAPI, "byte" là Vite, "SERP" là SerpAPI, "quadrant/coderint" là Qdrant, "Langruff" là LangGraph, "O llama/Alama/OlaMah" là Ollama, "VV8" là Weaviate, "face" là FAISS, "fee/feed" là Phi-4, "schema" là Gemma, "Mr. Seven" là Mistral 7B, "five, three minutes" là Phi-3 mini, "remote to" là Remotive, "React Retry" là ReAct retry, "security at-girl" là SEC EDGAR, "rack" là RAG). Bài này đã sửa theo màn hình.
 - **Code:** chỉ những đoạn hiện rõ trên màn hình mới được chép lại. Phần lớn dự án chỉ được demo qua giao diện, nên bài không dựng lại code không nhìn thấy.
 
 ## Mục lục
@@ -25,7 +27,7 @@
 
 ## 1. Mở đầu và thể thức buổi demo
 
-![Capstone Projects Dashboard: danh sách dự án đăng ký trình bày ngày 9/11](slides/01-01m20s.jpg)
+![Capstone Projects Dashboard: danh sách dự án đăng ký trình bày ngày 9/11](tai-lieu/06-demo-capstone/slides/01-01m20s.jpg)
 
 Giảng viên mở bảng **Capstone Projects Dashboard** (Google Sheets), lọc các dự án đánh dấu "Yes" ở cột "Present on Nov 9?". Thể thức:
 
@@ -40,7 +42,7 @@ Giảng viên mở bảng **Capstone Projects Dashboard** (Google Sheets), lọc
 
 **Nhóm:** John Spenceley, Mohammed Mozumder, Yichi Zhang, Franklin Ekwe. **Mục tiêu:** trợ lý du lịch lên kế hoạch chuyến bay, khách sạn và lịch trình từng ngày.
 
-![Giao diện AI Travel Planner: form nhập chuyến đi và phần AI chọn chuyến bay](slides/02-14m48s.jpg)
+![Giao diện AI Travel Planner: form nhập chuyến đi và phần AI chọn chuyến bay](tai-lieu/06-demo-capstone/slides/02-14m48s.jpg)
 
 ### 2.1. Tech stack
 
@@ -59,11 +61,11 @@ Người dùng nhập sân bay đi `SFO`, sân bay đến `ORD` (Chicago), ngày
 
 - **Chuyến bay:** SerpAPI trả về ba lựa chọn (United $619, United $737, American $814). AI chọn chuyến 1 và giải thích theo từng tiêu chí: **giá** rẻ nhất, **thời gian bay** ngắn nhất (262 phút so với 265 và 274 phút), **bay thẳng**, cùng hạng Economy.
 
-![AI chọn khách sạn Happy Homes và giải thích lý do](slides/03-11m44s.jpg)
+![AI chọn khách sạn Happy Homes và giải thích lý do](tai-lieu/06-demo-capstone/slides/03-11m44s.jpg)
 
 - **Khách sạn:** AI chọn **Happy Homes** ($90/đêm) dù có lựa chọn rẻ hơn ($63, một hostel), vì Happy Homes có rating 4.8, cao nhất trong 18 khách sạn.
 
-![Lịch trình từng ngày do AI tạo](slides/04-09m04s.jpg)
+![Lịch trình từng ngày do AI tạo](tai-lieu/06-demo-capstone/slides/04-09m04s.jpg)
 
 - **Lịch trình:** AI viết lịch trình 6 ngày: ngày đầu di chuyển từ sân bay về khách sạn (taxi, ride share, hoặc tàu CTA Blue Line), các ngày sau đi Art Institute of Chicago, bảo tàng, mua sắm…
 
@@ -82,7 +84,7 @@ Deploy lên AWS, gom các điểm tham quan gần nhau vào cùng một ngày, m
 
 **Người trình bày:** Siddartha Thota. **Mục tiêu:** hỏi dữ liệu bằng tiếng Anh thường, hệ thống tự sinh SQL, chạy query và đưa ra nhận định, giống như trò chuyện với một data analyst.
 
-![Giao diện SQL Query Buddy với các câu hỏi mẫu](slides/05-17m20s.jpg)
+![Giao diện SQL Query Buddy với các câu hỏi mẫu](tai-lieu/06-demo-capstone/slides/05-17m20s.jpg)
 
 ### 3.1. Demo
 
@@ -96,7 +98,7 @@ Mỗi câu trả lời gồm câu SQL đã sinh, bảng kết quả và đoạn 
 
 ### 3.2. Kiến trúc
 
-![README: kiến trúc SQL Generator, Schema Embedder, Database Manager, Insights Engine](slides/06-23m52s.jpg)
+![README: kiến trúc SQL Generator, Schema Embedder, Database Manager, Insights Engine](tai-lieu/06-demo-capstone/slides/06-23m52s.jpg)
 
 Theo README trên màn hình:
 
@@ -118,7 +120,7 @@ Theo README trên màn hình:
 
 ### 3.3. Chỉnh prompt để LLM sinh SQL đúng ý
 
-![Câu hỏi "salesperson nào bán nhiều nhất tháng trước" trả về cả tên lẫn ID](slides/07-24m48s.jpg)
+![Câu hỏi "salesperson nào bán nhiều nhất tháng trước" trả về cả tên lẫn ID](tai-lieu/06-demo-capstone/slides/07-24m48s.jpg)
 
 Người trình bày thêm các quy tắc vào prompt, ví dụ:
 
@@ -141,7 +143,7 @@ Hệ thống chưa hoàn hảo. Nếu retry vẫn lỗi hoặc không có dữ l
 
 **Người trình bày:** Prathamesh Bongale. **Mục tiêu:** đưa CV vào, hệ thống tự tìm việc phù hợp và soạn email ứng tuyển.
 
-![Notebook job_app_no_agent: chức năng và hướng thương mại hoá](slides/08-33m52s.jpg)
+![Notebook job_app_no_agent: chức năng và hướng thương mại hoá](tai-lieu/06-demo-capstone/slides/08-33m52s.jpg)
 
 ### 4.1. Luồng xử lý
 
@@ -150,7 +152,7 @@ Hệ thống chưa hoàn hảo. Nếu retry vẫn lỗi hoặc không có dữ l
 3. Gọi API việc làm thật **Remotive** với các kỹ năng đó, giới hạn top 5 công việc.
 4. Trả về tên công việc, công ty, URL, rồi dùng LLM **soạn email ứng tuyển** cho từng công ty. Email được lưu thành file text, người dùng tự gửi.
 
-![Notebook trên Google Colab: các bước và lệnh cài đặt](slides/09-35m28s.jpg)
+![Notebook trên Google Colab: các bước và lệnh cài đặt](tai-lieu/06-demo-capstone/slides/09-35m28s.jpg)
 
 Có hai phiên bản: notebook Jupyter chạy local (theo header, soạn email bằng `Gemma3:4b`) và notebook trên Google Colab. Người trình bày nói bản Colab dùng model Gemma 2B instruct và tái sử dụng một phần code từ bài hướng dẫn của giảng viên. Các bước trên Colab: cài thư viện, upload CV, build FAISS index, tóm tắt và trích kỹ năng, gọi Remotive API, sinh danh sách việc làm và email.
 
@@ -182,7 +184,7 @@ Deploy lên AWS ECS + API Gateway + DynamoDB (multi-tenant); tích hợp LinkedI
 
 ### 5.1. Bài toán
 
-![The Problem: vì sao LLM đa dụng không phù hợp cho tài chính](slides/10-43m52s.jpg)
+![The Problem: vì sao LLM đa dụng không phù hợp cho tài chính](tai-lieu/06-demo-capstone/slides/10-43m52s.jpg)
 
 Theo một khảo sát, **47% người trưởng thành ở Mỹ dùng ChatGPT để xin lời khuyên về cổ phiếu**. Nhưng LLM đa dụng có ba vấn đề:
 
@@ -194,7 +196,7 @@ Giải pháp: grounding LLM bằng dữ liệu tài chính cụ thể (RAG trên
 
 ### 5.2. Demo
 
-![10kiq.com trả lời câu hỏi về Apple, có trích dẫn Item 8 và điểm tin cậy cho từng nguồn](slides/11-46m08s.jpg)
+![10kiq.com trả lời câu hỏi về Apple, có trích dẫn Item 8 và điểm tin cậy cho từng nguồn](tai-lieu/06-demo-capstone/slides/11-46m08s.jpg)
 
 Hỏi "What is Apple's revenue?" thì hệ thống chạy qua các bước: tiền xử lý câu hỏi → kiểm tra đã có dữ liệu chưa (chưa thì tải về và embed) → embed câu hỏi → tìm chunk trong vector DB → gửi chunk cho LLM. Panel **Debug Logs** hiện thời gian của từng bước để người dùng (và chính người làm) thấy hệ thống đang làm gì.
 
@@ -204,7 +206,7 @@ Câu trả lời có trích dẫn (ví dụ "10-K Item 8"), phần business cont
 
 ### 5.3. Phiên bản 1: RAG đơn giản
 
-![Architecture v1.0: Simple RAG Pipeline](slides/12-47m44s.jpg)
+![Architecture v1.0: Simple RAG Pipeline](tai-lieu/06-demo-capstone/slides/12-47m44s.jpg)
 
 - Luồng: User Query → **một RAG agent duy nhất** (Embed → Search → Generate) → Response + Citations, có Debug Panel.
 - **Giới hạn:** không có conversation memory (hỏi tiếp "iPhone revenue bao nhiêu?" thì không biết là đang nói về Apple), một agent làm mọi việc, output chỉ là text đơn giản.
@@ -212,7 +214,7 @@ Câu trả lời có trích dẫn (ví dụ "10-K Item 8"), phần business cont
 
 ### 5.4. Phiên bản 2: multi-agent có checkpointing
 
-![Architecture v2.0: Multi-Agent with Checkpointing](slides/13-51m04s.jpg)
+![Architecture v2.0: Multi-Agent with Checkpointing](tai-lieu/06-demo-capstone/slides/13-51m04s.jpg)
 
 | Lớp | Thành phần |
 |---|---|
@@ -224,7 +226,7 @@ Cải tiến chính: checkpointing, multi-agent, deterministic planning (nhanh h
 
 **Checkpointing của LangGraph** lưu trạng thái của graph ở mỗi bước. Nhờ đó hệ thống có bộ nhớ hội thoại, và mỗi phiên chat có session ID và thread ID riêng, nên có thể mở nhiều phiên song song (ví dụ một phiên hỏi về Apple, một phiên hỏi "CEO của Microsoft là ai?"). Vector ban đầu có 384 chiều, sau khi có GPU mạnh hơn thì tăng lên **768 chiều** để semantic search chính xác hơn.
 
-![Sequence diagram của một câu hỏi](slides/14-52m40s.jpg)
+![Sequence diagram của một câu hỏi](tai-lieu/06-demo-capstone/slides/14-52m40s.jpg)
 
 Luồng một câu hỏi:
 
@@ -237,7 +239,7 @@ Luồng một câu hỏi:
 
 ### 5.5. Vì sao chọn stack này
 
-![Why This Stack?](slides/15-54m00s.jpg)
+![Why This Stack?](tai-lieu/06-demo-capstone/slides/15-54m00s.jpg)
 
 | Lựa chọn | Lý do |
 |---|---|
@@ -249,13 +251,13 @@ Nguyên tắc chính: *"Build to learn, not just to deploy. Self-hosting maximiz
 
 ### 5.6. Hai bài học kỹ thuật
 
-![Key Challenge: truy vấn nhiều công ty](slides/16-55m04s.jpg)
+![Key Challenge: truy vấn nhiều công ty](tai-lieu/06-demo-capstone/slides/16-55m04s.jpg)
 
 **Bài học 1: cấu trúc dữ liệu đơn giản thắng kiến trúc phức tạp.** Câu hỏi "So sánh doanh thu Apple và Microsoft" lấy top-5 chunk thì được 5 chunk của Apple và **0 chunk của Microsoft**, vì vector search thiên về công ty được nhắc trước. Phản xạ đầu tiên là thiết kế lại thành multi-agent, nhưng cách giải hoá ra đơn giản hơn nhiều: **đổi list thành dictionary**, trích ticker từ câu hỏi, tìm riêng cho mỗi công ty (top-5 mỗi công ty), rồi gộp lại thành 10 chunk. Kết quả: Apple 5 chunk, Microsoft 5 chunk.
 
 > "Simplicity wins: Data structure > Complex architecture."
 
-![Deterministic planning và LLM-based routing](slides/17-55m52s.jpg)
+![Deterministic planning và LLM-based routing](tai-lieu/06-demo-capstone/slides/17-55m52s.jpg)
 
 **Bài học 2: dùng logic deterministic thay cho LLM khi có thể.** Slide so sánh:
 
@@ -266,7 +268,7 @@ Nguyên tắc chính: *"Build to learn, not just to deploy. Self-hosting maximiz
 
 > "Prefer deterministic logic over LLM calls when possible. Use LLMs only when truly needed — for understanding, not parsing."
 
-![Model Selection & Performance Testing](slides/18-58m24s.jpg)
+![Model Selection & Performance Testing](tai-lieu/06-demo-capstone/slides/18-58m24s.jpg)
 
 Slide "Model Selection & Performance Testing" chỉ hiện thoáng qua vì hết giờ (người trình bày không giải thích). Trên slide: thử 6 cấu hình trên câu hỏi tài chính thật. `llama3.1:8b` thắng với tốc độ trung bình 30 giây, độ chính xác 72,5%, độ dao động thấp (8,7 giây). Kết luận trên slide: "Bigger ≠ Better", model 8B tốt hơn model 72B (nhanh hơn 23 lần), và dùng một loại model đồng nhất tốt hơn trộn nhiều model.
 
@@ -283,7 +285,7 @@ Người trình bày còn mở một Google Sheet ý tưởng tính năng công 
 
 **Người trình bày:** Anand. **Mục tiêu:** chatbot chăm sóc khách hàng cho một phòng massage hư cấu tên "Serenity". Khách nhắn qua **Telegram**, nhân viên theo dõi trên giao diện admin.
 
-![Bên trái là Telegram của khách, bên phải là trang Clinic Admin của nhân viên](slides/19-65m52s.jpg)
+![Bên trái là Telegram của khách, bên phải là trang Clinic Admin của nhân viên](tai-lieu/06-demo-capstone/slides/19-65m52s.jpg)
 
 ### 6.1. Demo
 
@@ -309,7 +311,7 @@ Người trình bày tóm tắt: dự án áp dụng nội dung tuần 2 (RAG) v
 
 ### 7.1. Kiến trúc
 
-![How It Works: PDFs, FAISS, TinyLlama, LangChain, Output](slides/20-70m48s.jpg)
+![How It Works: PDFs, FAISS, TinyLlama, LangChain, Output](tai-lieu/06-demo-capstone/slides/20-70m48s.jpg)
 
 - **Offline ingestion:** gom các PDF hướng dẫn nhiếp ảnh miễn phí, công khai (không vi phạm bản quyền), index và embed vào **FAISS**.
 - **Online:** câu hỏi được embed, FAISS semantic search lấy khoảng 3 tài liệu liên quan, ghép thành context cùng prompt, đưa vào **TinyLlama**. Toàn bộ do **LangChain** điều phối.
@@ -323,17 +325,17 @@ Người trình bày tóm tắt: dự án áp dụng nội dung tuần 2 (RAG) v
 
 ### 7.2. Tab 1: hỏi đáp có nguồn
 
-![Câu trả lời về quy tắc một phần ba kèm các nguồn RAG](slides/21-74m40s.jpg)
+![Câu trả lời về quy tắc một phần ba kèm các nguồn RAG](tai-lieu/06-demo-capstone/slides/21-74m40s.jpg)
 
 Hỏi "How do I use the rule of thirds?". Sau vài giây, model trả lời và liệt kê **nguồn** (tên file PDF và đoạn văn được trích) trong mục "Show Sources (RAG Retrieval)".
 
 ### 7.3. Tab 2: danh sách cảnh chụp bằng chain-of-thought
 
-![Creative Shot List Generator](slides/22-75m12s.jpg)
+![Creative Shot List Generator](tai-lieu/06-demo-capstone/slides/22-75m12s.jpg)
 
 Prompt template gán vai trò **photography director**, có câu kích hoạt chain-of-thought "Let's think through this step by step", và yêu cầu xác định mood và tone, rồi lần lượt các shot: wide-angle establishing, medium action, close-up, và cuối cùng là hero shot. Người trình bày có mở code template này trên màn hình, nhưng các frame chụp được không thấy rõ nội dung, nên bài không chép lại.
 
-![Kết quả: danh sách cảnh chụp cho chủ đề "Urban street photography in Tokyo at night"](slides/23-77m28s.jpg)
+![Kết quả: danh sách cảnh chụp cho chủ đề "Urban street photography in Tokyo at night"](tai-lieu/06-demo-capstone/slides/23-77m28s.jpg)
 
 Với chủ đề chụp phố đêm Tokyo, model trả về danh sách cảnh chụp có thứ tự: shot 1 góc rộng để làm nổi bối cảnh đô thị, các shot tiếp theo cận cảnh chủ thể… Có thể tải danh sách về.
 
@@ -351,7 +353,7 @@ Với chủ đề chụp phố đêm Tokyo, model trả về danh sách cảnh c
 
 ### 8.1. Demo 1: SQL Query Generator bằng RAG
 
-![Sequence diagram của rag_app](slides/24-87m28s.jpg)
+![Sequence diagram của rag_app](tai-lieu/06-demo-capstone/slides/24-87m28s.jpg)
 
 Cùng ý tưởng với SQL Query Buddy, nhưng có điểm khác:
 
@@ -361,7 +363,7 @@ Cùng ý tưởng với SQL Query Buddy, nhưng có điểm khác:
 4. Ghép prompt (câu hỏi + schema context), gửi **Gemini** để sinh SQL.
 5. `db.execute_sql_query(SQL)` chạy câu SQL, rồi nhờ LLM viết câu trả lời cuối cùng bằng ngôn ngữ tự nhiên dựa trên kết quả.
 
-![Câu hỏi mẫu về Lifetime Value và percentile 95](slides/25-88m40s.jpg)
+![Câu hỏi mẫu về Lifetime Value và percentile 95](tai-lieu/06-demo-capstone/slides/25-88m40s.jpg)
 
 Câu hỏi mẫu kiểu business analyst: *"Calculates the Lifetime Value (LTV) for every customer, finds the 95th percentile of that LTV, and returns a list of all customer_ids, LTV and loyalty tier whose LTV exceeds this threshold."* Hệ thống in câu SQL đã sinh và kết quả.
 
@@ -369,7 +371,7 @@ Khác với SQL Query Buddy, hệ thống này **chưa giới hạn ở thao tá
 
 ### 8.2. Demo 2: Order Management Agent với MCP
 
-![Sequence diagram: agent, MCP server, API và LLM](slides/26-90m32s.jpg)
+![Sequence diagram: agent, MCP server, API và LLM](tai-lieu/06-demo-capstone/slides/26-90m32s.jpg)
 
 Kiến trúc ba lớp:
 
@@ -393,13 +395,13 @@ Demo trực tiếp **bị lỗi**: agent tìm được đơn hàng nhưng không
 
 ### 9.1. Mục tiêu
 
-![Goals: Playground và AI as a Compliance Officer](slides/27-98m00s.jpg)
+![Goals: Playground và AI as a Compliance Officer](tai-lieu/06-demo-capstone/slides/27-98m00s.jpg)
 
-![Playground: môi trường phát triển có đo lường](slides/28-98m24s.jpg)
+![Playground: môi trường phát triển có đo lường](tai-lieu/06-demo-capstone/slides/28-98m24s.jpg)
 
 **Mục tiêu 1: dựng một "playground"** giống môi trường kỹ sư dùng ở công ty: quy trình phát triển chuyên nghiệp, đủ tài nguyên, có thể thử nhiều model, chi phí hợp lý, và quan trọng nhất là **có đo lường** (accuracy, latency, cost) để cải thiện dần. Cụ thể: VS Code kết nối qua SSH tới một VM trên GCP, Ollama host các model.
 
-![Compliance Officer: các quy định bảo vệ dữ liệu và mục tiêu dự án](slides/29-99m12s.jpg)
+![Compliance Officer: các quy định bảo vệ dữ liệu và mục tiêu dự án](tai-lieu/06-demo-capstone/slides/29-99m12s.jpg)
 
 **Mục tiêu 2: AI làm compliance officer.** Có nhiều quy định bảo vệ dữ liệu (PII, PHI, PCI, GDPR…). Dự án cần:
 
@@ -432,7 +434,7 @@ Hai model cho kết quả khác nhau. Câu hỏi đặt ra: **làm sao đánh gi
 
 ### 9.3. Prompt và structured output
 
-![System prompt của DLP extractor](slides/30-104m40s.jpg)
+![System prompt của DLP extractor](tai-lieu/06-demo-capstone/slides/30-104m40s.jpg)
 
 System prompt (file `pii/prompts.py`, phần đọc được trên màn hình):
 
@@ -493,7 +495,7 @@ class PiiGraphState(TypedDict, total=False):
 
 ### 9.4. Đánh giá có hệ thống
 
-![report.csv: so sánh phi4 và gemma3 bằng TP, FP, FN, TN, F-score và latency](slides/31-107m04s.jpg)
+![report.csv: so sánh phi4 và gemma3 bằng TP, FP, FN, TN, F-score và latency](tai-lieu/06-demo-capstone/slides/31-107m04s.jpg)
 
 1. **Dữ liệu:** gom từ internet và từ các bộ dữ liệu công khai của một số sản phẩm (có cả mẫu positive là dữ liệu cần bảo vệ, và mẫu negative). Gộp thành một file CSV có nhãn (`labeled_set.csv`) gồm nội dung text, vị trí… Khoảng 50 mẫu.
 2. **`evaluate.py`:** chạy mọi mẫu qua cả hai model. Kết quả mỗi model được thêm thành các cột mới trong `results.csv`.
@@ -521,11 +523,11 @@ class PiiGraphState(TypedDict, total=False):
 
 **Người trình bày:** Sivaraja Sivabada (nhóm số 28, trình bày thêm cuối buổi).
 
-![Giao diện AI Book Discovery Chat](slides/32-116m48s.jpg)
+![Giao diện AI Book Discovery Chat](tai-lieu/06-demo-capstone/slides/32-116m48s.jpg)
 
 Mục tiêu: một chatbot giúp tìm sách theo chủ đề, sở thích hoặc tác giả, đồng thời gom lại những gì đã học trong khoá. Người trình bày đã thử nhiều API thư viện sách (có các file `gutendex_api.py`, `openlibrary_api.py` trong project), nhưng tạm chọn **Google Books API** vì dữ liệu hiển thị lên UI tốt nhất.
 
-![HOW_IT_WORKS.md: kiến trúc ứng dụng](slides/33-118m00s.jpg)
+![HOW_IT_WORKS.md: kiến trúc ứng dụng](tai-lieu/06-demo-capstone/slides/33-118m00s.jpg)
 
 **Kiến trúc** (theo `HOW_IT_WORKS.md`):
 
@@ -547,7 +549,7 @@ Mục tiêu: một chatbot giúp tìm sách theo chủ đề, sở thích hoặc
 
 **Người trình bày:** Bhanu Anishetty (dự án làm cùng Sumana Potluru). **Mục tiêu:** tự sinh câu hỏi trắc nghiệm từ tài liệu khoá học để học viên tự kiểm tra kiến thức. Người trình bày kể mình thường phải đọc lại nhiều lần mới nắm được khái niệm, nên muốn có công cụ tự đánh giá.
 
-![README của QuizMaster AI](slides/34-124m16s.jpg)
+![README của QuizMaster AI](tai-lieu/06-demo-capstone/slides/34-124m16s.jpg)
 
 Ý tưởng lớn là đọc toàn bộ slide, sơ đồ, PDF của khoá (tuần 1–6) để sinh câu hỏi cả dạng factual lẫn reasoning. Bản POC hiện tại thu hẹp lại:
 
@@ -556,11 +558,11 @@ Mục tiêu: một chatbot giúp tìm sách theo chủ đề, sở thích hoặc
 - **Engine sinh câu hỏi:** lấy chunk liên quan rồi tạo câu hỏi trắc nghiệm bằng model Ollama (**mistral:7b** và **phi3:mini**). Output được chuẩn hoá thành JSON có cấu trúc để UI luôn hiển thị nhất quán.
 - **UI Streamlit**, chạy hoàn toàn local, không gọi API.
 
-![Trang lịch học khoá Become an AI Engineer được dùng làm corpus](slides/35-125m12s.jpg)
+![Trang lịch học khoá Become an AI Engineer được dùng làm corpus](tai-lieu/06-demo-capstone/slides/35-125m12s.jpg)
 
 ### 11.1. Code sinh câu hỏi
 
-![generate_questions.py: retrieval và parse câu hỏi](slides/36-130m48s.jpg)
+![generate_questions.py: retrieval và parse câu hỏi](tai-lieu/06-demo-capstone/slides/36-130m48s.jpg)
 
 Phần đọc được trong `scripts/generate_questions.py`:
 
@@ -609,7 +611,7 @@ Ba file chính:
 
 ### 11.2. Demo
 
-![Quiz chủ đề "Reasoning Models" sinh bằng mistral:7b](slides/37-135m36s.jpg)
+![Quiz chủ đề "Reasoning Models" sinh bằng mistral:7b](tai-lieu/06-demo-capstone/slides/37-135m36s.jpg)
 
 Chọn chủ đề "Reasoning Models" với `mistral:7b`. Lần này sinh quiz chậm hơn nhiều so với lúc thử trước (thường 30–40 giây), có lẽ do chia sẻ màn hình chiếm bộ nhớ. Các câu hỏi bám đúng nội dung trang lịch học, ví dụ "Bài nào được xếp lịch vào thứ Bảy, 1/11?", "Khoá học có bao nhiêu phần?". Sau khi nộp bài, điểm được lưu vào CSV, và sidebar cập nhật lịch sử: chủ đề, model, điểm, phần trăm, điểm cao nhất.
 
@@ -665,3 +667,7 @@ Buổi demo kéo dài quá giờ khoảng 20 phút. Sẽ có thêm một buổi 
 - **Compliance Officer:** phát hiện PII/PHI bằng prompt + structured output của Ollama. Đánh giá trên khoảng 50 mẫu có nhãn: gemma3:4b đạt F-score 0,75 và khoảng 1,1 giây mỗi request, nhỉnh hơn phi4:14b (0,71 và khoảng 1,5 giây).
 - **AI Book Discovery Chat:** Ollama chuyển câu hỏi thành tham số Google Books API, ChromaDB lưu dần kết quả để gợi ý sách liên quan.
 - **QuizMaster AI:** FAISS + sentence-transformers + Mistral 7B/Phi-3 mini sinh câu hỏi trắc nghiệm từ tài liệu khoá học, parse bằng regex thành JSON, lưu điểm vào CSV.
+
+---
+
+[← Bài trước](05-2-project-agent-sinh-anh-video.md) · [Mục lục](README.md)

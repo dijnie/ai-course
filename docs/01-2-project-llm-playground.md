@@ -1,8 +1,10 @@
 # Deep Dive Project 1: Build an LLM Playground — Hướng dẫn chi tiết
 
+[← Bài trước](01-1-ly-thuyet-nen-tang-llm.md) · [Mục lục](README.md) · [Bài tiếp →](02-1-ly-thuyet-finetune-prompt-rag.md)
+
 - **Nguồn:** video `Deep Dive Project 1 Build an LLM Playground.mp4` (2 giờ 46 phút), buổi mở đầu tuần 2. Giảng viên chạy lại notebook `llm_playground.ipynb` của Project 1 từng cell một, sau đó trả lời câu hỏi.
 - **Slide:** 31 ảnh chụp màn hình trong thư mục `slides/`, tên file có dạng `số thứ tự - mốc thời gian trong video`.
-- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `transcript.txt` và `transcript.json` (có mốc thời gian). Một số từ bị nghe sai (ví dụ "Quinn"/"Quen" là Qwen, "TIC token" là tiktoken, "rack" là RAG). Bài này đã sửa theo màn hình.
+- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `tai-lieu/01-2-project-llm-playground/transcript.txt` và `tai-lieu/01-2-project-llm-playground/transcript.json` (có mốc thời gian). Một số từ bị nghe sai (ví dụ "Quinn"/"Quen" là Qwen, "TIC token" là tiktoken, "rack" là RAG). Bài này đã sửa theo màn hình.
 - **Code:** các đoạn code dưới đây được dựng lại từ màn hình và lời giảng, đã sửa vài lỗi gõ nhầm khi giảng viên code trực tiếp.
 
 ## Mục lục
@@ -23,7 +25,7 @@
 
 ## 1. Chuẩn bị môi trường
 
-![Mở đầu notebook Project 1 và mục tiêu học](slides/01-02m16s.jpg)
+![Mở đầu notebook Project 1 và mục tiêu học](tai-lieu/01-2-project-llm-playground/slides/01-02m16s.jpg)
 
 Tuần 1 tập trung vào nền tảng, nên Project 1 cố ý đi xuống mức thấp: tự tay dựng tokenizer, tự viết linear layer, mở GPT-2 ra xem bên trong. Từ Project 2 trở đi, bài tập sẽ ở mức ứng dụng và dùng thư viện nhiều hơn.
 
@@ -60,7 +62,7 @@ print("torch", torch.__version__, "| transformers", transformers.__version__)
 
 Tokenization là bước chuyển văn bản thô thành dãy số. Nó có hai pha: **xây dựng** (hay "huấn luyện") tokenizer từ dữ liệu, và **dùng** nó lúc inference. Word-level tokenizer tách câu theo khoảng trắng, mỗi từ là một token.
 
-![Corpus nhỏ và khung code cho word-level tokenizer](slides/02-07m28s.jpg)
+![Corpus nhỏ và khung code cho word-level tokenizer](tai-lieu/01-2-project-llm-playground/slides/02-07m28s.jpg)
 
 ### Bước 1: tạo vocabulary từ corpus
 
@@ -107,7 +109,7 @@ ids = encode("The brown unicorn jumps")
 print(ids, "->", decode(ids))   # "unicorn" không có trong corpus nên thành [UNK]
 ```
 
-![Kết quả demo và hai hạn chế của word-level](slides/03-09m52s.jpg)
+![Kết quả demo và hai hạn chế của word-level](tai-lieu/01-2-project-llm-playground/slides/03-09m52s.jpg)
 
 ### Hai special token
 
@@ -147,7 +149,7 @@ print(decode(encode("Hi how are you?")))   # "?" không có trong vocab nên th�
 
 **Lỗi hay gặp khi demo:** lúc đầu vocabulary chỉ có 52 chữ cái và 2 special token (tổng 54), không có dấu cách. Vì vậy mọi khoảng trắng trong "Hi how are you" bị decode thành `[UNK]`. Thêm `" "` vào vocabulary là hết lỗi.
 
-![Kết quả character-level và phần mở đầu subword](slides/04-46m24s.jpg)
+![Kết quả character-level và phần mở đầu subword](tai-lieu/01-2-project-llm-playground/slides/04-46m24s.jpg)
 
 **Hạn chế:** chuỗi token rất dài, vì mỗi ký tự là một token. LLM phải học quy luật trên những chuỗi rất dài nên kém hiệu quả và khó học hơn. Trong thực tế, cả word-level và character-level đều không được dùng cho LLM hiện đại.
 
@@ -155,7 +157,7 @@ print(decode(encode("Hi how are you?")))   # "?" không có trong vocab nên th�
 
 ## 4. Tokenization: subword (BPE) và tiktoken
 
-![Tiktokenizer: "how are you?" thành 4 token](slides/05-45m28s.jpg)
+![Tiktokenizer: "how are you?" thành 4 token](tai-lieu/01-2-project-llm-playground/slides/05-45m28s.jpg)
 
 Hầu hết LLM hiện đại dùng **subword tokenizer**, phổ biến nhất là **BPE (Byte-Pair Encoding)** và các biến thể của nó. Trang [tiktokenizer](https://tiktokenizer.vercel.app) cho thấy cách các tokenizer của OpenAI tách câu:
 
@@ -163,7 +165,7 @@ Hầu hết LLM hiện đại dùng **subword tokenizer**, phổ biến nhất l
 - Từ viết sai như "howw" vẫn giữ được phần có nghĩa ("how") và tách phần thừa thành token riêng, thay vì biến cả từ thành `[UNK]`.
 - "unbelievable" bị tách thành vài mảnh phổ biến hơn. Cách tách do dữ liệu và thuật toán quyết định, không phải do con người.
 
-![Thuật toán BPE và khung code](slides/06-48m48s.jpg)
+![Thuật toán BPE và khung code](tai-lieu/01-2-project-llm-playground/slides/06-48m48s.jpg)
 
 **Thuật toán BPE:**
 
@@ -196,7 +198,7 @@ print("Tokens    :", bpe_tok.convert_ids_to_tokens(ids))
 print("Decoded   :", decode(ids))
 ```
 
-![Tokenizer GPT-2: vocab 50257, max length 1024](slides/07-53m36s.jpg)
+![Tokenizer GPT-2: vocab 50257, max length 1024](tai-lieu/01-2-project-llm-playground/slides/07-53m36s.jpg)
 
 In `bpe_tok` ra sẽ thấy cấu hình của tokenizer GPT-2:
 
@@ -204,7 +206,7 @@ In `bpe_tok` ra sẽ thấy cấu hình của tokenizer GPT-2:
 - `padding_side='right'`: câu ngắn hơn được đệm `[PAD]` ở bên phải.
 - Special token `<|endoftext|>` có ID 50256.
 
-![Kết quả BPE và phần 1.4 TikToken](slides/08-56m48s.jpg)
+![Kết quả BPE và phần 1.4 TikToken](tai-lieu/01-2-project-llm-playground/slides/08-56m48s.jpg)
 
 Kết quả: `['Un', 'bel', 'iev', 'able', 'Ġtoken', 'ization', 'Ġpowers', '!', ...]`.
 
@@ -232,7 +234,7 @@ for name, enc in encodings:
     print(list(zip(tokens, ids)))
 ```
 
-![So sánh gpt2 (50257) và cl100k_base (100277)](slides/09-60m40s.jpg)
+![So sánh gpt2 (50257) và cl100k_base (100277)](tai-lieu/01-2-project-llm-playground/slides/09-60m40s.jpg)
 
 | Encoding | Dùng cho | Vocabulary size |
 |---|---|---|
@@ -253,11 +255,11 @@ for name, enc in encodings:
 
 ### 5.1. Một linear layer
 
-![Linear layer: 4 input, nhiều output, mỗi cạnh là một trọng số](slides/10-62m08s.jpg)
+![Linear layer: 4 input, nhiều output, mỗi cạnh là một trọng số](tai-lieu/01-2-project-llm-playground/slides/10-62m08s.jpg)
 
 Mọi mạng neural, kể cả Transformer, đều là một chuỗi các layer. Layer cơ bản nhất là linear layer: một ma trận trọng số cộng thêm bias. Kích thước ma trận do số input và số output quyết định, và phải chốt trước khi dựng mạng.
 
-![Tự viết class Linear và dùng nn.Linear](slides/11-66m40s.jpg)
+![Tự viết class Linear và dùng nn.Linear](tai-lieu/01-2-project-llm-playground/slides/11-66m40s.jpg)
 
 ```python
 import torch
@@ -295,7 +297,7 @@ print("Output :", lin(x))
 
 ### 5.2. Mở GPT-2 ra xem
 
-![Tải GPT-2 và in các thành phần của block đầu tiên](slides/12-144m48s.jpg)
+![Tải GPT-2 và in các thành phần của block đầu tiên](tai-lieu/01-2-project-llm-playground/slides/12-144m48s.jpg)
 
 ```python
 from transformers import GPT2LMHeadModel
@@ -322,7 +324,7 @@ Cấu trúc của GPT-2:
 
 ### 5.3. Cho dữ liệu đi qua một block
 
-![Forward pass qua block đầu tiên với 8 token ngẫu nhiên](slides/13-75m28s.jpg)
+![Forward pass qua block đầu tiên với 8 token ngẫu nhiên](tai-lieu/01-2-project-llm-playground/slides/13-75m28s.jpg)
 
 ```python
 seq_len = 8
@@ -341,9 +343,9 @@ print("Output shape:", out.shape)   # (1, 8, 768) = (batch, seq_len, hidden_size
 
 Shape `(1, 8, 768)` gồm: 1 ví dụ, 8 token, mỗi token là vector 768 chiều (hidden dimension của GPT-2). Block Transformer giữ nguyên kích thước, chỉ biến đổi nội dung của vector.
 
-![Sơ đồ Transformer decoder-only: tokenization, embedding, các block, linear, xác suất token tiếp theo](slides/14-78m40s.jpg)
+![Sơ đồ Transformer decoder-only: tokenization, embedding, các block, linear, xác suất token tiếp theo](tai-lieu/01-2-project-llm-playground/slides/14-78m40s.jpg)
 
-![Bảng các thành phần Transformer và phần 2.4 LLM's output](slides/15-158m00s.jpg)
+![Bảng các thành phần Transformer và phần 2.4 LLM's output](tai-lieu/01-2-project-llm-playground/slides/15-158m00s.jpg)
 
 | Thành phần | Làm gì | Vì sao cần |
 |---|---|---|
@@ -359,7 +361,7 @@ Shape `(1, 8, 768)` gồm: 1 ví dụ, 8 token, mỗi token là vector 768 chi�
 
 Đưa một chuỗi token qua LLM sẽ nhận về tensor **logits** có shape `(batch_size, seq_len, vocab_size)`. Áp dụng `softmax` lên chiều cuối sẽ biến logits thành xác suất.
 
-![Code dự đoán token tiếp theo, logits shape (1, 3, 50257)](slides/16-79m28s.jpg)
+![Code dự đoán token tiếp theo, logits shape (1, 3, 50257)](tai-lieu/01-2-project-llm-playground/slides/16-79m28s.jpg)
 
 ```python
 import torch.nn.functional as F
@@ -395,7 +397,7 @@ for idx, p in zip(topk.indices.tolist(), topk.values.tolist()):
 
 Ở phần trước, ta tự lấy logits, softmax và top-k. Hugging Face gói tất cả vào hàm `generate`, ta chỉ cần truyền tham số.
 
-![Hàm generate với ba chiến lược greedy, top-k, top-p](slides/17-140m16s.jpg)
+![Hàm generate với ba chiến lược greedy, top-k, top-p](tai-lieu/01-2-project-llm-playground/slides/17-140m16s.jpg)
 
 ```python
 from transformers import AutoTokenizer, AutoModelForCausalLM
@@ -438,7 +440,7 @@ for prompt in tests:
 
 GPT-2 chỉ **viết tiếp** câu: "Once upon a time, the world was a place of great beauty and great danger…".
 
-![Phần Try It Yourself và mở đầu phần 4](slides/18-86m32s.jpg)
+![Phần Try It Yourself và mở đầu phần 4](tai-lieu/01-2-project-llm-playground/slides/18-86m32s.jpg)
 
 **Tự thử:** sửa danh sách `tests`, đổi chiến lược (`greedy`, `beam`, `top_k`, `top_p`), chỉnh temperature trong khoảng 0.2–2.0 và các ngưỡng k, p. Đặc biệt, hãy so sánh cùng một prompt với `greedy` và `top_p` (0.9).
 
@@ -455,7 +457,7 @@ GPT-2 chỉ viết tiếp văn bản. Nó không trò chuyện và không làm t
 
 Notebook gốc so sánh GPT-2 với Qwen1.5-8B-Chat. Model này chạy được trên Colab nhưng không chạy nổi trên MacBook của giảng viên, nên khi demo giảng viên đổi sang hai model nhỏ: **Qwen3-0.6B** và **Gemma-3-270M** (Google). Code giống hệt phần 7, chỉ thêm model vào `MODELS`.
 
-![Kết quả Qwen3-0.6B với greedy và top-k](slides/19-89m20s.jpg)
+![Kết quả Qwen3-0.6B với greedy và top-k](tai-lieu/01-2-project-llm-playground/slides/19-89m20s.jpg)
 
 ```python
 tests = [("Once upon a time", "greedy"), ("What is 2+2?", "top_k"), ("Suggest a party theme.", "top_p")]
@@ -477,9 +479,9 @@ Kết quả cho thấy:
 
 Phần cuối (tuỳ chọn) dựng một giao diện đơn giản bằng `ipywidgets`. Đây không phải trọng tâm của khoá, chỉ để cảm nhận một playground trông như thế nào.
 
-![GPT-2 bị lặp vòng khi được yêu cầu "Tell me a joke"](slides/20-90m40s.jpg)
+![GPT-2 bị lặp vòng khi được yêu cầu "Tell me a joke"](tai-lieu/01-2-project-llm-playground/slides/20-90m40s.jpg)
 
-![Code giao diện và kết quả của Gemma-3-270M ở temperature 1.9](slides/21-92m08s.jpg)
+![Code giao diện và kết quả của Gemma-3-270M ở temperature 1.9](tai-lieu/01-2-project-llm-playground/slides/21-92m08s.jpg)
 
 ```python
 import ipywidgets as widgets
@@ -524,7 +526,7 @@ Quan sát khi chơi với playground:
 - **Gemma-3-270M** cho câu có nghĩa hơn, nhưng vẫn chỉ viết tiếp vì không phải bản chat.
 - **Temperature thấp:** kết quả ổn định, dễ đoán. **Temperature cao:** sáng tạo hơn, nhưng quá cao thì câu không còn nghĩa.
 
-![Trang khoá học: tuần 2 về RAG và Project 2](slides/22-92m40s.jpg)
+![Trang khoá học: tuần 2 về RAG và Project 2](tai-lieu/01-2-project-llm-playground/slides/22-92m40s.jpg)
 
 **Thông báo tuần 2:** chủ đề là **RAG**. Video guided learning đã có phụ đề và chia chương. Project 2 được cải thiện theo góp ý về Project 1: ở mức ứng dụng nhiều hơn, có nhiều link tài liệu thư viện, có gợi ý số dòng code cần viết và các bước làm rõ ràng. Project 2 sẽ dùng LangChain.
 
@@ -536,11 +538,11 @@ Quan sát khi chơi với playground:
 
 Do người thiết kế chọn, nhưng phải **cố định trước** vì kích thước ma trận trọng số phải biết lúc dựng mạng. Với LLM, hidden dimension là con số quan trọng nhất: embedding layer biến mỗi ID thành vector có độ dài đó, và mọi layer phía sau đều làm việc ở kích thước này. Muốn xem ví dụ thật, hãy đọc `model.py` trong repo [openai/gpt-2](https://github.com/openai/gpt-2): `n_embd=768`, `n_head`, `n_layer` đều được chốt từ đầu.
 
-![Linear layer chỉ là biểu thức toán đi từ x đến y; mạng neural là một biểu thức rất dài](slides/24-108m56s.jpg)
+![Linear layer chỉ là biểu thức toán đi từ x đến y; mạng neural là một biểu thức rất dài](tai-lieu/01-2-project-llm-playground/slides/24-108m56s.jpg)
 
 ### Vocabulary 50K–200K token, sao dữ liệu huấn luyện lại có 15 nghìn tỷ token?
 
-![Các bộ dữ liệu C4, Dolma, RefinedWeb, FineWeb và pipeline của FineWeb](slides/23-98m48s.jpg)
+![Các bộ dữ liệu C4, Dolma, RefinedWeb, FineWeb và pipeline của FineWeb](tai-lieu/01-2-project-llm-playground/slides/23-98m48s.jpg)
 
 Hai con số khác bản chất:
 
@@ -549,7 +551,7 @@ Hai con số khác bản chất:
 
 ### Huấn luyện (pre-training, fine-tuning) trông như thế nào trong code?
 
-![Pseudocode vòng lặp huấn luyện và ví dụ một batch](slides/25-110m00s.jpg)
+![Pseudocode vòng lặp huấn luyện và ví dụ một batch](tai-lieu/01-2-project-llm-playground/slides/25-110m00s.jpg)
 
 ```python
 ids = tokenizer(internet_data)        # dãy ID dài khoảng 15 nghìn tỷ
@@ -570,7 +572,7 @@ Dữ liệu được chia nhỏ (shard), lưu bằng định dạng hiệu quả
 
 ### Multi-head attention hoạt động thế nào? Chọn bao nhiêu head, bao nhiêu block?
 
-![Bảng siêu tham số của các model GPT-3 (paper 2005.14165)](slides/26-112m56s.jpg)
+![Bảng siêu tham số của các model GPT-3 (paper 2005.14165)](tai-lieu/01-2-project-llm-playground/slides/26-112m56s.jpg)
 
 - Không cần làm gì đặc biệt khi huấn luyện: tham số attention được cập nhật cùng vòng lặp ở trên.
 - Multi-head nghĩa là thực hiện nhiều phép attention song song. Người ta **hy vọng** mỗi head tập trung vào một khía cạnh khác nhau, nhưng không ai biết chính xác head nào làm gì, kể cả sau khi huấn luyện xong.
@@ -584,13 +586,13 @@ Thường là không. Tokenizer là phần "nhàm chán" nhất, ít công ty đ
 
 ### Model nào tốt cho dữ liệu đa phương thức (ảnh, video)?
 
-![LM Arena: bảng xếp hạng Vision Arena](slides/27-100m40s.jpg)
+![LM Arena: bảng xếp hạng Vision Arena](tai-lieu/01-2-project-llm-playground/slides/27-100m40s.jpg)
 
 Đó là các vision language model, được huấn luyện trên cả token văn bản lẫn token hình ảnh. Gần đây có **Qwen3-VL** (mã nguồn mở). Xem bảng xếp hạng **Vision** trên [LM Arena](https://lmarena.ai) để so sánh model mở và model đóng.
 
 ### Hallucination xảy ra vì sao? Có cách nào giảm?
 
-![Bài "Why language models hallucinate" của OpenAI](slides/28-122m00s.jpg)
+![Bài "Why language models hallucinate" của OpenAI](tai-lieu/01-2-project-llm-playground/slides/28-122m00s.jpg)
 
 Theo bài nghiên cứu [Why language models hallucinate](https://openai.com/index/why-language-models-hallucinate/) của OpenAI: cách **đánh giá** hiện tại thưởng cho việc đoán. Giống bài thi trắc nghiệm không trừ điểm câu sai, thí sinh không biết vẫn cứ khoanh bừa. LLM cũng học được rằng khi không chắc thì cứ trả lời. Cách sửa ở mức model là đổi cơ chế đánh giá để phạt việc đoán sai.
 
@@ -601,13 +603,13 @@ Theo bài nghiên cứu [Why language models hallucinate](https://openai.com/ind
 
 ### Ảnh và video được tokenize thế nào?
 
-![Paper VQ-VAE: biến ảnh thành dãy ID rời rạc](slides/29-125m28s.jpg)
+![Paper VQ-VAE: biến ảnh thành dãy ID rời rạc](tai-lieu/01-2-project-llm-playground/slides/29-125m28s.jpg)
 
 Quy trình vẫn y hệt, chỉ thay tokenizer: một tokenizer khác biến pixel thành dãy ID. Từ đó trở đi, việc huấn luyện giống hệt language model. Tài liệu đọc thêm: paper ViT và VQ-VAE. Phần này sẽ học kỹ ở tuần cuối.
 
 ### Chọn chiến lược decoding và tham số thế nào?
 
-![Khoảng temperature và top-p theo từng loại tác vụ](slides/30-132m40s.jpg)
+![Khoảng temperature và top-p theo từng loại tác vụ](tai-lieu/01-2-project-llm-playground/slides/30-132m40s.jpg)
 
 - **Không dùng greedy trong production.**
 - **Top-p** là lựa chọn tốt nhất hiện nay. Có thêm các kỹ thuật mới như speculative decoding.
@@ -643,7 +645,7 @@ Có. Mỗi model gắn với đúng tokenizer đã dùng khi huấn luyện nó.
 
 ### Áp dụng cho bài toán chuỗi thời gian (ví dụ dự đoán giá cổ phiếu)?
 
-![Paper T5: đưa mọi bài toán về dạng text-to-text](slides/31-148m32s.jpg)
+![Paper T5: đưa mọi bài toán về dạng text-to-text](tai-lieu/01-2-project-llm-playground/slides/31-148m32s.jpg)
 
 Một baseline đơn giản là đưa bài toán về dạng **text-to-text**: đưa dãy giá cùng các sự kiện và metadata vào, model trả về giá của kỳ tiếp theo. Đọc thêm paper **T5** để xem cách một Transformer xử lý nhiều tác vụ (dịch, phân tích cảm xúc…) theo cùng một khung text-to-text.
 
@@ -671,3 +673,7 @@ RAG gồm hai phần: **retrieval** và **generation**. Generation hoàn toàn d
 - **Base/completion model** chỉ viết tiếp văn bản. **Instruction-tuned model** (sau post-training) mới trả lời theo yêu cầu.
 - **Huấn luyện** = tokenize, chia batch, forward, tính loss, backward, `optimizer.step()`. Pre-training và SFT dùng cùng vòng lặp, chỉ khác dữ liệu.
 - **Model và tokenizer luôn đi theo cặp.**
+
+---
+
+[← Bài trước](01-1-ly-thuyet-nen-tang-llm.md) · [Mục lục](README.md) · [Bài tiếp →](02-1-ly-thuyet-finetune-prompt-rag.md)

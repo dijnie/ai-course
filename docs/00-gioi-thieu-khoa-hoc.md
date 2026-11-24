@@ -1,9 +1,11 @@
 # Buổi khai giảng: cách khoá học vận hành, nguyên tắc và mẹo học tốt
 
-- **Nguồn:** video `Capstone Project Demo and Presentation.mp4` (1 giờ 36 phút). **Tên file trên Drive không khớp nội dung.** Đây không phải buổi demo capstone mà là buổi khai giảng (welcome session) của khoá "Become an AI Engineer". Trang portal chiếu trong buổi ghi bài đầu tiên là "Introduction and Logistics, Sat 10/4", nên buổi này nhiều khả năng diễn ra thứ Bảy 4/10. Giảng viên Ali Aminian trình bày về logistics, ba nguyên tắc thiết kế khoá học, course portal và mẹo học tốt, rồi dành khoảng một giờ để trả lời câu hỏi. Buổi demo capstone thật được ghi lại trong [Capstone Project Demo Day](../06-demo-capstone/bai-hoc.md).
+[Mục lục](README.md) · [Bài tiếp →](01-1-ly-thuyet-nen-tang-llm.md)
+
+- **Nguồn:** video `Capstone Project Demo and Presentation.mp4` (1 giờ 36 phút). **Tên file trên Drive không khớp nội dung.** Đây không phải buổi demo capstone mà là buổi khai giảng (welcome session) của khoá "Become an AI Engineer". Trang portal chiếu trong buổi ghi bài đầu tiên là "Introduction and Logistics, Sat 10/4", nên buổi này nhiều khả năng diễn ra thứ Bảy 4/10. Giảng viên Ali Aminian trình bày về logistics, ba nguyên tắc thiết kế khoá học, course portal và mẹo học tốt, rồi dành khoảng một giờ để trả lời câu hỏi. Buổi demo capstone thật được ghi lại trong [Capstone Project Demo Day](06-demo-capstone.md).
 - **Bản ghi bị cắt:** agenda có bốn phần, nhưng phần "Course Logistics" (mỗi tuần sẽ có gì, cách nhận hỗ trợ), phần "6-Week Journey" và gần hết phần demo course portal không có trong video. Ở khoảng phút 18:16, lời nói nhảy từ giữa một câu trả lời sang đoạn cuối của phần demo portal. Bài này chỉ ghi lại những gì có trong video, và bổ sung lịch học từ màn hình portal.
 - **Slide:** 20 ảnh trong thư mục `slides/`, tên file có dạng `số thứ tự - mốc thời gian trong video`. Slide mở đầu "Welcome to the AI Engineering Cohort" không được đưa vào vì nền của nó là ảnh ghép khuôn mặt học viên. Ảnh 09 đã được che phần avatar tài khoản ở góc trên bên phải.
-- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `transcript.txt` và `transcript.json` (có mốc thời gian). Một số từ bị nghe sai và đã được sửa: "Bite Bite Go" là ByteByteGo, "Mathebi" là math-heavy, "perpetuity/Plexity" là Perplexity, "Langrave" là LangGraph, "eight, eight to eight" và "A to B" là A2A, "Olama" là Ollama, "TIC tokenizer/tick token" là tiktoken, "Batterock" là (AWS) Bedrock, "Google call app/Google Cloud" là Google Colab (theo ngữ cảnh), "caption project" là capstone project, "key triple" là link GitHub (màn hình ghi "Open the notebook on GitHub"). Vài chỗ không chắc chắn được ghi chú ngay trong bài.
+- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `tai-lieu/00-gioi-thieu-khoa-hoc/transcript.txt` và `tai-lieu/00-gioi-thieu-khoa-hoc/transcript.json` (có mốc thời gian). Một số từ bị nghe sai và đã được sửa: "Bite Bite Go" là ByteByteGo, "Mathebi" là math-heavy, "perpetuity/Plexity" là Perplexity, "Langrave" là LangGraph, "eight, eight to eight" và "A to B" là A2A, "Olama" là Ollama, "TIC tokenizer/tick token" là tiktoken, "Batterock" là (AWS) Bedrock, "Google call app/Google Cloud" là Google Colab (theo ngữ cảnh), "caption project" là capstone project, "key triple" là link GitHub (màn hình ghi "Open the notebook on GitHub"). Vài chỗ không chắc chắn được ghi chú ngay trong bài.
 
 ## Mục lục
 
@@ -24,7 +26,7 @@
 
 Giảng viên chào mừng học viên. Anh đã cố đọc hết các bài tự giới thiệu trong kênh intro và nhận ra mọi người đến từ rất nhiều nền tảng khác nhau, nên đây là cơ hội tốt để học từ nhau và xây dựng các mối quan hệ lâu dài. Mục đích của buổi này là nói về logistics, cách khoá học vận hành, những gì nên kỳ vọng, mẹo học tốt trong ngắn hạn và dài hạn, đồng thời demo course portal. Câu hỏi có thể đăng trong chat, và giảng viên sẽ trả lời sau mỗi phần.
 
-![Who Are We: giảng viên Ali Aminian và hai cuốn sách bán chạy](slides/01-02m48s.jpg)
+![Who Are We: giảng viên Ali Aminian và hai cuốn sách bán chạy](tai-lieu/00-gioi-thieu-khoa-hoc/slides/01-02m48s.jpg)
 
 **Giảng viên Ali Aminian** kể về sự nghiệp của mình:
 
@@ -40,7 +42,7 @@ Khoá học được tạo cùng ByteByteGo và Alex, với mong muốn thu hẹ
 
 ## 2. Agenda của buổi học
 
-![Agenda: bốn phần của buổi khai giảng](slides/02-04m08s.jpg)
+![Agenda: bốn phần của buổi khai giảng](tai-lieu/00-gioi-thieu-khoa-hoc/slides/02-04m08s.jpg)
 
 Bốn phần theo kế hoạch:
 
@@ -55,13 +57,13 @@ Như đã nói ở phần đầu, phần 2, phần 3 và gần hết phần demo
 
 ## 3. Ba nguyên tắc thiết kế khoá học
 
-![Our Approach to AI Engineering: ba nguyên tắc](slides/03-05m04s.jpg)
+![Our Approach to AI Engineering: ba nguyên tắc](tai-lieu/00-gioi-thieu-khoa-hoc/slides/03-05m04s.jpg)
 
 Nhiều năm qua giảng viên nhận được nhiều tin nhắn của những người muốn vào ngành AI: người từ lĩnh vực khác, software engineer muốn chuyển sang AI, hoặc AI engineer muốn nâng kỹ năng. Từ đó nhóm thấy có một khoảng trống mà các khoá học bên ngoài chưa lấp được, và đặt ra ba nguyên tắc: **Learn by Doing**, **Learn the Right Depth**, **Learn in a Community**.
 
 ### 3.1. Learn by Doing
 
-![Learn by Doing: từ passive learning sang active learning](slides/04-06m32s.jpg)
+![Learn by Doing: từ passive learning sang active learning](tai-lieu/00-gioi-thieu-khoa-hoc/slides/04-06m32s.jpg)
 
 - **Passive learning** (xem tutorial, đọc paper) vẫn cần, nhưng nhiều người học theo cách này kể rằng họ vẫn không tự tin để xây hệ thống AI, vì không biết hệ thống được xây thế nào trong thực tế.
 - **Active learning** đến sau passive learning: tự xây một thứ gì đó. Trong quá trình xây, ta hiểu ra các thành phần là gì, xây từng phần ra sao và ghép chúng lại thế nào. Quá trình này có nhiều lần cài đặt, gặp lỗi và sửa lỗi.
@@ -69,7 +71,7 @@ Nhiều năm qua giảng viên nhận được nhiều tin nhắn của những 
 
 ### 3.2. Learn the Right Depth
 
-![Learn the Right Depth: nằm giữa math-heavy và shallow](slides/05-09m20s.jpg)
+![Learn the Right Depth: nằm giữa math-heavy và shallow](tai-lieu/00-gioi-thieu-khoa-hoc/slides/05-09m20s.jpg)
 
 Phần lớn tài liệu bên ngoài rơi vào một trong hai thái cực:
 
@@ -85,7 +87,7 @@ Phần lớn tài liệu bên ngoài rơi vào một trong hai thái cực:
 
 ### 3.3. Learn in a Community
 
-![Learn in a Community: học một mình và học cùng bạn bè](slides/06-11m36s.jpg)
+![Learn in a Community: học một mình và học cùng bạn bè](tai-lieu/00-gioi-thieu-khoa-hoc/slides/06-11m36s.jpg)
 
 Giảng viên cho rằng đây có lẽ là nguyên tắc quan trọng nhất.
 
@@ -96,7 +98,7 @@ Giảng viên cho rằng đây có lẽ là nguyên tắc quan trọng nhất.
 
 ## 4. Hỏi đáp sau phần nguyên tắc
 
-![Slide Course Logistics hiện trên màn hình trong lúc hỏi đáp](slides/07-12m48s.jpg)
+![Slide Course Logistics hiện trên màn hình trong lúc hỏi đáp](tai-lieu/00-gioi-thieu-khoa-hoc/slides/07-12m48s.jpg)
 
 Slide "Course Logistics" (hai mục "What to Expect Each Week" và "How You'll Get Support") hiện trên màn hình, nhưng trong đoạn ghi giảng viên chỉ trả lời câu hỏi, chưa trình bày slide này.
 
@@ -112,7 +114,7 @@ Slide "Course Logistics" (hai mục "What to Expect Each Week" và "How You'll G
 
 Bản ghi chỉ còn đoạn cuối của phần demo portal. Những gì còn nghe và thấy được:
 
-![Trang Project 1 trên portal và danh sách bài học theo tuần](slides/08-18m48s.jpg)
+![Trang Project 1 trên portal và danh sách bài học theo tuần](tai-lieu/00-gioi-thieu-khoa-hoc/slides/08-18m48s.jpg)
 
 - Mỗi video guided learning có kèm thông tin, learning objectives, **canvas** (bản vẽ dùng trong video) và toàn bộ link được nhắc đến trong video, đặt sẵn cho tiện.
 - Trang **Project 1: Build an LLM Playground** (bài 3/17) có overview, learning objectives, ước lượng thời gian và hướng dẫn. Learning objectives trên màn hình gồm: tokenization, cơ bản về GPT-2 và Transformer, nạp LLM đã huấn luyện sẵn bằng Hugging Face, các chiến lược decoding, và so sánh model completion với model instruction-tuned. Thời gian ước lượng khoảng 90 phút. Có thể mở notebook trên GitHub rồi bấm badge để chạy trên Google Colab (không cần cài đặt), hoặc clone repo về chạy local bằng Jupyter hay VS Code.
@@ -121,19 +123,19 @@ Cột "Lessons" bên phải cho thấy cấu trúc khoá học. Bảng dưới �
 
 | Tuần | Chủ đề | Bài trên portal | Bài học trong kho |
 |---|---|---|---|
-| 1 | LLM Foundations | Introduction and Logistics (Sat 10/4), Guided Learning: LLM Foundations, Project 1: Build an LLM Playground | Bài này, [Week 1: LLM Foundations](../01-1-ly-thuyet-nen-tang-llm/bai-hoc.md) |
-| 2 | RAGs | Deep Dive: Project 1, Guided Learning: Retrieval Augmented…, Project 2: Build a Customer Support Ch… | [Project 1 deep dive](../01-2-project-llm-playground/bai-hoc.md), [Customer Support Chatbot](../02-1-ly-thuyet-finetune-prompt-rag/bai-hoc.md) |
-| 3 | Agents | Deep-Dive: Project 2, Guided Learning: Agents, Project 3: Build an "Ask-the-Web" Agent | [Project 2 deep dive](../02-2-project-chatbot-rag/bai-hoc.md), [Agentic systems](../03-1-ly-thuyet-agent/bai-hoc.md) |
-| 4 | Thinking and Reasoning LLMs | Deep-Dive: Project 3, Guided Learning: Thinking and Reasoning…, Project 4: Build "Deep Research" Capa… | [Project 3 deep dive](../03-2-project-agent-hoi-web/bai-hoc.md), [Reasoning models](../04-1-ly-thuyet-reasoning-model/bai-hoc.md) |
-| 5 | Image and Video Generation | Deep-Dive: Project 4, Guided Learning: Image and Video Gen… | [Project 4 deep dive](../04-2-project-deep-research/bai-hoc.md), [Image and video generation](../05-1-ly-thuyet-sinh-anh-video/bai-hoc.md), [Project 5 deep dive](../05-2-project-agent-sinh-anh-video/bai-hoc.md) |
-| Cuối khoá | Capstone demo | (không hiện trong khung hình) | [Capstone Project Demo Day](../06-demo-capstone/bai-hoc.md) |
+| 1 | LLM Foundations | Introduction and Logistics (Sat 10/4), Guided Learning: LLM Foundations, Project 1: Build an LLM Playground | Bài này, [Week 1: LLM Foundations](01-1-ly-thuyet-nen-tang-llm.md) |
+| 2 | RAGs | Deep Dive: Project 1, Guided Learning: Retrieval Augmented…, Project 2: Build a Customer Support Ch… | [Project 1 deep dive](01-2-project-llm-playground.md), [Customer Support Chatbot](02-1-ly-thuyet-finetune-prompt-rag.md) |
+| 3 | Agents | Deep-Dive: Project 2, Guided Learning: Agents, Project 3: Build an "Ask-the-Web" Agent | [Project 2 deep dive](02-2-project-chatbot-rag.md), [Agentic systems](03-1-ly-thuyet-agent.md) |
+| 4 | Thinking and Reasoning LLMs | Deep-Dive: Project 3, Guided Learning: Thinking and Reasoning…, Project 4: Build "Deep Research" Capa… | [Project 3 deep dive](03-2-project-agent-hoi-web.md), [Reasoning models](04-1-ly-thuyet-reasoning-model.md) |
+| 5 | Image and Video Generation | Deep-Dive: Project 4, Guided Learning: Image and Video Gen… | [Project 4 deep dive](04-2-project-deep-research.md), [Image and video generation](05-1-ly-thuyet-sinh-anh-video.md), [Project 5 deep dive](05-2-project-agent-sinh-anh-video.md) |
+| Cuối khoá | Capstone demo | (không hiện trong khung hình) | [Capstone Project Demo Day](06-demo-capstone.md) |
 
-![Hộp thoại Need Help trên trang Start here (đã che avatar tài khoản)](slides/09-19m20s.jpg)
+![Hộp thoại Need Help trên trang Start here (đã che avatar tài khoản)](tai-lieu/00-gioi-thieu-khoa-hoc/slides/09-19m20s.jpg)
 
 - Trang **Start here** có onboarding checklist (cách mọi thứ được sắp xếp, thêm sự kiện vào lịch, tự giới thiệu), community guidelines và mục **Need Help?**. Vấn đề về platform thì email cho đội hỗ trợ (địa chỉ ghi trên màn hình), phản hồi trong vòng 24 giờ. Câu hỏi về nội dung thì hỏi giảng viên hoặc cộng đồng: giảng viên trả lời trong office hours hoặc trong vòng 24–48 giờ.
 - Thanh bên có các kênh cộng đồng: announcements, intros, members, general discussion, Week 1 Q/A, và link tải app Android và iOS.
 
-![Your Course Platform: community.bytebyteai.com](slides/10-20m40s.jpg)
+![Your Course Platform: community.bytebyteai.com](tai-lieu/00-gioi-thieu-khoa-hoc/slides/10-20m40s.jpg)
 
 **Có hướng dẫn cài đặt từng bước cho người chưa quen code không?** Có. Mỗi project có hướng dẫn rõ ràng, một số chạy trên Google Colab nên không cần cài gì. Project là một notebook gồm nhiều cell, mỗi cell giải thích mục tiêu và các bước, kèm code. Một số phần để trống ("your code here") cho học viên tự làm. Trong buổi deep dive, giảng viên sẽ đi qua từng cell, viết phần còn thiếu và giải thích.
 
@@ -143,11 +145,11 @@ Cột "Lessons" bên phải cho thấy cấu trúc khoá học. Bảng dưới �
 
 ## 6. Mẹo để học tốt
 
-![Tips for Success: bốn mục](slides/11-21m20s.jpg)
+![Tips for Success: bốn mục](tai-lieu/00-gioi-thieu-khoa-hoc/slides/11-21m20s.jpg)
 
 ### 6.1. Cam kết
 
-![Commitments: thời gian, tham gia, sản phẩm](slides/12-22m08s.jpg)
+![Commitments: thời gian, tham gia, sản phẩm](tai-lieu/00-gioi-thieu-khoa-hoc/slides/12-22m08s.jpg)
 
 - **Thời gian: 4–6 giờ mỗi tuần.** Gồm xem video guided learning đã ghi sẵn, làm project template, và dự buổi live hoặc xem lại bản ghi.
 - **Tham gia:** không bắt buộc dự buổi nào. Mọi buổi live đều được ghi hình.
@@ -155,7 +157,7 @@ Cột "Lessons" bên phải cho thấy cấu trúc khoá học. Bảng dưới �
 
 ### 6.2. Chính sách
 
-![Course Policies: tôn trọng nhau, được dùng AI, hỏi ở kênh chung](slides/13-23m28s.jpg)
+![Course Policies: tôn trọng nhau, được dùng AI, hỏi ở kênh chung](tai-lieu/00-gioi-thieu-khoa-hoc/slides/13-23m28s.jpg)
 
 - **Tôn trọng nhau:** mọi người đến từ những nền tảng và mức độ quen thuộc với AI khác nhau, nên hãy giúp đỡ nhau và tạo cảm giác an toàn để ai cũng dám hỏi, kể cả câu hỏi đơn giản.
 - **Được dùng AI:** dùng thoải mái cho capstone. Với project hằng tuần thì vẫn được dùng, nhưng giảng viên **không khuyến khích** để AI viết hộ những phần học viên được giao: chatbot AI rất có thể làm đúng, nhưng các phần đó được thiết kế để học viên học cách cài đặt. (Xem thêm câu hỏi ở mục 7.4.)
@@ -163,7 +165,7 @@ Cột "Lessons" bên phải cho thấy cấu trúc khoá học. Bảng dưới �
 
 ### 6.3. Thành công trong ngắn hạn
 
-![Succeed in the Short Term: năm thói quen](slides/14-25m04s.jpg)
+![Succeed in the Short Term: năm thói quen](tai-lieu/00-gioi-thieu-khoa-hoc/slides/14-25m04s.jpg)
 
 - **Ask Questions:** cứ hỏi, kể cả câu đơn giản, để gỡ kẹt ngay khi gặp vấn đề.
 - **Engage:** trả lời câu hỏi và góp ý cho bạn học.
@@ -173,7 +175,7 @@ Cột "Lessons" bên phải cho thấy cấu trúc khoá học. Bảng dưới �
 
 ### 6.4. Xây dựng cho dài hạn
 
-![Build for the Long Term: kết nối, kiên trì, nghĩ lớn](slides/15-26m32s.jpg)
+![Build for the Long Term: kết nối, kiên trì, nghĩ lớn](tai-lieu/00-gioi-thieu-khoa-hoc/slides/15-26m32s.jpg)
 
 - **Build Connections:** các mối quan hệ với bạn học sẽ kéo dài sau khoá học, và có thể dẫn đến ý tưởng, startup hay dịch vụ.
 - **Persistence:** hành trình học nào cũng có thất bại và lúc bị kẹt. Tiến bộ đến từ sự kiên trì chứ không phải sự hoàn hảo: cứ lặp lại, thực hành, học từ thất bại và đặt câu hỏi.
@@ -181,7 +183,7 @@ Cột "Lessons" bên phải cho thấy cấu trúc khoá học. Bảng dưới �
 
 ### 6.5. Kết quả cuối khoá
 
-![By the End of This Cohort: bốn kết quả](slides/16-27m52s.jpg)
+![By the End of This Cohort: bốn kết quả](tai-lieu/00-gioi-thieu-khoa-hoc/slides/16-27m52s.jpg)
 
 - **Projects:** 5 prototype AI cộng với capstone, để giới thiệu hoặc phát triển tiếp.
 - **Prototyping Skills:** project được thiết kế để dùng những gì có sẵn (tool, thư viện, model open-source), nhờ đó đi nhanh từ ý tưởng đến prototype.
@@ -190,11 +192,11 @@ Cột "Lessons" bên phải cho thấy cấu trúc khoá học. Bảng dưới �
 
 ### 6.6. Cùng xây dựng và FAQ
 
-![Let's build together: hỗ trợ nhau, gửi feedback, chia sẻ hành trình](slides/17-28m56s.jpg)
+![Let's build together: hỗ trợ nhau, gửi feedback, chia sẻ hành trình](tai-lieu/00-gioi-thieu-khoa-hoc/slides/17-28m56s.jpg)
 
 Giảng viên kêu gọi ba điều: hỗ trợ nhau và chia sẻ tài nguyên tốt; **gửi feedback**, vì đây là lần đầu tổ chức khoá học nên chắc chắn còn nhiều chỗ cần cải thiện; và chia sẻ hành trình học với bạn bè hay trên mạng xã hội.
 
-![FAQs: ba câu hỏi thường gặp](slides/18-30m24s.jpg)
+![FAQs: ba câu hỏi thường gặp](tai-lieu/00-gioi-thieu-khoa-hoc/slides/18-30m24s.jpg)
 
 - **Có cần code giỏi không?** Không. Trọng tâm của các project là hiểu workflow, các thành phần và cách nối chúng lại. Hầu hết project dùng tool và thư viện có sẵn, nên không cần biết các thành phần được cài đặt chi tiết ra sao, trừ khi học viên muốn tự làm phần cấp thấp.
 - **Bị chậm tiến độ thì sao?** Xem bản ghi và đặt câu hỏi.
@@ -204,7 +206,7 @@ Giảng viên kêu gọi ba điều: hỗ trợ nhau và chia sẻ tài nguyên 
 
 ## 7. Hỏi đáp mở rộng
 
-![Slide Week 5 đứng yên trên màn hình trong phần lớn thời gian hỏi đáp](slides/19-35m12s.jpg)
+![Slide Week 5 đứng yên trên màn hình trong phần lớn thời gian hỏi đáp](tai-lieu/00-gioi-thieu-khoa-hoc/slides/19-35m12s.jpg)
 
 Từ khoảng phút 31 đến phút 74, màn hình đứng yên ở slide **Week 5**: học Image and Video Generation, xây A Multi-modal Generation Agent. Trong đoạn ghi, giảng viên không trình bày slide này. Có lẽ slide thuộc phần 6-Week Journey đã bị cắt khỏi bản ghi. Các câu hỏi dưới đây được gom theo chủ đề, không theo thứ tự thời gian.
 
@@ -250,11 +252,11 @@ Một học viên hỏi lại về việc "không khuyến khích dùng AI" cho 
 
 - **Bắt đầu khi nào? (48:00, 92:15)** Từ hôm nay. Tuần cuối không phải "tuần làm capstone" mà là ngày **demo capstone**. Giảng viên khuyên nghĩ ý tưởng từ tuần 1, rồi xây dần từng phần khi học qua các tuần. Project hằng tuần không tốn nhiều thời gian, còn capstone mới là project thật.
 - **Yêu cầu và sản phẩm cần nộp? (94:00)** Rất linh hoạt, không có yêu cầu cứng. Có thể chỉ là một slide, một prototype hoàn chỉnh, một phần prototype, hoặc dừng ở giai đoạn ý tưởng. Nhiều người đi làm toàn thời gian nên không bắt buộc phải xây xong trong sáu tuần. Mục đích là dùng cộng đồng để nhận feedback, rồi có thể tiếp tục phát triển sau khoá học. Giảng viên sẽ chia sẻ vài ví dụ.
-- **Gần 400 người thì demo thế nào? (80:30)** Nhóm sẽ đăng thông báo để mọi người đăng ký tên project, từ đó ước lượng số lượng và lên kế hoạch: có thể kéo dài buổi hoặc thêm buổi, để ai cũng được trình bày, hoặc ít nhất có bản ghi cho mọi người xem. (Thực tế buổi demo ngày 9/11 kéo dài quá giờ và có hẹn thêm một buổi nữa, xem [Capstone Project Demo Day](../06-demo-capstone/bai-hoc.md).)
+- **Gần 400 người thì demo thế nào? (80:30)** Nhóm sẽ đăng thông báo để mọi người đăng ký tên project, từ đó ước lượng số lượng và lên kế hoạch: có thể kéo dài buổi hoặc thêm buổi, để ai cũng được trình bày, hoặc ít nhất có bản ghi cho mọi người xem. (Thực tế buổi demo ngày 9/11 kéo dài quá giờ và có hẹn thêm một buổi nữa, xem [Capstone Project Demo Day](06-demo-capstone.md).)
 
 ### 7.6. Đối tượng học viên và bức tranh AI engineering
 
-![6-Week Journey: bức tranh AI engineering theo các vòng đồng tâm](slides/20-74m48s.jpg)
+![6-Week Journey: bức tranh AI engineering theo các vòng đồng tâm](tai-lieu/00-gioi-thieu-khoa-hoc/slides/20-74m48s.jpg)
 
 Khi được hỏi người làm software muốn chuyển sang AI engineering cần chuẩn bị gì (74:44), giảng viên chiếu sơ đồ **6-Week Journey** và nói sơ đồ này tóm tắt những gì một AI engineer cần biết, và khoá học cố gắng bao phủ gần hết. Các vòng trên sơ đồ, từ trong ra ngoài:
 
@@ -323,3 +325,7 @@ Buổi học kết thúc quá giờ một chút (96:05). Giảng viên thừa nh
 - **Kỹ thuật:** bắt đầu với GPT-2, sau đó là Llama và các model nhẹ khoảng 2 tỷ tham số, chạy bằng Ollama trên máy cá nhân hoặc Google Colab. Có LangChain, MCP. A2A chỉ có trong lý thuyết.
 - **Ngoài phạm vi:** deployment, hạ tầng, observability, bảo mật. Giảng viên hứa chia sẻ tài nguyên.
 - **Kết quả cuối khoá:** 5 prototype cộng capstone, kỹ năng prototyping, sự tự tin, và một cộng đồng hơn 400 người.
+
+---
+
+[Mục lục](README.md) · [Bài tiếp →](01-1-ly-thuyet-nen-tang-llm.md)

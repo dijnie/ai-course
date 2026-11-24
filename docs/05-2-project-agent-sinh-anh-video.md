@@ -1,9 +1,11 @@
 # Deep Dive Project 5: Build a Multi-modal Generation Agent — Hướng dẫn chi tiết
 
+[← Bài trước](05-1-ly-thuyet-sinh-anh-video.md) · [Mục lục](README.md) · [Bài tiếp →](06-demo-capstone.md)
+
 - **Nguồn:** video `Session 5: Project 5 Build a Multi-modal Generation Agent.mp4` (2 giờ 44 phút), buổi deep dive cuối cùng của khoá, diễn ra sau bài giảng tuần 5. Màn hình cho thấy buổi học diễn ra ngày thứ Bảy 8/11/2025, một ngày trước demo day của capstone project. Giảng viên chạy notebook `multimodal_agent.ipynb` của Project 5 trên Google Colab (GPU T4 miễn phí): sinh ảnh bằng Stable Diffusion XL, sinh video bằng `damo-vilab/text-to-video-ms-1.7b`, rồi ghép hai model này với một LLM nhỏ (Gemma 3 1B) làm router để có một agent đa phương thức, cuối cùng bọc bằng giao diện Gradio. Colab nhiều lần hết RAM hoặc GPU nên phần sinh ảnh không chạy được trực tiếp; giảng viên cho xem ảnh chụp kết quả đã chạy trước buổi học. Từ phút 86 là phần thông báo cuối khoá, từ phút 95 đến hết là hỏi đáp.
-- **Lý thuyết liên quan:** bài giảng tuần 5 nằm ở [Week 5: Image và Video Generation](../05-1-ly-thuyet-sinh-anh-video/bai-hoc.md) (diffusion, U-Net/DiT, sampling, đánh giá, text-to-video). Router dựa trên mẫu routing ở [mục 5.2 bài giảng tuần 3](../03-1-ly-thuyet-agent/bai-hoc.md#52-routing). Bài này chỉ nhắc lại ngắn gọn và dẫn link khi cần.
+- **Lý thuyết liên quan:** bài giảng tuần 5 nằm ở [Week 5: Image và Video Generation](05-1-ly-thuyet-sinh-anh-video.md) (diffusion, U-Net/DiT, sampling, đánh giá, text-to-video). Router dựa trên mẫu routing ở [mục 5.2 bài giảng tuần 3](03-1-ly-thuyet-agent.md#52-routing). Bài này chỉ nhắc lại ngắn gọn và dẫn link khi cần.
 - **Slide:** 50 ảnh chụp màn hình trong thư mục `slides/`, tên file có dạng `số thứ tự - mốc thời gian trong video`, sắp theo mạch bài học. Vài ảnh được xếp theo chủ đề nên mốc thời gian không tăng dần (ví dụ kết quả thí nghiệm số bước suy luận ở phút 53 được đặt cạnh đoạn code viết ở phút 22). Đã che Hugging Face token trong ô `login(...)`, avatar tài khoản trên trình duyệt, Colab và ChatGPT, và link chia sẻ Gradio. Đã bỏ các khung hình có trang quản lý access token, trang tìm kiếm Google có avatar, thanh lịch sử chat của ChatGPT, bảng tính capstone có tên học viên và bình luận có tên người khác.
-- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `transcript.txt` và `transcript.json` (có mốc thời gian). Nhiều từ bị nghe sai, ví dụ "chagepit/trackypity/JADGPT" là ChatGPT, "Open Air" là OpenAI, "sorta model" là model Sora, "Kerzur/Keraset/Kercer" là Cursor, "call app/Cola/Kola" là Colab, "a game face/Hugging phase/Pagging Face/Hagen-Face/Hocking phase" là Hugging Face, "coin" là Qwen, "decibel diffusion/Estable Diffusion" là Stable Diffusion, "stable diffusion Excel" là Stable Diffusion XL (SDXL), "texting folder/texting coder" là text encoder, "unit" là U-Net, "DIT" là DiT, "DDIN" là DDIM, "Kuda out of memory/CUDAI-acob memory" là CUDA out of memory, "attentionless list" là attention slicing, "numinferencing steps/num in parents' steps" là `num_inference_steps`, "pipe bit" là `pipe_vid`, "feed frames/with frames" là `vid_frames`, "gm3 1b" là `gemma-3-1b-it`, "neuron dragon" là neon dragon, "Clippascope" là CLIP score, "image in order" là image encoder, "we got dream with/this remove" là DreamBooth, "EMU 3" là Emu Video, "one way and well" là Runway, "LMRN" là LMArena, "LAMO" là Llama, "Lanchain" là LangChain, "open-era's model" là model của OpenAI (Shap-E), "money tour" là monitor, "Genoa" là GenAI, "web coding" là vibe coding. Bài này đã sửa theo màn hình.
+- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `tai-lieu/05-2-project-agent-sinh-anh-video/transcript.txt` và `tai-lieu/05-2-project-agent-sinh-anh-video/transcript.json` (có mốc thời gian). Nhiều từ bị nghe sai, ví dụ "chagepit/trackypity/JADGPT" là ChatGPT, "Open Air" là OpenAI, "sorta model" là model Sora, "Kerzur/Keraset/Kercer" là Cursor, "call app/Cola/Kola" là Colab, "a game face/Hugging phase/Pagging Face/Hagen-Face/Hocking phase" là Hugging Face, "coin" là Qwen, "decibel diffusion/Estable Diffusion" là Stable Diffusion, "stable diffusion Excel" là Stable Diffusion XL (SDXL), "texting folder/texting coder" là text encoder, "unit" là U-Net, "DIT" là DiT, "DDIN" là DDIM, "Kuda out of memory/CUDAI-acob memory" là CUDA out of memory, "attentionless list" là attention slicing, "numinferencing steps/num in parents' steps" là `num_inference_steps`, "pipe bit" là `pipe_vid`, "feed frames/with frames" là `vid_frames`, "gm3 1b" là `gemma-3-1b-it`, "neuron dragon" là neon dragon, "Clippascope" là CLIP score, "image in order" là image encoder, "we got dream with/this remove" là DreamBooth, "EMU 3" là Emu Video, "one way and well" là Runway, "LMRN" là LMArena, "LAMO" là Llama, "Lanchain" là LangChain, "open-era's model" là model của OpenAI (Shap-E), "money tour" là monitor, "Genoa" là GenAI, "web coding" là vibe coding. Bài này đã sửa theo màn hình.
 - **Code:** các đoạn code dưới đây được dựng lại từ màn hình. Notebook là bản template có các ô `YOUR CODE HERE`; giảng viên điền lời giải (nhiều đoạn dán từ bản solution) và đôi khi sửa lại khi gặp lỗi. Bài ghi lại phiên bản cuối thấy trên màn hình. Chỗ nào chỉ thấy một phần thì có ghi chú.
 
 ## Mục lục
@@ -30,9 +32,9 @@
 
 Bốn tuần đầu khoá học tập trung vào LLM và **sinh văn bản**, vì phần lớn ứng dụng và startup AI hiện nay dựa trên sinh văn bản. Nhưng còn một mảng khác là **sinh ảnh và video**. Các công ty thiên về sáng tạo như Adobe, Canva và nhiều startup dịch vụ sáng tạo dựa chủ yếu vào nhóm kỹ thuật này. Project 5 tên là "multi-modal generation agent", nhưng cốt lõi của nó là sinh ảnh và video.
 
-![Bài giảng tuần 5 trên Excalidraw: mục lục các phần đã học](slides/01-03m28s.jpg)
+![Bài giảng tuần 5 trên Excalidraw: mục lục các phần đã học](tai-lieu/05-2-project-agent-sinh-anh-video/slides/01-03m28s.jpg)
 
-Nhắc lại nhanh những gì bài giảng đã đi qua (chi tiết ở [bài giảng tuần 5](../05-1-ly-thuyet-sinh-anh-video/bai-hoc.md)):
+Nhắc lại nhanh những gì bài giảng đã đi qua (chi tiết ở [bài giảng tuần 5](05-1-ly-thuyet-sinh-anh-video.md)):
 
 - Các kỹ thuật sinh ảnh: VAE, GAN, autoregressive, và cuối cùng là **diffusion model**, hướng cho chất lượng cao nhất hiện nay (một số công ty dùng thêm kỹ thuật lai, nhưng có thể coi diffusion là state of the art).
 - **Text-to-image** chỉ thêm văn bản vào để điều khiển việc sinh ảnh.
@@ -40,15 +42,15 @@ Nhắc lại nhanh những gì bài giảng đã đi qua (chi tiết ở [bài g
 
 Khi chuyển sang code, ta không cần lo nhiều chi tiết như vậy. U-Net giờ hiếm khi được dùng, ngành đã chuyển sang **DiT**, tức là kiến trúc transformer. Và cũng như các project trước, đã có nhiều thư viện trừu tượng hoá sẵn, nên không cần tự cài DiT. Project này dùng model đã huấn luyện sẵn, load nó lên, xem text-to-image hoạt động thế nào, và đặc biệt là hiểu rõ hơn **quá trình sampling**.
 
-![Diffusion training và diffusion inference](slides/02-05m04s.jpg)
+![Diffusion training và diffusion inference](tai-lieu/05-2-project-agent-sinh-anh-video/slides/02-05m04s.jpg)
 
-**Ôn lại sampling.** Sau khi huấn luyện xong, quá trình sampling bắt đầu từ **nhiễu thuần tuý**. Model được huấn luyện để khử nhiễu từng bước: đưa ảnh nhiễu vào, model dự đoán nhiễu, lấy đầu vào trừ đi nhiễu dự đoán thì được ảnh ít nhiễu hơn, rồi lặp lại. Paper DDPM gốc đề xuất **1000 bước** để đi từ nhiễu đến ảnh rõ. Vì sinh một ảnh mất quá lâu, nhiều công trình sau đó tập trung vào hiệu quả, ví dụ paper **DDIM** cho phép chỉ cần khoảng **50 bước**, và các công trình sau nữa còn giảm thêm. Cũng như top-p hay top-k sampling ở LLM, vòng lặp này đã được Hugging Face cài sẵn. Lý thuyết ở [mục 11 bài giảng tuần 5](../05-1-ly-thuyet-sinh-anh-video/bai-hoc.md#11-bước-4-diffusion-sampling).
+**Ôn lại sampling.** Sau khi huấn luyện xong, quá trình sampling bắt đầu từ **nhiễu thuần tuý**. Model được huấn luyện để khử nhiễu từng bước: đưa ảnh nhiễu vào, model dự đoán nhiễu, lấy đầu vào trừ đi nhiễu dự đoán thì được ảnh ít nhiễu hơn, rồi lặp lại. Paper DDPM gốc đề xuất **1000 bước** để đi từ nhiễu đến ảnh rõ. Vì sinh một ảnh mất quá lâu, nhiều công trình sau đó tập trung vào hiệu quả, ví dụ paper **DDIM** cho phép chỉ cần khoảng **50 bước**, và các công trình sau nữa còn giảm thêm. Cũng như top-p hay top-k sampling ở LLM, vòng lặp này đã được Hugging Face cài sẵn. Lý thuyết ở [mục 11 bài giảng tuần 5](05-1-ly-thuyet-sinh-anh-video.md#11-bước-4-diffusion-sampling).
 
 ---
 
 ## 2. Project 5 và ví dụ routing trong ChatGPT
 
-![Trang GitHub của Project 5: mục tiêu học và lộ trình](slides/03-05m52s.jpg)
+![Trang GitHub của Project 5: mục tiêu học và lộ trình](tai-lieu/05-2-project-agent-sinh-anh-video/slides/03-05m52s.jpg)
 
 Theo notebook, project gồm:
 
@@ -61,11 +63,11 @@ Theo notebook, project gồm:
 
 Phần text-to-image và text-to-video chủ yếu là thử các hyperparameter để xem chúng tạo khác biệt gì. Cuối cùng, ta ghép tất cả lại và thêm một **router** (có thể là một LLM nhẹ): người dùng hỏi gì cũng được, yêu cầu thuần văn bản thì trả lời bằng văn bản, yêu cầu sinh ảnh thì sinh ảnh, yêu cầu sinh video thì sinh video.
 
-![ChatGPT: "how are you?" trả về văn bản, "generate an image of a dog" trả về ảnh](slides/04-06m56s.jpg)
+![ChatGPT: "how are you?" trả về văn bản, "generate an image of a dog" trả về ảnh](tai-lieu/05-2-project-agent-sinh-anh-video/slides/04-06m56s.jpg)
 
 Giảng viên minh hoạ bằng ChatGPT. Hỏi "how are you?" thì nhận về văn bản, vì bản chất câu hỏi chỉ cần văn bản. Hỏi "generate an image of a dog" thì giao diện khác hẳn và trả về ảnh. Bên dưới có một cơ chế hoặc model xác định đây là yêu cầu sinh ảnh, và yêu cầu không còn được gửi đến model GPT-5 như trước mà đến một model ảnh (giảng viên đoán là GPT Image, model ảnh mới của OpenAI, nhưng không chắc OpenAI làm gì bên dưới).
 
-![ChatGPT từ chối sinh video và gợi ý dùng Runway, Pika hoặc Stable Video Diffusion](slides/05-07m12s.jpg)
+![ChatGPT từ chối sinh video và gợi ý dùng Runway, Pika hoặc Stable Video Diffusion](tai-lieu/05-2-project-agent-sinh-anh-video/slides/05-07m12s.jpg)
 
 Khi yêu cầu "generate a video of a dog", ChatGPT trả lời không thể trực tiếp sinh hay render video. Hệ thống ta xây trong project, tuy đơn giản hơn nhiều, lại làm được việc này.
 
@@ -73,7 +75,7 @@ Khi yêu cầu "generate a video of a dog", ChatGPT trả lời không thể tr�
 
 ## 3. Chuẩn bị môi trường trên Google Colab
 
-![Phần 1 - Environment Setup của notebook trên Colab](slides/06-08m40s.jpg)
+![Phần 1 - Environment Setup của notebook trên Colab](tai-lieu/05-2-project-agent-sinh-anh-video/slides/06-08m40s.jpg)
 
 Giảng viên tải project về và mở trong Cursor, nhưng chạy trên **Google Colab**, vì model sinh ảnh và video nặng hơn nhiều và cần GPU mạnh. Ông lưu ý trước: trong buổi này có lúc sẽ cài cách đơn giản trước, gặp vấn đề hiệu năng rồi mới quay lại sửa. Việc này là có chủ ý.
 
@@ -86,7 +88,7 @@ Các bước trong notebook:
 
 **Chọn model trên Hugging Face.** Tìm "text to image models" trên Hugging Face sẽ ra danh sách rất nhiều model. Giảng viên khuyên nên thử vài model: FLUX (đặc biệt các bản mới) rất tốt, các model Qwen "luôn tuyệt vời", Stable Diffusion, và nhiều model khá độc đáo. Mỗi trang model có hướng dẫn và model ID để dùng. Một số model yêu cầu đăng nhập, và để đăng nhập Hugging Face thì cần token. Giảng viên làm trực tiếp: vào **Access Tokens**, làm mới (refresh) một token cũ, sao chép và dán vào notebook.
 
-![Đăng nhập Hugging Face, import thư viện và kiểm tra GPU (token đã được che)](slides/07-11m36s.jpg)
+![Đăng nhập Hugging Face, import thư viện và kiểm tra GPU (token đã được che)](tai-lieu/05-2-project-agent-sinh-anh-video/slides/07-11m36s.jpg)
 
 ```python
 from huggingface_hub import login
@@ -115,7 +117,7 @@ Trên Colab hầu hết thư viện đã có sẵn. Kết quả `CUDA: True` ngh
 
 Notebook chọn **Stable Diffusion XL (SDXL)** của Stability AI, một model diffusion mã nguồn mở cho ảnh chất lượng cao và chi tiết, inference tương đối hiệu quả so với các phiên bản trước. Tài liệu `diffusers` ở `huggingface.co/docs/diffusers/main/index`.
 
-![Model architecture: diffusion input-output với text encoder](slides/08-15m12s.jpg)
+![Model architecture: diffusion input-output với text encoder](tai-lieu/05-2-project-agent-sinh-anh-video/slides/08-15m12s.jpg)
 
 Phiên bản đầu tiên giảng viên viết:
 
@@ -132,11 +134,11 @@ pipe_img = DiffusionPipeline.from_pretrained(model_id)\
 - Mặc định model nằm trên CPU nên rất chậm; `.to('cuda')` chuyển model sang GPU của Colab nếu có, nếu không thì dùng CPU.
 - Load mất khá lâu vì các model này có hàng tỉ tham số, trọng số nặng nhiều GB.
 
-![Pipeline đang tải các thành phần: text encoder, tokenizer, config, safetensors](slides/09-16m56s.jpg)
+![Pipeline đang tải các thành phần: text encoder, tokenizer, config, safetensors](tai-lieu/05-2-project-agent-sinh-anh-video/slides/09-16m56s.jpg)
 
 Trong lúc chờ, giảng viên giải thích những gì pipeline đang tải về:
 
-- **Text encoder** (và tokenizer của nó): mô tả văn bản đi qua text encoder (thường được huấn luyện riêng), đầu ra là một chuỗi vector. Chuỗi vector này cùng với nhiễu thuần tuý đi vào diffusion model. Đây là cách văn bản điều khiển việc sinh ảnh (xem [mục 9 bài giảng tuần 5](../05-1-ly-thuyet-sinh-anh-video/bai-hoc.md#9-bước-2-kiến-trúc-model--u-net-và-dit)).
+- **Text encoder** (và tokenizer của nó): mô tả văn bản đi qua text encoder (thường được huấn luyện riêng), đầu ra là một chuỗi vector. Chuỗi vector này cùng với nhiễu thuần tuý đi vào diffusion model. Đây là cách văn bản điều khiển việc sinh ảnh (xem [mục 9 bài giảng tuần 5](05-1-ly-thuyet-sinh-anh-video.md#9-bước-2-kiến-trúc-model--u-net-và-dit)).
 - Các file config chứa hyperparameter của model.
 - Các file safetensors chứa trọng số thật, thường cần khoảng 10 GB dung lượng.
 
@@ -146,7 +148,7 @@ Trong lúc chờ, giảng viên giải thích những gì pipeline đang tải v
 
 ### Sinh một ảnh
 
-![Phần 2.2 Generate an image và 2.3 Experimenting with inference steps](slides/10-19m44s.jpg)
+![Phần 2.2 Generate an image và 2.3 Experimenting with inference steps](tai-lieu/05-2-project-agent-sinh-anh-video/slides/10-19m44s.jpg)
 
 ```python
 # Generate and display an image from a text prompt using the loaded pipeline
@@ -163,12 +165,12 @@ Khi gọi `pipe_img(prompt)`: prompt đi qua text encoder thành chuỗi vector;
 
 ### DDPM và DDIM
 
-![Paper DDPM (arXiv 2006.11239): T = 1000 bước](slides/11-20m24s.jpg)
+![Paper DDPM (arXiv 2006.11239): T = 1000 bước](tai-lieu/05-2-project-agent-sinh-anh-video/slides/11-20m24s.jpg)
 
 - **DDPM** (arXiv 2006.11239) là paper đưa diffusion model sinh ảnh đạt chất lượng hợp lý. Dựa trên lý thuyết, paper đặt **T = 1000** bước khử nhiễu.
 - **DDIM** (arXiv 2010.02502) chỉ thay đổi quá trình inference để đi từ 1000 bước xuống **50 bước**, nhanh và hiệu quả hơn rất nhiều.
 
-![Paper DDIM: Table 2, reconstruction error theo số bước S trên CIFAR-10](slides/12-21m12s.jpg)
+![Paper DDIM: Table 2, reconstruction error theo số bước S trên CIFAR-10](tai-lieu/05-2-project-agent-sinh-anh-video/slides/12-21m12s.jpg)
 
 Giảng viên chỉ vào Table 2 của DDIM: reconstruction error trên tập test CIFAR-10 theo số bước S.
 
@@ -184,7 +186,7 @@ Thanh tiến trình khi sinh ảnh hiển thị **50** bước. Giảng viên n�
 
 Số bước càng tăng thì ảnh càng đẹp; số bước càng giảm thì ảnh kém hơn nhưng sinh nhanh hơn. Notebook gợi ý thử 10, 25 và 50 bước; để buổi live nhanh hơn, giảng viên dùng **5, 15 và 30**. Phần vẽ hình đã có sẵn, chỉ cần cài phần lõi.
 
-![Code thí nghiệm với steps_list = [5, 15, 30]](slides/13-52m48s.jpg)
+![Code thí nghiệm với steps_list = [5, 15, 30]](tai-lieu/05-2-project-agent-sinh-anh-video/slides/13-52m48s.jpg)
 
 ```python
 import matplotlib.pyplot as plt
@@ -218,9 +220,9 @@ plt.show()
 
 **Kết quả (phút 53).** Colab liên tục sập nên giảng viên cho xem ảnh chụp kết quả đã chạy trước buổi học:
 
-![Kết quả với 5, 15 và 30 bước](slides/14-53m52s.jpg)
+![Kết quả với 5, 15 và 30 bước](tai-lieu/05-2-project-agent-sinh-anh-video/slides/14-53m52s.jpg)
 
-![Ảnh sinh với 50 bước khử nhiễu, độ phân giải cao](slides/15-54m16s.jpg)
+![Ảnh sinh với 50 bước khử nhiễu, độ phân giải cao](tai-lieu/05-2-project-agent-sinh-anh-video/slides/15-54m16s.jpg)
 
 - **50 bước:** ảnh độ phân giải cao, chất lượng khá tốt. Đây là đầu ra mong đợi.
 - **30 bước** không bằng 50: một số vùng chưa rõ. **15 bước** kém hơn nữa, **5 bước** thì chất lượng không chấp nhận được. Nếu in ra bước 1 hoặc 2 thì chỉ thấy nhiễu thuần.
@@ -240,7 +242,7 @@ Mặc định model mạng nơ-ron (cả LLM lẫn diffusion) được lưu ở 
 
 Attention có độ phức tạp tăng theo bình phương độ dài chuỗi (S²). Ảnh và video được chuyển thành chuỗi vector để transformer xử lý; với ảnh, video độ phân giải cao thì chuỗi rất dài, nên tính attention score trong DiT tốn nhiều thời gian và bộ nhớ. **Attention thường là nút thắt cổ chai.**
 
-![Paper FlashAttention-3 (arXiv 2407.08608)](slides/16-28m56s.jpg)
+![Paper FlashAttention-3 (arXiv 2407.08608)](tai-lieu/05-2-project-agent-sinh-anh-video/slides/16-28m56s.jpg)
 
 - **FlashAttention** là công trình mà nhiều công ty dựa vào trong thực tế; hiện có FlashAttention-3 (arXiv 2407.08608). Paper khó nếu không có nền tảng phần cứng: nó khai thác đặc điểm thiết kế của GPU ở tầng rất thấp để attention hiệu quả hơn. Ngoài ra còn các biến thể làm attention tuyến tính.
 - Trong thực tế, gần như luôn phải dùng attention hiệu quả, cả khi huấn luyện lẫn khi dùng model; nếu không, model quá đắt hoặc thậm chí không load nổi.
@@ -248,7 +250,7 @@ Attention có độ phức tạp tăng theo bình phương độ dài chuỗi (S
 
 Phiên bản load cuối cùng:
 
-![Load SDXL với float16, variant fp16 và attention slicing](slides/17-41m20s.jpg)
+![Load SDXL với float16, variant fp16 và attention slicing](tai-lieu/05-2-project-agent-sinh-anh-video/slides/17-41m20s.jpg)
 
 ```python
 from diffusers import DiffusionPipeline
@@ -296,7 +298,7 @@ Câu hỏi về inference cho người dùng (pipeline RAG hay sinh ảnh hỏng
 
 Các công ty sinh ảnh còn đầu tư nhiều vào hiệu quả, nên model triển khai thực tế thường cần **ít hơn 50 bước**.
 
-![Paper Consistency Models (arXiv 2303.01469)](slides/18-52m16s.jpg)
+![Paper Consistency Models (arXiv 2303.01469)](tai-lieu/05-2-project-agent-sinh-anh-video/slides/18-52m16s.jpg)
 
 Giảng viên giới thiệu **Consistency Models** (arXiv 2303.01469, Yang Song, Prafulla Dhariwal, Mark Chen, Ilya Sutskever): đề xuất cách giảm số bước suy luận xuống vài bước, thậm chí **1 bước**. Có nhiều paper tiếp nối cùng mục đích.
 
@@ -306,17 +308,17 @@ Giảng viên giới thiệu **Consistency Models** (arXiv 2303.01469, Yang Song
 
 Mọi thứ học với ảnh áp dụng y hệt cho video, chỉ là model được huấn luyện cho video. Model tốt nhất hiện nay vẫn là **DiT**, kiến trúc dựa trên transformer.
 
-![Modify patchify: patchify cho ảnh và cho video](slides/19-58m32s.jpg)
+![Modify patchify: patchify cho ảnh và cho video](tai-lieu/05-2-project-agent-sinh-anh-video/slides/19-58m32s.jpg)
 
-Khác biệt duy nhất giữa model text-to-image và text-to-video nằm ở **patchify**. Với ảnh, ảnh đi qua patchify thành chuỗi vector. Với video có thêm **chiều thứ ba** (thời gian), nhưng vẫn chia và làm phẳng được, và cuối cùng cũng được chuỗi vector. Phần còn lại (positional encoding, transformer, unpatchify) rất giống nhau. Dữ liệu huấn luyện là video thay cho ảnh, patchifier khác đi, còn kiến trúc model thường rất giống hoặc trùng nhiều. Lý thuyết ở [mục 16 bài giảng tuần 5](../05-1-ly-thuyet-sinh-anh-video/bai-hoc.md#16-text-to-video-mở-rộng-dit-cho-video).
+Khác biệt duy nhất giữa model text-to-image và text-to-video nằm ở **patchify**. Với ảnh, ảnh đi qua patchify thành chuỗi vector. Với video có thêm **chiều thứ ba** (thời gian), nhưng vẫn chia và làm phẳng được, và cuối cùng cũng được chuỗi vector. Phần còn lại (positional encoding, transformer, unpatchify) rất giống nhau. Dữ liệu huấn luyện là video thay cho ảnh, patchifier khác đi, còn kiến trúc model thường rất giống hoặc trùng nhiều. Lý thuyết ở [mục 16 bài giảng tuần 5](05-1-ly-thuyet-sinh-anh-video.md#16-text-to-video-mở-rộng-dit-cho-video).
 
-![Trang model text-to-video-ms-1.7b trên Hugging Face](slides/20-59m04s.jpg)
+![Trang model text-to-video-ms-1.7b trên Hugging Face](tai-lieu/05-2-project-agent-sinh-anh-video/slides/20-59m04s.jpg)
 
 Hugging Face cũng có nhiều model text-to-video; giảng viên từng dùng CogVideo và đánh giá rất tốt. Project dùng `damo-vilab/text-to-video-ms-1.7b`.
 
 ### 3.1: Load model T2V
 
-![Phần 3 - Text-to-Video và ô load model](slides/21-57m12s.jpg)
+![Phần 3 - Text-to-Video và ô load model](tai-lieu/05-2-project-agent-sinh-anh-video/slides/21-57m12s.jpg)
 
 Theo notebook: model T2V mở rộng ý tưởng diffusion từ ảnh tĩnh sang chuỗi chuyển động; thay vì một khung hình, nó tạo một loạt khung hình liên tục thể hiện chuyển động khớp với prompt. Các model này nặng hơn và thường chỉ sinh clip ngắn (khoảng 2–10 giây). Model này dùng scheduler chuyên biệt (`DPMSolverMultistepScheduler`) giúp sampling ổn định và nhanh hơn.
 
@@ -346,7 +348,7 @@ pipe_vid.enable_model_cpu_offload()
 
 ### 3.2: Sinh một clip
 
-![Ô 3.2 Generate a clip](slides/22-63m36s.jpg)
+![Ô 3.2 Generate a clip](tai-lieu/05-2-project-agent-sinh-anh-video/slides/22-63m36s.jpg)
 
 ```python
 # Step 1: Write a text prompt describing the video you want to generate
@@ -356,7 +358,7 @@ vid_frames = pipe_vid(prompt, num_frames=16, num_inference_steps=25).frames[0]
 print(vid_frames.shape)
 ```
 
-![Kết quả: 25 bước trong khoảng 1 phút, shape (16, 256, 256, 3)](slides/23-65m44s.jpg)
+![Kết quả: 25 bước trong khoảng 1 phút, shape (16, 256, 256, 3)](tai-lieu/05-2-project-agent-sinh-anh-video/slides/23-65m44s.jpg)
 
 - Prompt cũng lấy từ ChatGPT. Chọn 16 khung hình và 25 bước suy luận.
 - Tuỳ thứ pipeline trả về mà cần lấy đúng phần khung hình, ở đây là `.frames[0]`.
@@ -364,7 +366,7 @@ print(vid_frames.shape)
 
 ### 3.3: Xem một khung hình
 
-![Ô 3.3 Frame inspection: in giá trị pixel trong khoảng 0–1](slides/24-66m48s.jpg)
+![Ô 3.3 Frame inspection: in giá trị pixel trong khoảng 0–1](tai-lieu/05-2-project-agent-sinh-anh-video/slides/24-66m48s.jpg)
 
 ```python
 import numpy as np
@@ -380,7 +382,7 @@ In `vid_frames[0]` ra chỉ thấy một mảng số thực, là giá trị pixe
 
 ### 3.4 và 3.5: Xuất MP4 và xem video
 
-![Ô 3.4 export_to_video và ô 3.5 Video inspection](slides/25-68m56s.jpg)
+![Ô 3.4 export_to_video và ô 3.5 Video inspection](tai-lieu/05-2-project-agent-sinh-anh-video/slides/25-68m56s.jpg)
 
 ```python
 # Step 1: Use diffusers.utils.export_to_video to write vid_frames to an MP4
@@ -398,7 +400,7 @@ from IPython.display import Video
 Video(video_path, embed=True)
 ```
 
-![Video phi hành gia được nhúng trong notebook](slides/26-70m16s.jpg)
+![Video phi hành gia được nhúng trong notebook](tai-lieu/05-2-project-agent-sinh-anh-video/slides/26-70m16s.jpg)
 
 - Xuất video là việc thuần kỹ thuật phần mềm, có thể dùng nhiều thư viện; giảng viên dùng `export_to_video` của `diffusers`. Hàm này làm cho cả video những gì ta vừa làm cho một khung hình, rồi lưu file và trả về đường dẫn.
 - Giảng viên mất một lúc mới tìm ra cách hiển thị: `IPython.display.Video` với `embed=True`. Cũng có thể tải file từ đường dẫn về và mở bằng trình phát.
@@ -412,11 +414,11 @@ Phần 3.6 (optional) gợi ý tăng `num_frames` hoặc giảm `num_inference_s
 
 ## 9. Multimodal generation agent
 
-Phần cuối ghép mọi thứ lại thành một hệ thống duy nhất: nhận yêu cầu của người dùng và xác định yêu cầu đó cần trả lời bằng văn bản hay cần sinh ảnh hoặc video. Để làm được, cần thêm một thành phần: **một LLM quyết định loại của truy vấn**. Đây chính là mẫu routing dùng LLM router ở [tuần 3](../03-1-ly-thuyet-agent/bai-hoc.md#52-routing).
+Phần cuối ghép mọi thứ lại thành một hệ thống duy nhất: nhận yêu cầu của người dùng và xác định yêu cầu đó cần trả lời bằng văn bản hay cần sinh ảnh hoặc video. Để làm được, cần thêm một thành phần: **một LLM quyết định loại của truy vấn**. Đây chính là mẫu routing dùng LLM router ở [tuần 3](03-1-ly-thuyet-agent.md#52-routing).
 
 ### 4.1: Load LLM cho câu hỏi chung
 
-![Load google/gemma-3-1b-it bằng transformers](slides/27-72m40s.jpg)
+![Load google/gemma-3-1b-it bằng transformers](tai-lieu/05-2-project-agent-sinh-anh-video/slides/27-72m40s.jpg)
 
 Notebook: dùng một LLM nhỏ làm "bộ não chat" mặc định, bắt đầu với `gemma-3-1b-it` (bản instruction-tuned), giữ logic load đơn giản và có thể đổi sang model chat nhỏ gọn khác sau.
 
@@ -439,7 +441,7 @@ Load tokenizer, trọng số model kèm vài thiết lập hiệu năng, rồi t
 
 ### 4.2: Các hàm trợ giúp
 
-![generate_media và llm_generate](slides/28-76m24s.jpg)
+![generate_media và llm_generate](tai-lieu/05-2-project-agent-sinh-anh-video/slides/28-76m24s.jpg)
 
 ```python
 def generate_media(prompt: str, mode: str):
@@ -462,7 +464,7 @@ def llm_generate(prompt, max_new_tokens=64, temperature=0.7):
 
 ### Router: `classify_prompt`
 
-![classify_prompt: system prompt và messages](slides/29-78m32s.jpg)
+![classify_prompt: system prompt và messages](tai-lieu/05-2-project-agent-sinh-anh-video/slides/29-78m32s.jpg)
 
 Các bước theo notebook: (1) viết system prompt giải thích cách phân loại yêu cầu (qa, image, video); (2) định dạng message của người dùng và system làm đầu vào cho LLM; (3) sinh câu trả lời bằng `llm_generate()` và phân tích bằng regex; (4) trích hai trường `"type"` và `"expanded_prompt"`; (5) trả về dict kết quả, hoặc mặc định `{"type": "qa"}` khi thất bại.
 
@@ -506,7 +508,7 @@ def classify_prompt(prompt: str):
     return {"type": "qa"}
 ```
 
-![Phần cuối của classify_prompt: regex và fallback](slides/30-79m36s.jpg)
+![Phần cuối của classify_prompt: regex và fallback](tai-lieu/05-2-project-agent-sinh-anh-video/slides/30-79m36s.jpg)
 
 - System prompt nói rất rõ vai trò (routing assistant), ba loại cần phân biệt, và **định dạng trả lời bắt buộc**. Với yêu cầu ảnh hoặc video, model còn viết lại prompt chi tiết, sống động hơn (`expanded_prompt`).
 - Message người dùng chính là prompt cần phân loại.
@@ -515,7 +517,7 @@ def classify_prompt(prompt: str):
 
 ### 4.3: Agent
 
-![multimodal_agent: phân loại rồi điều hướng](slides/31-81m12s.jpg)
+![multimodal_agent: phân loại rồi điều hướng](tai-lieu/05-2-project-agent-sinh-anh-video/slides/31-81m12s.jpg)
 
 Notebook: agent nhận một prompt, gửi cho `classify_prompt` để biết loại tác vụ, rồi gọi module tương ứng: QA dùng LLM chat, image dùng model text-to-image, video dùng model text-to-video. Bắt đầu với bản đơn giản, sau đó cải thiện bằng prompt tốt hơn, guardrail và trích dẫn nguồn.
 
@@ -551,7 +553,7 @@ def multimodal_agent(user_prompt: str):
 
 ### 4.4: Chạy thử
 
-![Ô 4.4 Test the agent với ba prompt](slides/32-82m48s.jpg)
+![Ô 4.4 Test the agent với ba prompt](tai-lieu/05-2-project-agent-sinh-anh-video/slides/32-82m48s.jpg)
 
 ```python
 from diffusers.utils import export_to_video
@@ -580,7 +582,7 @@ for p in [
 - Kết quả là chuỗi thì đó là câu trả lời Q&A, in ra. Ngược lại là media: có phương thức `save` thì là ảnh PIL, hiển thị luôn; còn lại là khung hình video, xuất ra MP4 rồi hiển thị.
 - Vì model ảnh chưa load được, giảng viên **bỏ prompt sinh ảnh** khỏi danh sách trước khi chạy.
 
-![Kết quả: câu trả lời Reykjavík và video máy bay giấy](slides/33-85m20s.jpg)
+![Kết quả: câu trả lời Reykjavík và video máy bay giấy](tai-lieu/05-2-project-agent-sinh-anh-video/slides/33-85m20s.jpg)
 
 - "What's the capital of Iceland?" trả lời rất nhanh: `The capital of Iceland is **Reykjavík**.`
 - Prompt video được nhận diện đúng là yêu cầu sinh video, chuyển đến model video, chạy 25 bước khử nhiễu (khoảng 1 phút) rồi xuất ra `/tmp/....mp4`.
@@ -590,7 +592,7 @@ for p in [
 
 ## 10. Giao diện Gradio
 
-![Ô 5 - Interactive Web UI với Gradio](slides/34-85m36s.jpg)
+![Ô 5 - Interactive Web UI với Gradio](tai-lieu/05-2-project-agent-sinh-anh-video/slides/34-85m36s.jpg)
 
 ```python
 import gradio as gr
@@ -619,11 +621,11 @@ demo.launch()
 
 Giảng viên không viết lại phần này: đó vẫn là logic ở 4.4, được gói gọn trong hàm `handle`, trả về ba đầu ra (văn bản, ảnh, video) và để trống hai cái không dùng.
 
-![Giao diện Multimodal Agent chạy trên link gradio.live (link đã được che)](slides/35-86m00s.jpg)
+![Giao diện Multimodal Agent chạy trên link gradio.live (link đã được che)](tai-lieu/05-2-project-agent-sinh-anh-video/slides/35-86m00s.jpg)
 
 Trên Colab, Gradio tự đặt `share=True` và tạo một public URL dạng `*.gradio.live` (hết hạn sau 1 tuần). Giao diện có ô nhập "Ask or create...", nút Submit, và các vùng Image, Video để hiển thị kết quả.
 
-![Phần Congratulations cuối notebook](slides/36-86m24s.jpg)
+![Phần Congratulations cuối notebook](tai-lieu/05-2-project-agent-sinh-anh-video/slides/36-86m24s.jpg)
 
 Notebook kết thúc với gợi ý: thử các model T2I, T2V khác; làm hệ thống hiệu quả hơn, ví dụ **dùng một LLM nhẹ riêng cho routing và một LLM mạnh hơn cho QA**. Theo giảng viên, đây chỉ là prototype, nhưng phần lõi giống hệ thống thật; phần còn lại là tối ưu hiệu năng, dọn code và có **cơ chế fallback** cho mọi tình huống có thể xảy ra.
 
@@ -631,20 +633,20 @@ Notebook kết thúc với gợi ý: thử các model T2I, T2V khác; làm hệ 
 
 ## 11. Thông báo cuối khoá
 
-![End of The Course Checklist](slides/37-86m56s.jpg)
+![End of The Course Checklist](tai-lieu/05-2-project-agent-sinh-anh-video/slides/37-86m56s.jpg)
 
 - **Final project:** thêm capstone project vào bảng tính chung.
-- **Đăng ký thuyết trình:** bảng tính có hai cột, trình bày ngày 9/11 hoặc ngày 30/11. Dự án đã sẵn sàng thì trình bày ngày mai (9/11); muốn làm thêm thì chọn buổi 30/11. Ai muốn trình bày ngày mai phải đánh dấu trước vì lịch sẽ được chốt trong ngày. Buổi 30/11 hoàn toàn tuỳ chọn, cũng được ghi hình. Các phần trình bày của demo day được tóm tắt ở [Capstone Project Demos](../06-demo-capstone/bai-hoc.md).
+- **Đăng ký thuyết trình:** bảng tính có hai cột, trình bày ngày 9/11 hoặc ngày 30/11. Dự án đã sẵn sàng thì trình bày ngày mai (9/11); muốn làm thêm thì chọn buổi 30/11. Ai muốn trình bày ngày mai phải đánh dấu trước vì lịch sẽ được chốt trong ngày. Buổi 30/11 hoàn toàn tuỳ chọn, cũng được ghi hình. Các phần trình bày của demo day được tóm tắt ở [Capstone Project Demos](06-demo-capstone.md).
 - **Course survey:** giảng viên nhấn mạnh nhiều lần, đề nghị ưu tiên điền khảo sát để cải thiện nội dung và hình thức khoá học.
 - **GitHub:** repo sẽ chuyển sang private trong ngày và gửi lời mời cho học viên. Lý do: giảng viên muốn đẩy lời giải lên cho học viên nhưng không muốn các khoá sau dễ dàng thấy lời giải.
 - **Portal và community:** học viên vẫn giữ quyền truy cập toàn bộ tài liệu, kể cả các cập nhật sau này.
 - **Chứng chỉ** được cấp vào ngày 9/11.
 
-![Trang capstone project với file Additional Links.zip](slides/38-91m04s.jpg)
+![Trang capstone project với file Additional Links.zip](tai-lieu/05-2-project-agent-sinh-anh-video/slides/38-91m04s.jpg)
 
 - **Tài liệu đọc thêm:** trong khoá có nhiều yêu cầu về các chủ đề như security, AI eval, RAG... Giảng viên tạo khoảng 24–26 file PDF, mỗi file là một danh sách đọc (chủ yếu là link), nén trong `Additional Links.zip` ở mục files của bài capstone project.
 
-![Trang Deep-Dive Project 5 có file multimodal_agent_solution.ipynb](slides/39-104m00s.jpg)
+![Trang Deep-Dive Project 5 có file multimodal_agent_solution.ipynb](tai-lieu/05-2-project-agent-sinh-anh-video/slides/39-104m00s.jpg)
 
 - **Lời giải:** đã được gỡ khỏi repo vì lý do trên, nhưng có sẵn trong mục files của từng bài deep dive trên portal (ví dụ `multimodal_agent_solution.ipynb` của Project 5). Sau khi repo chuyển private, lời giải sẽ được đẩy lại.
 - **Sau khoá học:** khoá kết thúc chính thức vào ngày mai, nhưng giảng viên khuyến khích mọi người tiếp tục đóng góp vào cộng đồng: hỏi khi có câu hỏi, trả lời khi biết câu trả lời, chia sẻ tài liệu. Ông vẫn sẽ trả lời, có thể chậm hơn trước.
@@ -663,7 +665,7 @@ Giảng viên không chắc có công cụ dựng sẵn. Cách tự làm: viết
 
 Tuỳ model. Model text-to-image ban đầu được huấn luyện trên **cặp ảnh và mô tả**; mô tả không có dạng "hãy sửa", nên yêu cầu kiểu "làm toà nhà to hơn" có phân phối khác dữ liệu huấn luyện và model không xử lý được. Về sau, model được huấn luyện thêm trên bộ ba **ảnh đầu vào, chỉ dẫn sửa, ảnh đã sửa**; model như vậy thì sửa được. Hầu hết model ảnh state of the art hiện nay có khả năng này.
 
-![ChatGPT: "can you edit this and make the dog smaller and white"](slides/40-99m44s.jpg)
+![ChatGPT: "can you edit this and make the dog smaller and white"](tai-lieu/05-2-project-agent-sinh-anh-video/slides/40-99m44s.jpg)
 
 Ví dụ trong ChatGPT: "can you edit this and make the dog smaller and white". Nó hiểu ngay ta nói về ảnh nào, gửi ảnh cùng chỉ dẫn cho model bên dưới, và model sinh ảnh mới với điều kiện là chỉ dẫn và ảnh cũ. SDXL trong notebook không làm được việc này. Muốn biết model nào có khả năng này thì đọc trang dự án, mô tả hoặc paper của model.
 
@@ -679,7 +681,7 @@ Giảng viên chưa từng trả tiền cho Colab nên không biết cách tính
 
 ### Vì sao huấn luyện bằng cách khử nhiễu lại hiệu quả?
 
-![Diffusion training và inference trên Excalidraw](slides/41-108m32s.jpg)
+![Diffusion training và inference trên Excalidraw](tai-lieu/05-2-project-agent-sinh-anh-video/slides/41-108m32s.jpg)
 
 Trực giác: ta muốn huấn luyện một model mà khi nhận một ảnh thì trả về ảnh **ít nhiễu hơn một chút**. Việc này khả thi, vì nếu ảnh còn tín hiệu thì mạng nơ-ron học được cách làm nó bớt nhiễu, và ta **có sẵn ground truth** (phiên bản ít nhiễu hơn của chính ảnh đó). Cuối cùng chỉ cần một model làm ảnh nhiễu bớt nhiễu một chút, rồi đặt nó vào vòng lặp để khử nhiễu từng bước.
 
@@ -688,7 +690,7 @@ Trực giác: ta muốn huấn luyện một model mà khi nhận một ảnh th
 - Với **text-to-image**, văn bản vẫn điều khiển được dù nhiễu ban đầu hoàn toàn ngẫu nhiên, vì model đã được huấn luyện trên những cặp như vậy: nhiễu thuần cùng mô tả văn bản. Model đã thấy rằng với mô tả này, dù đầu vào là nhiễu, thì nên khử nhiễu theo hướng nào.
 - Với **sinh ảnh thuần** (không có văn bản), trong lúc huấn luyện cũng không phải lúc nào cũng đưa ảnh còn tín hiệu; thỉnh thoảng đưa cả nhiễu thuần, nên model học được hướng trừ nhiễu dần đến một ảnh rõ.
 
-![Blog NVIDIA: quỹ đạo khử nhiễu theo thời gian](slides/42-111m52s.jpg)
+![Blog NVIDIA: quỹ đạo khử nhiễu theo thời gian](tai-lieu/05-2-project-agent-sinh-anh-video/slides/42-111m52s.jpg)
 
 Giảng viên mở một hình động trên blog kỹ thuật của NVIDIA để minh hoạ: model học **quỹ đạo** (trajectory); bắt đầu từ nhiễu ngẫu nhiên là đứng ở một điểm nào đó, và model đã biết đi theo hướng nào để đến một ảnh rõ. Về bản chất, model học một **phân phối có điều kiện** dựa trên ảnh nhiễu và văn bản; huấn luyện trên hàng tỉ ví dụ thì model học được cách trừ nhiễu đúng hướng cho mỗi prompt, kể cả khi đầu vào chỉ là nhiễu.
 
@@ -707,13 +709,13 @@ Tóm lại, xác định mình đang xây gì (agent, model văn bản, hay sinh
 
 Đúng vậy. Khi không có văn bản thì càng tệ: hoàn toàn không điều khiển được, đó là vấn đề của các model sinh ảnh rất sớm. Bắt đầu từ nhiễu ngẫu nhiên, lúc ra con chó, lúc ra văn phòng, lúc ra điện thoại, tuỳ dữ liệu huấn luyện; model có xu hướng "lấy trung bình" dữ liệu, nên nếu dữ liệu có nhiều ô tô thì hay ra ô tô. Có văn bản thì bớt ngẫu nhiên vì nói được "tôi muốn con chó", nhưng vẫn không kiểm soát hết.
 
-![ChatGPT sinh hai ảnh chó khác nhau cho cùng một yêu cầu](slides/43-119m28s.jpg)
+![ChatGPT sinh hai ảnh chó khác nhau cho cùng một yêu cầu](tai-lieu/05-2-project-agent-sinh-anh-video/slides/43-119m28s.jpg)
 
 Ví dụ: ChatGPT đưa ra hai ảnh cho cùng yêu cầu "generate an image of a dog", vì bên dưới chạy model hai lần với **hai nhiễu khởi đầu khác nhau**. Hỏi lại lần nữa gần như không thể ra đúng ảnh cũ. Cách duy nhất để tái tạo đúng kết quả là, với vai trò developer, **cố định random seed** (để nhiễu khởi đầu giống hệt) và đảm bảo quá trình sampling không có tính ngẫu nhiên. ChatGPT không cho người dùng truy cập những thiết lập này.
 
 ### Hugging Face làm gì, model làm gì?
 
-![Mã giả ImageGenerationPipeline giảng viên viết để giải thích](slides/44-123m52s.jpg)
+![Mã giả ImageGenerationPipeline giảng viên viết để giải thích](tai-lieu/05-2-project-agent-sinh-anh-video/slides/44-123m52s.jpg)
 
 Giảng viên viết nhanh một lớp mã giả để minh hoạ pipeline:
 
@@ -747,7 +749,7 @@ Tuỳ công ty và vị trí. Công ty nhỏ thường phỏng vấn theo nhu c�
 
 Được, chỉ cần **huấn luyện model theo cách đó**, và đây là use case phổ biến (Runway có tính năng extend video). Ví dụ muốn cung cấp tính năng "đưa vài khung hình đầu, model hoàn thành phần còn lại" thì khi huấn luyện, đưa vài khung hình rõ, thêm nhiễu vào các khung hình còn lại và yêu cầu model dự đoán phần nhiễu.
 
-![Emu Video của Meta: Factorizing Text-to-Video Generation by Explicit Image Conditioning](slides/45-136m56s.jpg)
+![Emu Video của Meta: Factorizing Text-to-Video Generation by Explicit Image Conditioning](tai-lieu/05-2-project-agent-sinh-anh-video/slides/45-136m56s.jpg)
 
 Giảng viên giới thiệu trang **Emu Video** của Meta (lúc đầu ông gọi là "Emu 3", trang mở ra là Emu Video) để hiểu cách huấn luyện model vượt ra ngoài text-to-video thuần, gồm nối tiếp video, inpainting, outpainting...
 
@@ -763,7 +765,7 @@ Câu hỏi về phần 2.4: phải tự chuyển latent tensor sang CPU sau mỗ
 
 Câu trả lời nằm ở **dữ liệu huấn luyện**. Huấn luyện trên tập ảnh lớn, rồi fine-tune trên một tập nhỏ có đặc điểm mong muốn (logo, phong cách...), thì model rất có thể sinh ra loại ảnh đó.
 
-![DreamBooth: Fine Tuning Text-to-Image Diffusion Models for Subject-Driven Generation](slides/46-144m56s.jpg)
+![DreamBooth: Fine Tuning Text-to-Image Diffusion Models for Subject-Driven Generation](tai-lieu/05-2-project-agent-sinh-anh-video/slides/46-144m56s.jpg)
 
 Ví dụ **DreamBooth** (Google Research): fine-tune model chỉ trên ảnh của một con chó cụ thể, rồi model sinh được con chó đó trong nhiều bối cảnh khác nhau; thay con chó bằng bất cứ thứ gì để tuỳ biến model. Về tuân thủ thì ngược lại: muốn model **không** sinh logo (vì lý do sở hữu trí tuệ) thì đảm bảo dữ liệu huấn luyện không có những ví dụ đó.
 
@@ -776,25 +778,25 @@ Ba khía cạnh: **chất lượng**, **đa dạng**, và **khớp ảnh-văn b�
 - Chất lượng: **FID** là metric rất phổ biến, ngay cả các paper sinh ảnh mới nhất vẫn báo cáo FID. FID cũng đo được phần nào độ đa dạng.
 - Khớp ảnh-văn bản: muốn ảnh tuân theo prompt (hỏi chó thì không ra mèo), thường đo bằng **CLIP score**.
 
-![Image-text alignment: dùng CLIP đo độ khớp](slides/47-148m56s.jpg)
+![Image-text alignment: dùng CLIP đo độ khớp](tai-lieu/05-2-project-agent-sinh-anh-video/slides/47-148m56s.jpg)
 
-CLIP có không gian embedding chung: prompt đi qua text encoder, ảnh đi qua image encoder, rồi đo khoảng cách. Khớp tốt thì khoảng cách nhỏ. Lý thuyết ở [mục 12 bài giảng tuần 5](../05-1-ly-thuyet-sinh-anh-video/bai-hoc.md#12-đánh-giá-model-text-to-image).
+CLIP có không gian embedding chung: prompt đi qua text encoder, ảnh đi qua image encoder, rồi đo khoảng cách. Khớp tốt thì khoảng cách nhỏ. Lý thuyết ở [mục 12 bài giảng tuần 5](05-1-ly-thuyet-sinh-anh-video.md#12-đánh-giá-model-text-to-image).
 
 ### Ảnh biến thành mô hình 3D là công nghệ gì?
 
 Có hẳn chủ đề **text-to-3D**, giống text-to-image và text-to-video: đầu vào là văn bản, đầu ra là tài nguyên 3D. Cũng có **image-to-3D**. Tất cả chỉ khác nhau ở đầu vào và đầu ra.
 
-![Paper Shap-E: Generating Conditional 3D Implicit Functions (arXiv 2305.02463)](slides/48-150m24s.jpg)
+![Paper Shap-E: Generating Conditional 3D Implicit Functions (arXiv 2305.02463)](tai-lieu/05-2-project-agent-sinh-anh-video/slides/48-150m24s.jpg)
 
 Ví dụ là **Shap-E** của OpenAI (arXiv 2305.02463), một model text-to-3D, giờ đã khá cũ. Giảng viên đoán nó rất có thể là diffusion model, vì các model tốt nhất đều là diffusion. Khác biệt chính là dữ liệu (văn bản vào, 3D ra) và cần một cách biểu diễn hoặc tokenizer cho dữ liệu 3D.
 
-![Trang Image-to-3D trên Hugging Face](slides/49-152m16s.jpg)
+![Trang Image-to-3D trên Hugging Face](tai-lieu/05-2-project-agent-sinh-anh-video/slides/49-152m16s.jpg)
 
 Trong thực tế, đi từ ảnh sang 3D phổ biến và hiệu quả hơn, nên người ta thường dựng pipeline **text → image → 3D**. Hugging Face có trang riêng cho text-to-3D và image-to-3D cùng danh sách model.
 
 ### Có cuộc thi AI nào nên theo dõi?
 
-![Trang competitions của Kaggle](slides/50-156m08s.jpg)
+![Trang competitions của Kaggle](tai-lieu/05-2-project-agent-sinh-anh-video/slides/50-156m08s.jpg)
 
 Giảng viên từng thi nhiều cuộc thi lập trình (cấu trúc dữ liệu...) nhưng ít thi AI. Học viên nhắc đến **Kaggle**, nơi trước đây có nhiều cuộc thi về vision và có lẽ giờ chuyển sang AI. Ông lưu ý các cuộc thi có thể quá tập trung vào một bài toán cụ thể nên không chắc hữu ích nếu mục tiêu là xây prototype.
 
@@ -822,3 +824,7 @@ Giảng viên trả lời thẳng là **ông không biết**, vì đây cũng l�
 - **Text-to-video:** khác text-to-image chủ yếu ở patchify (thêm chiều thời gian), vẫn là DiT. `damo-vilab/text-to-video-ms-1.7b` với `DPMSolverMultistepScheduler` và `enable_model_cpu_offload()`; 16 khung hình, 25 bước, khoảng 1 phút, shape (16, 256, 256, 3). Nhân 255 và đổi `uint8` để xem khung hình, `export_to_video` ra MP4, `IPython.display.Video(..., embed=True)` để xem. Muốn video đẹp hơn chỉ cần đổi model.
 - **Agent:** `gemma-3-1b-it` qua `pipeline("text-generation")`; `generate_media` (ảnh/video), `llm_generate` (văn bản); `classify_prompt` dùng system prompt yêu cầu trả JSON `{"type", "expanded_prompt"}`, temperature 0.2, regex để trích, mặc định `qa`; `multimodal_agent` gọi Q&A hoặc `generate_media(expanded_prompt, mode=kind)`. Thử nghiệm: trả lời Reykjavík và sinh video máy bay giấy. Gradio `gr.Blocks` với ba đầu ra văn bản, ảnh, video.
 - **Hỏi đáp:** dùng VLM để kiểm tra an toàn ảnh; sửa ảnh chỉ được nếu model được huấn luyện với chỉ dẫn sửa; thuê GPU theo giờ thay vì Colab cho việc nghiêm túc; nhiễu khởi đầu khác nhau nên kết quả khác nhau, muốn tái tạo thì cố định seed; điền khung hình giữa hay tuỳ biến thương hiệu (DreamBooth) đều là chuyện cách huấn luyện và dữ liệu; đánh giá ảnh bằng FID (chất lượng, đa dạng) và CLIP score (khớp văn bản); text-to-3D (Shap-E) và image-to-3D cũng là diffusion với dữ liệu khác; phỏng vấn AI thường có ML system design.
+
+---
+
+[← Bài trước](05-1-ly-thuyet-sinh-anh-video.md) · [Mục lục](README.md) · [Bài tiếp →](06-demo-capstone.md)
