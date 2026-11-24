@@ -2,7 +2,7 @@
 
 - **Nguồn:** video `Session 2: Build a Customer Support Chatbot.mp4` (1 giờ 50 phút), bài giảng guided learning của tuần 2.
 - **Slide:** 48 ảnh chụp màn hình trong thư mục `slides/`, tên file có dạng `số thứ tự - mốc thời gian trong video`. Thứ tự ảnh theo mạch bài học, nên có vài chỗ mốc thời gian không tăng dần.
-- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `work/project2-customer-support-chatbot/transcript.txt` và `transcript.json` (có mốc thời gian). Một số từ bị nghe sai (ví dụ "Laura" là LoRA, "Pefed/Pest" là PEFT, "coin/Quen" là Qwen, "face" là Faiss, "D-Doc" là Docling, "rack/Bragg" là RAG). Bài này đã sửa theo màn hình.
+- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `transcript.txt` và `transcript.json` (có mốc thời gian). Một số từ bị nghe sai (ví dụ "Laura" là LoRA, "Pefed/Pest" là PEFT, "coin/Quen" là Qwen, "face" là Faiss, "D-Doc" là Docling, "rack/Bragg" là RAG). Bài này đã sửa theo màn hình.
 
 ## Mục lục
 

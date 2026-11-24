@@ -2,7 +2,7 @@
 
 - **Nguồn:** video `Session 4: Guided Learning Thinking and Reasoning LLMs.mp4` (2 giờ 1 phút), bài giảng guided learning của tuần 4. Video chỉ có phần lý thuyết, không có phần hỏi đáp. Project 4 (xây một hệ thống giống deep research) chỉ được nhắc ở đầu và cuối buổi.
 - **Slide:** 51 ảnh chụp màn hình trong thư mục `slides/`, tên file có dạng `số thứ tự - mốc thời gian trong video`. Thứ tự ảnh theo mạch bài học, nên có vài chỗ mốc thời gian không tăng dần. Đã bỏ các khung hình có thông tin tài khoản cá nhân (trang chào của Claude có tên người dùng, avatar tài khoản Gemini).
-- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `work/week4-thinking-reasoning-models/transcript.txt` và `transcript.json` (có mốc thời gian). Nhiều từ bị nghe sai, ví dụ "resending/resigning models" là reasoning models, "DeepSeq/DeepSick" là DeepSeek, "a star" là STaR, "chain of taught/tart/dot" là chain of thought, "tots/taught" là thoughts, "three of tots/triathlots" là Tree of Thoughts, "self-consciousness C" là self-consistency, "meme search" là beam search, "meta, chain of dot/metaciot" là Meta-CoT, "the score" là SCoRe, "Superwise" là supervised, "open RSPAPR" là paper của OpenAI, "fuchsia prompting" là few-shot prompting, "Ferenstam/infernously" là inference time, "crossing entropy/cross-intropylize" là cross-entropy, "Cloud Office 4" là Claude Opus 4, "GROG4/Grub4/GROC" là Grok 4, "kimike to" là Kimi K2, "JADGPT4O" là ChatGPT-4o, "OpenAir" là OpenAI, "Chagepites/charge PPT" là ChatGPT, "TicTok and Izer" là Tiktokenizer, "llama 3.23 billion" là Llama 3.2 3B, "prompt writer" là prompt rewriter. Ở phần self-correction, giảng viên đôi khi nói nhầm "self-reflection". Bài này đã sửa theo màn hình.
+- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `transcript.txt` và `transcript.json` (có mốc thời gian). Nhiều từ bị nghe sai, ví dụ "resending/resigning models" là reasoning models, "DeepSeq/DeepSick" là DeepSeek, "a star" là STaR, "chain of taught/tart/dot" là chain of thought, "tots/taught" là thoughts, "three of tots/triathlots" là Tree of Thoughts, "self-consciousness C" là self-consistency, "meme search" là beam search, "meta, chain of dot/metaciot" là Meta-CoT, "the score" là SCoRe, "Superwise" là supervised, "open RSPAPR" là paper của OpenAI, "fuchsia prompting" là few-shot prompting, "Ferenstam/infernously" là inference time, "crossing entropy/cross-intropylize" là cross-entropy, "Cloud Office 4" là Claude Opus 4, "GROG4/Grub4/GROC" là Grok 4, "kimike to" là Kimi K2, "JADGPT4O" là ChatGPT-4o, "OpenAir" là OpenAI, "Chagepites/charge PPT" là ChatGPT, "TicTok and Izer" là Tiktokenizer, "llama 3.23 billion" là Llama 3.2 3B, "prompt writer" là prompt rewriter. Ở phần self-correction, giảng viên đôi khi nói nhầm "self-reflection". Bài này đã sửa theo màn hình.
 - **Code:** đoạn pseudocode duy nhất được chép từ slide Excalidraw. Dòng đầu bị webcam che một phần, có ghi chú ở chỗ đó.
 
 ## Mục lục
@@ -79,7 +79,7 @@ Các hãng khác: Gemini có 2.5 Flash và 2.5 Pro (reasoning, mạnh về toán
 
 ![Bảng xếp hạng LMArena (Text Arena, 17/7/2025)](slides/05-12m00s.jpg)
 
-Trên bảng xếp hạng Text Arena (đã gặp ở [tuần 1](../llm-foundations-week1/bai-hoc.md#9-đánh-giá-llm)), các model đứng đầu chủ yếu là reasoning model, vì cho model suy nghĩ, sinh thêm token và thử nhiều lời giải trước khi trả lời thường cho kết quả tốt hơn.
+Trên bảng xếp hạng Text Arena (đã gặp ở [tuần 1](../01-1-ly-thuyet-nen-tang-llm/bai-hoc.md#9-đánh-giá-llm)), các model đứng đầu chủ yếu là reasoning model, vì cho model suy nghĩ, sinh thêm token và thử nhiều lời giải trước khi trả lời thường cho kết quả tốt hơn.
 
 | Hạng | Model | Reasoning? |
 |---|---|---|
@@ -124,7 +124,7 @@ Nhiều kỹ thuật training có **bản tương ứng** ở inference time (v�
 
 ## 4. Inference-time scaling: CoT prompting
 
-Cách đơn giản nhất là dùng kỹ thuật prompt engineering đã học, đặc biệt là **chain-of-thought (CoT)**. Phần lý thuyết và các paper gốc đã được giải thích ở [bài tuần 2, mục 3.3](../project2-customer-support-chatbot/bai-hoc.md#33-chain-of-thought-cot), ở đây chỉ nhắc lại các điểm mới.
+Cách đơn giản nhất là dùng kỹ thuật prompt engineering đã học, đặc biệt là **chain-of-thought (CoT)**. Phần lý thuyết và các paper gốc đã được giải thích ở [bài tuần 2, mục 3.3](../02-1-ly-thuyet-finetune-prompt-rag/bai-hoc.md#33-chain-of-thought-cot), ở đây chỉ nhắc lại các điểm mới.
 
 ![CoT prompting: No CoT và few-shot CoT](slides/09-24m48s.jpg)
 
@@ -171,7 +171,7 @@ Trên GSM8K, MultiArith, ARC… độ chính xác của self-consistency (đư�
 
 ![Dùng reward model chọn câu trả lời](slides/16-41m12s.jpg)
 
-**2. Reward model:** đã học ở [tuần 1](../llm-foundations-week1/bai-hoc.md#8-post-training-reinforcement-learning-và-rlhf). Reward model được huấn luyện trên các cặp (prompt, response) có điểm do người gán, kiến trúc có thể giống LLM (decoder-only Transformer) nhưng output là một điểm số. Ở inference time: sinh 5 câu trả lời → reward model chấm điểm từng cặp (prompt, response) → chọn câu điểm cao nhất. Cách này mở rộng được sang mọi domain, miễn là có reward model huấn luyện trên dữ liệu tương tự (ví dụ "Write a 3-day trip plan to Hawaii").
+**2. Reward model:** đã học ở [tuần 1](../01-1-ly-thuyet-nen-tang-llm/bai-hoc.md#8-post-training-reinforcement-learning-và-rlhf). Reward model được huấn luyện trên các cặp (prompt, response) có điểm do người gán, kiến trúc có thể giống LLM (decoder-only Transformer) nhưng output là một điểm số. Ở inference time: sinh 5 câu trả lời → reward model chấm điểm từng cặp (prompt, response) → chọn câu điểm cao nhất. Cách này mở rộng được sang mọi domain, miễn là có reward model huấn luyện trên dữ liệu tương tự (ví dụ "Write a 3-day trip plan to Hawaii").
 
 CoT và self-consistency thường được dùng cùng nhau, và nhiều LLM có khả năng suy luận thời đầu chỉ dựa vào hai kỹ thuật này.
 
@@ -299,7 +299,7 @@ Ngay cả model không được quảng cáo là reasoning model cũng thường
 
 ![RL with Reward Model: hai bước, theo sơ đồ post-training của tuần 1](slides/27-71m36s.jpg)
 
-Hai bước: **(1)** huấn luyện verifier/reward model, **(2)** dùng reward model để cải thiện LLM. Sơ đồ lấy từ phần [post-training của tuần 1](../llm-foundations-week1/bai-hoc.md#8-post-training-reinforcement-learning-và-rlhf): với prompt "How should I learn ML?", LLM (đã train với CoT) sinh nhiều rollout, reward model chấm điểm (0,26; 0,13; 0,86; 0,95), thuật toán RL như **PPO** cập nhật LLM để dễ sinh câu điểm cao và khó sinh câu điểm thấp. Lặp nhiều vòng.
+Hai bước: **(1)** huấn luyện verifier/reward model, **(2)** dùng reward model để cải thiện LLM. Sơ đồ lấy từ phần [post-training của tuần 1](../01-1-ly-thuyet-nen-tang-llm/bai-hoc.md#8-post-training-reinforcement-learning-và-rlhf): với prompt "How should I learn ML?", LLM (đã train với CoT) sinh nhiều rollout, reward model chấm điểm (0,26; 0,13; 0,86; 0,95), thuật toán RL như **PPO** cập nhật LLM để dễ sinh câu điểm cao và khó sinh câu điểm thấp. Lặp nhiều vòng.
 
 Câu hỏi chính: **xây reward model thế nào?** Có hai cách: ORM và PRM.
 
@@ -477,7 +477,7 @@ Paper cũng phân tích output của o1, DeepSeek-R1 và Gemini 2.0 Flash Thinki
 
 ![Deep Research Tool: Tool calling + Thinking/Reasoning models](slides/48-116m40s.jpg)
 
-Ở [tuần 3](../week3-agentic-systems/bai-hoc.md#8-mức-4-multi-step-agents) ta đã học multi-step agent: agent giao tiếp với LLM, tool và memory, và dùng prompt engineering (như ReAct) để ép LLM suy nghĩ. Với reasoning model, ta có thể **thay LLM thường bằng thinking LLM** và bỏ bớt phần prompt engineering không cần thiết, vì model đã tự biết suy nghĩ, search và backtrack. Các công cụ deep research trong thực tế được xây như vậy, không dùng LLM thường kèm ReAct.
+Ở [tuần 3](../03-1-ly-thuyet-agent/bai-hoc.md#8-mức-4-multi-step-agents) ta đã học multi-step agent: agent giao tiếp với LLM, tool và memory, và dùng prompt engineering (như ReAct) để ép LLM suy nghĩ. Với reasoning model, ta có thể **thay LLM thường bằng thinking LLM** và bỏ bớt phần prompt engineering không cần thiết, vì model đã tự biết suy nghĩ, search và backtrack. Các công cụ deep research trong thực tế được xây như vậy, không dùng LLM thường kèm ReAct.
 
 ![Trang giới thiệu deep research của OpenAI](slides/49-117m52s.jpg)
 
@@ -489,7 +489,7 @@ Demo: chọn deep research và hỏi "Can you create a detailed summary of every
 
 ![Trong thực tế deep research là multi-agent](slides/51-121m20s.jpg)
 
-Như đã nói ở [tuần 3, phần multi-agent](../week3-agentic-systems/bai-hoc.md#9-mức-5-multi-agent-systems-và-giao-thức-a2a), deep research trong thực tế là **multi-agent**:
+Như đã nói ở [tuần 3, phần multi-agent](../03-1-ly-thuyet-agent/bai-hoc.md#9-mức-5-multi-agent-systems-và-giao-thức-a2a), deep research trong thực tế là **multi-agent**:
 
 1. **Prompt rewriter** (người dùng không thấy) sửa ngữ pháp, chính tả của prompt.
 2. **Manager agent** chạy song song nhiều **web search agent**, mỗi agent có tool, thinking LLM và memory riêng.

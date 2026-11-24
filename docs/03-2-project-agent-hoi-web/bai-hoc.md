@@ -1,9 +1,9 @@
 # Deep Dive Project 3: Build an Ask-the-Web Agent — Hướng dẫn chi tiết
 
 - **Nguồn:** video `Session 3: Build an Ask-the-Web Agent P2.mp4` (3 giờ 5 phút), buổi live sau bài giảng tuần 3 (giảng viên mở đầu bằng "welcome to week four" vì buổi này diễn ra đầu tuần kế tiếp). Giảng viên chạy notebook `ask_the_web_agent.ipynb` của Project 3: tự viết tool calling từ đầu, chuẩn hoá bằng `to_schema`, chuyển sang agent ReAct của LangChain, thêm tool tìm kiếm web và chạy UI FastAPI + React. Phần hỏi đáp bắt đầu từ phút 90 và kéo dài đến cuối buổi.
-- **Lý thuyết liên quan:** bài giảng tuần 3 nằm ở [Week 3: Agentic Systems](../week3-agentic-systems/bai-hoc.md). Bài này chỉ nhắc lại ngắn gọn và dẫn link khi cần.
+- **Lý thuyết liên quan:** bài giảng tuần 3 nằm ở [Week 3: Agentic Systems](../03-1-ly-thuyet-agent/bai-hoc.md). Bài này chỉ nhắc lại ngắn gọn và dẫn link khi cần.
 - **Slide:** 43 ảnh chụp màn hình trong thư mục `slides/`, tên file có dạng `số thứ tự - mốc thời gian trong video`, sắp theo mạch bài học. Vài ảnh lấy từ lúc giảng viên mở lại notebook trong phần hỏi đáp nên mốc thời gian không tăng dần. Đã bỏ các khung hình có webcam của học viên.
-- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `work/project3-ask-the-web-agent-deep-dive/transcript.txt` và `transcript.json` (có mốc thời gian). Nhiều từ bị nghe sai, ví dụ "getCurrentBetter/better" là `get_current_weather`/weather, "Olama" là Ollama, "Gemma 31 billion/geometry one billion/JAMA" là Gemma3 1B, "gem theory" là Gemma3, "line chain/Lanchain/Langshan" là LangChain, "Langruff" là LangGraph, "per-pilexity/Perpilexity" là Perplexity, "dgs/.doc.doc.go/doc.com's API" là DDGS/DuckDuckGo, "Quen/Quinn" là Qwen, "toola spec/tooler spec" là `TOOLS_SPEC`, "Twiskima/tooler schema" là `to_schema`/`tool_schema`, "Docker string" là docstring, "in-book/inwoke" là `invoke`, "React" là ReAct, "Lama to 7 billion" là Llama 2 7B, "Unda and list" là `conda env list`, "barmer/Varmir" là warmer, "stream lead" là Streamlit, "Chad Japiti" là ChatGPT, "tick to organize" là Tiktokenizer, "NCP" là MCP, "low-dylancer" là load balancer, "Monte Carlo's research" là Monte Carlo tree search. Bài này đã sửa theo màn hình.
+- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `transcript.txt` và `transcript.json` (có mốc thời gian). Nhiều từ bị nghe sai, ví dụ "getCurrentBetter/better" là `get_current_weather`/weather, "Olama" là Ollama, "Gemma 31 billion/geometry one billion/JAMA" là Gemma3 1B, "gem theory" là Gemma3, "line chain/Lanchain/Langshan" là LangChain, "Langruff" là LangGraph, "per-pilexity/Perpilexity" là Perplexity, "dgs/.doc.doc.go/doc.com's API" là DDGS/DuckDuckGo, "Quen/Quinn" là Qwen, "toola spec/tooler spec" là `TOOLS_SPEC`, "Twiskima/tooler schema" là `to_schema`/`tool_schema`, "Docker string" là docstring, "in-book/inwoke" là `invoke`, "React" là ReAct, "Lama to 7 billion" là Llama 2 7B, "Unda and list" là `conda env list`, "barmer/Varmir" là warmer, "stream lead" là Streamlit, "Chad Japiti" là ChatGPT, "tick to organize" là Tiktokenizer, "NCP" là MCP, "low-dylancer" là load balancer, "Monte Carlo's research" là Monte Carlo tree search. Bài này đã sửa theo màn hình.
 - **Code:** các đoạn code dưới đây được dựng lại từ màn hình và lời giảng. Giảng viên code trực tiếp, gặp lỗi và sửa ngay trong buổi, nên bài ghi lại phiên bản cuối đã chạy được và nêu các lỗi đáng chú ý. Chỗ nào màn hình chỉ thấy một phần thì có ghi chú.
 
 ## Mục lục
@@ -102,7 +102,7 @@ ollama list           # xem các model đã pull
 ollama pull gemma3:1b
 ```
 
-Sau đó chọn kernel `web_agent` trong VS Code. Giảng viên tiếp tục dùng **Ollama** vì nó rất tốt cho prototype (xem lại phần Ollama và vLLM ở [Project 2](../project2-rag-chatbot-deep-dive/bai-hoc.md#7-generation-engine-ollama-và-gemma-3)). Notebook gợi ý bắt đầu với `gemma3:1b` và thử thêm `mistral:7b`, `phi3:mini`, `llama3.2:1b` để so sánh.
+Sau đó chọn kernel `web_agent` trong VS Code. Giảng viên tiếp tục dùng **Ollama** vì nó rất tốt cho prototype (xem lại phần Ollama và vLLM ở [Project 2](../02-2-project-chatbot-rag/bai-hoc.md#7-generation-engine-ollama-và-gemma-3)). Notebook gợi ý bắt đầu với `gemma3:1b` và thử thêm `mistral:7b`, `phi3:mini`, `llama3.2:1b` để so sánh.
 
 > **Ý chính của giảng viên:** Gemma3 1B sẽ **không** chạy tốt, và đó là một phần của bài học. Bắt đầu với nó, hiểu các điểm yếu, rồi mới đổi sang model khác.
 
@@ -114,7 +114,7 @@ Sau đó chọn kernel `web_agent` trong VS Code. Giảng viên tiếp tục dù
 
 LLM trả lời câu hỏi giỏi nhưng không tự truy cập được dữ liệu bên ngoài như kết quả web, API hay phép tính. Tool calling lấp khoảng trống đó: ta mô tả giao diện của từng tool trong prompt (tool làm gì, nhận tham số nào). Khi model thấy cần tool, nó sinh ra output có cấu trúc như `TOOL_CALL: {"name": "get_current_weather", "args": {"city": "San Francisco"}}`. Code của ta phát hiện output này, chạy hàm tương ứng và đưa kết quả lại cho LLM để hội thoại tiếp tục.
 
-Cốt lõi rất đơn giản: **một LLM, một tập hàm, và giới thiệu các hàm đó cho LLM qua system prompt**. Điều quan trọng là bắt LLM theo một **định dạng rất chặt**, vì sau đó ta phải parse output của nó. Nếu không theo đúng định dạng thì việc parse sẽ hỏng. Lý thuyết đầy đủ ở [Mức 3: Tool calling](../week3-agentic-systems/bai-hoc.md#6-mức-3-tool-calling) của bài giảng tuần 3.
+Cốt lõi rất đơn giản: **một LLM, một tập hàm, và giới thiệu các hàm đó cho LLM qua system prompt**. Điều quan trọng là bắt LLM theo một **định dạng rất chặt**, vì sau đó ta phải parse output của nó. Nếu không theo đúng định dạng thì việc parse sẽ hỏng. Lý thuyết đầy đủ ở [Mức 3: Tool calling](../03-1-ly-thuyet-agent/bai-hoc.md#6-mức-3-tool-calling) của bài giảng tuần 3.
 
 Notebook chia làm 4 bước: (1) viết tool, (2) tạo chỉ dẫn cho LLM, (3) gọi LLM với prompt, (4) parse output và gọi tool.
 
@@ -294,7 +294,7 @@ pprint(tool_schema)
 - `required` là các tham số không có giá trị mặc định (`inspect._empty`), ở đây chỉ có `city`.
 - Một số trường (như `'type': 'object'`) không thật sự cần trong bản đơn giản này. Giảng viên thêm vào để cho thấy có thể đưa vào bất cứ thứ gì, vì cuối cùng tất cả chỉ là một phần của system prompt.
 
-> **Ý chính của giảng viên:** code có hai loại. Phần thuần Python (`inspect`, regex…) thì chỉ cần hiểu trực giác, khi cần thì tra thư viện. Phần liên quan đến AI mới là phần cần hiểu sâu. `to_schema` chỉ viết một lần, rồi chạy cho bao nhiêu hàm cũng được: nó chính là `TOOLS_SPEC` đã được tự động hoá. Ý tưởng này tương ứng với phần auto-formatting ở [bài giảng tuần 3](../week3-agentic-systems/bai-hoc.md#7-chuẩn-hoá-tool-auto-formatting-và-mcp).
+> **Ý chính của giảng viên:** code có hai loại. Phần thuần Python (`inspect`, regex…) thì chỉ cần hiểu trực giác, khi cần thì tra thư viện. Phần liên quan đến AI mới là phần cần hiểu sâu. `to_schema` chỉ viết một lần, rồi chạy cho bao nhiêu hàm cũng được: nó chính là `TOOLS_SPEC` đã được tự động hoá. Ý tưởng này tương ứng với phần auto-formatting ở [bài giảng tuần 3](../03-1-ly-thuyet-agent/bai-hoc.md#7-chuẩn-hoá-tool-auto-formatting-và-mcp).
 
 ### Gửi schema cho model
 
@@ -362,7 +362,7 @@ Vòng lặp dừng khi đạt số lần lặp tối đa hoặc khi LLM xuất r
 
 ## 5. LangChain cho tool calling: agent ReAct
 
-Giai đoạn 2: chuyển sang LangChain. Không cần tự dựng `TOOLS_SPEC`, không cần tự viết `to_schema`, cũng không cần tự parse output. Chỉ cần viết hàm. Notebook dùng **ReAct agent** (Reasoning + Acting): xen kẽ bước suy luận và bước dùng tool. Xem lại lý thuyết ở [Mức 4: Multi-step agents](../week3-agentic-systems/bai-hoc.md#8-mức-4-multi-step-agents).
+Giai đoạn 2: chuyển sang LangChain. Không cần tự dựng `TOOLS_SPEC`, không cần tự viết `to_schema`, cũng không cần tự parse output. Chỉ cần viết hàm. Notebook dùng **ReAct agent** (Reasoning + Acting): xen kẽ bước suy luận và bước dùng tool. Xem lại lý thuyết ở [Mức 4: Multi-step agents](../03-1-ly-thuyet-agent/bai-hoc.md#8-mức-4-multi-step-agents).
 
 ### Đăng ký tool bằng `@tool`
 
@@ -634,7 +634,7 @@ Dù dùng MCP thì cuối cùng vẫn có file `servers.json`, và luôn phải 
 
 ![README của một Slack MCP server](slides/34-99m52s.jpg)
 
-Giảng viên mở ví dụ một Slack MCP server trên GitHub, có bảng biến môi trường cấu hình. Xem thêm phần MCP ở [bài giảng tuần 3](../week3-agentic-systems/bai-hoc.md#mcp-model-context-protocol).
+Giảng viên mở ví dụ một Slack MCP server trên GitHub, có bảng biến môi trường cấu hình. Xem thêm phần MCP ở [bài giảng tuần 3](../03-1-ly-thuyet-agent/bai-hoc.md#mcp-model-context-protocol).
 
 ### Đăng ký MCP server làm tool thế nào? Server đổi tool thì sao?
 
@@ -774,7 +774,7 @@ Agent là **một LLM được đặt trong vòng lặp, có quyền dùng tool 
 
 ### Đánh giá hệ thống nhiều bước thế nào?
 
-Học viên ví dụ một hệ lập kế hoạch học tập (nhận điểm các môn và mục tiêu, phân tích điểm mạnh yếu, lập kế hoạch). Giảng viên thừa nhận rất khó, có nhiều paper về việc vì sao đánh giá agent và multi-agent khó. Không biết lỗi do LLM chọn tool kém, không đủ mạnh, kém với context dài, không theo chỉ dẫn hay không an toàn. Một quyết định gọi tool sai sẽ **tích luỹ lỗi** qua các vòng sau, vì mọi thứ quay lại context window. Chưa có kết luận về cách đánh giá có hệ thống. Cách tốt nhất hiện nay là **đánh giá riêng từng năng lực** của LLM: chọn tool, suy luận, an toàn, nhớ lại từ context. Xem thêm phần đánh giá agent ở [bài giảng tuần 3](../week3-agentic-systems/bai-hoc.md#10-đánh-giá-agent-và-các-framework).
+Học viên ví dụ một hệ lập kế hoạch học tập (nhận điểm các môn và mục tiêu, phân tích điểm mạnh yếu, lập kế hoạch). Giảng viên thừa nhận rất khó, có nhiều paper về việc vì sao đánh giá agent và multi-agent khó. Không biết lỗi do LLM chọn tool kém, không đủ mạnh, kém với context dài, không theo chỉ dẫn hay không an toàn. Một quyết định gọi tool sai sẽ **tích luỹ lỗi** qua các vòng sau, vì mọi thứ quay lại context window. Chưa có kết luận về cách đánh giá có hệ thống. Cách tốt nhất hiện nay là **đánh giá riêng từng năng lực** của LLM: chọn tool, suy luận, an toàn, nhớ lại từ context. Xem thêm phần đánh giá agent ở [bài giảng tuần 3](../03-1-ly-thuyet-agent/bai-hoc.md#10-đánh-giá-agent-và-các-framework).
 
 ### Context window là gì?
 

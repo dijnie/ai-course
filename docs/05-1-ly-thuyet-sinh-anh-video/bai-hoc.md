@@ -2,7 +2,7 @@
 
 - **Nguồn:** video `Session 5: Guided Learning Image and Video Generation.mp4` (2 giờ 28 phút), bài giảng guided learning của tuần 5, cũng là tuần lý thuyết cuối cùng của khoá. Video gồm vài đoạn ghi hình nối tiếp nhau (giảng viên chào lại ở phút 48 và phút 114) nhưng là một mạch bài giảng liền. Project 5 (xây một multi-modal generation agent) chỉ được giới thiệu ở đầu và cuối buổi. Video không có phần hỏi đáp.
 - **Slide:** 65 ảnh chụp màn hình trong thư mục `slides/`, tên file có dạng `số thứ tự - mốc thời gian trong video`. Đã che avatar tài khoản trên trang Gemini, Google Cloud và Sora, và bỏ các khung hình có tên người dùng khác (trang Explore của Sora) hoặc có avatar tài khoản trên trang tìm kiếm Google.
-- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `work/week5-image-video-generation/transcript.txt` và `transcript.json` (có mốc thời gian). Nhiều từ bị nghe sai, ví dụ "TragedyPT/chat GPT" là ChatGPT, "Jan Goodflow" là Ian Goodfellow, "Stelcan/style game" là StyleGAN, "mod collapse" là mode collapse, "co-accumbrances" là co-occurrences, "self-antuation" là self-attention, "Dali/Dolly/Doley/W1/W2" là DALL·E 1/2, "Imagine" là Imagen, "unit" là U-Net, "DIT/the IT" là DiT, "Apache/on-patchify" là patchify/unpatchify, "Lion" là LAION, "Sable Diffusion" là Stable Diffusion, "Estability AI" là Stability AI, "Quen/Quinn" là Qwen, "C-Dream" là Seedream, "C-dance" là Seedance, "Vio/V01/V03" là Veo, "Qwing" là Kling, "Van" là Wan, "Bight Dance" là ByteDance, "SOAR blog" là blog của Sora, "crossing entropy/cross-intropy" là cross-entropy, "MSL loss" là MSE loss, "talk-oh" là taco, "missuspelling" là misspelling. Bài này đã sửa theo màn hình.
+- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `transcript.txt` và `transcript.json` (có mốc thời gian). Nhiều từ bị nghe sai, ví dụ "TragedyPT/chat GPT" là ChatGPT, "Jan Goodflow" là Ian Goodfellow, "Stelcan/style game" là StyleGAN, "mod collapse" là mode collapse, "co-accumbrances" là co-occurrences, "self-antuation" là self-attention, "Dali/Dolly/Doley/W1/W2" là DALL·E 1/2, "Imagine" là Imagen, "unit" là U-Net, "DIT/the IT" là DiT, "Apache/on-patchify" là patchify/unpatchify, "Lion" là LAION, "Sable Diffusion" là Stable Diffusion, "Estability AI" là Stability AI, "Quen/Quinn" là Qwen, "C-Dream" là Seedream, "C-dance" là Seedance, "Vio/V01/V03" là Veo, "Qwing" là Kling, "Van" là Wan, "Bight Dance" là ByteDance, "SOAR blog" là blog của Sora, "crossing entropy/cross-intropy" là cross-entropy, "MSL loss" là MSE loss, "talk-oh" là taco, "missuspelling" là misspelling. Bài này đã sửa theo màn hình.
 - **Code:** đoạn code VAE được chép lại từ notebook MNIST mà giảng viên mở trên màn hình (trang ghi chú khoá SD312 của USNA). Phần cuối của một vài ô bị webcam che, có ghi chú ở chỗ đó. Các sơ đồ còn lại được mô tả lại từ slide Excalidraw.
 
 ## Mục lục
@@ -169,7 +169,7 @@ def train(model, optimizer, epochs, x_dim=784):
 ```
 
 - Loss ở đây dùng **binary cross-entropy** giữa ảnh ra và ảnh vào (notebook gọi là `reproduction_loss`), cộng với **KL divergence** (`KLD`) đo khoảng cách giữa phân phối (mean, variance) và phân phối chuẩn (mean 0, variance 1). VAE có thể dùng nhiều loss khác nhau.
-- Vòng lặp huấn luyện là vòng lặp PyTorch chuẩn (xem lại [tuần 1, phần huấn luyện](../llm-foundations-week1/bai-hoc.md#5-huấn-luyện-mô-hình)): lặp qua các epoch, mỗi lần lấy một batch từ data loader. Dòng `x.view(100, x_dim)` đổi ảnh 28×28 thành vector 784 chiều, vì layer đầu của encoder chỉ nhận một chiều.
+- Vòng lặp huấn luyện là vòng lặp PyTorch chuẩn (xem lại [tuần 1, phần huấn luyện](../01-1-ly-thuyet-nen-tang-llm/bai-hoc.md#5-huấn-luyện-mô-hình)): lặp qua các epoch, mỗi lần lấy một batch từ data loader. Dòng `x.view(100, x_dim)` đổi ảnh 28×28 thành vector 784 chiều, vì layer đầu của encoder chỉ nhận một chiều.
 - Sau đó notebook nạp model đã lưu (`mnist_autoencoder.pt`) nếu có, nếu không thì gọi `train(model, optimizer, epochs=50)` và lưu lại. Ô này bị webcam che một phần.
 
 ![Bỏ encoder, dùng decoder để sinh chữ số mới](slides/08-20m40s.jpg)
@@ -242,7 +242,7 @@ Autoregressive modeling đặt bài toán theo cách khác: **sinh ảnh là bà
 
 ![Paper "Image Transformer" (Google Brain, 2018)](slides/15-37m36s.jpg)
 
-Paper **Image Transformer** (Google Brain, 2018) giữ ý tưởng của PixelCNN nhưng thay CNN bằng **Transformer**. Transformer được thiết kế cho chuỗi (xem lại [tuần 1](../llm-foundations-week1/bai-hoc.md#44-transformer-và-decoder-only-transformer)): self-attention cho phép chú ý đến mọi pixel đã sinh để dự đoán pixel tiếp theo. Giảng viên nhận xét paper không có nhiều điểm mới, chủ yếu là thay backbone.
+Paper **Image Transformer** (Google Brain, 2018) giữ ý tưởng của PixelCNN nhưng thay CNN bằng **Transformer**. Transformer được thiết kế cho chuỗi (xem lại [tuần 1](../01-1-ly-thuyet-nen-tang-llm/bai-hoc.md#44-transformer-và-decoder-only-transformer)): self-attention cho phép chú ý đến mọi pixel đã sinh để dự đoán pixel tiếp theo. Giảng viên nhận xét paper không có nhiều điểm mới, chủ yếu là thay backbone.
 
 **Lợi thế lớn của Transformer: dễ thêm điều kiện.** Ta có thể chỉ định loại ảnh muốn sinh (chó, mèo, đĩa…) bằng các **cross-attention layer** để model chú ý đến điều kiện đó trong suốt quá trình sinh. Mở rộng tự nhiên là dùng **mô tả bằng văn bản** làm điều kiện: văn bản được tokenize thành chuỗi số, và khi dự đoán pixel tiếp theo, model cross-attend đến chuỗi đó. Đây chính là **text-to-image**.
 
@@ -327,7 +327,7 @@ Mỗi lần ra model mới, chất lượng và năng lực đều tốt hơn r�
 
 ![Kiến trúc unCLIP trong paper DALL·E 2](slides/24-56m00s.jpg)
 
-Điểm hay của DALL·E 2 là có **paper kỹ thuật** (*Hierarchical Text-Conditional Image Generation with CLIP Latents*). Kiến trúc unCLIP dùng CLIP (đã học ở [tuần 2](../project2-customer-support-chatbot/bai-hoc.md#54-index-cho-hình-ảnh)) cùng các thành phần bổ sung như **prior**: phía trên đường chấm là quá trình huấn luyện CLIP, phía dưới là quá trình text-to-image, CLIP text embedding đi qua prior để thành image embedding, rồi decoder diffusion sinh ảnh. Nội dung bài giảng về diffusion chồng lấn nhiều với DALL·E 2, ai muốn biết chi tiết riêng (prior…) có thể đọc paper.
+Điểm hay của DALL·E 2 là có **paper kỹ thuật** (*Hierarchical Text-Conditional Image Generation with CLIP Latents*). Kiến trúc unCLIP dùng CLIP (đã học ở [tuần 2](../02-1-ly-thuyet-finetune-prompt-rag/bai-hoc.md#54-index-cho-hình-ảnh)) cùng các thành phần bổ sung như **prior**: phía trên đường chấm là quá trình huấn luyện CLIP, phía dưới là quá trình text-to-image, CLIP text embedding đi qua prior để thành image embedding, rồi decoder diffusion sinh ảnh. Nội dung bài giảng về diffusion chồng lấn nhiều với DALL·E 2, ai muốn biết chi tiết riêng (prior…) có thể đọc paper.
 
 **DALL·E 3** (2023) sinh được 1K và nhiều tỉ lệ khung hình (vuông, ngang, dọc). Trang giới thiệu chỉ có ví dụ, không có chi tiết kỹ thuật; giảng viên tin rằng nó vẫn dựa trên diffusion.
 
@@ -355,7 +355,7 @@ Tài liệu Vertex AI ghi các độ phân giải: 1:1 1024×1024, 3:4 896×1280
 
 ![Gemini 2.5 Pro sinh ảnh taco](slides/30-63m36s.jpg)
 
-Cùng prompt trên **Gemini 2.5 Pro**: model suy nghĩ trước (phần thinking cho thấy nó quyết định gọi tool `image_generation`), đúng như [tool calling](../week3-agentic-systems/bai-hoc.md#6-mức-3-tool-calling) và [reasoning](../week4-thinking-reasoning-models/bai-hoc.md#1-reasoning-model-là-gì) đã học. Giảng viên thấy ảnh này tốt hơn ảnh của ChatGPT: taco nhìn vào cuốn sách machine learning, laptop có sơ đồ, sách xếp chồng hợp lý về vật lý.
+Cùng prompt trên **Gemini 2.5 Pro**: model suy nghĩ trước (phần thinking cho thấy nó quyết định gọi tool `image_generation`), đúng như [tool calling](../03-1-ly-thuyet-agent/bai-hoc.md#6-mức-3-tool-calling) và [reasoning](../04-1-ly-thuyet-reasoning-model/bai-hoc.md#1-reasoning-model-là-gì) đã học. Giảng viên thấy ảnh này tốt hơn ảnh của ChatGPT: taco nhìn vào cuốn sách machine learning, laptop có sơ đồ, sách xếp chồng hợp lý về vật lý.
 
 ### FLUX và các model khác
 
@@ -369,7 +369,7 @@ Chỉ trong khoảng 10 năm, ta đi từ chữ số viết tay mờ của VAE (
 
 ![Text-to-image leaderboard trên LMArena](slides/33-67m20s.jpg)
 
-Giống như LLM ([tuần 1](../llm-foundations-week1/bai-hoc.md#9-đánh-giá-llm)), text-to-image cũng có **leaderboard** trên LMArena:
+Giống như LLM ([tuần 1](../01-1-ly-thuyet-nen-tang-llm/bai-hoc.md#9-đánh-giá-llm)), text-to-image cũng có **leaderboard** trên LMArena:
 
 | Hạng | Model | Score | Tổ chức |
 |---|---|---|---|
@@ -431,7 +431,7 @@ Kết quả cuối cùng của bước này là các cặp prompt và ảnh rấ
 
 ![Model architecture: đầu vào và đầu ra của diffusion model](slides/38-81m12s.jpg)
 
-Kiến trúc là cách ghép các layer (đã học ở [tuần 1](../llm-foundations-week1/bai-hoc.md#4-kiến-trúc-mô-hình)) thành model. **Diffusion input-output:** ảnh nhiễu từ bước trước cùng văn bản (đi qua text encoder, ví dụ "A boat on an ocean") vào diffusion model; model dự đoán **nhiễu**; lấy ảnh nhiễu trừ nhiễu dự đoán ta được ảnh rõ hơn (refined image). Hai kiến trúc phổ biến cho sinh ảnh là **U-Net** và **Diffusion Transformer (DiT)**.
+Kiến trúc là cách ghép các layer (đã học ở [tuần 1](../01-1-ly-thuyet-nen-tang-llm/bai-hoc.md#4-kiến-trúc-mô-hình)) thành model. **Diffusion input-output:** ảnh nhiễu từ bước trước cùng văn bản (đi qua text encoder, ví dụ "A boat on an ocean") vào diffusion model; model dự đoán **nhiễu**; lấy ảnh nhiễu trừ nhiễu dự đoán ta được ảnh rõ hơn (refined image). Hai kiến trúc phổ biến cho sinh ảnh là **U-Net** và **Diffusion Transformer (DiT)**.
 
 ### U-Net
 
@@ -446,7 +446,7 @@ Trên slide: ảnh 64×64×3 đi qua các **downsampling block (D)**, feature ma
 - Mỗi **downsampling block** là chuỗi convolution, có thể kèm normalization và activation.
 - Mỗi **upsampling block** dùng **transposed convolution** để tăng kích thước, kèm normalization và phi tuyến.
 
-U-Net gốc **không có điều kiện**. Để thêm văn bản, ta mã hoá văn bản bằng **text encoder** (một [text embedding model](../project2-customer-support-chatbot/bai-hoc.md#53-indexing) đã huấn luyện sẵn, văn bản nghĩa gần nhau thì vector gần nhau), rồi thêm các layer như **cross-attention** để khi học feature mới, model chú ý đến các token văn bản.
+U-Net gốc **không có điều kiện**. Để thêm văn bản, ta mã hoá văn bản bằng **text encoder** (một [text embedding model](../02-1-ly-thuyet-finetune-prompt-rag/bai-hoc.md#53-indexing) đã huấn luyện sẵn, văn bản nghĩa gần nhau thì vector gần nhau), rồi thêm các layer như **cross-attention** để khi học feature mới, model chú ý đến các token văn bản.
 
 ### DiT: Diffusion Transformer
 
@@ -553,7 +553,7 @@ IS đo cả chất lượng và độ đa dạng, gồm năm bước:
 
 ![Dùng CLIP để đo mức độ khớp giữa ảnh và văn bản](slides/49-113m12s.jpg)
 
-Metric phổ biến là **CLIP similarity score**. CLIP có text encoder và image encoder được huấn luyện để chung một không gian embedding (xem [tuần 2](../project2-customer-support-chatbot/bai-hoc.md#54-index-cho-hình-ảnh)). Với mỗi prompt, ta lấy ảnh do model sinh ra, ánh xạ cả hai vào không gian embedding và đo khoảng cách: gần thì khớp cao, xa thì ảnh không đúng prompt. Trong hình, ảnh chiếc thuyền nằm gần "A boat on an ocean" và "A boat in lake", xa "A train in city".
+Metric phổ biến là **CLIP similarity score**. CLIP có text encoder và image encoder được huấn luyện để chung một không gian embedding (xem [tuần 2](../02-1-ly-thuyet-finetune-prompt-rag/bai-hoc.md#54-index-cho-hình-ảnh)). Với mỗi prompt, ta lấy ảnh do model sinh ra, ánh xạ cả hai vào không gian embedding và đo khoảng cách: gần thì khớp cao, xa thì ảnh không đúng prompt. Trong hình, ảnh chiếc thuyền nằm gần "A boat on an ocean" và "A boat in lake", xa "A train in city".
 
 ---
 

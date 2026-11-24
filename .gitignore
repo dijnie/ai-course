@@ -5,8 +5,8 @@
 /frames_sampled/
 /test_frames/
 /slides/
-/work/*/frames_sampled/
-/work/*/slides_raw/
+# Local working cache per video (video, audio, frames); transcripts live in docs/
+/work/
 
 # Python
 __pycache__/

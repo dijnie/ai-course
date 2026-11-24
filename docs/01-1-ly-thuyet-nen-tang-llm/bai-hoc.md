@@ -1,6 +1,6 @@
 # Week 1: LLM Foundations — Tổng hợp slide và bài học
 
-- **Nguồn:** video `llm_foundation.mp4` (3 giờ 16 phút), transcript tiếng Anh trong `transcript.txt`.
+- **Nguồn:** video `llm_foundation.mp4` (3 giờ 16 phút), transcript tiếng Anh trong `transcript.txt` (cùng thư mục).
 - **Slide:** 87 ảnh chụp màn hình trong thư mục `slides/`, tên file có dạng `số thứ tự - mốc thời gian trong video`.
 - **Lưu ý:** transcript được phiên âm tự động nên có vài chỗ sai chính tả (ví dụ "SFD" là SFT, "grid research" là greedy search). Bài này đã sửa theo nội dung slide.
 

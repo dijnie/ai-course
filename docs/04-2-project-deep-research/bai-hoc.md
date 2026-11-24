@@ -1,9 +1,9 @@
 # Deep Dive Project 4: Build a Deep Research System — Hướng dẫn chi tiết
 
 - **Nguồn:** video `Session 4: Guided Learning Thinking and Reasoning LLMs P2.mp4` (2 giờ 49 phút), buổi live sau bài giảng tuần 4. Màn hình cho thấy buổi học diễn ra ngày 1/11/2025. Giảng viên chạy notebook `deep_research.ipynb` của Project 4 ("Build a Deep Research System"): cài đặt các kỹ thuật inference-time scaling (few-shot CoT, zero-shot CoT, self-consistency, sequential revision, Tree of Thoughts) trên Llama 3.2 3B, lướt qua phần training (STaR, ORM/PRM), rồi dựng một deep research agent với DeepSeek-R1 và tool tìm kiếm DuckDuckGo. Phần hỏi đáp bắt đầu từ phút 91 và kéo dài đến cuối buổi.
-- **Lý thuyết liên quan:** bài giảng tuần 4 nằm ở [Week 4: Thinking và Reasoning Models](../week4-thinking-reasoning-models/bai-hoc.md). Phần agent và LangChain dựa trên [Deep Dive Project 3](../project3-ask-the-web-agent-deep-dive/bai-hoc.md). Bài này chỉ nhắc lại ngắn gọn và dẫn link khi cần.
+- **Lý thuyết liên quan:** bài giảng tuần 4 nằm ở [Week 4: Thinking và Reasoning Models](../04-1-ly-thuyet-reasoning-model/bai-hoc.md). Phần agent và LangChain dựa trên [Deep Dive Project 3](../03-2-project-agent-hoi-web/bai-hoc.md). Bài này chỉ nhắc lại ngắn gọn và dẫn link khi cần.
 - **Slide:** 47 ảnh chụp màn hình trong thư mục `slides/`, tên file có dạng `số thứ tự - mốc thời gian trong video`, sắp theo mạch bài học. Vài ảnh lấy từ lúc giảng viên mở lại notebook trong phần hỏi đáp (ví dụ code Tree of Thoughts) nên mốc thời gian không tăng dần. Đã bỏ các khung hình chỉ là trang tìm kiếm Google có ảnh đại diện tài khoản.
-- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `work/project4-deep-research-system-deep-dive/transcript.txt` và `transcript.json` (có mốc thời gian). Nhiều từ bị nghe sai, ví dụ "Olama/Olamma/GOLAMA" là Ollama, "Kanda/Konda/Condi-Vam/Kornva" là conda, "keep show" là `pip show`, "chain of dot/taught" là chain of thought, "Fuchsia/FU-Shot/fuchsia chain of that" là few-shot, "grid research/Greed Research" là greedy search, "self-consciousness/self-concessance/self-fungistency" là self-consistency, "three of tuts/TOTS/TOT" là Tree of Thoughts, "heat ... heathot.cog" là `hit` → `cog`, "BIMVID/BIMWIT" là beam width, "a star" là STaR, "self-touch reasoner" là Self-Taught Reasoner, "SFD" là SFT, "DeepSick/deep-seak R1", "DeepSick R18 billion" là DeepSeek-R1 / `deepseek-r1:8b`, "Langchanger/Langshan/blank chain" là LangChain, "open-end functions/OpenNet functions" là `OPENAI_FUNCTIONS`, "lit research" là lead researcher (lead agent), "Chagipita/ChajuPT/charge" là ChatGPT, "Open Air/open area" là OpenAI, "tick tokenizer" là Tiktokenizer, "coin" là Qwen, "Jaminai" là Gemini, "re-voice/rewising" là revise, "custom compute" là test-time compute, "deep learning paper" là paper của DeepMind. Bài này đã sửa theo màn hình.
+- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `transcript.txt` và `transcript.json` (có mốc thời gian). Nhiều từ bị nghe sai, ví dụ "Olama/Olamma/GOLAMA" là Ollama, "Kanda/Konda/Condi-Vam/Kornva" là conda, "keep show" là `pip show`, "chain of dot/taught" là chain of thought, "Fuchsia/FU-Shot/fuchsia chain of that" là few-shot, "grid research/Greed Research" là greedy search, "self-consciousness/self-concessance/self-fungistency" là self-consistency, "three of tuts/TOTS/TOT" là Tree of Thoughts, "heat ... heathot.cog" là `hit` → `cog`, "BIMVID/BIMWIT" là beam width, "a star" là STaR, "self-touch reasoner" là Self-Taught Reasoner, "SFD" là SFT, "DeepSick/deep-seak R1", "DeepSick R18 billion" là DeepSeek-R1 / `deepseek-r1:8b`, "Langchanger/Langshan/blank chain" là LangChain, "open-end functions/OpenNet functions" là `OPENAI_FUNCTIONS`, "lit research" là lead researcher (lead agent), "Chagipita/ChajuPT/charge" là ChatGPT, "Open Air/open area" là OpenAI, "tick tokenizer" là Tiktokenizer, "coin" là Qwen, "Jaminai" là Gemini, "re-voice/rewising" là revise, "custom compute" là test-time compute, "deep learning paper" là paper của DeepMind. Bài này đã sửa theo màn hình.
 - **Code:** các đoạn code dưới đây được dựng lại từ màn hình và lời giảng. Giảng viên vừa code vừa sửa (đổi prompt, đổi temperature), nên bài ghi lại phiên bản cuối thấy trên màn hình và nêu các thay đổi đáng chú ý. Một số đoạn giảng viên dán sẵn từ lời giải. Chỗ nào màn hình chỉ thấy một phần thì có ghi chú.
 
 ## Mục lục
@@ -45,7 +45,7 @@ Hai tài liệu giảng viên giới thiệu:
 
 ### Deep research = agent + reasoning LLM
 
-Theo giảng viên, một hệ thống deep research đơn giản chỉ là **một agent cộng một reasoning LLM**. Tuần trước đã học agent là một LLM đặt trong vòng lặp và có quyền dùng tool. Deep research vẫn là hệ thống đó, khác ở chỗ LLM đã được fine-tune thành **thinking model**: thay vì sinh token và gọi tool ngay, nó **suy nghĩ trước**, và trong lúc suy nghĩ sẽ tìm ra cách gọi tool và dùng output của tool tốt hơn. OpenAI, Anthropic, Grok, Gemini đều có tính năng deep research; project này xây một phiên bản đơn giản. Lý thuyết ở [mục 12 bài giảng tuần 4](../week4-thinking-reasoning-models/bai-hoc.md#12-deep-research-reasoning-model-kết-hợp-tool).
+Theo giảng viên, một hệ thống deep research đơn giản chỉ là **một agent cộng một reasoning LLM**. Tuần trước đã học agent là một LLM đặt trong vòng lặp và có quyền dùng tool. Deep research vẫn là hệ thống đó, khác ở chỗ LLM đã được fine-tune thành **thinking model**: thay vì sinh token và gọi tool ngay, nó **suy nghĩ trước**, và trong lúc suy nghĩ sẽ tìm ra cách gọi tool và dùng output của tool tốt hơn. OpenAI, Anthropic, Grok, Gemini đều có tính năng deep research; project này xây một phiên bản đơn giản. Lý thuyết ở [mục 12 bài giảng tuần 4](../04-1-ly-thuyet-reasoning-model/bai-hoc.md#12-deep-research-reasoning-model-kết-hợp-tool).
 
 ![Learning objectives và roadmap của notebook Project 4](slides/04-03m12s.jpg)
 
@@ -119,7 +119,7 @@ ollama pull deepseek-r1:8b
 
 ### Nhắc lại: inference-time scaling
 
-Các kỹ thuật inference-time scaling bắt đầu từ một **base LLM**. "Base" ở đây nghĩa là model đã instruction fine-tune (một chat model) nhưng **không phải thinking model**: đưa prompt vào là nó sinh ngay câu trả lời từng token. Ta **không đổi tham số** của model, chỉ viết một **lớp bọc** (wrapper) bằng prompting và thuật toán search để đẩy hành vi của model về hướng "suy nghĩ". Lý thuyết ở [mục 4–7 bài giảng tuần 4](../week4-thinking-reasoning-models/bai-hoc.md#4-inference-time-scaling-cot-prompting).
+Các kỹ thuật inference-time scaling bắt đầu từ một **base LLM**. "Base" ở đây nghĩa là model đã instruction fine-tune (một chat model) nhưng **không phải thinking model**: đưa prompt vào là nó sinh ngay câu trả lời từng token. Ta **không đổi tham số** của model, chỉ viết một **lớp bọc** (wrapper) bằng prompting và thuật toán search để đẩy hành vi của model về hướng "suy nghĩ". Lý thuyết ở [mục 4–7 bài giảng tuần 4](../04-1-ly-thuyet-reasoning-model/bai-hoc.md#4-inference-time-scaling-cot-prompting).
 
 - **Chain-of-thought prompting:** cho model thấy trong prompt một lập luận trông như thế nào. Vì nó nằm trong context, model sẽ sinh token theo mẫu tương tự.
 - **Few-shot:** đưa vài ví dụ vào context. **Zero-shot CoT:** không có ví dụ, chỉ bảo model "think step by step".
@@ -304,7 +304,7 @@ Output mở đầu bằng "let's break down the process step by step" rồi đi 
 
 ![Sơ đồ self-consistency (parallel sampling, best-of-N)](slides/15-36m40s.jpg)
 
-**Nhắc lại** (xem [mục 5 bài giảng tuần 4](../week4-thinking-reasoning-models/bai-hoc.md#5-inference-time-scaling-self-consistency-và-cách-chọn-câu-trả-lời-tốt-nhất)): self-consistency (paper của Google) trả lời câu hỏi "có base LLM, làm sao chi thêm compute lúc sinh để có output tốt hơn?". Gửi cùng prompt, cho model sinh nhiều lần **độc lập**, rồi với lĩnh vực dễ kiểm chứng như toán thì **majority voting** trên đáp án cuối. Ví dụ bốn lần sinh có ba lần ra 3 và một lần ra 1 thì chọn 3.
+**Nhắc lại** (xem [mục 5 bài giảng tuần 4](../04-1-ly-thuyet-reasoning-model/bai-hoc.md#5-inference-time-scaling-self-consistency-và-cách-chọn-câu-trả-lời-tốt-nhất)): self-consistency (paper của Google) trả lời câu hỏi "có base LLM, làm sao chi thêm compute lúc sinh để có output tốt hơn?". Gửi cùng prompt, cho model sinh nhiều lần **độc lập**, rồi với lĩnh vực dễ kiểm chứng như toán thì **majority voting** trên đáp án cuối. Ví dụ bốn lần sinh có ba lần ra 3 và một lần ra 1 thì chọn 3.
 
 - Self-consistency là **trường hợp đặc biệt của best-of-N sampling**. Best-of-N tổng quát không nhất thiết dùng majority voting: có thể dùng một model riêng (như reward model) để chấm và chọn câu trả lời tốt nhất.
 - Theo giảng viên, đây đã có thể coi là "suy nghĩ" ở một mức độ. Khi ChatGPT hiện "thinking", ta không biết bên dưới làm gì, nhưng về bản chất là dùng thêm compute để sinh thêm token, rồi chọn hướng nào đáng theo tiếp hoặc đáng hiện cho người dùng. Người dùng phải chờ đến khi mọi câu trả lời được sinh xong và thuật toán chọn xong.
@@ -386,7 +386,7 @@ Muốn chuyển sang best-of-N tổng quát thì thay majority voting bằng **h
 
 ![Sơ đồ sequential revision (K=2)](slides/18-55m12s.jpg)
 
-Trong sequential revision (xem [mục 7 bài giảng tuần 4](../week4-thinking-reasoning-models/bai-hoc.md#7-inference-time-scaling-sequential-sampling)), thay vì sinh nhiều câu trả lời song song và độc lập, ta để LLM sinh một bản nháp rồi để **chính nó hoặc một LLM khác sửa lại**, lặp K lần. Ghi chú trên slide:
+Trong sequential revision (xem [mục 7 bài giảng tuần 4](../04-1-ly-thuyet-reasoning-model/bai-hoc.md#7-inference-time-scaling-sequential-sampling)), thay vì sinh nhiều câu trả lời song song và độc lập, ta để LLM sinh một bản nháp rồi để **chính nó hoặc một LLM khác sửa lại**, lặp K lần. Ghi chú trên slide:
 
 ```text
 For i in range(K):
@@ -425,7 +425,7 @@ def sequential_revision(question: str, max_steps: int = 3) -> str:
 
 ![Tiktokenizer: system, user và assistant được định dạng bằng token đặc biệt](slides/20-60m16s.jpg)
 
-Vòng sửa dùng thêm role **`assistant`**. Trên Tiktokenizer (model GPT-4) có system prompt, user prompt và assistant. Assistant dùng để **giữ lịch sử hội thoại**: trong lịch sử có câu hỏi của người dùng và câu trả lời của model, và tag assistant tách hai phần đó. Bản nháp do model sinh ra nên được gửi đi dưới dạng assistant message, để model biết đó là câu trả lời của chính nó. (Xem thêm phần [role system, user](../project3-ask-the-web-agent-deep-dive/bai-hoc.md#các-role-system-user-là-gì-có-role-nào-khác) ở Project 3.)
+Vòng sửa dùng thêm role **`assistant`**. Trên Tiktokenizer (model GPT-4) có system prompt, user prompt và assistant. Assistant dùng để **giữ lịch sử hội thoại**: trong lịch sử có câu hỏi của người dùng và câu trả lời của model, và tag assistant tách hai phần đó. Bản nháp do model sinh ra nên được gửi đi dưới dạng assistant message, để model biết đó là câu trả lời của chính nó. (Xem thêm phần [role system, user](../03-2-project-agent-hoi-web/bai-hoc.md#các-role-system-user-là-gì-có-role-nào-khác) ở Project 3.)
 
 ### Vòng lặp sửa
 
@@ -465,7 +465,7 @@ Draft 1 bắt đầu "To find the area of the rectangle, we need to determine it
 
 ![Sơ đồ Tree of Thoughts so với IO, CoT và CoT-SC](slides/23-64m56s.jpg)
 
-Tree of Thoughts (ToT) phức tạp hơn. Ở mỗi bước ta có một tập lời giải dở dang, và cố gắng **tỉa cây** hiệu quả: nhánh nào không lý tưởng hoặc đi sai hướng thì dừng, nhánh tốt thì đi tiếp. Thứ quan trọng nhất ToT cần là **một hàm chấm điểm**: cho câu hỏi và một lời giải dở dang, cho biết lời giải đó có khả năng dẫn đến kết quả tốt đến đâu. Lý thuyết ở [mục 6 bài giảng tuần 4](../week4-thinking-reasoning-models/bai-hoc.md#6-inference-time-scaling-tree-of-thoughts-và-các-chiến-lược-search).
+Tree of Thoughts (ToT) phức tạp hơn. Ở mỗi bước ta có một tập lời giải dở dang, và cố gắng **tỉa cây** hiệu quả: nhánh nào không lý tưởng hoặc đi sai hướng thì dừng, nhánh tốt thì đi tiếp. Thứ quan trọng nhất ToT cần là **một hàm chấm điểm**: cho câu hỏi và một lời giải dở dang, cho biết lời giải đó có khả năng dẫn đến kết quả tốt đến đâu. Lý thuyết ở [mục 6 bài giảng tuần 4](../04-1-ly-thuyet-reasoning-model/bai-hoc.md#6-inference-time-scaling-tree-of-thoughts-và-các-chiến-lược-search).
 
 So với self-consistency, ToT không khác nhiều về bản chất, chỉ **hiệu quả hơn**: self-consistency sinh N chuỗi một cách "mù quáng" và đến cuối mới xét chuỗi nào tốt; ToT cũng bắt đầu với N nhánh hoặc hơn, nhưng mỗi khi sinh thêm một bước thì tỉa bớt các hướng xấu. Với cùng một lượng compute, ToT nhiều khả năng cho kết quả tốt hơn vì khám phá được nhiều nhánh hơn ("more efficient due to pruning", như ghi trên sơ đồ).
 
@@ -601,7 +601,7 @@ Chạy mất khoảng 1 phút 37 giây trên máy giảng viên (dùng Colab có
 
 ## 9. Training reasoning model: STaR, ORM và PRM
 
-Buổi này **không** huấn luyện model, vì cần compute và hạ tầng. Notebook chỉ có giải thích và pseudocode. Training-time technique là bắt đầu từ base model rồi **cập nhật tham số** để nó thành thinking model. Ví dụ tiêu biểu là **DeepSeek-R1**: khi được hỏi, nó sinh token trong tag thinking trước, rồi mới sinh câu trả lời cuối. Lý thuyết ở [mục 8](../week4-thinking-reasoning-models/bai-hoc.md#8-training-with-reasoning-1-train-với-cot-data-star) và [mục 9](../week4-thinking-reasoning-models/bai-hoc.md#9-training-with-reasoning-2-rl-với-reward-model-orm-prm) bài giảng tuần 4.
+Buổi này **không** huấn luyện model, vì cần compute và hạ tầng. Notebook chỉ có giải thích và pseudocode. Training-time technique là bắt đầu từ base model rồi **cập nhật tham số** để nó thành thinking model. Ví dụ tiêu biểu là **DeepSeek-R1**: khi được hỏi, nó sinh token trong tag thinking trước, rồi mới sinh câu trả lời cuối. Lý thuyết ở [mục 8](../04-1-ly-thuyet-reasoning-model/bai-hoc.md#8-training-with-reasoning-1-train-với-cot-data-star) và [mục 9](../04-1-ly-thuyet-reasoning-model/bai-hoc.md#9-training-with-reasoning-2-rl-với-reward-model-orm-prm) bài giảng tuần 4.
 
 ![Phần 3.1 CoT Training và pseudocode STaR](slides/28-79m20s.jpg)
 
@@ -668,7 +668,7 @@ search_tool = Tool(
 )
 ```
 
-- Code gần như giống tuần trước, nhưng lần này lấy **phần nội dung** (`body`) của mỗi kết quả thay vì tiêu đề và link (so với [`search_web` ở Project 3](../project3-ask-the-web-agent-deep-dive/bai-hoc.md#6-perplexity-style-web-search)).
+- Code gần như giống tuần trước, nhưng lần này lấy **phần nội dung** (`body`) của mỗi kết quả thay vì tiêu đề và link (so với [`search_web` ở Project 3](../03-2-project-agent-hoi-web/bai-hoc.md#6-perplexity-style-web-search)).
 - Đây là **cách thứ hai** để tạo tool: thay vì decorator `@tool`, import `Tool` từ `langchain.tools` và tạo object tường minh với `name`, `func`, `description`. Từ đó LangChain sinh được schema cho tool.
 
 ### Agent
@@ -729,7 +729,7 @@ for i, a in enumerate(answers, 1):
     print(f"[Run {i}] {a[:200]}…")
 ```
 
-Giảng viên không cài đặt phần này. Trong thực tế, deep research là **multi-agent**: nhiều sub-agent, mỗi cái tự tìm web và thu thập thông tin, và một **lead agent** (đôi khi gọi là lead researcher) điều phối, gom kết quả của các sub-agent, làm sạch rồi trả về. Notebook gợi ý các vai trò như Planner, Searcher, Summarizer, Verifier, ví dụ Planner → Researcher → Writer. Xem thêm [mục 12 bài giảng tuần 4](../week4-thinking-reasoning-models/bai-hoc.md#12-deep-research-reasoning-model-kết-hợp-tool).
+Giảng viên không cài đặt phần này. Trong thực tế, deep research là **multi-agent**: nhiều sub-agent, mỗi cái tự tìm web và thu thập thông tin, và một **lead agent** (đôi khi gọi là lead researcher) điều phối, gom kết quả của các sub-agent, làm sạch rồi trả về. Notebook gợi ý các vai trò như Planner, Searcher, Summarizer, Verifier, ví dụ Planner → Researcher → Writer. Xem thêm [mục 12 bài giảng tuần 4](../04-1-ly-thuyet-reasoning-model/bai-hoc.md#12-deep-research-reasoning-model-kết-hợp-tool).
 
 ---
 
@@ -747,7 +747,7 @@ Muốn hiểu thêm về model được huấn luyện để gọi hàm theo đ�
 
 ### Muốn tự huấn luyện model thì quy trình thế nào?
 
-- **Pre-training từ đầu:** tạo một neural network (thường là decoder-only transformer; Hugging Face và nhiều nền tảng cho import sẵn, chỉ cần đặt hyperparameter), trọng số ban đầu ngẫu nhiên. Tạo data loader: text đi qua tokenizer thành chuỗi token. Trong vòng lặp, đưa một đoạn token độ dài cố định cho model dự đoán token tiếp theo; dựa vào độ chính xác của xác suất, **optimizer** cập nhật tham số, cho đến khi xác suất token tiếp theo đủ tốt trên dữ liệu huấn luyện. (Xem lại [tuần 1](../llm-foundations-week1/bai-hoc.md).)
+- **Pre-training từ đầu:** tạo một neural network (thường là decoder-only transformer; Hugging Face và nhiều nền tảng cho import sẵn, chỉ cần đặt hyperparameter), trọng số ban đầu ngẫu nhiên. Tạo data loader: text đi qua tokenizer thành chuỗi token. Trong vòng lặp, đưa một đoạn token độ dài cố định cho model dự đoán token tiếp theo; dựa vào độ chính xác của xác suất, **optimizer** cập nhật tham số, cho đến khi xác suất token tiếp theo đủ tốt trên dữ liệu huấn luyện. (Xem lại [tuần 1](../01-1-ly-thuyet-nen-tang-llm/bai-hoc.md).)
 - Học viên nói thêm rằng công ty thường bắt đầu từ một model mở đã pre-train rồi tiếp tục huấn luyện với dữ liệu của mình (như STaR) hoặc với reward model.
 
 ![nanochat: vòng lặp huấn luyện trong scripts/base_train.py](slides/37-94m48s.jpg)
@@ -813,7 +813,7 @@ Nhiều khả năng do sai tên hoặc chính tả, vì phần tên khá nhạy 
 
 ![vLLM: Automatic Prefix Caching](slides/41-130m00s.jpg)
 
-Về caching cho các lời gọi giống nhau, giảng viên giới thiệu trang **vLLM Automatic Prefix Caching**: blog chi tiết về cách caching hoạt động, lợi ích, cách cài đặt thực tế, cả KV cache block. (Xem thêm [câu hỏi về cache ở Project 3](../project3-ask-the-web-agent-deep-dive/bai-hoc.md#có-cache-context-không).)
+Về caching cho các lời gọi giống nhau, giảng viên giới thiệu trang **vLLM Automatic Prefix Caching**: blog chi tiết về cách caching hoạt động, lợi ích, cách cài đặt thực tế, cả KV cache block. (Xem thêm [câu hỏi về cache ở Project 3](../03-2-project-agent-hoi-web/bai-hoc.md#có-cache-context-không).)
 
 ### Tìm model hỗ trợ tool calling trên Hugging Face thế nào?
 

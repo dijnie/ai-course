@@ -1,9 +1,9 @@
 # Deep Dive Project 5: Build a Multi-modal Generation Agent — Hướng dẫn chi tiết
 
 - **Nguồn:** video `Session 5: Project 5 Build a Multi-modal Generation Agent.mp4` (2 giờ 44 phút), buổi deep dive cuối cùng của khoá, diễn ra sau bài giảng tuần 5. Màn hình cho thấy buổi học diễn ra ngày thứ Bảy 8/11/2025, một ngày trước demo day của capstone project. Giảng viên chạy notebook `multimodal_agent.ipynb` của Project 5 trên Google Colab (GPU T4 miễn phí): sinh ảnh bằng Stable Diffusion XL, sinh video bằng `damo-vilab/text-to-video-ms-1.7b`, rồi ghép hai model này với một LLM nhỏ (Gemma 3 1B) làm router để có một agent đa phương thức, cuối cùng bọc bằng giao diện Gradio. Colab nhiều lần hết RAM hoặc GPU nên phần sinh ảnh không chạy được trực tiếp; giảng viên cho xem ảnh chụp kết quả đã chạy trước buổi học. Từ phút 86 là phần thông báo cuối khoá, từ phút 95 đến hết là hỏi đáp.
-- **Lý thuyết liên quan:** bài giảng tuần 5 nằm ở [Week 5: Image và Video Generation](../week5-image-video-generation/bai-hoc.md) (diffusion, U-Net/DiT, sampling, đánh giá, text-to-video). Router dựa trên mẫu routing ở [mục 5.2 bài giảng tuần 3](../week3-agentic-systems/bai-hoc.md#52-routing). Bài này chỉ nhắc lại ngắn gọn và dẫn link khi cần.
+- **Lý thuyết liên quan:** bài giảng tuần 5 nằm ở [Week 5: Image và Video Generation](../05-1-ly-thuyet-sinh-anh-video/bai-hoc.md) (diffusion, U-Net/DiT, sampling, đánh giá, text-to-video). Router dựa trên mẫu routing ở [mục 5.2 bài giảng tuần 3](../03-1-ly-thuyet-agent/bai-hoc.md#52-routing). Bài này chỉ nhắc lại ngắn gọn và dẫn link khi cần.
 - **Slide:** 50 ảnh chụp màn hình trong thư mục `slides/`, tên file có dạng `số thứ tự - mốc thời gian trong video`, sắp theo mạch bài học. Vài ảnh được xếp theo chủ đề nên mốc thời gian không tăng dần (ví dụ kết quả thí nghiệm số bước suy luận ở phút 53 được đặt cạnh đoạn code viết ở phút 22). Đã che Hugging Face token trong ô `login(...)`, avatar tài khoản trên trình duyệt, Colab và ChatGPT, và link chia sẻ Gradio. Đã bỏ các khung hình có trang quản lý access token, trang tìm kiếm Google có avatar, thanh lịch sử chat của ChatGPT, bảng tính capstone có tên học viên và bình luận có tên người khác.
-- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `work/project5-multimodal-generation-agent-deep-dive/transcript.txt` và `transcript.json` (có mốc thời gian). Nhiều từ bị nghe sai, ví dụ "chagepit/trackypity/JADGPT" là ChatGPT, "Open Air" là OpenAI, "sorta model" là model Sora, "Kerzur/Keraset/Kercer" là Cursor, "call app/Cola/Kola" là Colab, "a game face/Hugging phase/Pagging Face/Hagen-Face/Hocking phase" là Hugging Face, "coin" là Qwen, "decibel diffusion/Estable Diffusion" là Stable Diffusion, "stable diffusion Excel" là Stable Diffusion XL (SDXL), "texting folder/texting coder" là text encoder, "unit" là U-Net, "DIT" là DiT, "DDIN" là DDIM, "Kuda out of memory/CUDAI-acob memory" là CUDA out of memory, "attentionless list" là attention slicing, "numinferencing steps/num in parents' steps" là `num_inference_steps`, "pipe bit" là `pipe_vid`, "feed frames/with frames" là `vid_frames`, "gm3 1b" là `gemma-3-1b-it`, "neuron dragon" là neon dragon, "Clippascope" là CLIP score, "image in order" là image encoder, "we got dream with/this remove" là DreamBooth, "EMU 3" là Emu Video, "one way and well" là Runway, "LMRN" là LMArena, "LAMO" là Llama, "Lanchain" là LangChain, "open-era's model" là model của OpenAI (Shap-E), "money tour" là monitor, "Genoa" là GenAI, "web coding" là vibe coding. Bài này đã sửa theo màn hình.
+- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `transcript.txt` và `transcript.json` (có mốc thời gian). Nhiều từ bị nghe sai, ví dụ "chagepit/trackypity/JADGPT" là ChatGPT, "Open Air" là OpenAI, "sorta model" là model Sora, "Kerzur/Keraset/Kercer" là Cursor, "call app/Cola/Kola" là Colab, "a game face/Hugging phase/Pagging Face/Hagen-Face/Hocking phase" là Hugging Face, "coin" là Qwen, "decibel diffusion/Estable Diffusion" là Stable Diffusion, "stable diffusion Excel" là Stable Diffusion XL (SDXL), "texting folder/texting coder" là text encoder, "unit" là U-Net, "DIT" là DiT, "DDIN" là DDIM, "Kuda out of memory/CUDAI-acob memory" là CUDA out of memory, "attentionless list" là attention slicing, "numinferencing steps/num in parents' steps" là `num_inference_steps`, "pipe bit" là `pipe_vid`, "feed frames/with frames" là `vid_frames`, "gm3 1b" là `gemma-3-1b-it`, "neuron dragon" là neon dragon, "Clippascope" là CLIP score, "image in order" là image encoder, "we got dream with/this remove" là DreamBooth, "EMU 3" là Emu Video, "one way and well" là Runway, "LMRN" là LMArena, "LAMO" là Llama, "Lanchain" là LangChain, "open-era's model" là model của OpenAI (Shap-E), "money tour" là monitor, "Genoa" là GenAI, "web coding" là vibe coding. Bài này đã sửa theo màn hình.
 - **Code:** các đoạn code dưới đây được dựng lại từ màn hình. Notebook là bản template có các ô `YOUR CODE HERE`; giảng viên điền lời giải (nhiều đoạn dán từ bản solution) và đôi khi sửa lại khi gặp lỗi. Bài ghi lại phiên bản cuối thấy trên màn hình. Chỗ nào chỉ thấy một phần thì có ghi chú.
 
 ## Mục lục
@@ -32,7 +32,7 @@ Bốn tuần đầu khoá học tập trung vào LLM và **sinh văn bản**, v�
 
 ![Bài giảng tuần 5 trên Excalidraw: mục lục các phần đã học](slides/01-03m28s.jpg)
 
-Nhắc lại nhanh những gì bài giảng đã đi qua (chi tiết ở [bài giảng tuần 5](../week5-image-video-generation/bai-hoc.md)):
+Nhắc lại nhanh những gì bài giảng đã đi qua (chi tiết ở [bài giảng tuần 5](../05-1-ly-thuyet-sinh-anh-video/bai-hoc.md)):
 
 - Các kỹ thuật sinh ảnh: VAE, GAN, autoregressive, và cuối cùng là **diffusion model**, hướng cho chất lượng cao nhất hiện nay (một số công ty dùng thêm kỹ thuật lai, nhưng có thể coi diffusion là state of the art).
 - **Text-to-image** chỉ thêm văn bản vào để điều khiển việc sinh ảnh.
@@ -42,7 +42,7 @@ Khi chuyển sang code, ta không cần lo nhiều chi tiết như vậy. U-Net 
 
 ![Diffusion training và diffusion inference](slides/02-05m04s.jpg)
 
-**Ôn lại sampling.** Sau khi huấn luyện xong, quá trình sampling bắt đầu từ **nhiễu thuần tuý**. Model được huấn luyện để khử nhiễu từng bước: đưa ảnh nhiễu vào, model dự đoán nhiễu, lấy đầu vào trừ đi nhiễu dự đoán thì được ảnh ít nhiễu hơn, rồi lặp lại. Paper DDPM gốc đề xuất **1000 bước** để đi từ nhiễu đến ảnh rõ. Vì sinh một ảnh mất quá lâu, nhiều công trình sau đó tập trung vào hiệu quả, ví dụ paper **DDIM** cho phép chỉ cần khoảng **50 bước**, và các công trình sau nữa còn giảm thêm. Cũng như top-p hay top-k sampling ở LLM, vòng lặp này đã được Hugging Face cài sẵn. Lý thuyết ở [mục 11 bài giảng tuần 5](../week5-image-video-generation/bai-hoc.md#11-bước-4-diffusion-sampling).
+**Ôn lại sampling.** Sau khi huấn luyện xong, quá trình sampling bắt đầu từ **nhiễu thuần tuý**. Model được huấn luyện để khử nhiễu từng bước: đưa ảnh nhiễu vào, model dự đoán nhiễu, lấy đầu vào trừ đi nhiễu dự đoán thì được ảnh ít nhiễu hơn, rồi lặp lại. Paper DDPM gốc đề xuất **1000 bước** để đi từ nhiễu đến ảnh rõ. Vì sinh một ảnh mất quá lâu, nhiều công trình sau đó tập trung vào hiệu quả, ví dụ paper **DDIM** cho phép chỉ cần khoảng **50 bước**, và các công trình sau nữa còn giảm thêm. Cũng như top-p hay top-k sampling ở LLM, vòng lặp này đã được Hugging Face cài sẵn. Lý thuyết ở [mục 11 bài giảng tuần 5](../05-1-ly-thuyet-sinh-anh-video/bai-hoc.md#11-bước-4-diffusion-sampling).
 
 ---
 
@@ -136,7 +136,7 @@ pipe_img = DiffusionPipeline.from_pretrained(model_id)\
 
 Trong lúc chờ, giảng viên giải thích những gì pipeline đang tải về:
 
-- **Text encoder** (và tokenizer của nó): mô tả văn bản đi qua text encoder (thường được huấn luyện riêng), đầu ra là một chuỗi vector. Chuỗi vector này cùng với nhiễu thuần tuý đi vào diffusion model. Đây là cách văn bản điều khiển việc sinh ảnh (xem [mục 9 bài giảng tuần 5](../week5-image-video-generation/bai-hoc.md#9-bước-2-kiến-trúc-model--u-net-và-dit)).
+- **Text encoder** (và tokenizer của nó): mô tả văn bản đi qua text encoder (thường được huấn luyện riêng), đầu ra là một chuỗi vector. Chuỗi vector này cùng với nhiễu thuần tuý đi vào diffusion model. Đây là cách văn bản điều khiển việc sinh ảnh (xem [mục 9 bài giảng tuần 5](../05-1-ly-thuyet-sinh-anh-video/bai-hoc.md#9-bước-2-kiến-trúc-model--u-net-và-dit)).
 - Các file config chứa hyperparameter của model.
 - Các file safetensors chứa trọng số thật, thường cần khoảng 10 GB dung lượng.
 
@@ -308,7 +308,7 @@ Mọi thứ học với ảnh áp dụng y hệt cho video, chỉ là model đư
 
 ![Modify patchify: patchify cho ảnh và cho video](slides/19-58m32s.jpg)
 
-Khác biệt duy nhất giữa model text-to-image và text-to-video nằm ở **patchify**. Với ảnh, ảnh đi qua patchify thành chuỗi vector. Với video có thêm **chiều thứ ba** (thời gian), nhưng vẫn chia và làm phẳng được, và cuối cùng cũng được chuỗi vector. Phần còn lại (positional encoding, transformer, unpatchify) rất giống nhau. Dữ liệu huấn luyện là video thay cho ảnh, patchifier khác đi, còn kiến trúc model thường rất giống hoặc trùng nhiều. Lý thuyết ở [mục 16 bài giảng tuần 5](../week5-image-video-generation/bai-hoc.md#16-text-to-video-mở-rộng-dit-cho-video).
+Khác biệt duy nhất giữa model text-to-image và text-to-video nằm ở **patchify**. Với ảnh, ảnh đi qua patchify thành chuỗi vector. Với video có thêm **chiều thứ ba** (thời gian), nhưng vẫn chia và làm phẳng được, và cuối cùng cũng được chuỗi vector. Phần còn lại (positional encoding, transformer, unpatchify) rất giống nhau. Dữ liệu huấn luyện là video thay cho ảnh, patchifier khác đi, còn kiến trúc model thường rất giống hoặc trùng nhiều. Lý thuyết ở [mục 16 bài giảng tuần 5](../05-1-ly-thuyet-sinh-anh-video/bai-hoc.md#16-text-to-video-mở-rộng-dit-cho-video).
 
 ![Trang model text-to-video-ms-1.7b trên Hugging Face](slides/20-59m04s.jpg)
 
@@ -412,7 +412,7 @@ Phần 3.6 (optional) gợi ý tăng `num_frames` hoặc giảm `num_inference_s
 
 ## 9. Multimodal generation agent
 
-Phần cuối ghép mọi thứ lại thành một hệ thống duy nhất: nhận yêu cầu của người dùng và xác định yêu cầu đó cần trả lời bằng văn bản hay cần sinh ảnh hoặc video. Để làm được, cần thêm một thành phần: **một LLM quyết định loại của truy vấn**. Đây chính là mẫu routing dùng LLM router ở [tuần 3](../week3-agentic-systems/bai-hoc.md#52-routing).
+Phần cuối ghép mọi thứ lại thành một hệ thống duy nhất: nhận yêu cầu của người dùng và xác định yêu cầu đó cần trả lời bằng văn bản hay cần sinh ảnh hoặc video. Để làm được, cần thêm một thành phần: **một LLM quyết định loại của truy vấn**. Đây chính là mẫu routing dùng LLM router ở [tuần 3](../03-1-ly-thuyet-agent/bai-hoc.md#52-routing).
 
 ### 4.1: Load LLM cho câu hỏi chung
 
@@ -634,7 +634,7 @@ Notebook kết thúc với gợi ý: thử các model T2I, T2V khác; làm hệ 
 ![End of The Course Checklist](slides/37-86m56s.jpg)
 
 - **Final project:** thêm capstone project vào bảng tính chung.
-- **Đăng ký thuyết trình:** bảng tính có hai cột, trình bày ngày 9/11 hoặc ngày 30/11. Dự án đã sẵn sàng thì trình bày ngày mai (9/11); muốn làm thêm thì chọn buổi 30/11. Ai muốn trình bày ngày mai phải đánh dấu trước vì lịch sẽ được chốt trong ngày. Buổi 30/11 hoàn toàn tuỳ chọn, cũng được ghi hình. Các phần trình bày của demo day được tóm tắt ở [Capstone Project Demos](../capstone-project-demos/bai-hoc.md).
+- **Đăng ký thuyết trình:** bảng tính có hai cột, trình bày ngày 9/11 hoặc ngày 30/11. Dự án đã sẵn sàng thì trình bày ngày mai (9/11); muốn làm thêm thì chọn buổi 30/11. Ai muốn trình bày ngày mai phải đánh dấu trước vì lịch sẽ được chốt trong ngày. Buổi 30/11 hoàn toàn tuỳ chọn, cũng được ghi hình. Các phần trình bày của demo day được tóm tắt ở [Capstone Project Demos](../06-demo-capstone/bai-hoc.md).
 - **Course survey:** giảng viên nhấn mạnh nhiều lần, đề nghị ưu tiên điền khảo sát để cải thiện nội dung và hình thức khoá học.
 - **GitHub:** repo sẽ chuyển sang private trong ngày và gửi lời mời cho học viên. Lý do: giảng viên muốn đẩy lời giải lên cho học viên nhưng không muốn các khoá sau dễ dàng thấy lời giải.
 - **Portal và community:** học viên vẫn giữ quyền truy cập toàn bộ tài liệu, kể cả các cập nhật sau này.
@@ -778,7 +778,7 @@ Ba khía cạnh: **chất lượng**, **đa dạng**, và **khớp ảnh-văn b�
 
 ![Image-text alignment: dùng CLIP đo độ khớp](slides/47-148m56s.jpg)
 
-CLIP có không gian embedding chung: prompt đi qua text encoder, ảnh đi qua image encoder, rồi đo khoảng cách. Khớp tốt thì khoảng cách nhỏ. Lý thuyết ở [mục 12 bài giảng tuần 5](../week5-image-video-generation/bai-hoc.md#12-đánh-giá-model-text-to-image).
+CLIP có không gian embedding chung: prompt đi qua text encoder, ảnh đi qua image encoder, rồi đo khoảng cách. Khớp tốt thì khoảng cách nhỏ. Lý thuyết ở [mục 12 bài giảng tuần 5](../05-1-ly-thuyet-sinh-anh-video/bai-hoc.md#12-đánh-giá-model-text-to-image).
 
 ### Ảnh biến thành mô hình 3D là công nghệ gì?
 

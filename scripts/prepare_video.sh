@@ -3,6 +3,7 @@
 # video.mp4, audio.wav (16 kHz mono), frames_sampled/ (1 frame / 8 s),
 # transcript.txt + transcript.json (faster-whisper).
 # Usage: scripts/prepare_video.sh <drive_file_id> <slug>
+# Output goes to work/<slug>/ (local cache). Copy transcript.{txt,json} into docs/<slug>/ when the lesson is done.
 set -euo pipefail
 ID="$1"; SLUG="$2"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

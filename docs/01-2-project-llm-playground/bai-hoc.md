@@ -2,7 +2,7 @@
 
 - **Nguồn:** video `Deep Dive Project 1 Build an LLM Playground.mp4` (2 giờ 46 phút), buổi mở đầu tuần 2. Giảng viên chạy lại notebook `llm_playground.ipynb` của Project 1 từng cell một, sau đó trả lời câu hỏi.
 - **Slide:** 31 ảnh chụp màn hình trong thư mục `slides/`, tên file có dạng `số thứ tự - mốc thời gian trong video`.
-- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `work/project1-llm-playground/transcript.txt` và `transcript.json` (có mốc thời gian). Một số từ bị nghe sai (ví dụ "Quinn"/"Quen" là Qwen, "TIC token" là tiktoken, "rack" là RAG). Bài này đã sửa theo màn hình.
+- **Transcript:** phiên âm tự động bằng Whisper, nằm trong `transcript.txt` và `transcript.json` (có mốc thời gian). Một số từ bị nghe sai (ví dụ "Quinn"/"Quen" là Qwen, "TIC token" là tiktoken, "rack" là RAG). Bài này đã sửa theo màn hình.
 - **Code:** các đoạn code dưới đây được dựng lại từ màn hình và lời giảng, đã sửa vài lỗi gõ nhầm khi giảng viên code trực tiếp.
 
 ## Mục lục
