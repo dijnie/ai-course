@@ -73,7 +73,25 @@ ChatGPT có thể sinh **hai ảnh** để các bạn chọn, và ảnh thứ ha
 
 ## 2. VAE: Variational Autoencoder
 
-![VAE: encoder, decoder, VAE training và VAE inference](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/03-06m32s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart TB
+    N["<b>VAE</b><br/>Encoder: a neural network that maps an input image into a lower-dimensional space<br/>Decoder: another neural network that maps the encoded representation into an image"]
+    subgraph TR["VAE training"]
+        direction LR
+        I1["Image"] --> E1["Encoder"] --> Z1["[ . . . . . ]"] --> D1["Decoder"] --> R1["Reconstructed<br/>image"]
+    end
+    subgraph INF["VAE inference"]
+        direction LR
+        E2["Encoder<br/>(crossed out)"] ~~~ S1
+        S1["sampled from a multivariate<br/>Gaussian distribution"] -.-> RV["Random<br/>vector"]
+        RV --> D2["Decoder"] --> G1["Generated<br/>image"]
+    end
+    N ~~~ TR
+    TR ~~~ INF
+    classDef removed stroke-dasharray:4 4,fill:#eee,color:#888
+    class E2 removed
+```
 
 VAE là một trong những nỗ lực đầu tiên sinh được ảnh thật bằng neural network. Khi mới xuất hiện, cộng đồng rất hào hứng vì lần đầu tiên có một mạng neural sinh được nội dung một cách hợp lý.
 
@@ -235,7 +253,26 @@ GAN là một kỹ thuật mang tính cách mạng vào thời điểm ra đời
 
 Ý tưởng do **Ian Goodfellow** và các cộng sự ở Université de Montréal đưa ra trong paper **Generative Adversarial Nets** (2014). Paper nhanh chóng trở thành một trong những paper phổ biến nhất trong lịch sử thị giác máy tính và neural network, được trích dẫn rất nhiều lần. Về toán, GAN đơn giản hơn VAE nhiều và dựa nhiều vào **lý thuyết trò chơi**.
 
-![GAN: generator, discriminator, GAN training và GAN inference](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/11-28m32s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart TB
+    N["<b>GANs</b><br/>Generator: A neural network that converts a random noise into an image.<br/>Discriminator: Another neural network that determines whether a given image is real or artificially generated."]
+    subgraph TR["GAN training"]
+        direction LR
+        RV1["Random<br/>vector"] --> G1["Generator"] --> GI1["Generated<br/>image"] --> D1["Discriminator"]
+        RI["Real<br/>image"] --> D1
+        D1 --> F["Fake"]
+        D1 --> R["Real"]
+    end
+    subgraph INF["GAN inference"]
+        direction LR
+        RV2["Random<br/>vector"] --> G2["Generator"] --> GI2["Generated<br/>image"] ~~~ D2["Discriminator<br/>(crossed out)"]
+    end
+    N ~~~ TR
+    TR ~~~ INF
+    classDef removed stroke-dasharray:4 4,fill:#eee,color:#888
+    class D2 removed
+```
 
 GAN có hai thành phần, đều là neural network:
 
@@ -260,7 +297,25 @@ GAN có rất nhiều biến thể (trang Wikipedia liệt kê conditional GAN, 
 
 ## 4. Autoregressive modeling
 
-![Autoregressive modeling: training và inference](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/13-35m04s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart TB
+    N["<b>Auto-regressive modeling</b><br/>image generation is formulated as a sequence generation task,<br/>each part of an image is generated sequentially."]
+    subgraph TR["Autoregressive training"]
+        direction LR
+        RI["Real image"] -- "Convert to sequence" --> S1["1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9"]
+        S1 --> M1["Model"] --> S2["2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | ."]
+    end
+    subgraph INF["Autoregressive inference"]
+        direction LR
+        SEED["random seed<br/>to start"] -.-> IN["[ ] [ ] [ ] ... [ ]"]
+        IN --> M2["Model"] --> OUT["[ ] [ ] [ ] ... [.]<br/>(ends with the end token)"]
+        OUT -. "fed back as input" .-> IN
+        OUT -- "Convert back to image" --> GI["Generated<br/>image"]
+    end
+    N ~~~ TR
+    TR ~~~ INF
+```
 
 Autoregressive modeling đặt bài toán theo cách khác: **sinh ảnh là bài toán sinh chuỗi**, mỗi phần của ảnh được sinh **lần lượt**. Mỗi ảnh có thể coi là một chuỗi pixel, hoặc một chuỗi patch (ví dụ patch 3×3 pixel).
 
@@ -311,7 +366,17 @@ Không lâu sau, OpenAI công bố **DALL·E 2**. Khác DALL·E 1 (autoregressiv
 
 ## 6. So sánh bốn cách tiếp cận
 
-![Summary of generation approaches](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/20-49m44s.jpg)
+```mermaid
+flowchart LR
+    subgraph T2I["Text-to-Image"]
+        direction LR
+        V["VAE"] ~~~ G["GANs"] ~~~ A["Auto-regressive"] ~~~ D["Diffusion"]
+    end
+    classDef red fill:#f9c6cf,stroke:#333,color:#000
+    classDef green fill:#b9f6c1,stroke:#333,color:#000
+    class V,G red
+    class A,D green
+```
 
 | Đặc điểm | VAE | GAN | Autoregressive | Diffusion |
 |---|---|---|---|---|
@@ -332,7 +397,20 @@ Hai dòng quan trọng nhất là **chất lượng** và **tốc độ**:
 
 ## 7. Từ sinh ảnh ngẫu nhiên đến text-to-image
 
-![Diffusion model không điều kiện và có điều kiện bằng văn bản](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/21-50m32s.jpg)
+```mermaid
+flowchart TB
+    subgraph A[" "]
+        direction LR
+        DM1["Diffusion<br/>Model"] --> O1["Output image"]
+    end
+    VS(["vs."])
+    subgraph B[" "]
+        direction LR
+        P["A dog playing!"] --> DM2["Diffusion<br/>Model"] --> O2["Output image"]
+    end
+    A ~~~ VS
+    VS ~~~ B
+```
 
 Các kỹ thuật trên, sau khi huấn luyện, sinh ảnh **ngẫu nhiên**: bắt đầu từ nhiễu và cho ra một ảnh bất kỳ xấp xỉ dữ liệu huấn luyện, người dùng không kiểm soát được kết quả. Ví dụ trang **This Person Does Not Exist** (từ thời GAN): mỗi lần tải lại trang, GAN sinh một khuôn mặt người không có thật, nhưng các bạn không chỉ định được giới tính hay thuộc tính như đeo kính.
 
@@ -342,7 +420,17 @@ Vì vậy ngành chuyển sang **text-to-image (T2I)**: vẫn là cùng kỹ thu
 
 ## 8. Các model text-to-image hiện nay
 
-![Dòng DALL·E của OpenAI và dòng Imagen của Google](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/22-53m52s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart TB
+    subgraph OA["OpenAI's DALL-E — https://openai.com/index/dall-e-3/"]
+        D["DALL·E 1 (2021) --> 256 × 256 px<br/>DALL·E 2 (2022) --> 256px, 512px, 1024px<br/>DALL·E 3 (2023) --> 1024 × 1024 px (square), 1792 × 1024 px (landscape), 1024 × 1792 px (portrait)<br/>GPT-4o and GPT-image-1 (2025)"]
+    end
+    subgraph GI["Google's Imagen — https://deepmind.google/models/imagen/"]
+        I["Imagen 1 (2022) --> 64 x 64 (1024px after two super-res stages)<br/>Imagen 2 (2023-24) --> 1024 × 1024 px (can be up-scaled 2K or 4K)<br/>Imagen 3 (2025) --> 1024 × 1024 px (1:1, 3:4, 4:3, 9:16, 16:9)<br/>Imagen 4 Ultra (June 2025)"]
+    end
+    OA ~~~ GI
+```
 
 | OpenAI | Độ phân giải | Google | Độ phân giải |
 |---|---|---|---|
@@ -431,7 +519,7 @@ Giống như LLM ([tuần 1](01-1-ly-thuyet-nen-tang-llm.md)), text-to-image cũ
 | 3 | flux-1-kontext-max | 1071 | Black Forest Labs |
 | 3 | flux-1-kontext-pro | 1067 | Black Forest Labs |
 | 3 | seedream-3 | 1065 | ByteDance |
-| 6 | imagen-3.0-generate-002 | 1060 | Google |
+| 4 | imagen-3.0-generate-002 | 1060 | Google |
 
 *Lưu ý:* leaderboard thay đổi liên tục; bảng trên là ảnh chụp giữa năm 2025.
 
@@ -441,7 +529,14 @@ Các model trong top 10 đều có giấy phép **Proprietary** (đóng). Model 
 
 ## 9. Xây model text-to-image bước 1: chuẩn bị dữ liệu
 
-![How to build a Text-to-Image model?](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/34-69m36s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart TB
+    subgraph Q["How to build a Text-to-Image model?"]
+        direction TB
+        S1["1- Data preparation"] ~~~ S2["2- Model architecture"] ~~~ S3["3- Diffusion training"] ~~~ S4["4- Diffusion smapling"]
+    end
+```
 
 Giống mọi model machine learning, xây một model text-to-image dựa trên diffusion có **bốn khía cạnh**. Các mục 9 đến 12 đi lần lượt qua từng khía cạnh:
 
@@ -450,7 +545,24 @@ Giống mọi model machine learning, xây một model text-to-image dựa trên
 3. **Diffusion training:** đầu vào, đầu ra, loss là gì, tối ưu cái gì.
 4. **Diffusion sampling:** sau khi huấn luyện, sinh ảnh mới thế nào.
 
-![Data preparation: text preparation và image preparation](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/35-72m40s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart TB
+    subgraph TOP["1#46; Data preparation"]
+        direction LR
+        P["Text prompt:<br/>#quot;A boat on an ocean#quot;"] --> SYS["Text-to-Image<br/>System"] --> IMG["[image of a boat<br/>on an ocean]"]
+        IMG -- "==>" --- PAIRS["millions of image-caption pairs"]
+    end
+    TP["<b>text preparation</b><br/>handle missing captions<br/>enhance captions<br/>remove poorly-matched pairs"]
+    IP["<b>image preparation</b><br/>filter small images<br/>filter duplicated images<br/>filter inappropriate images<br/>filter low-aesthetic images<br/>adjust dimensions"]
+    TOP -.-> TP
+    TOP -.-> IP
+    subgraph PIPE[" "]
+        direction LR
+        OI["Original<br/>image"] --> RS["Resize"] --> CC["Center Crop"] --> NP["Normalize<br/>Pixels"] --> PI["Prepared<br/>image"]
+    end
+    IP ~~~ PIPE
+```
 
 Hệ thống nhận prompt ("A boat on an ocean") và sinh ảnh, nên dữ liệu huấn luyện phải có cùng dạng: **hàng triệu cặp ảnh và caption**. Ảnh thu từ internet thường kèm tiêu đề hoặc caption do người dùng viết, nhưng nhiều cặp bị nhiễu, nên cần chuẩn bị cả phần chữ lẫn phần ảnh.
 
@@ -486,7 +598,18 @@ Kết quả của bước này là các cặp prompt và ảnh rất sạch, có
 
 ## 10. Bước 2: kiến trúc U-Net và DiT
 
-![Model architecture: đầu vào và đầu ra của diffusion model](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/38-81m12s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart TB
+    subgraph IO["2#46; Model architecture — Diffusion Input-output"]
+        direction LR
+        NI["Noisy image<br/>from previous step"] --> DM["Diffusion<br/>Model"] --> PN["Predicted<br/>noise"] -- "Noise removal" --> RI["Refined<br/>image"]
+        TXT["A boat on<br/>an ocean"] --> TE["Text Encoder"] --> DM
+        EQ["[noisy image] − [predicted noise] = [refined image]"] -.- RI
+    end
+    ARCH["Diffusion architectures:<br/>1- U-Net<br/>2- Diffusion Transformer"]
+    IO ~~~ ARCH
+```
 
 Kiến trúc là cách ghép các layer (xem lại phần kiến trúc ở [tuần 1](01-1-ly-thuyet-nen-tang-llm.md)) thành model. Trước hết, hãy xác định **đầu vào và đầu ra** của diffusion model:
 
@@ -501,7 +624,24 @@ Hai kiến trúc phổ biến cho sinh ảnh là **U-Net** và **Diffusion Trans
 
 U-Net ra đời trong paper *U-Net: Convolutional Networks for Biomedical Image Segmentation* (2015), ban đầu không phải để sinh ảnh mà để phân đoạn ảnh y sinh. Nhưng kiến trúc có những đặc điểm khiến nó rất hợp với sinh ảnh. Nó gồm các **convolution layer** (trượt kernel qua ảnh), **downsampling** (thu nhỏ feature map) và **upsampling** (phóng to lại). Đi xuống, ảnh nhỏ dần còn số kênh (độ sâu feature) tăng dần; đi lên thì ngược lại.
 
-![U-Net: chuỗi downsampling block rồi upsampling block](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/40-86m00s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart LR
+    subgraph OUT["UNet: A sequence of downsampling blocks, followed by a sequence of upsampling blocks"]
+        IMG["Image<br/>64 × 64 × 3"] --> D1
+        subgraph UN["U-Net"]
+            subgraph DB["Downsampling blocks"]
+                D1["D"] --> D2["D"] -- "..." --> D3["D"]
+            end
+            subgraph UB["Upsampling blocks"]
+                U1["U"] --> U2["U"] -- "..." --> U3["U"]
+            end
+            D3 --> U1
+        end
+        U3 --> PN["Predicted noise<br/>64 × 64 × 3"]
+        FM["Intermediate feature maps:<br/>32×32×128, 16×16×256, 8×8×512, 4×4×1024,<br/>8×8×512, 16×16×256, 32×32×128"] -.- UN
+    end
+```
 
 Theo dõi kích thước tensor qua U-Net trong hình:
 
@@ -523,7 +663,30 @@ U-Net gốc **không có điều kiện**. Để thêm văn bản, ta mã hoá v
 
 Paper **DiT** (*Scalable Diffusion Models with Transformers*, Peebles và Xie) chuyển từ model dựa trên convolution sang model **hoàn toàn dựa trên Transformer**. Các model gần đây đều dựa trên DiT thay cho U-Net, vì self-attention giúp ảnh chất lượng hơn nhiều, và Transformer **scale** tốt: càng nhiều dữ liệu, càng nhiều compute thì model càng tốt.
 
-![Kiến trúc DiT và bước Patchify](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/42-91m52s.jpg)
+```mermaid
+flowchart BT
+    subgraph RIGHT["Patchify"]
+        direction BT
+        II["Input image<br/>48 × 48"] --> DV
+        subgraph PAT[" "]
+            direction BT
+            DV["Divide"] --> FL["Flatten"] --> PR["Projection"]
+        end
+        PR --> SEQ["Sequence of patch embeddings<br/>1, 2, 3, ..., 9 (each of size c)"]
+        DV -.- G["3 × 3 patches"]
+        FL -.- F["16 × 16 --> 256"]
+    end
+    subgraph LEFT["DiT"]
+        direction BT
+        NI["Noisy image"] --> PA
+        subgraph DIT[" "]
+            direction BT
+            PA["Patchify"] --> PE["Positional Encoding"] --> TR["Transformer"] --> UP["Unpatchify"]
+        end
+        UP --> PN["Predicted noise"]
+        C["Conditions<br/>(e.g., text prompt)"] --> TR
+    end
+```
 
 Kiến trúc DiT đơn giản hoá, đọc từ dưới lên:
 
@@ -541,7 +704,21 @@ Kiến trúc DiT đơn giản hoá, đọc từ dưới lên:
 
 ## 11. Bước 3: huấn luyện diffusion
 
-![Training: forward process và backward process](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/43-94m00s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart TB
+    N["<b>Training</b><br/>1#46; Forward process<br/>2#46; Backward process"]
+    subgraph FP["Forward process"]
+        direction LR
+        F0["x<sub>0</sub>"] --> F1["x<sub>1</sub>"] -- "Noise addition<br/>..." --> F2["x<sub>t-1</sub>"] --> F3["x<sub>t</sub>"]
+    end
+    subgraph BP["Backward process"]
+        direction RL
+        B3["x<sub>t</sub>"] --> DMb["Diffusion<br/>Model"] --> B2["x<sub>t-1</sub>"] -- "Noise reduction<br/>..." --> B1["x<sub>1</sub>"] --> DMa["Diffusion<br/>Model"] --> B0["x<sub>0</sub>"]
+    end
+    N ~~~ FP
+    FP ~~~ BP
+```
 
 Dù dùng U-Net hay DiT, đầu vào và đầu ra đều giống nhau: ảnh nhiễu vào, ảnh (hoặc nhiễu) cùng kích thước ra. Huấn luyện bằng diffusion có hai quá trình:
 
@@ -550,7 +727,26 @@ Dù dùng U-Net hay DiT, đầu vào và đầu ra đều giống nhau: ảnh nh
 
 **Loss** của hầu hết diffusion model là **MSE** giữa nhiễu thật (ground truth) và nhiễu dự đoán, tính trên từng pixel.
 
-![Training loop cho mỗi cặp dữ liệu](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/44-99m20s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart TB
+    L["<b>For each training pair:</b><br/>1#46; Noise addition: Randomly sample a timestep and use it to add noise to the input video.<br/>2#46; Preparation of conditioning signals<br/>3#46; Noise prediction: The model receives the noisy image as input and predicts the added noise<br/>4#46; Loss calculation: MSE between the actual noise and the predicted noise"]
+    subgraph LOOP["Training loop"]
+        direction LR
+        DS["<b>Training dataset</b><br/>ID 1: [image], caption #quot;A boat in an ocean#quot;<br/>ID 2: ..."] --> FWD["Forward<br/>Process"]
+        TS["Timestep<br/>Sampling"] -- "t=800" --> FWD
+        FWD -- "1#46; Noise addition" --> NIMG["Noised image<br/>at t=800"]
+        NIMG --> DM["Diffusion<br/>Model"]
+        DM -- "3#46; Noise prediction" --> PN["[predicted noise]"]
+        T8["t=800"] --> TE["Timestep<br/>Encoder"]
+        CAP["A boat in an<br/>ocean"] --> TXE["Text<br/>Encoder"]
+        TE -- "2#46; Preparation of<br/>conditioning signals" --> DM
+        TXE --> DM
+        FWD -.- EQ["[image] + [noise] = [noised image]"]
+        EQ <-- "4#46; Loss calculation" --> PN
+    end
+    L ~~~ LOOP
+```
 
 Với mỗi cặp (ảnh, caption) trong dữ liệu, một bước huấn luyện gồm bốn việc:
 
@@ -565,7 +761,15 @@ Lặp vòng này trên toàn bộ dữ liệu, model sẽ giỏi dự đoán nhi
 
 ## 12. Bước 4: diffusion sampling
 
-![Sampling: từ x_999 đến x_0](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/45-102m32s.jpg)
+```mermaid
+flowchart LR
+    subgraph S["Sampling"]
+        direction LR
+        RNS["Random Noise<br/>Sampler"] --> X999["x<sub>999</sub>"] --> DM1["Diffusion<br/>Model"] --> X998["x<sub>998</sub>"] -- "..." --> DM2["Diffusion<br/>Model"] --> X0["x<sub>0</sub>"]
+        P1["Input text<br/>prompt"] --> DM1
+        P2["Input text<br/>prompt"] --> DM2
+    end
+```
 
 Sau khi huấn luyện, sampling khá đơn giản và là một **quá trình lặp**:
 
@@ -585,7 +789,14 @@ Vì khi huấn luyện timestep lấy trong khoảng 0 đến 1000, sampling tru
 
 ## 13. Đánh giá model text-to-image
 
-![Evaluation: image quality, image diversity, image-text alignment](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/46-105m44s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart LR
+    subgraph E["Evaluation"]
+        direction TB
+        A["#45; Image quality"] ~~~ B["#45; Image diversity"] ~~~ C["#45; Image-text alignment"]
+    end
+```
 
 Đánh giá một model T2I theo ba khía cạnh:
 
@@ -595,7 +806,20 @@ Vì khi huấn luyện timestep lấy trong khoảng 0 đến 1000, sampling tru
 
 ### Inception Score (IS)
 
-![Inception Score: năm bước](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/47-108m56s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart TB
+    N["<b>Image quality and diversity: Inception score (IS)</b><br/>1- Generating images<br/>2- Computing class probabilities<br/>3- Calculating the marginal distribution<br/>4- Computing KL divergence<br/>5- Calculating the Inception score"]
+    subgraph FLOW[" "]
+        direction LR
+        M["Model"] -- "(1)" --> IMGS["[generated<br/>images]"]
+        IMGS -- "(2)" --> INC["Inception<br/>V3"] --> PROB["[class probability<br/>histogram<br/>per image]"]
+        PROB -- "(3)" --> MARG["Marginal<br/>distribution"]
+        MARG -- "(4) KL-divergence" --> KL["KL(image histogram, marginal) = Score<br/>KL(image histogram, marginal) = Score<br/>...<br/>KL(image histogram, marginal) = Score"]
+        KL -- "(5)" --> IS["Inception<br/>score"]
+    end
+    N ~~~ FLOW
+```
 
 IS đo cả chất lượng và độ đa dạng, gồm năm bước:
 
@@ -607,7 +831,24 @@ IS đo cả chất lượng và độ đa dạng, gồm năm bước:
 
 ### FID
 
-![FID: so sánh thống kê feature của ảnh giả và ảnh thật](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/48-112m08s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart TB
+    N["<b>FID</b><br/>1- Generating images<br/>2- Extracting features<br/>3- Calculating mean and covariance<br/>4- Computing Fréchet distance"]
+    subgraph FLOW[" "]
+        direction LR
+        M["Model"] -- "(1)" --> FI["Fake images"]
+        FI -- "(2)" --> INC["Inception<br/>V3"]
+        RI["Real images"] --> INC
+        INC --> FF["Fake image<br/>features"]
+        INC --> RF["Real image<br/>features"]
+        FF -- "(3)" --> FS["Fake mean<br/>Fake covariance"]
+        RF -- "(3)" --> RS["Real mean<br/>Real covariance"]
+        FS -- "(4)" --> FID["FID score"]
+        RS -- "(4)" --> FID
+    end
+    N ~~~ FLOW
+```
 
 **FID** cũng đo chất lượng và độ đa dạng, cũng dựa vào Inception V3, nhưng **so với ảnh thật**:
 
@@ -620,7 +861,25 @@ Khác với IS (càng cao càng tốt), FID là khoảng cách nên **càng th�
 
 ### Image-text alignment
 
-![Dùng CLIP để đo mức độ khớp giữa ảnh và văn bản](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/49-113m12s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart LR
+    subgraph OUT["Image-text alignment: Use a pre-trained model like CLIP to measure alignment"]
+        T1["A boat on an ocean"] --> TE
+        T2["A boat in lake"] --> TE
+        T3["A train in city"] --> TE
+        IMG["[image of a boat<br/>on an ocean]"] --> IE
+        subgraph CLIP["CLIP model"]
+            TE["Text<br/>Encoder"]
+            IE["Image<br/>Encoder"]
+        end
+        TE --> V["[text embedding] × 3"]
+        IE --> V4["[image embedding]"]
+        V -.-> ES
+        V4 -.-> ES
+        ES["<b>Embedding space</b><br/>points for the image, #quot;A boat on an ocean#quot; and #quot;A boat in lake#quot; lie close together;<br/>the point for #quot;A train in city#quot; lies apart"]
+    end
+```
 
 Metric phổ biến là **CLIP similarity score**. CLIP có text encoder và image encoder được huấn luyện để dùng chung một không gian embedding (xem [tuần 2](02-1-ly-thuyet-finetune-prompt-rag.md)). Với mỗi prompt, ta lấy ảnh do model sinh ra, ánh xạ cả hai vào không gian embedding và đo khoảng cách: gần thì khớp cao, xa thì ảnh không đúng prompt. Trong hình, ảnh chiếc thuyền nằm gần "A boat on an ocean" và "A boat in lake", xa "A train in city".
 
@@ -632,7 +891,13 @@ Metric phổ biến là **CLIP similarity score**. CLIP có text encoder và ima
 
 Ngay sau thành công của diffusion với ảnh, paper **Video Diffusion Models** của Google mở rộng U-Net cho dữ liệu video. Kết quả lúc đó ấn tượng nhưng ngày nay trông khá đơn giản.
 
-![Các model text-to-video hiện có](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/51-115m20s.jpg)
+```mermaid
+flowchart TB
+    subgraph TV["Text-to-video existing models"]
+        direction LR
+        GV["<b>Google Veo</b><br/>Veo 3"] ~~~ OS["<b>OpenAI's Sora</b><br/>OpenAI Sora"] ~~~ O["Kling<br/>Wan<br/>Seedance<br/>..."]
+    end
+```
 
 Tương tự ảnh, các công ty bắt đầu xây và cải tiến dòng text-to-video riêng:
 
@@ -666,19 +931,62 @@ Sora chỉ đứng thứ 10, không còn thuộc nhóm tiên tiến nhất. Các
 
 ## 15. Từ ảnh sang video: latent diffusion và compression network
 
-![Text-to-video input and output](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/54-120m40s.jpg)
+```mermaid
+flowchart TB
+    subgraph L["Text-to-video input and output"]
+        direction LR
+        P["#quot;A dog playing fetch in a<br/>park on a sunny day#quot;<br/><br/>Text prompt"] --> SYS["Text-to-Video<br/>System"] --> GV["Generated video"]
+    end
+    EQ(["=="])
+    subgraph R[" "]
+        direction LR
+        P1["Text prompt"] --> TI["Text-to-Image<br/>System"] --> I1["[one image]"]
+        P2["Text prompt"] --> TVS["Text-to-Video<br/>System"] --> V2["[video]"]
+        V2 --- FR["120 frames"]
+        FR -.-> EXP["Expensive"]
+    end
+    L ~~~ EQ
+    EQ ~~~ R
+```
 
 Text-to-video rất giống text-to-image: đầu vào là prompt ("A dog playing fetch in a park on a sunny day"), đầu ra là video, tức một **chuỗi frame** (ví dụ 120 frame). T2I sinh một ảnh, còn T2V phải sinh hàng trăm ảnh nên **đắt hơn rất nhiều**. Về bản chất vẫn là bài toán sinh (chuỗi) ảnh, nên phần lớn kiến trúc và chi tiết huấn luyện giữ nguyên như diffusion cho ảnh. Phần này tập trung vào những gì **khác**.
 
 ### Latent Diffusion Model (LDM)
 
-![Latent Diffusion Model: làm việc trong latent space](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/55-121m44s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart LR
+    subgraph OUT["Latent Diffusion Model (LDM): operate in a lower-dimensional latent space rather than directly in the pixel space."]
+        OV["Original video"] -- "Compression" --> LAT
+        subgraph LS["Latent space"]
+            LAT["Latent<br/>representations"] -- "+ noise" --> LDM["Latent<br/>Diffusion<br/>Model"] --> PN["Predicted<br/>noise"]
+        end
+    end
+```
 
 Ý tưởng khác biệt chính trong text-to-video là **latent diffusion model**: thay vì làm việc trong **pixel space**, ta làm việc trong một **latent space ít chiều hơn**. Video gốc được nén (compression) thành latent representation, thêm nhiễu, và latent diffusion model dự đoán nhiễu trong latent space. Việc này quan trọng vì video có rất nhiều dư thừa: các pixel lân cận thường giống nhau, hai frame liền nhau cũng rất giống nhau.
 
 ### Compression network
 
-![Compression network: visual encoder và visual decoder](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/56-123m52s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart TB
+    N["<b>Compression network</b><br/>a neural network that maps video pixels to a latent space."]
+    subgraph A[" "]
+        direction LR
+        OV["Original video"] --> VE["Visual<br/>Encoder"] --> LAT["Latent<br/>representation"] --> VD["Visual<br/>Decoder"] --> RV["Reconstructed video"]
+    end
+    subgraph B[" "]
+        direction LR
+        RAW["input: a raw video<br/>120 × 1280 × 720"] --> VE2["Visual<br/>Encoder"] --> OUT["15 × 160 × 90"]
+        RAW -.-> PX1["110,592,000<br/>pixels"]
+        OUT -.-> PX2["216,000<br/>pixels"]
+    end
+    NOTE["output: a compressed latent representation,<br/>reducing both its frame count (temporal dimension)<br/>and its resolution (spatial dimensions).<br/><br/>==> 512 times more efficient"]
+    N ~~~ A
+    A ~~~ B
+    B ~~~ NOTE
+```
 
 Compression network là một neural network ánh xạ pixel video vào latent space, gồm hai phần:
 
@@ -702,7 +1010,20 @@ Diffusion model chỉ phải xử lý lượng dữ liệu nhỏ hơn khoảng *
 
 Huấn luyện diffusion model trong latent space cũng có bốn bước: data preparation, model architecture, training và sampling, và chồng lấn nhiều với text-to-image. Các mục 16 đến 19 chỉ tập trung vào phần khác biệt.
 
-![Data preparation cho video](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/57-128m08s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart TB
+    N["<b>Data preparation</b><br/>#45; Filter inappropriate videos<br/>#45; Standardize videos<br/>#45; Precompute video representations in the latent space"]
+    F["<b>Filtering:</b><br/>#45; Filter inappropriate videos<br/>#45; Remove low-quality or short videos<br/>#45; Remove duplicated videos (deduplication)<br/>#45; Remove harmful videos"]
+    S["<b>Standardizing:</b><br/>#45; Adjust video length: Split longer videos into five-second clips<br/>#45; Standardize frame rate: Re-encode the videos to a fixed FPS<br/>#45; Adjust video dimensions: Resize and crop videos to a standard size"]
+    subgraph PIPE["Data preparation pipeline"]
+        direction LR
+        O["Original training videos"] -- "Filtering" --> V1["[videos]"] -- "Standardizing" --> V2["[videos]"] -- "Precomputing<br/>latents" --> LT["[latents]"] --> ST[("Storage")]
+    end
+    N ~~~ F
+    F ~~~ S
+    S ~~~ PIPE
+```
 
 Dữ liệu là các cặp **caption và video**. Pipeline: original training videos → **Filtering** → **Standardizing** → **Precomputing latents** → **Storage**.
 
@@ -727,19 +1048,67 @@ Dữ liệu là các cặp **caption và video**. Pipeline: original training vi
 
 ## 17. Mở rộng DiT cho video
 
-![Model architecture: cùng DiT có thể mở rộng cho video](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/58-131m20s.jpg)
+```mermaid
+flowchart BT
+    subgraph MA["Model architecture: Same DiT can be extended to work with video inputs"]
+        direction BT
+        NI["Noisy image"] --> PA
+        subgraph DIT["DiT"]
+            direction BT
+            PA["Patchify"] --> PE["Positional Encoding"] --> TR["Transformer"] --> UP["Unpatchify"]
+        end
+        UP --> PN["Predicted noise"]
+        C["Conditions<br/>(e.g., text prompt)"] --> TR
+    end
+```
 
 Vài công trình đầu mở rộng U-Net cho video bằng cách chèn thêm các layer liên quan đến video, nhưng vì DiT đã thành kiến trúc chuẩn nên ở đây ta tập trung vào DiT. Video là chuỗi ảnh nên là dữ liệu **3D** (thêm chiều thời gian). Cần sửa ba chỗ: patchify, positional encoding và unpatchify.
 
 ### Sửa patchify
 
-![Modify patchify: từ patch vuông sang patch khối](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/59-132m24s.jpg)
+```mermaid
+flowchart BT
+    subgraph VIDS["Modify patchify: video"]
+        direction BT
+        V["Video"] --> D2
+        subgraph P2["Patchify"]
+            direction BT
+            D2["Divide"] --> F2["Flatten"] --> PR2["Projection"]
+        end
+        PR2 --> E2["Patch embedding<br/>c × 18"]
+        D2 -.- G2["3 × 3 × 2 cubes"]
+    end
+    subgraph IMGS["Modify patchify: image"]
+        direction BT
+        I["Image"] --> D1
+        subgraph P1["Patchify"]
+            direction BT
+            D1["Divide"] --> F1["Flatten"] --> PR1["Projection"]
+        end
+        PR1 --> E1["Patch embedding<br/>c × 9"]
+        D1 -.- G1["3 × 3 patches"]
+    end
+```
 
 Với ảnh, Divide chia thành patch 2D, Flatten duỗi mỗi patch, Projection chiếu về kích thước mong muốn. Với video, Divide chia theo **cả không gian lẫn thời gian**, nên mỗi patch là một **khối lập phương** (cube). Khối đó vẫn duỗi được thành vector 1D, và từ đây mọi thứ giống ảnh. Khác biệt duy nhất là **độ dài chuỗi**: ảnh có 9 patch thì chuỗi dài 9, còn video trong ví dụ có 3 × 3 × 2 = **18** patch.
 
 ### Sửa positional encoding
 
-![Modify positional encoding: 2D/1D cho ảnh, 3D/1D cho video](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/60-134m32s.jpg)
+```mermaid
+flowchart BT
+    subgraph VID["Positional encoding function: video"]
+        direction BT
+        C["1,1,1 | 1,1,2 | 1,1,3<br/>1,2,1 | 1,2,2 | 1,2,3<br/>...<br/><br/>3D encoding<br/>of a video"] --> FC["F(i, j, k) -> v<sub>i,j,k</sub>"]
+        D["1 | 2 | 3<br/>4 | 5 | 6<br/>...<br/><br/>1D encoding<br/>of a video"] --> FD["F(i) -> v<sub>i</sub>"]
+    end
+    subgraph IMG["Positional encoding function: image"]
+        direction BT
+        A["1,1 | 1,2 | 1,3<br/>2,1 | 2,2 | 2,3<br/>3,1 | 3,2 | 3,3<br/><br/>2D encoding<br/>of an image"] --> FA["F(i, j) -> v<sub>i,j</sub>"]
+        B["1 | 2 | 3<br/>4 | 5 | 6<br/>7 | 8 | 9<br/><br/>1D encoding<br/>of an image"] --> FB["F(i) -> v<sub>i</sub>"]
+    end
+    classDef fn fill:#f9c6cf,stroke:#b55,color:#000
+    class FA,FB,FC,FD fn
+```
 
 Ta cần một hàm ánh xạ vị trí thành vector (có thể là hàm cố định hoặc hàm học được). Có nhiều cách thiết kế:
 
@@ -758,7 +1127,17 @@ Sau ba thay đổi này, cùng một DiT hỗ trợ được cả đầu vào 2D
 
 ## 18. Huấn luyện model video và các thách thức
 
-![Training video diffusion và các thách thức](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/61-137m44s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart LR
+    subgraph T["Training"]
+        A["Very similar to training an image diffusion model.<br/><br/>For each training pair:<br/>#45; Noise addition<br/>#45; Noise prediction<br/>#45; Loss calculation"]
+    end
+    subgraph C["Training challenges"]
+        B["#45; Lack of large-scale video-text data<br/>#45; Computational cost of high-resolution video generation"]
+    end
+    T ~~~ C
+```
 
 Huấn luyện **rất giống** huấn luyện diffusion cho ảnh: với mỗi cặp dữ liệu, thêm nhiễu vào video, model dự đoán nhiễu, tính loss (MSE) và optimizer cập nhật tham số DiT. Nhưng chiều thời gian làm chuỗi rất dài, kéo theo hai thách thức:
 
@@ -767,7 +1146,24 @@ Huấn luyện **rất giống** huấn luyện diffusion cho ảnh: với mỗi
 
 ### Giải pháp cho thiếu dữ liệu
 
-![Lack of large-scale video-text data: huấn luyện trên cả ảnh và video](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/62-138m48s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart TB
+    N["<b>Lack of large-scale video-text data</b><br/>Train on both images and videos"]
+    subgraph S1["Strategy 1"]
+        direction LR
+        IT1[("Image–text<br/>pairs")] --> TR["Training"]
+        VT1[("Video–text<br/>pairs")] --> TR
+        TR --> VM1(["Video<br/>DiT Model"])
+    end
+    subgraph S2["Strategy 2"]
+        direction LR
+        IT2[("Image–text<br/>pairs")] --> PT["Pretraining"] --> IM(["Image<br/>DiT Model"]) --> FT["Finetuning"] --> VM2(["Video<br/>DiT Model"])
+        VT2[("Video–text<br/>pairs")] --> FT
+    end
+    N ~~~ S1
+    S1 ~~~ S2
+```
 
 Huấn luyện trên **cả ảnh lẫn video**. Làm được vì ảnh có thể coi là video chỉ có một frame.
 
@@ -776,7 +1172,16 @@ Huấn luyện trên **cả ảnh lẫn video**. Làm được vì ảnh có th�
 
 ### Giải pháp cho chi phí tính toán
 
-![More efficient training: LDM, super-resolution và distributed training](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/63-140m56s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart TB
+    N["<b>More efficient training</b><br/>#45; Employ an LDM-based approach<br/>#45; Precompute video representations:<br/>#45; Utilize a spatial super-resolution model:<br/>#45; Utilize a temporal super-resolution model:<br/>#45; Use distributed training"]
+    LDM["Latent<br/>Diffusion Model<br/>(DiT)"] -- "(1) Generated video (latent space): 40 × 23 × 8" --> VD["Visual<br/>Decoder"]
+    VD -- "(2) Generated video (pixel space): 320 × 180 × 60" --> SSR["Spatial<br/>Super-Resolution<br/>(4X upsampling)"]
+    SSR -- "(3) 1280 × 720 × 60" --> TSR["Temporal<br/>Super-Resolution<br/>(2X upsampling)"]
+    TSR -- "(4)" --> FV["Final video<br/>1280 × 720 × 120"]
+    N ~~~ LDM
+```
 
 - **Dùng LDM:** huấn luyện compression network (VAE) và chỉ huấn luyện diffusion model trong latent space.
 - **Precompute video representations** trong bước chuẩn bị dữ liệu, không tính latent lúc huấn luyện.
@@ -795,7 +1200,19 @@ Ghép lại, pipeline sinh video hiệu quả trông như sau:
 
 ## 19. Sinh video
 
-![Generation: khử nhiễu trong latent space rồi decode ra pixel](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/64-143m04s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart TB
+    N["<b>Generation</b><br/>1- Iteratively denoises the sample until a fully denoised video representation in the latent space is obtained<br/>2- Decode the denoised latents to pixel space"]
+    subgraph FLOW[" "]
+        direction LR
+        RN["Random<br/>latent noise"] --> L1["Latent<br/>Diffusion<br/>Model"] --> L2["Latent<br/>Diffusion<br/>Model"] -- "..." --> L3["Latent<br/>Diffusion<br/>Model"] --> DL["Denoised<br/>latents"] --> VD["Visual<br/>Decoder"] --> GV["Generated video"]
+        TE1["a dog walking outside<br/>--> Text Encoder"] --> L1
+        TE2["a dog walking outside<br/>--> Text Encoder"] --> L2
+        TE3["a dog walking outside<br/>--> Text Encoder"] --> L3
+    end
+    N ~~~ FLOW
+```
 
 Quá trình sinh gần như không đổi so với text-to-image, chỉ khác là nhiễu ngẫu nhiên giờ là **3D** và nằm trong **latent space** (không gian mà diffusion model được huấn luyện):
 
@@ -810,7 +1227,27 @@ Nếu muốn video độ phân giải cao hơn, nối tiếp (cascade) thêm cá
 
 ## 20. Thiết kế một hệ thống sinh video hoàn chỉnh
 
-![ML System Design cho một hệ thống như Sora](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/65-146m16s.jpg)
+```mermaid
+flowchart TB
+    subgraph SD["ML System Design"]
+        U(("User"))
+        U <-- "(1) Type prompt" --> AC["Prompt<br/>Auto-Complete"]
+        U -- "(2) Submit prompt" --> PSS["Prompt Safety<br/>Service"]
+        PSS --> S1{"Safe?"}
+        S1 -- "Yes (3a)" --> PE["Prompt<br/>Enhancer"]
+        S1 -- "No (3b)" --> RJ1["Reject<br/>request"]
+        PE -- "(4)" --> VG["Video<br/>Generator"]
+        VG <-- "(5a)" --> TE(["Text<br/>Encoder"])
+        VG <-- "(5b)" --> LDM(["LDM"])
+        VG -- "(6)" --> VD["Visual<br/>Decoder"]
+        VD -- "(7)" --> HD["Harm<br/>Detector"]
+        HD --> S2{"Safe?"}
+        S2 -- "Yes (8a)" --> SSR["Spatial<br/>Super-Resolution"]
+        S2 -- "No (8b)" --> RJ2["Reject<br/>request"]
+        SSR -- "(9)" --> TSR["Temporal<br/>Super-Resolution"]
+        TSR -- "(10)" --> OUT["Generated<br/>video"]
+    end
+```
 
 Model latent diffusion chỉ là **một thành phần nhỏ** trong toàn bộ hệ thống như Sora (điều này cũng đúng với hệ thống text-to-image). Các bước khi người dùng nhập prompt:
 

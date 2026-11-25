@@ -357,7 +357,19 @@ Vòng lặp dừng khi đạt số lần lặp tối đa `K` hoặc khi LLM xu�
 
 Project không tự viết vòng lặp này, vì thực tế các bạn sẽ dùng một thư viện đáng tin cậy hơn. Đó là việc của Bước 7.
 
-![Sơ đồ phần mềm đứng giữa LLM và tool](tai-lieu/03-2-project-agent-hoi-web/slides/38-123m20s.jpg)
+```mermaid
+sequenceDiagram
+    participant S as Software
+    participant L as LLM
+    participant A as Add.py<br/>def add(x, y):<br/>return x + y
+    Note left of S: System prompt<br/>You can use a tool called add to add two<br/>numbers. It takes two inputs: number 1 and<br/>number 2. It returns their sum. Use it like this:<br/><br/>#lt;tool#gt;<br/>add(n1, n2)<br/>#lt;/tool#gt;<br/><br/>Just replace n1 and n2 with the numbers you<br/>want to add.
+    Note left of S: User prompt<br/>What is 1482493 + 183753
+    S->>L: system prompt + user prompt
+    L->>S: The answer is<br/>#lt;tool#gt;<br/>add(1482493, 183753)<br/>#lt;/tool#gt;
+    S->>A: add(1482493, 183753)
+    A->>S: 1666246
+    Note left of S: The answer is 1666246
+```
 
 *Agent chính là ô Software: nó đứng giữa LLM và các tool và chỉ làm việc điều phối.*
 
@@ -694,7 +706,19 @@ Khi tool thay đổi, các bạn phải cập nhật agent: cập nhật tool n�
 
 ### MCP server có hàng nghìn method thì có phải đọc hết tài liệu?
 
-![servers.json: giới thiệu MCP server cho LLM](tai-lieu/03-2-project-agent-hoi-web/slides/33-99m28s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 600}}}%%
+flowchart LR
+    subgraph S3["3#46; Introduce tools (MCP servers) to your LLM"]
+        direction TB
+        L["LLM"] <---> SW["Software"]
+        SW <---> J1["<div style='text-align:left'>#quot;mcpServers#quot;: {<br/>&nbsp;&nbsp;#quot;github#quot;: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;command#quot;: #quot;npx#quot;,<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;args#quot;: [#quot;-y#quot;, #quot;@modelcontextprotocol/server-github#quot;],<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;env#quot;: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#quot;GITHUB_TOKEN#quot;: #quot;#lt;YOUR_TOKEN#gt;#quot;<br/>&nbsp;&nbsp;&nbsp;&nbsp;}<br/>&nbsp;&nbsp;}<br/>}</div><i>servers.json</i>"]
+    end
+    subgraph S4["4#46; Easily add, remove, or update tools"]
+        J2["<div style='text-align:left'>#quot;mcpServers#quot;: {<br/>&nbsp;&nbsp;#quot;github#quot;: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;command#quot;: #quot;npx#quot;,<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;args#quot;: [#quot;-y#quot;, #quot;@modelcontextprotocol/server-github#quot;],<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;env#quot;: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#quot;GITHUB_TOKEN#quot;: #quot;#lt;YOUR_TOKEN#gt;#quot;<br/>&nbsp;&nbsp;&nbsp;&nbsp;}<br/>&nbsp;&nbsp;}<br/>&nbsp;&nbsp;#quot;slack#quot;: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;...<br/>&nbsp;&nbsp;}<br/>&nbsp;&nbsp;#quot;get_weather#quot;: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;...<br/>&nbsp;&nbsp;}<br/>}</div><i>servers.json</i>"]
+    end
+    S3 ~~~ S4
+```
 
 Dù dùng MCP thì cuối cùng vẫn có một file cấu hình như `servers.json`, và luôn phải có cách cho LLM biết có những hàm nào, mô tả ra sao; nếu không, LLM chỉ đoán được từ tên. Việc các bạn phải làm tuỳ vai trò:
 
@@ -703,7 +727,7 @@ Dù dùng MCP thì cuối cùng vẫn có một file cấu hình như `servers.j
 
 ![README của một Slack MCP server](tai-lieu/03-2-project-agent-hoi-web/slides/34-99m52s.jpg)
 
-*Ví dụ README của một Slack MCP server trên GitHub, có bảng biến môi trường cấu hình.* Xem thêm mục "MCP: Model Context Protocol" ở [bài giảng tuần 3](03-1-ly-thuyet-agent.md).
+*Ví dụ trang README của một Slack MCP server trên GitHub (bên dưới README có hướng dẫn cài đặt và các biến môi trường cấu hình).* Xem thêm mục "MCP: Model Context Protocol" ở [bài giảng tuần 3](03-1-ly-thuyet-agent.md).
 
 ### Đăng ký MCP server làm tool thế nào? Server đổi tool thì sao?
 
@@ -711,7 +735,40 @@ Cách đăng ký thường giống nhau và tuỳ client host; ví dụ Anthropi
 
 ### Vì sao MCP giảm tích hợp từ N×M xuống N+M?
 
-![After MCP: M + N integrations](tai-lieu/03-2-project-agent-hoi-web/slides/42-144m48s.jpg)
+```mermaid
+---
+title: After MCP
+---
+flowchart RL
+    R(["== M + N integrations"])
+    SL["Slack"]
+    GD["Google Drive"]
+    DB[("Database")]
+    subgraph MCP[" "]
+        direction TB
+        S1["Slack<br/>MCP Server"]
+        S2["Drive<br/>MCP Server 1"]
+        S3["Drive<br/>MCP Server 2"]
+        S4["DB<br/>MCP Server"]
+    end
+    C1["Company 1<br/>tools"]
+    C2["Company 2<br/>tools"]
+    CD["..."]
+    CN["Company N<br/>tools"]
+    R ~~~ GD
+    SL <--> S1
+    GD <--> S2
+    GD <--> S3
+    DB <--> S4
+    S1 -- "MCP Protocol" --> C1
+    S3 -- "MCP Protocol" --> C1
+    S2 --> C2
+    S3 ~~~ CD
+    S2 --> CN
+    S4 --> CN
+    style MCP stroke-dasharray: 5 5
+    style CD fill:#fff,stroke:#fff
+```
 
 Câu hỏi hay gặp: mỗi công ty vẫn phải viết MCP client, sao không vẫn là N×M?
 

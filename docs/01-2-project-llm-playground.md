@@ -374,7 +374,29 @@ Shape `(1, 8, 768)` gồm: 1 ví dụ, 8 token, mỗi token là vector 768 chi�
 
 ### Bức tranh toàn cảnh của Transformer decoder-only
 
-![Sơ đồ Transformer decoder-only: tokenization, embedding, các block, linear, xác suất token tiếp theo](tai-lieu/01-2-project-llm-playground/slides/14-78m40s.jpg)
+```mermaid
+flowchart BT
+    IN["Hi how are"] --> TOK["Tokenization"]
+    TOK --> EMB["Embedding layer"]
+    EMB --> INSEQ[/"Input sequence"/]
+    subgraph STACK[" "]
+        direction BT
+        subgraph B1["Transformer block 1"]
+            direction BT
+            A1["Multi-head Attention"] ~~~ F1["Feed Forward"]
+        end
+        subgraph BN["Transformer block N"]
+            direction BT
+            AN["Multi-head Attention"] ~~~ FN["Feed Forward"]
+        end
+        B1 -.- BN
+    end
+    INSEQ --> B1
+    BN --> OUTSEQ[/"Output sequence"/]
+    OUTSEQ --> LIN["Linear"]
+    LIN --> P(["next token probabilities"])
+    NOTE(["map back to vocabulary"]) -.-> LIN
+```
 
 *Luồng dữ liệu: văn bản → tokenizer → embedding → N block Transformer → linear layer cuối → xác suất của token tiếp theo.*
 
@@ -648,7 +670,18 @@ for batch_ids in ids:                 # mỗi lần lấy một đoạn, ví d�
 
 ### Vocabulary chỉ 50K–200K token, sao dữ liệu huấn luyện lại có 15 nghìn tỷ token?
 
-![Các bộ dữ liệu C4, Dolma, RefinedWeb, FineWeb và pipeline xử lý của FineWeb](tai-lieu/01-2-project-llm-playground/slides/23-98m48s.jpg)
+```mermaid
+flowchart TB
+    DS["<b>Datasets:</b><br/>C4<br/>Dolma<br/>RefinedWeb<br/>FineWeb"]
+    subgraph PIPE["The FineWeb pipeline"]
+        direction LR
+        U["URL Filtering"] --> TE["Text Extraction"] --> LF["Language Filtering"] --> GF["Gopher Filtering"]
+        GF --> MH["MinHash dedup"] --> C4["C4 Filters"] --> CF["Custom Filters"] --> PII["PII Removal"]
+    end
+    FW["<b>FineWeb</b><br/>- 44 TB disk space<br/>- 15 trillion tokens"]
+    DS ~~~ PIPE
+    PIPE ~~~ FW
+```
 
 Hai con số này khác nhau về bản chất:
 

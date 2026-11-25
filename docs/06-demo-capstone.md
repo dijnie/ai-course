@@ -100,7 +100,17 @@ Mỗi câu trả lời gồm câu SQL đã sinh, bảng kết quả và đoạn 
 
 ### 2.2. Kiến trúc và tech stack
 
-![README: kiến trúc SQL Generator, Schema Embedder, Database Manager, Insights Engine](tai-lieu/06-demo-capstone/slides/06-23m52s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 520}}}%%
+flowchart TB
+    SG["<b>SQL Generator</b><br/>1#46; Receive natural language question<br/>2#46; Query Vector DB for relevant schema (RAG)<br/>-> Retrieve table schemas, relationships, examples<br/>3#46; Construct prompt with schema context<br/>4#46; Call OpenAI GPT-4 to generate SQL<br/>5#46; Validate SQL syntax<br/>6#46; ReAct Retry: If validation fails -><br/>Plan -> Action -> Observation -> Output framework"]
+    SE["<b>Schema Embedder</b><br/>(RAG Component)<br/><br/>Vector Store (ChromaDB):<br/>• DB-level descriptions<br/>• Table schemas + column desc<br/>• Column types & constraints<br/>• Table relationships<br/>• Sample queries per table<br/>• Common JOIN patterns<br/>• Business metrics context<br/><br/>Chunking Strategy:<br/>• Semantic chunks by table<br/>• Query examples as separate docs<br/>• Join patterns for multi-table<br/><br/>Embeddings (text-embedding-3)"]
+    DM["<b>Database Manager</b><br/>• Execute SQL<br/>• Return results<br/>• Validate<br/>• ReAct Retry:<br/>If execution fails -><br/>Fix runtime errors"]
+    IE["<b>Insights Engine</b><br/>• Analyze data<br/>• Find patterns<br/>• Generate text"]
+    SG --> SE
+    SG --> DM
+    DM --> IE
+```
 
 Luồng xử lý một câu hỏi:
 
@@ -207,7 +217,25 @@ Câu trả lời có trích dẫn (ví dụ "10-K Item 8"), phần business cont
 
 ### 4.2. Kiến trúc phiên bản 1: RAG đơn giản
 
-![Architecture v1.0: Simple RAG Pipeline](tai-lieu/06-demo-capstone/slides/12-47m44s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 520}}}%%
+flowchart LR
+    subgraph V1["Architecture Evolution: v1.0 - Simple RAG Pipeline"]
+        direction TB
+        U["<b>User Query</b>"]
+        R["<b>Single RAG Agent</b><br/>Embed -> Search -> Generate"]
+        O["<b>Response + Citations</b>"]
+        U --> R --> O
+    end
+    subgraph SIDE[" "]
+        direction TB
+        D["Debug Panel"]
+        L["<b>Limitations:</b><br/>[x] No conversation memory<br/>[x] Single agent does everything<br/>[x] Simple text output only"]
+        S["<b>Stack:</b><br/>FastAPI • Qdrant • Ollama<br/>llama3.1:8b • nomic-embed-text"]
+        D ~~~ L ~~~ S
+    end
+    V1 ~~~ SIDE
+```
 
 - Luồng: User Query → **một RAG agent duy nhất** (Embed → Search → Generate) → Response + Citations, có Debug Panel.
 - **Giới hạn:** không có conversation memory (hỏi tiếp "iPhone revenue bao nhiêu?" thì không biết là đang nói về Apple), một agent làm mọi việc, output chỉ là text đơn giản.
@@ -215,7 +243,41 @@ Câu trả lời có trích dẫn (ví dụ "10-K Item 8"), phần business cont
 
 ### 4.3. Kiến trúc phiên bản 2: multi-agent có checkpointing
 
-![Architecture v2.0: Multi-Agent with Checkpointing](tai-lieu/06-demo-capstone/slides/13-51m04s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+flowchart TB
+    subgraph ARCH["Architecture v2.0: Multi-Agent with Checkpointing"]
+        direction LR
+        subgraph FE["Frontend (React + Vite)"]
+            fe["• Chat UI with streaming<br/>• Session management"]
+        end
+        subgraph BE["Backend (FastAPI + LangGraph)"]
+            direction TB
+            subgraph R1[" "]
+                direction LR
+                LA["<b>Lead Agent</b><br/>Orchestration"] ~~~ PL["<b>Planner</b><br/>Deterministic"]
+            end
+            subgraph R2[" "]
+                direction LR
+                RA["<b>RAG Agent</b><br/>Vector Search"] ~~~ SY["<b>Synthesizer</b><br/>Structured Output"]
+            end
+            CP["<b>PostgreSQL Checkpointer</b><br/>Conversation Memory"]
+            R1 ~~~ R2 ~~~ CP
+        end
+        subgraph DL["Data Layer"]
+            direction TB
+            PG["<b>PostgreSQL</b><br/>Metadata"]
+            QD["<b>Qdrant</b><br/>768-dim vectors"]
+            OL["<b>Ollama</b><br/>llama3.1:8b"]
+            PG ~~~ QD ~~~ OL
+        end
+        FE ~~~ BE ~~~ DL
+    end
+    KI["<b>Key Improvements:</b><br/>[+] Checkpointing • [+] Multi-Agent • [+] Deterministic Planning (40% faster) • [+] Structured JSON Output"]
+    ARCH ~~~ KI
+    style R1 fill:none,stroke:none
+    style R2 fill:none,stroke:none
+```
 
 | Lớp | Thành phần |
 |---|---|
@@ -227,7 +289,35 @@ Cải tiến chính: checkpointing, multi-agent, deterministic planning (nhanh h
 
 **Checkpointing của LangGraph** lưu trạng thái của graph ở mỗi bước. Nhờ đó hệ thống có bộ nhớ hội thoại, và mỗi phiên chat có session ID và thread ID riêng, nên có thể mở nhiều phiên song song (ví dụ một phiên hỏi về Apple, một phiên hỏi "CEO của Microsoft là ai?"). Vector ban đầu có 384 chiều, sau khi có GPU mạnh hơn thì tăng lên **768 chiều** để semantic search chính xác hơn.
 
-![Sequence diagram của một câu hỏi](tai-lieu/06-demo-capstone/slides/14-52m40s.jpg)
+```mermaid
+sequenceDiagram
+    participant X as ...
+    participant API as FastAPI
+    participant LA as Lead Agent
+    participant PL as Planner
+    participant RA as RAG Agent
+    participant QD as Qdrant
+    participant SY as Synthesizer
+    participant LLM as Ollama LLM
+    participant CP as Checkpointer
+    X->>API: ... {query, session_id}
+    API->>LA: ainvoke(query, session_id)
+    LA->>CP: Load checkpoint for thread_id
+    CP->>CP: ...
+    CP-->>LA: Restored state
+    LA->>PL: Plan query execution
+    Note over PL: Deterministic (not LLM)<br/>Parses intent, extracts ticker
+    PL-->>LA: {intent: "single_query", ticker: "AAPL"}
+    LA->>RA: Execute RAG search
+    RA->>QD: Vector search (ticker=AAPL, top_k=5)
+    QD-->>RA: 5 relevant chunks with scores
+    RA-->>LA: Context chunks
+    LA->>SY: Synthesize answer
+    SY->>LLM: Generate with context (natural text)
+    Note over LLM: llama3.1:8b<br/>Structured JSON output
+    LLM-->>SY: {sections: [...], metadata: {...}}
+    SY-->>LA: Formatted answer
+```
 
 Luồng một câu hỏi:
 
@@ -315,7 +405,32 @@ Học nhiếp ảnh rất dễ "ngợp", và câu trả lời của các công c
 
 ### 6.2. Kiến trúc và tech stack
 
-![How It Works: PDFs, FAISS, TinyLlama, LangChain, Output](tai-lieu/06-demo-capstone/slides/20-70m48s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 520}}}%%
+flowchart TB
+    subgraph HW["How It Works"]
+        direction LR
+        P["<b>PDFs</b><br/>Photography<br/>Guides"]
+        F["<b>FAISS</b><br/>Vector<br/>Database"]
+        T["<b>Tinyllama</b><br/>LLM<br/>Model"]
+        L["<b>LangChain</b><br/>RAG<br/>Orchestrator"]
+        O["<b>Output</b><br/>Verified<br/>Answers"]
+        P -->|"Index &<br/>Embed"| F -->|"Semantic<br/>Search"| T -->|"Generate<br/>Response"| L -->|"Format &<br/>Return"| O
+    end
+    subgraph T1["Tab 1: Q&A Mode"]
+        direction LR
+        a1["User Question"] --> a2["Search PDFs"] --> a3["Generate Answer"]
+    end
+    subgraph T2["Tab 2: Shot Planning"]
+        direction LR
+        b1["Theme"] --> b2["Chain-of-Thought"] --> b3["Structured Shots"]
+    end
+    N(["Local Processing | No Hallucinations | Transparent Sources"])
+    HW ~~~ T1
+    HW ~~~ T2
+    T1 ~~~ N
+    T2 ~~~ N
+```
 
 - **Offline ingestion:** gom các PDF hướng dẫn nhiếp ảnh miễn phí, công khai (không vi phạm bản quyền), đặt trong thư mục `data`. Script ingest đọc chúng rồi tạo FAISS index. Dữ liệu duy nhất được lưu là FAISS index (các embedding), PDF không được đưa vào database.
 - **Online:** câu hỏi được embed, FAISS semantic search lấy khoảng 3 tài liệu liên quan, ghép thành context cùng prompt, đưa vào **TinyLlama**. Toàn bộ do **LangChain** điều phối.
@@ -361,7 +476,26 @@ Dự án gồm hai ứng dụng dòng lệnh nhỏ, chưa có UI.
 
 ### 7.1. SQL Query Generator bằng RAG
 
-![Sequence diagram của rag_app](tai-lieu/06-demo-capstone/slides/24-87m28s.jpg)
+```mermaid
+sequenceDiagram
+    participant User
+    participant App
+    participant LLM
+    participant DB
+    User->>App: Run `python app.py` (select provider)
+    User->>App: Enter natural-language question (prompt)
+    App->>LLM: embeddings.ollama_embed(prompt) -- generate embedding vector
+    LLM-->>App: Return embedding vector
+    App->>DB: db.retrieve_context(vector) -- pgvector similarity search
+    DB-->>App: Return top-k schema/context chunks
+    App->>LLM: Compose prompt (user prompt + retrieved schema context) -> generate SQL
+    LLM-->>App: Return generated SQL query
+    App->>DB: db.execute_sql_query(SQL)
+    DB-->>App: Return SQL results (rows)
+    App->>LLM: Ask LLM to generate final natural-language answer (prompt + SQL results)
+    LLM-->>App: Return final answer (natural language)
+    App-->>User: Display final answer
+```
 
 Cùng bài toán text-to-SQL với SQL Query Buddy, nhưng dùng stack khác:
 
@@ -381,7 +515,29 @@ Khác với SQL Query Buddy, hệ thống này **chưa giới hạn ở thao tá
 
 ### 7.2. Order Management Agent với MCP
 
-![Sequence diagram: agent, MCP server, API và LLM](tai-lieu/06-demo-capstone/slides/26-90m32s.jpg)
+```mermaid
+sequenceDiagram
+    participant User
+    participant AG as App(ordermgmtagent)
+    participant MCP as App(ordermgmtmcp)
+    participant API as App(ordermgmtapi)
+    participant LLM
+    User->>AG: Prompt (e.g. "Create order for customer id 7 for product id 3 with quantity 2")
+    AG->>LLM: Reasoning / plan generation (interpret prompt, extract intent)
+    LLM-->>AG: Parsed intent + candidate actions
+    AG->>MCP: GET /tools (request available tools & capabilities)
+    MCP-->>AG: 200 OK {tools: [create_order, check_inventory, normalize_address, ...]}
+    AG->>AG: Choose tool based on intent (e.g., create_order + normalize_address)
+    AG->>MCP: POST /invoke {tool: "create_order", input: {...}}
+    MCP->>MCP: map tool -> backend API call
+    MCP->>API: POST /orders (payload)
+    API->>API: Persist / call services / enrich
+    API-->>MCP: 200 OK {result: {orderId, status, meta}}
+    MCP-->>AG: 200 OK {toolResult: {...}}
+    AG->>LLM: "Render toolResult as a friendly message"
+    LLM-->>AG: "Order created: ..."
+    AG-->>User: Response (natural language)
+```
 
 Kiến trúc ba lớp:
 
@@ -548,7 +704,18 @@ Một chatbot giúp tìm sách theo chủ đề, sở thích hoặc tác giả, 
 
 ### 9.2. Kiến trúc và tech stack
 
-![HOW_IT_WORKS.md: kiến trúc ứng dụng](tai-lieu/06-demo-capstone/slides/33-118m00s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 520}}}%%
+flowchart TB
+    subgraph BE["(main.py - Port 8000)"]
+        direction TB
+        EP["/api/chat endpoint"]
+        AC["AI Chat (ai_chat.py)<br/>-> Ollama LLM"]
+        BS["Book Search<br/>-> books_api.py<br/>-> Google Books API"]
+        VS["Vector Store<br/>-> vector_store_simple<br/>-> ChromaDB"]
+        EP --> AC --> BS --> VS
+    end
+```
 
 1. Frontend `index.html` gọi backend FastAPI (`main.py`, cổng 8000), endpoint `/api/chat`.
 2. `ai_chat.py` gọi **Ollama LLM**. LLM tự trích từ câu hỏi tự nhiên các tham số cần truyền vào API.

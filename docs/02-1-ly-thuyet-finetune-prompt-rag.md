@@ -43,7 +43,16 @@ Sau bài này, các bạn sẽ:
 
 ## Vì sao LLM đa dụng chưa đủ
 
-![LLM đa dụng trả lời tốt câu hỏi phổ thông](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/02-02m00s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart LR
+    subgraph G["General purpose use-case"]
+        direction LR
+        Q1["What is 2+2?"] --> L1["LLM"] --> A1["2+2 equals 4."]
+        Q2["Help me write an email<br/>to my manager to ask<br/>for time-off"] --> L2["LLM"] --> A2["Sure, here is an email<br/>to send to your manager<br/>Dear [manager name],<br/>..."]
+        Q3["My code is not running.<br/>Read it and fix the bug:<br/>def square(x):<br/>&nbsp;&nbsp;&nbsp;&nbsp;return (x - 1) ** 2"] --> L3["LLM"] --> A3["Your code is subtracting<br/>1 from x which seems to<br/>be incorrect."]
+    end
+```
 *LLM đa dụng giỏi các câu hỏi phổ thông vì đã thấy rất nhiều ví dụ tương tự.*
 
 LLM đa dụng trả lời tốt các câu hỏi phổ thông như "2+2 bằng mấy?", "viết giúp email xin nghỉ phép", "sửa bug đoạn code này", vì nó đã thấy rất nhiều ví dụ tương tự trong dữ liệu huấn luyện.
@@ -66,7 +75,12 @@ Có ba kỹ thuật để làm việc này:
 
 Fine-tuning là cách hiển nhiên nhất: **huấn luyện tiếp** LLM đa dụng trên kho tài liệu của mình để có một LLM chuyên biệt. Sau khi huấn luyện, câu trả lời đến thẳng từ trọng số đã được tinh chỉnh, tức là từ "kiến thức nén" của dữ liệu mới.
 
-![Hai lựa chọn fine-tuning: cập nhật toàn bộ tham số hoặc PEFT](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/03-07m04s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart LR
+    FT["Fine-tuning"] --> A["1#46; Updating all parameters"]
+    FT --> B["2#46; Parameter-efficient fine-tuning<br/>(PEFT)"]
+```
 
 | Lựa chọn | Cách làm | Nhược điểm |
 |---|---|---|
@@ -75,7 +89,16 @@ Fine-tuning là cách hiển nhiên nhất: **huấn luyện tiếp** LLM đa d�
 
 ### Các kỹ thuật PEFT
 
-![Các kỹ thuật PEFT](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/04-18m48s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart LR
+    P["PEFT"] --> A["Adapters"]
+    P --> L["LoRA"]
+    P --> PT["Prompt tuning"]
+    P --> AS["Activation scalers"]
+    P --> BO["Bias-only"]
+    P --> SW["Sparse weight deltas"]
+```
 
 1. **Adapters:** chèn một module nhỏ có thể huấn luyện vào trong mỗi layer Transformer.
 2. **LoRA:** thêm ma trận hạng thấp (low-rank) vào các linear layer.
@@ -177,7 +200,16 @@ print(tokenizer.decode(outputs[0], skip_special_tokens=True))
 
 **Prompt engineering** là cách soạn prompt để lấy được output mong muốn từ LLM. Thay vì đưa thẳng câu hỏi của người dùng vào LLM, ta chèn một bước ở giữa: nhận câu hỏi, sửa đổi hoặc bổ sung, rồi đưa prompt mới vào LLM. Model không thay đổi gì, chỉ input thay đổi.
 
-![Các kỹ thuật prompt engineering](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/11-39m20s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart LR
+    PE["Prompt engineering"] --> F["Few-shot prompting"]
+    PE --> Z["Zero-shot prompting"]
+    PE --> C["CoT prompting"]
+    PE --> R["Role-specific prompting"]
+    PE --> U["User-context prompting"]
+    PE -.- AL["...<br/>Algorithmic prompt optimization"]
+```
 
 Các kỹ thuật chính: **few-shot**, **zero-shot**, **chain-of-thought (CoT)**, **role-specific**, **user-context**, và các phương pháp tối ưu prompt tự động (algorithmic prompt optimization, ví dụ DSPy).
 
@@ -211,7 +243,18 @@ Model trả lời đúng `7`, theo đúng định dạng mẫu.
 
 ### Zero-shot prompting: không cần ví dụ
 
-![Zero-shot prompting](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/14-31m12s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart TB
+    subgraph T["Zero shot prompting"]
+        direction TB
+        A["What is the capital of France?"]
+        B["Q: What is the capital of Japan?<br/>A:"]
+        C["Extract the candidate's years of experience from this résumé."]
+        D["#quot;Return only JSON like { #quot;years_experience#quot;: #lt;number#gt; } for the résumé.#quot;"]
+        A ~~~ B ~~~ C ~~~ D
+    end
+```
 
 Zero-shot không đưa ví dụ nào, mà dùng chỉ dẫn hoặc gợi ý định dạng để dẫn dắt model.
 
@@ -235,7 +278,13 @@ Paper *Chain-of-Thought Prompting* (Google Brain, tháng 1/2022) so sánh hai c�
 
 Trên bộ đề toán GSM8K, PaLM 540B với standard prompting giải đúng **18%**. Chỉ đổi sang CoT prompting, model y hệt, không huấn luyện gì thêm, tỷ lệ tăng lên **57%**.
 
-![Zero-shot CoT: chỉ cần thêm "Let's think step by step."](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/17-37m44s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart TB
+    subgraph T["Zero-shot CoT"]
+        A["John has 4 books and buys 3 more. How many books does he have?<br/>Let's think step by step."]
+    end
+```
 
 ![Paper "Large Language Models are Zero-Shot Reasoners"](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/18-38m24s.jpg)
 
@@ -263,7 +312,17 @@ ChatGPT, các chatbot lớn và Hyperbolic đều có ô để nhập system pro
 
 ### Dùng prompt engineering cho chatbot và giới hạn của nó
 
-![Prompt engineering cho chatbot: nhét tài liệu vào prompt](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/19-45m36s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart LR
+    subgraph T["How prompt engineering helps with customer support chatbot?"]
+        direction LR
+        Q["What is the<br/>refund policy?"] --> PE["Prompt<br/>Engineering"]
+        PE --> P["Read the following documents<br/>and respond to question.<br/><br/>[text from document 1]<br/>[text from document 2]<br/>...<br/>[text from document N]<br/><br/>Question: What is the refund policy?"]
+        P --> L["LLM"]
+        L --> A["You can return items for<br/>any reason within 30 days<br/>of your purchase"]
+    end
+```
 
 Áp dụng vào chatbot chăm sóc khách hàng, cách đơn giản nhất là ghép câu hỏi với chỉ dẫn và toàn bộ tài liệu nội bộ:
 
@@ -284,7 +343,19 @@ LLM không cần bịa nữa, vì câu trả lời nằm sẵn trong tài liệu
 
 ## RAG: tổng quan
 
-![RAG: Retrieval chọn tài liệu liên quan, Generation trả lời](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/20-50m24s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart TB
+    subgraph T["Retrieval-Augmented Generation (RAG)"]
+        direction TB
+        DB["Document database<br/>(PDFs, Images, HTMLs, etc.)"] <--> R["Retrieval"]
+        Q["What is the<br/>refund policy?"] --> R
+        R -- "[retrieved 1]<br/>[retrieved 2]<br/>...<br/>[retrieved k]" --> G["Generation"]
+        Q --> G
+        G --> A["You can return items for<br/>any reason within 30 days<br/>of your purchase"]
+    end
+    style DB stroke-dasharray: 6 4
+```
 
 **RAG (Retrieval-Augmented Generation)** thêm một thành phần **Retrieval** đứng trước LLM:
 
@@ -293,7 +364,16 @@ LLM không cần bịa nữa, vì câu trả lời nằm sẵn trong tài liệu
 
 Nhờ chỉ đưa vào phần liên quan, prompt không vượt quá context window.
 
-![Retrieval là bài toán tìm kiếm, gồm hai bước](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/21-52m24s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart LR
+    subgraph T["Retrieval"]
+        direction LR
+        R["Retrieval"] --- S["Retrieval == Search problem"]
+        B["Building a retrieval:<br/>1#46; Build a searchable index from documents<br/>2#46; Search from the index at run-time"]
+        R ~~~ B
+    end
+```
 
 **Retrieval là bài toán tìm kiếm**, gồm hai bước:
 
@@ -306,7 +386,15 @@ Hai phần tiếp theo đi lần lượt qua từng bước.
 
 ## Xây dựng index cho retrieval
 
-![Từ kho tài liệu đến index](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/22-53m28s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart LR
+    subgraph T["1#46; Build a searchable index from documents"]
+        direction LR
+        DB["Document database<br/>(PDFs, Images, HTMLs, etc.)"] --> BI["Build<br/>index"] --> IX[("Index")]
+    end
+    style DB stroke-dasharray: 6 4
+```
 
 Từ kho tài liệu (PDF, ảnh, HTML…) đến index có ba bước: **document parsing**, **document chunking** và **indexing**.
 
@@ -322,7 +410,7 @@ LLM không đọc được PDF, nó cần chuỗi text. Document parsing chuyể
 
 ![LayoutParser: phát hiện vùng text, tiêu đề, hình, bảng](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/24-58m00s.jpg)
 
-![Docling: chuyển nhiều định dạng tài liệu về một dạng thống nhất](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/25-57m12s.jpg)
+![Dedoc: quy trình chuyển nhiều định dạng tài liệu về một dạng trung gian thống nhất](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/25-57m12s.jpg)
 
 Thư viện phổ biến:
 
@@ -342,7 +430,18 @@ Nếu lấy cả một cuốn sách hay báo cáo làm kết quả tìm kiếm t
 - Vượt qua giới hạn context của LLM.
 - Tiết kiệm tài nguyên tính toán, vì không đưa vào phần không liên quan.
 
-![Ba phương pháp chunking](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/27-62m40s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart LR
+    DC["Document chunking"] --> L["Length-based: splits the text into chunks based on a specified length."]
+    DC --> R["Regular expression-based: uses regex to split the text based on specific punctuation."]
+    DC --> H["HTMLs or Markdowns splitters: Split the text at element boundaries such as headers, list items, or code blocks"]
+    L -.- LN["Might split in the middle of sentences"]:::con
+    R -.- RN["Lacks deeper semantic understanding of text"]:::con
+    H -.- HN["Useful for documents in structured formats like PDFs, HTMLS, etc."]:::pro
+    classDef con fill:none,stroke:none,color:#c0392b
+    classDef pro fill:none,stroke:none,color:#2e7d32
+```
 
 | Phương pháp | Cách làm | Nhược điểm hoặc ưu điểm |
 |---|---|---|
@@ -350,7 +449,17 @@ Nếu lấy cả một cuốn sách hay báo cáo làm kết quả tìm kiếm t
 | Theo regex | Cắt theo dấu câu (`.`, `?`…) | Không hiểu ngữ nghĩa, các câu cùng chủ đề có thể bị tách |
 | **Splitter chuyên dụng** (HTML, Markdown) | Cắt theo ranh giới phần tử: heading, list, code block | Hữu ích cho tài liệu có cấu trúc như PDF, HTML |
 
-![Ví dụ text splitter của LangChain với chunk_size=35, chunk_overlap=10](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/28-64m24s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart LR
+    T["Character splitting is the most basic<br/>form of splitting up your text. It is the<br/>process of simply dividing your text<br/>into N-character sized chunks<br/>regardless of their content or form."] --> LC["LangChain"]
+    LC -.-> P["chunk_size=35,<br/>chunk_overlap=10,<br/>separator=' ',<br/>strip_whitespace=False"]
+    LC --> C1["#92;#8288;nCharacter splitting is the most basic<br/>form of"]
+    LC --> C2["form of splitting up your text. #92;#8288;nIt is the<br/>process of"]
+    LC --> C3["process of simply dividing your text<br/>into N-character"]
+    LC --> C4["sized chunks regardless of their<br/>content or form.#92;#8288;n"]
+    style P fill:none,stroke:none
+```
 
 Thư viện phổ biến: [**Text Splitters của LangChain**](https://python.langchain.com/docs/concepts/text_splitters/). Các siêu tham số chính:
 
@@ -414,7 +523,26 @@ PDF và HTML thường có biểu đồ, hình minh hoạ. Có hai cách để i
 
 **Cách 2: image captioning model.** Model mô tả ảnh bằng chữ (ví dụ "The image shows a cat sitting on a cluttered office desk…"), rồi embed caption đó bằng text embedding model bất kỳ.
 
-![Kết quả cuối cùng: hai index, một cho ảnh và một cho text](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/34-79m12s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart LR
+    subgraph T["Embed all images extracted from documents"]
+        direction TB
+        subgraph RI[" "]
+            direction LR
+            I["image 1<br/>image 2<br/>...<br/>image M"] --> IE["Image encoder"] --> IV["chunk 1: [0.03, 0.68, 0.53, ..., -0.79]<br/>chunk 2: [-0.46, -0.17, -1.23, ..., 1.06]<br/>...<br/>Index (images)"]
+            IV ~~~ II[("Image<br/>index")]
+        end
+        subgraph RT[" "]
+            direction LR
+            C["chunk 1<br/>chunk 2<br/>...<br/>chunk N"] --> TE["Text encoder"] --> TV["chunk 1: [0.75, 0.12, -0.01, ..., 0.29]<br/>chunk 2: [0.06, -0.54, 0.21, ..., 0.36]<br/>...<br/>Index (text)"]
+            TV ~~~ TI[("Text<br/>index")]
+        end
+        RI ~~~ RT
+    end
+    style RI fill:none,stroke:none
+    style RT fill:none,stroke:none
+```
 
 Dù chọn cách nào, cuối cùng các bạn có **hai index** (ảnh và text). Về bản chất, đó là các bảng `chunk_id → vector`.
 
@@ -422,7 +550,18 @@ Dù chọn cách nào, cuối cùng các bạn có **hai index** (ảnh và text
 
 ## Tìm kiếm lúc runtime
 
-![Pipeline tìm kiếm: text encoder, nearest neighbor search, các chunk liên quan](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/35-82m24s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart LR
+    subgraph T["How to search from the index and run-time?<br/>For a given input text, retrieve relevant chunks of documents efficiently"]
+        direction LR
+        Q["What is your<br/>refund policy?"] --> TE["Text encoder"]
+        TE -- "[0.1, 0.32, ..., 0.28]" --> NN["Nearest neighbor<br/>Search"]
+        NN --> R["1#46; Our refund policy: To return<br/>or replace an item, ...<br/><br/>2#46; After 30 days, you may get a<br/>store credit ...<br/><br/>3#46; It is important to note that<br/>items should not be used and ...<br/><br/>..."]
+        IT["chunk 1: [0.75, 0.12, -0.01, ..., 0.29]<br/>chunk 2: [0.06, -0.54, 0.21, ..., 0.36]<br/>...<br/>Index (text)"] --> NN
+        II["chunk 1: [0.03, 0.68, 0.53, ..., -0.79]<br/>chunk 2: [-0.46, -0.17, -1.23, ..., 1.06]<br/>...<br/>Index (images)"] --> NN
+    end
+```
 
 Khi có câu hỏi, retrieval làm ba việc:
 
@@ -466,7 +605,21 @@ Các bạn không cần tự cài đặt ANN. Có sẵn [**Faiss**](https://gith
 
 ## Generation
 
-![Generation = prompt engineering + LLM](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/42-97m52s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart LR
+    subgraph T["Prompt engineering + LLM:"]
+        direction LR
+        P["prompt:<br/>What is the<br/>refund policy?"] --> PE
+        R["[retrieved 1]<br/>[retrieved 2]<br/>...<br/>[retrieved k]"] --> PE
+        subgraph G["Generation"]
+            direction LR
+            PE["Prompt<br/>engineering"] --> L["LLM"]
+        end
+        L --> A["You can return items for<br/>any reason within 30 days<br/>of your purchase"]
+    end
+    style R fill:none,stroke:none
+```
 
 Cốt lõi của generation là một **LLM đa dụng**: các chunk đã lấy được ghép với câu hỏi thành prompt rồi đưa vào LLM. Bản nâng cao **kết hợp với prompt engineering**: các chunk và câu hỏi đi qua bước prompt engineering (thêm vai trò, CoT…) trước khi vào LLM. Đây là chỗ mọi kỹ thuật ở phần prompt engineering được dùng lại.
 
@@ -503,15 +656,60 @@ RAG có nhiều thành phần, nên không có một độ đo duy nhất. Có b
 | Faithfulness | context với result | Con người, fact-checking, kiểm tra tính nhất quán |
 | Answer correctness | query với result | BLEU, ROUGE, METEOR |
 
-![Context relevance](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/45-102m32s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart LR
+    subgraph T["Context relevance<br/>how accurately the retrieval component selects relevant documents based on the query."]
+        direction LR
+        subgraph FP["Full prompt"]
+            P["<b>User's initial query:</b> What are the main<br/>characteristics of a healthy diet?<br/><br/><b>Context from the search:</b> [context]"]
+        end
+        P --> L["LLM"]
+        L -- "High<br/>relevance" --> H["A healthy diet should include a<br/>variety of fruits, vegetables, whole<br/>grains, lean proteins, and dairy to<br/>provide essential nutrients for<br/>optimal health."]
+        L -- "Low<br/>relevance" --> W["A healthy diet is very important for<br/>overall health."]
+        M["Evaluation metrics:<br/>#45; Hit rate<br/>#45; Mean reciprocal rank (MRR)<br/>#45; Normalized discounted cumulative gain (NDCG)<br/>#45; Precision@k"]
+        L ~~~ M
+    end
+    style M fill:none,stroke:none
+```
 
 **Context relevance:** retrieval có chọn đúng tài liệu liên quan đến câu hỏi không. Đây là bài toán xếp hạng, nên dùng các độ đo ranking: **Hit rate**, **MRR** (Mean Reciprocal Rank), **NDCG** (Normalized Discounted Cumulative Gain), **Precision@k**.
 
-![Faithfulness](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/46-104m08s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart LR
+    subgraph T["Faithfulness<br/>whether the generated response is factually aligned with the retrieved context"]
+        direction LR
+        subgraph FP["Full prompt"]
+            P["<b>User's initial query:</b> What are Marie Curie's<br/>main achievements?<br/><br/><b>Context from the search:</b> Marie Curie (1867-<br/>1934) was a pioneering physicist and chemist.<br/>She was the first woman to win a Nobel Prize<br/>and the only woman to win Nobel Prizes in two<br/>different fields."]
+        end
+        P --> L["LLM"]
+        L -- "High<br/>faithfulness" --> H["Marie Curie won Nobel Prizes in both<br/>Physics and Chemistry, making her the<br/>first woman to achieve this distinction."]
+        L -- "Low<br/>faithfulness" --> W["Marie Curie only won a Nobel Prize in<br/>Physics."]
+        M["Evaluation metrics:<br/>#45; Human evaluation<br/>#45; Fact checking tools<br/>#45; Consistency checks"]
+        L ~~~ M
+    end
+    style M fill:none,stroke:none
+```
 
 **Faithfulness:** câu trả lời có đúng với context đã cung cấp không, hay là bịa. Ví dụ, context nói Marie Curie đoạt Nobel cả Vật lý lẫn Hoá học mà câu trả lời chỉ nói Vật lý thì faithfulness thấp. Khía cạnh này khó và chủ quan, cần **đánh giá bởi con người**, **công cụ fact-checking** hoặc **kiểm tra tính nhất quán**.
 
-![Answer correctness](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/47-105m04s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart LR
+    subgraph T["Answer correctness<br/>how closely the generated answer matches the original query in terms of completeness and lack of redundancy"]
+        direction LR
+        subgraph FP["Full prompt"]
+            P["<b>User's initial query:</b> When and where<br/>was the Eiffel Tower completed?<br/><br/><b>Context from the search:</b> The Eiffel<br/>Tower was completed in 1889 in Paris,<br/>France."]
+        end
+        P --> L["LLM"]
+        L -- "High<br/>correctness" --> H["The Eiffel Tower was completed in<br/>1889 in Paris, France."]
+        L -- "Low<br/>correctness" --> W["The Eiffel Tower was completed in<br/>1889 and is located in London, UK."]
+        M["Evaluation metrics:<br/>#45; BLEU<br/>#45; ROUGE<br/>#45; METEOR"]
+        L ~~~ M
+    end
+    style M fill:none,stroke:none
+```
 
 **Answer correctness:** câu trả lời có đúng và đầy đủ so với câu hỏi không, so với đáp án chuẩn. Ví dụ, "Tháp Eiffel hoàn thành năm 1889 ở Paris" là đúng, còn "… ở London" là sai. Dùng các độ đo của hệ sinh văn bản: **BLEU**, **ROUGE**, **METEOR**.
 
@@ -519,7 +717,36 @@ RAG có nhiều thành phần, nên không có một độ đo duy nhất. Có b
 
 ## Thiết kế tổng thể một chatbot RAG
 
-![Thiết kế tổng thể của hệ thống RAG](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/48-109m20s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart TB
+    subgraph IP["Indexing process"]
+        direction TB
+        DD["Document databases"] --> DPC["Document<br/>Parsing #amp; Chunking"]
+        DPC --> TE1["Text<br/>Encoder"]
+        DPC --> IE["Image<br/>Encoder"]
+    end
+    TE1 --> IT[("Index<br/>(text)")]
+    IE --> II[("Index<br/>(images)")]
+    subgraph RET["Retrieval"]
+        direction LR
+        TE2["Text<br/>Encoder"] --> NNS["Nearest Neighbor<br/>Search"]
+    end
+    IT --> NNS
+    II --> NNS
+    U(["User<br/>query"]) --> SF1["Safety<br/>Filtering"]
+    SF1 --> QE["Query<br/>Expansion"]
+    QE --> TE2
+    subgraph GEN["Generation"]
+        direction LR
+        PE["Prompt<br/>Engineering"] --> LLM["LLM"]
+    end
+    QE --> PE
+    NNS --> PE
+    LLM --> SF2["Safety<br/>Filtering"]
+    SF2 --> RESP["Response"]
+    style IP stroke-dasharray: 6 4
+```
 
 Ghép mọi mảnh lại, một chatbot RAG gồm hai luồng.
 

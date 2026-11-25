@@ -48,7 +48,25 @@ Bài này xây trên kiến thức của các tuần trước, các bạn nên �
 
 ## 1. Reasoning model là gì
 
-![Câu hỏi "What is a reasoning model?" cùng trực giác về câu trả lời nhiều bước](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/02-02m16s.jpg)
+```mermaid
+---
+title: What is a reasoning model?
+config:
+  flowchart:
+    wrappingWidth: 700
+---
+flowchart TB
+    N1["Complex prompts are better handled with multi-step logical answers"]:::plain
+    subgraph S[" "]
+        direction LR
+        P(["Prompt"]) --> L["LLM"]:::llm --> R(["reasoning ..."]) --> O(["Response"])
+    end
+    N2["a quick, single pass ----> multi-step, multi-path exploration, then respond"]:::plain
+    N1 ~~~ S ~~~ N2
+    classDef llm fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef plain fill:none,stroke:none
+    style S fill:none,stroke:none
+```
 
 **Trực giác:** với prompt phức tạp, LLM truyền thống thường làm không tốt. Những prompt này nên được xử lý bằng **câu trả lời logic nhiều bước**. Cũng như khi các bạn giải một bài toán khó: bắt đầu từng bước và lần lượt tìm từng phần dễ hơn nhiều so với đưa ra ngay đáp án cuối ở lượt đầu tiên.
 
@@ -128,7 +146,28 @@ So với các model ở trên, đây là câu trả lời tốt nhất vì model
 
 ## 3. Hai hướng xây dựng reasoning model
 
-![How to build a reasoning model? Hai nhóm kỹ thuật](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/08-57m04s.jpg)
+```mermaid
+---
+title: How to build a reasoning model?
+---
+flowchart TB
+    RM["Reasoning models"] --> ITS["Inference-time scaling"]
+    RM --> TWR["Training with reasoning"]
+    ITS --> G1
+    TWR --> G2
+    subgraph G1[" "]
+        direction TB
+        a1["CoT prompting"] ~~~ a3["Self-consistency"] ~~~ a5["Monte-carlo search"]
+        a2["Tree of thought (ToT)"] ~~~ a4["Sequential sampling"] ~~~ a6["..."]
+    end
+    subgraph G2[" "]
+        direction TB
+        b1["STaR"] ~~~ b3["Meta CoT"]
+        b2["RL with ORM/PRM"] ~~~ b4["Internalizing search"]
+    end
+    style G1 stroke-dasharray: 3 3
+    style G2 stroke-dasharray: 3 3
+```
 
 Các kỹ thuật xây dựng reasoning model chia thành hai nhóm lớn:
 
@@ -147,7 +186,29 @@ Cách đơn giản nhất là dùng prompt engineering, đặc biệt là **chai
 
 ### Few-shot CoT
 
-![CoT prompting: No CoT và few-shot CoT](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/09-24m48s.jpg)
+```mermaid
+---
+title: "Inference time scaling: 1. CoT Prompting (few-shot, zero-shot)"
+config:
+  flowchart:
+    wrappingWidth: 700
+---
+flowchart TB
+    N["Show the model how to reason."]:::plain
+    subgraph A["No CoT"]
+        direction LR
+        Q1["Q: There are 3 red bags with 5 apples each and 2 blue<br/>bags with 7 apples each. How many apples are there in<br/>total?"] --> L1["LLM"]:::llm --> R1["20"]:::plain
+    end
+    subgraph B["Few-shot CoT prompting"]
+        direction LR
+        Q2["#35; Example<br/>Q: There are 2 boxes with 3 balls each. How many balls are there?<br/>A: 2×3 = 6. So, 6.<br/><br/>#35; Now solve this<br/>Q: There are 3 red bags with 5 apples each and 2 blue bags with 7<br/>apples each. How many apples are there in total?<br/>A:"] --> L2["LLM"]:::llm --> R2["3×5 = 15, 2×7 = 14, 15+14 = 29. So, 29."]:::plain
+    end
+    N ~~~ A ~~~ B
+    classDef llm fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef plain fill:none,stroke:none
+    style Q1 stroke-dasharray: 3 3,text-align:left
+    style Q2 stroke-dasharray: 3 3,text-align:left
+```
 
 Bài toán ví dụ: *"Có 3 túi đỏ, mỗi túi 5 quả táo, và 2 túi xanh, mỗi túi 7 quả táo. Tổng cộng có bao nhiêu quả táo?"*
 
@@ -172,11 +233,55 @@ Tác dụng của few-shot CoT thấy rõ nhất trên model nhỏ như **Llama-
 
 ## 5. Inference-time scaling: self-consistency và cách chọn câu trả lời tốt nhất
 
-![Self-consistency: lấy mẫu N lần rồi chọn câu tốt nhất](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/12-34m16s.jpg)
+```mermaid
+---
+title: "2. Self-consistency (Parallel sampling, best-of-N sampling)"
+config:
+  flowchart:
+    wrappingWidth: 700
+---
+flowchart LR
+    N["Sample N times from the LLM. Pick the best one"]:::plain
+    P["prompt"]:::plain --> L["LLM"]:::llm
+    L --> r1((" ")):::bad
+    L --> r2((" ")):::good
+    L --> r3((" ")):::bad
+    L --> r4((" ")):::bad
+    classDef llm fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef good fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef bad fill:#f08c9b,stroke:#c92a2a,color:#000
+    classDef plain fill:none,stroke:none
+```
+
+```mermaid
+flowchart TB
+    I(["Input"]) --> x1((" ")):::good
+    I --> x2((" ")):::bad
+    I --> x3((" ")):::bad
+    x1 --> O(["Output"])
+    classDef good fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef bad fill:#f08c9b,stroke:#c92a2a,color:#000
+```
 
 **Self-consistency** còn được gọi là **parallel sampling** hoặc **best-of-N sampling**. Thay vì dồn compute vào một chuỗi suy luận, ta **lấy mẫu N lần song song** từ LLM rồi **chọn câu trả lời tốt nhất**. N điều khiển trực tiếp ngân sách compute: N càng lớn, càng tốn token nhưng càng dễ có câu trả lời tốt.
 
-![Self-consistency kết hợp CoT](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/13-37m12s.jpg)
+```mermaid
+---
+title: "Self-consistency + CoT (https://arxiv.org/pdf/2203.11171)"
+---
+flowchart TB
+    I(["Input"]) --> a1[" "]:::th
+    I --> b1[" "]:::th
+    I --> c1[" "]:::th
+    a1 --> a2["..."]:::dots --> a3[" "]:::th --> a4((" ")):::good
+    b1 --> b2["..."]:::dots --> b3[" "]:::th --> b4((" ")):::bad
+    c1 --> c2["..."]:::dots --> c3[" "]:::th --> c4((" ")):::bad
+    a4 --> O(["Output"])
+    classDef th fill:#e9ecef,stroke:#495057,color:#000
+    classDef dots fill:none,stroke:none
+    classDef good fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef bad fill:#f08c9b,stroke:#c92a2a,color:#000
+```
 
 Paper *Self-Consistency Improves Chain of Thought Reasoning in Language Models* (Google, arXiv 2203.11171) đề xuất **kết hợp self-consistency với CoT**: mỗi nhánh song song đều có chuỗi suy luận riêng, cuối cùng chọn câu trả lời tốt nhất.
 
@@ -186,11 +291,56 @@ Trên GSM8K, MultiArith, ARC… độ chính xác của self-consistency (đư�
 
 ### Chọn câu trả lời tốt nhất bằng cách nào?
 
-![Majority voting](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/15-38m32s.jpg)
+```mermaid
+---
+title: Majority voting
+config:
+  flowchart:
+    wrappingWidth: 700
+---
+flowchart LR
+    Q["Q: There are 3 red bags with 5 apples each and 2 blue<br/>bags with 7 apples each. How many apples are there in<br/>total? Let's think step by step."] --> L["LLM"]
+    subgraph R[" "]
+        direction TB
+        r1["3×5 = 15, 2×7 = 14, 15+14 = 29. So, 29."]
+        r2["3×5 = 15, 2×7 = 14, 15+14 = 28. So, 28."]
+        r3["2×7 = 14, 3×5 = 15, 14+15 = 29. So, 29."]
+        r4["2×7+3×5=14+15=29. So, 29."]
+    end
+    L --> r1
+    L --> r2
+    L --> r3
+    L --> r4
+    R --> F["2×7 = 14, 3×5 = 15, 14+15 = 29. So, 29."]
+    classDef llm fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef plain fill:none,stroke:none
+    class L llm
+    class r1,r2,r3,r4,F plain
+    style Q stroke-dasharray: 3 3
+    style R fill:none,stroke-dasharray: 3 3
+```
 
 **Cách 1: majority voting.** Parse đáp án cuối của mỗi nhánh rồi chọn đáp án được nhiều nhánh đồng ý nhất. Ví dụ 4 nhánh ra 29, 28, 29, 29 → chọn **29** (lấy ngẫu nhiên một câu trả lời có đáp án 29 để hiển thị). Cách này đơn giản nhưng **chỉ dùng được ở domain có đáp án rõ ràng** như toán. Với tác vụ viết lách ("viết một bài blog về…"), không có đúng sai, các câu trả lời đều hợp lệ nên không thể bỏ phiếu tự động.
 
-![Dùng reward model chọn câu trả lời](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/16-41m12s.jpg)
+```mermaid
+---
+title: Using a reward model
+config:
+  flowchart:
+    wrappingWidth: 700
+---
+flowchart LR
+    P["Write a 3-day trip plan to Hawaii"]:::plain --> L["LLM"]:::llm
+    L --> RM["Reward<br/>Model"]:::rm
+    L --> RM
+    L --> RM
+    L --> RM
+    L --> RM
+    RM --> F["Final response"]:::plain
+    classDef llm fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef rm fill:#f8c8d0,stroke:#c92a2a,color:#000
+    classDef plain fill:none,stroke:none
+```
 
 **Cách 2: reward model** (xem lại ở [tuần 1](01-1-ly-thuyet-nen-tang-llm.md#8-post-training-bước-2-reinforcement-learning-và-rlhf)). Reward model được huấn luyện trên các cặp (prompt, response) có điểm do người gán; kiến trúc có thể giống LLM (decoder-only Transformer) nhưng output là một điểm số. Ở inference time: sinh 5 câu trả lời → reward model chấm điểm từng cặp (prompt, response) → chọn câu điểm cao nhất. Cách này mở rộng được sang mọi domain, miễn là có reward model huấn luyện trên dữ liệu tương tự (ví dụ "Write a 3-day trip plan to Hawaii").
 
@@ -200,7 +350,66 @@ CoT và self-consistency thường được dùng cùng nhau, và nhiều LLM c�
 
 ## 6. Inference-time scaling: Tree of Thoughts và các chiến lược search
 
-![Tree of Thoughts so với No CoT, CoT và CoT + SC](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/17-45m52s.jpg)
+```mermaid
+---
+title: Tree of thoughts (ToT)
+---
+flowchart TB
+    subgraph N2["CoT + SC"]
+        direction TB
+        i2(["Input"]) --> c1[" "]:::th
+        i2 --> b1[" "]:::th
+        i2 --> a1[" "]:::th
+        c1 --> c2["..."]:::dots --> c3[" "]:::th --> c4((" ")):::bad
+        b1 --> b2["..."]:::dots --> b3[" "]:::th --> b4((" ")):::bad
+        a1 --> a2["..."]:::dots --> a3[" "]:::th --> a4((" ")):::good
+        a4 --> o2(["Output"])
+    end
+    subgraph N1["CoT"]
+        direction TB
+        i1(["Input"]) --> t1["thought 1"]:::th --> d1["..."]:::dots --> tn["thought N"]:::th --> o1(["Output"])
+    end
+    subgraph N0["No CoT"]
+        direction TB
+        i0(["Input"]) --> o0(["Output"])
+    end
+    classDef th fill:#e9ecef,stroke:#495057,color:#000
+    classDef dots fill:none,stroke:none
+    classDef good fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef bad fill:#f08c9b,stroke:#c92a2a,color:#000
+```
+
+```mermaid
+---
+title: ToT
+---
+flowchart TB
+    i3(["Input"]) --> x1[" "]:::lg
+    i3 --> x2[" "]:::dg
+    i3 --> x3[" "]:::lr
+    x1 --> y1[" "]:::lg
+    x2 --> y2[" "]:::pk
+    x2 --> y3[" "]:::dr
+    x2 --> y4[" "]:::dg
+    x2 --> y5[" "]:::rd
+    y1 --> z1[" "]:::lg
+    y1 --> z2[" "]:::rd
+    y4 --> z3[" "]:::pk
+    y4 --> z4[" "]:::dg
+    y4 --> z5[" "]:::lg
+    z4 --> d3["..."]:::dots --> o3(["Output"])
+    o3 ~~~ note["=> more efficient due to pruning"]:::dots
+    classDef th fill:#e9ecef,stroke:#495057,color:#000
+    classDef dots fill:none,stroke:none
+    classDef good fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef bad fill:#f08c9b,stroke:#c92a2a,color:#000
+    classDef lg fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef dg fill:#2f9e44,stroke:#1b5e20,color:#000
+    classDef lr fill:#f08c9b,stroke:#c92a2a,color:#000
+    classDef rd fill:#f03e56,stroke:#a61e2e,color:#000
+    classDef dr fill:#c92a3a,stroke:#7a1420,color:#000
+    classDef pk fill:#f8c8d0,stroke:#c2707e,color:#000
+```
 
 Nhìn chuỗi No CoT → CoT → CoT + SC, các bạn sẽ thấy việc sinh văn bản (decoding) **dần trở thành một bài toán search**: ta có thể điều khiển số bước trung gian và thêm nhánh ở mỗi thought.
 
@@ -228,7 +437,17 @@ Ngoài ra còn **Monte Carlo search**, một cách khác để search trên cây
 
 ## 7. Inference-time scaling: sequential sampling
 
-![Sequential sampling với k=2](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/20-51m12s.jpg)
+```mermaid
+---
+title: Sequential sampling (k=2)
+---
+flowchart LR
+    P["prompt"]:::plain --> L1["LLM"]:::llm --> R["response"]:::plain --> L2["LLM"]:::llm --> F["Final response"]:::plain
+    P --> L2
+    E["evaluate<br/>and improve"]:::plain --> L2
+    classDef llm fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef plain fill:none,stroke:none
+```
 
 Các kỹ thuật trên tiêu compute **song song**. **Sequential sampling** tiêu compute **tuần tự**: LLM sinh response, rồi đưa prompt cùng response vào lại LLM (cùng model hoặc model khác) và yêu cầu **đánh giá và cải thiện**. Lặp một số lần cố định (trong hình k = 2), output của bước trước là input của bước sau.
 
@@ -261,7 +480,20 @@ Cốt lõi của inference-time scaling: **sinh nhiều token hơn lúc suy lu�
 
 Các kỹ thuật inference-time dựa vào thuật toán bên ngoài; bản thân LLM vẫn không tự biết sinh thought hay suy nghĩ song song. Nhóm thứ hai **huấn luyện LLM** để có khả năng đó, và nhìn chung hiệu quả hơn. Trong thực tế, các reasoning model tốt nhất kết hợp cả hai nhóm.
 
-![Train with CoT data: LLM + CoT data → reasoning model](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/21-66m56s.jpg)
+```mermaid
+---
+title: "1. Train with CoT data: Self-Taught Reasoner (STaR)"
+---
+flowchart LR
+    U["https://arxiv.org/pdf/2203.14465"]:::plain
+    A["LLM"]:::llm --> TR{"LLM<br/>Training"} --> B["LLM"]:::newllm
+    C["CoT data"]:::data --> TR
+    B -.-> N["A reasoning model"]:::plain
+    classDef llm fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef newllm fill:#a5d8ff,stroke:#1971c2,color:#000
+    classDef data fill:#ffec99,stroke:#f08c00,color:#000
+    classDef plain fill:none,stroke:none
+```
 
 **Train với CoT data** là bản training của CoT prompting: huấn luyện tiếp LLM trên dữ liệu dạng (prompt → các bước trung gian → đáp án cuối). Model mới có cùng kiến trúc nhưng trọng số khác, và **tự** sinh bước trung gian khi gặp câu hỏi toán. Đây vẫn là một đánh đổi compute: model mới sinh nhiều token hơn để đổi lấy độ chính xác cao hơn.
 
@@ -271,7 +503,32 @@ Các kỹ thuật inference-time dựa vào thuật toán bên ngoài; bản th�
 
 Câu hỏi chính là **làm sao có CoT data**. Paper **STaR: Self-Taught Reasoner** (2022, arXiv 2203.14465) đưa ra một cơ chế sinh dữ liệu, sau này được dùng cho nhiều cải tiến khác:
 
-![How to collect CoT data: phương pháp STaR](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/23-62m00s.jpg)
+```mermaid
+---
+title: "Training with reasoning: How to collect CoT data? ===> StaR method"
+config:
+  flowchart:
+    wrappingWidth: 900
+---
+flowchart TB
+    S["1#46; Use LLM to generate #lt;question, rationale, answer#gt; with few-shot CoT prompting<br/>2#46; Verify the correctness of the generated rationales<br/>3#46; Use the data to finetune LLM<br/>4#46; Repeat"]:::plain
+    subgraph F["(https://arxiv.org/pdf/2203.14465)"]
+        direction LR
+        Q["Question"] --> LM["Language<br/>Model"]
+        LM -->|"Rationale<br/>Generation"| RA1["Rationale, Answer"]:::ans
+        RA1 -->|"Correct Answer"| QRA["Question, Rationale, Answer"]
+        QRA -.->|"Finetune"| LM
+        RA1 -->|"Wrong Answer"| H["Hint"]:::hint
+        H --> LM
+        LM -->|"Rationalize"| RA2["Rationale, Answer"]:::ans
+        RA2 -->|"correct"| QRA
+    end
+    S ~~~ F
+    classDef ans fill:#d8ead3,stroke:#6a9955,color:#000
+    classDef hint fill:#fff2cc,stroke:#d6b656,color:#000
+    classDef plain fill:none,stroke:none
+    style S text-align:left
+```
 
 1. Dùng LLM sinh bộ (question, rationale, answer) bằng **few-shot CoT prompting**.
 2. **Kiểm tra** đáp án có khớp ground truth không (dễ làm ở domain như toán).
@@ -297,7 +554,21 @@ Nếu các bạn đưa vài chuỗi vào **Tiktokenizer** với tokenizer của 
 
 Vậy DeepSeek-R1 dùng `<think>` làm special token. Để làm tương tự, các bạn thêm các token này vào tokenizer và vocabulary, rồi áp template cho dữ liệu: mọi rationale nằm trong tag, đáp án cuối nằm ngoài tag.
 
-![Introduce special token for thinking và output sau khi train](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/25-65m44s.jpg)
+```mermaid
+---
+title: Introduce special token for thinking and train the LLM
+---
+flowchart TB
+    TK["#lt;think#gt;<br/>#lt;scratchpad#gt;<br/>..."]:::plain
+    subgraph A["After training:"]
+        direction LR
+        P["Prompt"]:::plain --> L["LLM"]:::newllm --> O["#lt;think#gt;<br/>reasoning traces<br/>#lt;/think#gt;<br/>#lt;answer#gt;<br/>response<br/>#lt;/answer#gt;"]
+    end
+    TK ~~~ A
+    classDef newllm fill:#a5d8ff,stroke:#1971c2,color:#000
+    classDef plain fill:none,stroke:none
+    style O text-align:left
+```
 
 Phần huấn luyện còn lại rất đơn giản, **giống hệt cách huấn luyện LLM ban đầu**. LLM học phân phối mới: mở `<think>`, sinh các bước suy luận, khi đủ tự tin thì đóng tag và sinh đáp án. Sau khi train, output có dạng:
 
@@ -324,7 +595,34 @@ Ngay cả model không được quảng cáo là reasoning model cũng thường
 
 **RL với reward model** là bản training của self-consistency: thay vì sinh nhiều câu rồi chọn câu tốt nhất lúc inference, ta huấn luyện tiếp để LLM **có xác suất cao hơn sinh ra câu tốt ngay lần đầu**. Kỹ thuật này vẫn có thể kết hợp với self-consistency, không thay thế hoàn toàn.
 
-![RL with Reward Model: hai bước, theo sơ đồ post-training của tuần 1](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/27-71m36s.jpg)
+```mermaid
+---
+title: "2. RL with Reward Model (ORM, PRM)"
+config:
+  flowchart:
+    wrappingWidth: 700
+---
+flowchart TB
+    S["step1: Train a verifier/reward model<br/>step 2: Use the reward model to improve the LLM"]:::plain
+    subgraph W["Post-training LLMs (Week 1 lecture)"]
+        direction LR
+        P["prompt: How should I learn ML?"]:::plain --> L["LLM"]:::llm
+        L --> RM["Reward<br/>model"]:::rm
+        L --> RM
+        L --> RM
+        L --> RM
+        RM --- SC["Score: 0.26<br/>Score: 0.13<br/>Score: 0.86<br/>Score: 0.95"]:::plain
+        SC --> RL{"RL algorithm<br/>(PPO)"}:::rl
+        RL -->|"Update the model"| L
+    end
+    S ~~~ W
+    classDef llm fill:#ffec99,stroke:#f08c00,color:#000
+    classDef rm fill:#eaddd7,stroke:#846358,color:#000
+    classDef rl fill:#d0bfff,stroke:#6741d9,color:#000
+    classDef plain fill:none,stroke:none
+    style S text-align:left
+    style W stroke-dasharray: 3 3
+```
 
 Quy trình gồm hai bước: **(1)** huấn luyện verifier/reward model, **(2)** dùng reward model để cải thiện LLM. Sơ đồ giống phần [post-training của tuần 1](01-1-ly-thuyet-nen-tang-llm.md#8-post-training-bước-2-reinforcement-learning-và-rlhf): với prompt "How should I learn ML?", LLM (đã train với CoT) sinh nhiều rollout, reward model chấm điểm (0,26; 0,13; 0,86; 0,95), thuật toán RL như **PPO** cập nhật LLM để dễ sinh câu điểm cao và khó sinh câu điểm thấp. Lặp nhiều vòng.
 
@@ -332,12 +630,53 @@ Câu hỏi chính: **xây reward model thế nào?** Có hai cách: ORM và PRM.
 
 ### ORM: Outcome-supervised Reward Model
 
-![ORM: dữ liệu (CoT response, score), chỉ chấm đáp án cuối](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/28-74m16s.jpg)
+```mermaid
+---
+title: "1. Outcome-supervised Reward Model (ORM)"
+config:
+  flowchart:
+    wrappingWidth: 700
+---
+flowchart TB
+    D["Data: #lt;CoT response, score)"]:::plain
+    D ~~~ P(["Prompt"])
+    P --> t1[" "]:::th --> d["..."]:::plain --> tn[" "]:::th --> FA(["Final<br/>answer"])
+    FA --> SC["Score = 1.0"]:::plain
+    N["Scores can be collected:<br/>#45; User feedback in the UI<br/>#45; Ground truth on verifiable tasks (mathematics)"]:::plain
+    classDef th fill:#e9ecef,stroke:#495057,color:#000
+    classDef plain fill:none,stroke:none
+    style N text-align:left
+```
 
 - **Dữ liệu:** `<CoT response, score>`. Dùng LLM sinh (prompt, các bước trung gian, đáp án cuối), rồi **gán nhãn chỉ dựa trên đáp án cuối**, ví dụ đúng thì 1, sai thì 0.
 - **Thu thập điểm:** với tác vụ kiểm chứng được (verifiable) như toán, có sẵn ground truth nên gán nhãn tự động được. Với tác vụ không kiểm chứng được như viết sáng tạo, dùng phản hồi người dùng trên UI hoặc thuê chuyên gia chấm.
 
-![Huấn luyện ORM](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/29-76m56s.jpg)
+```mermaid
+---
+title: "Training:"
+config:
+  flowchart:
+    wrappingWidth: 900
+---
+flowchart TB
+    F["Input = (question, #quot;thought<sub>1</sub> ... thought<sub>k</sub>, answer#quot;)<br/>Label = score of the final answer<br/>Loss = cross-entropy on final score."]:::plain
+    subgraph G[" "]
+        direction LR
+        subgraph C[" "]
+            direction TB
+            P(["Prompt"]) --> t1[" "]:::th --> d["..."]:::plain --> tn[" "]:::th --> FA(["Final<br/>answer"])
+        end
+        C --> RM["Reward<br/>model"]:::rm --> PS["Predicted score"]:::plain
+        PS <-->|"loss"| TS["True score"]:::plain
+    end
+    F ~~~ G
+    classDef th fill:#e9ecef,stroke:#495057,color:#000
+    classDef rm fill:#eaddd7,stroke:#846358,color:#000
+    classDef plain fill:none,stroke:none
+    style C stroke-dasharray: 3 3
+    style G fill:none,stroke:none
+    style F text-align:left
+```
 
 Công thức huấn luyện ORM:
 
@@ -351,11 +690,53 @@ Reward model thường có kiến trúc giống LLM với vài chỉnh sửa (c�
 
 ### PRM: Process-supervised Reward Model
 
-![PRM: chấm điểm từng bước trung gian](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/30-82m16s.jpg)
+```mermaid
+---
+title: "2. Process-supervised Reward Model (PRM), https://arxiv.org/pdf/2305.20050"
+config:
+  flowchart:
+    wrappingWidth: 700
+---
+flowchart TB
+    subgraph C[" "]
+        direction LR
+        P(["Prompt"]) --> t1["thought<br/>Score = 0.5"]:::th --> d["..."]:::plain --> tn["thought<br/>Score = 0.5"]:::th --> FA(["Final answer<br/>Score = 0.75"])
+    end
+    N1["Scores has to be collected manually -> not easily scalable"]:::plain ==> N2["Use Monte Carlo Tree Search (MCTS)<br/>https://arxiv.org/pdf/2406.06592"]:::plain
+    C ~~~ N1
+    classDef th fill:#e9ecef,stroke:#495057,color:#000
+    classDef plain fill:none,stroke:none
+    style C fill:none,stroke:none
+```
 
 Paper **Let's Verify Step by Step** (OpenAI, 2023, arXiv 2305.20050) đề xuất chuyển từ ORM sang **PRM**: khi thu thập dữ liệu, **chấm điểm cả từng bước trung gian** (trong hình: 0,5; 0,5; 0,75 cho đáp án cuối), và huấn luyện reward model dự đoán điểm cho mỗi bước.
 
-![Huấn luyện PRM](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/31-81m12s.jpg)
+```mermaid
+---
+title: "Training:"
+config:
+  flowchart:
+    wrappingWidth: 900
+---
+flowchart LR
+    F["Input = (question, #quot;thought<sub>1</sub> ... thought<sub>k</sub>, answer#quot;)<br/>Label = human score for every thought (or a comparison of two traces).<br/>Loss = cross-entropy on step-level preferences."]:::plain
+    subgraph C[" "]
+        direction TB
+        P(["Prompt"]) --> t1[" "]:::th --> d["..."]:::plain --> tn[" "]:::th --> FA(["Final<br/>answer"])
+    end
+    C --> RM["Reward<br/>model"]:::rm
+    RM --> p1["Step 1 score"]:::plain
+    RM --> p2["Step 2 score"]:::plain
+    RM --> pn["Step N score"]:::plain
+    p1 <-->|"loss"| q1["True step 1 score"]:::plain
+    p2 <-->|"loss"| q2["True step 2 score"]:::plain
+    pn <-->|"loss"| qn["True step N score"]:::plain
+    classDef th fill:#e9ecef,stroke:#495057,color:#000
+    classDef rm fill:#eaddd7,stroke:#846358,color:#000
+    classDef plain fill:none,stroke:none
+    style C stroke-dasharray: 3 3
+    style F text-align:left
+```
 
 Công thức huấn luyện PRM:
 
@@ -377,7 +758,61 @@ PRM hiểu rõ từng bước của chuỗi CoT nên mạnh hơn. **Vấn đề:
 
 ### Công dụng thứ hai của PRM: search lúc inference
 
-![Search trên cây thought với PRM để pruning](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/34-86m40s.jpg)
+```mermaid
+---
+title: CoT + SC
+---
+flowchart TB
+    i2(["Input"]) --> a1[" "]:::th
+    i2 --> b1[" "]:::th
+    i2 --> c1[" "]:::th
+    a1 --> a2["..."]:::dots --> a3[" "]:::th --> a4((" ")):::good
+    b1 --> b2["..."]:::dots --> b3[" "]:::th --> b4((" ")):::bad
+    c1 --> c2["..."]:::dots --> c3[" "]:::th --> c4((" ")):::bad
+    a4 --> o2(["Output"])
+    classDef th fill:#e9ecef,stroke:#495057,color:#000
+    classDef dots fill:none,stroke:none
+    classDef good fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef bad fill:#f08c9b,stroke:#c92a2a,color:#000
+    classDef lg fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef dg fill:#2f9e44,stroke:#1b5e20,color:#000
+    classDef lr fill:#f08c9b,stroke:#c92a2a,color:#000
+    classDef rd fill:#f03e56,stroke:#a61e2e,color:#000
+    classDef dr fill:#c92a3a,stroke:#7a1420,color:#000
+    classDef pk fill:#f8c8d0,stroke:#c2707e,color:#000
+```
+
+```mermaid
+---
+title: ToT
+---
+flowchart TB
+    i3(["Input"]) --> x1[" "]:::lg
+    i3 --> x2[" "]:::dg
+    i3 --> x3[" "]:::lr
+    x1 --> y1[" "]:::lg
+    x2 --> y2[" "]:::pk
+    x2 --> y3[" "]:::dr
+    x2 --> y4[" "]:::dg
+    x2 --> y5[" "]:::rd
+    y1 --> z1[" "]:::lg
+    y1 --> z2[" "]:::rd
+    y4 --> z3[" "]:::pk
+    y4 --> z4[" "]:::dg
+    y4 --> z5[" "]:::lg
+    z4 --> d3["..."]:::dots --> o3(["Output"])
+    o3 ~~~ note["=> more efficient due to pruning"]:::dots
+    classDef th fill:#e9ecef,stroke:#495057,color:#000
+    classDef dots fill:none,stroke:none
+    classDef good fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef bad fill:#f08c9b,stroke:#c92a2a,color:#000
+    classDef lg fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef dg fill:#2f9e44,stroke:#1b5e20,color:#000
+    classDef lr fill:#f08c9b,stroke:#c92a2a,color:#000
+    classDef rd fill:#f03e56,stroke:#a61e2e,color:#000
+    classDef dr fill:#c92a3a,stroke:#7a1420,color:#000
+    classDef pk fill:#f8c8d0,stroke:#c2707e,color:#000
+```
 
 Một PRM tốt còn dùng được **lúc inference**: khi search trên cây thought (ToT, beam search…), đưa chuỗi thought hiện tại vào PRM. Điểm thấp thì dừng nhánh, điểm cao thì mở rộng tiếp. Đây là cầu nối giữa hai nhóm kỹ thuật. Mình tin rằng phần lớn reasoning model và chatbot cao cấp đều dùng một dạng reward model hay verifier nội bộ để **search against verifier** lúc inference.
 
@@ -385,7 +820,29 @@ Một PRM tốt còn dùng được **lúc inference**: khi search trên cây th
 
 ## 10. Training with reasoning 3: self-correction
 
-![Từ không có training reasoning, đến CoT training, đến ORM/PRM + RL](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/35-87m52s.jpg)
+```mermaid
+---
+title: "4. Self-correction"
+---
+flowchart TB
+    subgraph A["No reasoning-related Training"]
+        direction LR
+        P1["Prompt"]:::plain --> L1["LLM"]:::llm --> F1["F"]:::fin
+    end
+    subgraph B["CoT Training"]
+        direction LR
+        P2["Prompt"]:::plain --> L2["LLM<br/>with<br/>CoT"]:::llm --> T11["T11"]:::th --> T12["T12"]:::th --> T13["T13"]:::th --> F2["F"]:::fin
+    end
+    subgraph C["ORM/PRM + RL"]
+        direction LR
+        P3["Prompt"]:::plain --> L3["LLM<br/>(RL)"]:::llm --> U11["T11"]:::th --> U12["T12"]:::th --> U13["T13"]:::th --> F3["F"]:::fin
+    end
+    A ~~~ B ~~~ C
+    classDef llm fill:#e9ecef,stroke:#495057,color:#000
+    classDef th fill:#ffec99,stroke:#f08c00,color:#000
+    classDef fin fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef plain fill:none,stroke:none
+```
 
 Nhắc lại tiến trình đến giờ:
 
@@ -393,11 +850,43 @@ Nhắc lại tiến trình đến giờ:
 - **CoT training:** `Prompt → LLM with CoT → T1 → T2 → T3 → F`.
 - **ORM/PRM + RL:** cùng dạng, nhưng chuỗi thought có xác suất đúng cao hơn ngay lần đầu.
 
-![Nếu LLM vẫn mắc lỗi thì sao?](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/36-89m52s.jpg)
+```mermaid
+flowchart TB
+    subgraph C["ORM/PRM + RL"]
+        direction LR
+        P3["Prompt"]:::plain --> L3["LLM<br/>(RL)"]:::llm --> U11["T11"]:::th --> U12["T12"]:::th --> U13["T13"]:::th --> F3["F"]:::fin
+    end
+    subgraph D["What if the LLM still make a mistake?"]
+        direction LR
+        P4["Prompt"]:::plain --> L4["LLM"]:::llm --> V11["T11"]:::th --> V12["T12"]:::wrong --> V13["T13"]:::wrong --> F4["F"]:::wrong
+    end
+    C ~~~ D
+    classDef llm fill:#e9ecef,stroke:#495057,color:#000
+    classDef th fill:#ffec99,stroke:#f08c00,color:#000
+    classDef fin fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef wrong fill:#f8c8d0,stroke:#c92a2a,color:#000
+    classDef plain fill:none,stroke:none
+```
 
 **Vấn đề còn lại:** nếu một thought giữa chừng sai, các thought sau rất dễ sai theo và đáp án cuối sai. **Self-correction** là cách để LLM **phát hiện và sửa** câu trả lời của chính mình, giống như reasoning model của ChatGPT đôi khi nhận ra hướng đang đi sai rồi backtrack. Self-correction gần như luôn đi kèm một dạng **sequential revision**: phải sinh ra cái gì đó trước rồi mới sửa được.
 
-![How to add self-correction capability?](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/37-91m52s.jpg)
+```mermaid
+---
+title: How to add self-correction capability?
+config:
+  flowchart:
+    wrappingWidth: 1000
+---
+flowchart TB
+    A["1#46; Inference compute: Prompting-engineering<br/><br/>2#46; Training compute: Train for better revisions"]:::plain
+    B["Another important factor for self-correction is the<br/>presence of external feedback (reward model/verifier)"]:::plain
+    C["#45; Intrinsic self-correction: models attempt to correct their initial responses without any external feedback.<br/><br/>#45; Extrinsic self-correction: models correct the response using external feedback"]:::plain
+    A ~~~ B
+    B ==> C
+    classDef plain fill:none,stroke:none
+    style A text-align:left
+    style C text-align:left
+```
 
 Có hai cách thêm self-correction:
 
@@ -411,11 +900,49 @@ Một yếu tố quan trọng khác là **có feedback bên ngoài (reward model
 
 ### Self-correction bằng inference compute
 
-![Intrinsic: lặp "evaluate and fix errors if any", lấy output cuối](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/38-93m52s.jpg)
+```mermaid
+---
+title: "Inference-compute: Prompt engineering (Intrinsic)"
+---
+flowchart TB
+    P["Prompt"]:::plain --> L1["LLM"]:::llm --> O1["CoT output 1"]:::out
+    O1 -->|"Evaluate and fix<br/>errors if any."| L2["LLM"]:::llm
+    L2 --> O2["CoT output 2"]:::out
+    O2 -->|"Evaluate and fix<br/>errors if any."| L3["LLM"]:::llm
+    L3 --> O3["CoT output 3"]:::out
+    O3 -.-> FA["Final answer"]:::plain
+    classDef llm fill:#e9ecef,stroke:#495057,color:#000
+    classDef out fill:#e9ecef,stroke:#495057,color:#000
+    classDef plain fill:none,stroke:none
+```
 
 **Intrinsic:** `Prompt → LLM → CoT output 1`, rồi gọi lại cùng LLM với prompt bổ sung "evaluate and fix errors, if any" → CoT output 2 → lặp lại → CoT output 3. LLM này **không được huấn luyện để sửa**, chỉ dùng mẹo prompt. Vì không có feedback bên ngoài nên không biết output nào tốt nhất, nhưng mỗi bước được cho là đã sửa lỗi, nên lấy **output cuối** làm đáp án.
 
-![Extrinsic: dùng reward model chấm và chọn output tốt nhất](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/39-94m48s.jpg)
+```mermaid
+---
+title: "Extrinsic:"
+config:
+  flowchart:
+    wrappingWidth: 700
+---
+flowchart TB
+    P["Prompt"]:::plain --> L1["LLM"]:::llm --> O1["CoT output 1"]:::lose
+    O1 -->|"Evaluate and fix<br/>errors if any."| L2["LLM"]:::llm
+    L2 --> O2["CoT output 2"]:::win
+    O2 -->|"Evaluate and fix<br/>errors if any."| L3["LLM"]:::llm
+    L3 --> O3["CoT output 3"]:::lose
+    RM["Reward<br/>model"]:::rm
+    O1 <-.-> RM
+    O2 <-.-> RM
+    O3 <-.-> RM
+    RM ~~~ N["#45; Use ORM and compare the final answers<br/>#45; Use PRM and compare avg/sum/weighted scores"]:::plain
+    classDef llm fill:#e9ecef,stroke:#495057,color:#000
+    classDef lose fill:#f8c8d0,stroke:#c92a2a,color:#000
+    classDef win fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef rm fill:#ffd8a8,stroke:#e8590c,color:#000
+    classDef plain fill:none,stroke:none
+    style N text-align:left
+```
 
 **Extrinsic:** quy trình y hệt, nhưng dùng **reward model** (hoặc heuristic, ví dụ chạy code xem có lỗi không) để chấm từng output và **chọn output điểm cao nhất**, không mặc định lấy output cuối. Dùng ORM thì so sánh đáp án cuối, dùng PRM thì so sánh điểm trung bình/tổng/có trọng số của các bước. Đây chính là sequential sampling (hay sequential revisions) ở [mục 7](#7-inference-time-scaling-sequential-sampling).
 
@@ -432,7 +959,22 @@ Một yếu tố quan trọng khác là **có feedback bên ngoài (reward model
 
 Paper SCoRe chỉ ra rằng **SFT cho self-correction không nhất thiết tốt hơn các lần thử song song độc lập** (tức self-consistency). Họ đề xuất huấn luyện bằng RL với các thành phần phạt được thiết kế cẩn thận để cải thiện kết quả **từ lần thử thứ nhất sang lần thử thứ hai**, không cần feedback bên ngoài. Nếu muốn đi sâu vào chi tiết kỹ thuật, các bạn hãy đọc trực tiếp paper.
 
-![Sau khi train: cùng quy trình nhưng LLM sửa tốt hơn](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/41-101m20s.jpg)
+```mermaid
+---
+title: After training
+---
+flowchart TB
+    P["Prompt"]:::plain --> L1["LLM"]:::llm --> O1["CoT output 1"]:::out
+    O1 -->|"Evaluate and fix<br/>errors if any."| L2["LLM"]:::llm
+    L2 --> O2["CoT output 2"]:::out
+    O2 -->|"Evaluate and fix<br/>errors if any."| L3["LLM"]:::llm
+    L3 --> O3["CoT output 3"]:::win
+    O3 -.-> FA["Final answer"]:::plain
+    classDef llm fill:#e9ecef,stroke:#495057,color:#000
+    classDef out fill:#e9ecef,stroke:#495057,color:#000
+    classDef win fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef plain fill:none,stroke:none
+```
 
 Sau khi train, quy trình dùng **y hệt** bản inference compute (prompt → output 1 → output 2 → output 3, mặc định lấy output cuối nếu intrinsic). Khác biệt là LLM đã được huấn luyện để sửa nên phát hiện và sửa lỗi tốt hơn.
 
@@ -502,7 +1044,21 @@ Các dấu hiệu này cũng thấy được trên o3. Nếu các bạn hỏi o3
 
 ## 12. Deep research: reasoning model kết hợp tool
 
-![Deep Research Tool: Tool calling + Thinking/Reasoning models](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/48-116m40s.jpg)
+```mermaid
+---
+title: "Deep Research Tool: Tool calling + Thinking/Reasoning models"
+---
+flowchart TB
+    TL["Thinking<br/>LLM"]:::llm <--> AG["Multi-step<br/>Agent"]:::agent
+    P["Prompt"]:::plain --> AG --> R["Response"]:::plain
+    AG <--> TO["Tools"]:::tools
+    AG <--> ME["Memory"]:::mem
+    classDef llm fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef agent fill:#f8c8d0,stroke:#c92a2a,color:#000
+    classDef tools fill:#ffd8a8,stroke:#e8590c,color:#000
+    classDef mem fill:#a5d8ff,stroke:#1971c2,color:#000
+    classDef plain fill:none,stroke:none
+```
 
 Ở [tuần 3](03-1-ly-thuyet-agent.md#mức-4-multi-step-agents) các bạn đã học multi-step agent: agent giao tiếp với LLM, tool và memory, và dùng prompt engineering (như ReAct) để ép LLM suy nghĩ. Với reasoning model, ta có thể **thay LLM thường bằng thinking LLM** và bỏ bớt phần prompt engineering không cần thiết, vì model đã tự biết suy nghĩ, search và backtrack. Các công cụ deep research trong thực tế được xây như vậy, không dùng LLM thường kèm ReAct.
 
@@ -514,7 +1070,41 @@ OpenAI giới thiệu **deep research** khoảng tháng 2/2025, mô tả là "m�
 
 Nếu các bạn chọn deep research và hỏi, ví dụ, "Can you create a detailed summary of every technique for training thinking and reasoning models", hệ thống thường **hỏi lại để làm rõ** trước (ở đây là hỏi "thinking and reasoning models" là LLM hay khoa học nhận thức), rồi mới bắt đầu quy trình agent và hiện activity cùng các nguồn. Một lượt deep research thường mất vài chục phút.
 
-![Trong thực tế deep research là multi-agent](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/51-121m20s.jpg)
+```mermaid
+---
+title: "In practice, deep research is multi-agent:"
+---
+flowchart TB
+    P["Prompt"]:::plain --> PR["Prompt rewriter"]:::rw --> MA["Manager<br/>Agent"]:::agent
+    MA --> W1["Web Search<br/>Agent"]:::ws
+    MA --> W2["Web Search<br/>Agent"]:::ws
+    MA --> W3["Web Search<br/>Agent"]:::ws
+    W1 <--> G1
+    W2 <--> G2
+    W3 <--> G3
+    subgraph G1[" "]
+        direction TB
+        t1["Tools"]:::tools ~~~ l1["Thinking<br/>LLM"]:::llm ~~~ m1["Memory"]:::mem
+    end
+    subgraph G2[" "]
+        direction TB
+        t2["Tools"]:::tools ~~~ l2["Thinking<br/>LLM"]:::llm ~~~ m2["Memory"]:::mem
+    end
+    subgraph G3[" "]
+        direction TB
+        t3["Tools"]:::tools ~~~ l3["Thinking<br/>LLM"]:::llm ~~~ m3["Memory"]:::mem
+    end
+    classDef rw fill:#ffec99,stroke:#f08c00,color:#000
+    classDef agent fill:#f8c8d0,stroke:#c92a2a,color:#000
+    classDef ws fill:#a5d8ff,stroke:#1971c2,color:#000
+    classDef tools fill:#ffd8a8,stroke:#e8590c,color:#000
+    classDef llm fill:#b2f2bb,stroke:#2f9e44,color:#000
+    classDef mem fill:#eaddd7,stroke:#846358,color:#000
+    classDef plain fill:none,stroke:none
+    style G1 stroke-dasharray: 3 3
+    style G2 stroke-dasharray: 3 3
+    style G3 stroke-dasharray: 3 3
+```
 
 Như ở [tuần 3, phần multi-agent](03-1-ly-thuyet-agent.md#mức-5-multi-agent-systems-và-giao-thức-a2a), deep research trong thực tế là **multi-agent**:
 

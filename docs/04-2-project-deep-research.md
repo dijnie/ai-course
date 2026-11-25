@@ -309,7 +309,28 @@ print(response.choices[0].message.content)
 
 ## Bước 4: Self-consistency
 
-![Sơ đồ self-consistency (parallel sampling, best-of-N)](tai-lieu/04-2-project-deep-research/slides/15-36m40s.jpg)
+```mermaid
+---
+title: "2. Self-consistency (Parallel sampling, best-of-N sampling)"
+---
+flowchart LR
+    subgraph SC2[" "]
+        direction TB
+        i(["Input"]) --> s1([" "]):::lg & s2([" "]):::rd & s3([" "]):::rd
+        s1 --> o(["Output"])
+    end
+    subgraph SC1["Sample N times from the LLM. Pick the best one"]
+        p["prompt"]:::note --> llm["LLM"]:::lg
+        llm --> o1(( )):::dot
+        llm --> o2(( )):::dot
+        llm --> o3(( )):::dot
+        llm --> o4(( )):::dot
+    end
+    classDef lg fill:#b2f2bb,stroke:#868e96,color:#1e1e1e
+    classDef rd fill:#ffa8a8,stroke:#868e96,color:#1e1e1e
+    classDef dot fill:#ffffff,stroke:#868e96
+    classDef note fill:none,stroke:none
+```
 
 Self-consistency (paper của Google) trả lời câu hỏi: có một base LLM, làm sao chi thêm compute lúc sinh để có output tốt hơn? Cách làm: gửi cùng một prompt, cho model sinh nhiều lần **độc lập**, rồi với lĩnh vực dễ kiểm chứng như toán thì **majority voting** trên đáp án cuối. Ví dụ bốn lần sinh có ba lần ra 3 và một lần ra 1 thì chọn 3. (Lý thuyết: mục self-consistency trong [bài giảng tuần 4](04-1-ly-thuyet-reasoning-model.md).)
 
@@ -394,7 +415,20 @@ Muốn chuyển sang best-of-N tổng quát, các bạn chỉ cần thay majorit
 
 ## Bước 5: Sequential revision
 
-![Sơ đồ sequential revision (K=2)](tai-lieu/04-2-project-deep-research/slides/18-55m12s.jpg)
+```mermaid
+---
+title: "4. Sequential revision"
+---
+flowchart LR
+    subgraph SR["Sequential revision (k=2)"]
+        direction LR
+        p["prompt"]:::note --> l1["LLM"]:::lg --> r["response"]:::note --> l2["LLM"]:::lg --> f["Final response"]:::note
+        p --> l2
+        e["evaluate<br/>and improve"]:::note --> l2
+    end
+    classDef lg fill:#b2f2bb,stroke:#868e96,color:#1e1e1e
+    classDef note fill:none,stroke:none
+```
 
 Thay vì sinh nhiều câu trả lời song song và độc lập, sequential revision để LLM sinh một bản nháp rồi để **chính nó hoặc một LLM khác sửa lại**, lặp K lần. (Lý thuyết: mục sequential sampling trong [bài giảng tuần 4](04-1-ly-thuyet-reasoning-model.md).) Thuật toán trên slide:
 
@@ -477,7 +511,50 @@ Mỗi lời gọi sửa gồm bốn message: system prompt yêu cầu rõ ràng 
 
 ## Bước 6: Tree of Thoughts
 
-![Sơ đồ Tree of Thoughts so với IO, CoT và CoT-SC](tai-lieu/04-2-project-deep-research/slides/23-64m56s.jpg)
+```mermaid
+---
+title: "3. Tree of thoughts (ToT)"
+---
+flowchart TB
+    subgraph xS3["CoT + SC"]
+        xc0(["Input"]) --> xc3[" "]:::gray & xc2[" "]:::gray & xc1[" "]:::gray
+        xc3 --> xc3d["..."]:::note --> xc6[" "]:::gray --> xc9([" "]):::rd
+        xc2 --> xc2d["..."]:::note --> xc5[" "]:::gray --> xc8([" "]):::rd
+        xc1 --> xc1d["..."]:::note --> xc4[" "]:::gray --> xc7([" "]):::lg
+        xc7 --> xc10(["Output"])
+    end
+    subgraph xS2["CoT"]
+        xb1(["Input"]) --> xb2["thought 1"]:::gray --> xb3["..."]:::note --> xb4["thought N"]:::gray --> xb5(["Output"])
+    end
+    subgraph xS1["No CoT"]
+        xa1(["Input"]) --> xa2(["Output"])
+    end
+    classDef gray fill:#e9ecef,stroke:#868e96,color:#1e1e1e
+    classDef lg fill:#b2f2bb,stroke:#868e96,color:#1e1e1e
+    classDef dg fill:#2f9e44,stroke:#1e1e1e,color:#ffffff
+    classDef pk fill:#ffc9c9,stroke:#868e96,color:#1e1e1e
+    classDef rd fill:#e03131,stroke:#868e96,color:#ffffff
+    classDef note fill:none,stroke:none
+```
+
+```mermaid
+flowchart TB
+    xdN["=> more efficient due to pruning"]:::note
+    subgraph xS4["ToT"]
+        xd0(["Input"]) --> xdC[" "]:::rd & xdB[" "]:::dg & xdA[" "]:::lg
+        xdB --> xdB4[" "]:::rd & xdB3[" "]:::dg & xdB2[" "]:::rd & xdB1[" "]:::pk
+        xdA --> xdA1[" "]:::lg
+        xdB3 --> xdB33[" "]:::lg & xdB32[" "]:::dg & xdB31[" "]:::pk
+        xdA1 --> xdA12[" "]:::rd & xdA11[" "]:::lg
+        xdB32 --> xdd["..."]:::note --> xdO(["Output"])
+    end
+    classDef gray fill:#e9ecef,stroke:#868e96,color:#1e1e1e
+    classDef lg fill:#b2f2bb,stroke:#868e96,color:#1e1e1e
+    classDef dg fill:#2f9e44,stroke:#1e1e1e,color:#ffffff
+    classDef pk fill:#ffc9c9,stroke:#868e96,color:#1e1e1e
+    classDef rd fill:#e03131,stroke:#868e96,color:#ffffff
+    classDef note fill:none,stroke:none
+```
 
 Tree of Thoughts (ToT) phức tạp hơn. Ở mỗi bước ta có một tập **lời giải dở dang**, và cố gắng **tỉa cây** hiệu quả: nhánh nào không lý tưởng hoặc đi sai hướng thì dừng, nhánh tốt thì đi tiếp. Thứ quan trọng nhất ToT cần là **một hàm chấm điểm**: cho câu hỏi và một lời giải dở dang, cho biết lời giải đó có khả năng dẫn đến kết quả tốt đến đâu. (Lý thuyết: mục Tree of Thoughts trong [bài giảng tuần 4](04-1-ly-thuyet-reasoning-model.md).)
 
@@ -614,7 +691,50 @@ Khác biệt nhỏ giữa hai ví dụ: bản tổng quát dùng `width` làm c�
 
 **Kết quả mong đợi:** trên laptop chạy khoảng 1 phút 37 giây (Colab có GPU sẽ nhanh hơn nhiều). Output dạng **Best solution (score 8)**, mở đầu "Here's a possible direction to consider: **Next Thought 1: Focus on Hands-on Experiments**". Model đã khám phá nhiều lời giải, chấm điểm từng cái và chọn cái tốt nhất. Đây là một cách nữa để đưa "suy nghĩ" vào một LLM vốn không biết suy nghĩ.
 
-![Sơ đồ Tree of Thoughts trên Excalidraw](tai-lieu/04-2-project-deep-research/slides/38-104m40s.jpg)
+```mermaid
+---
+title: "3. Tree of thoughts (ToT)"
+---
+flowchart TB
+    subgraph yS3["CoT + SC"]
+        yc0(["Input"]) --> yc3[" "]:::gray & yc2[" "]:::gray & yc1[" "]:::gray
+        yc3 --> yc3d["..."]:::note --> yc6[" "]:::gray --> yc9([" "]):::rd
+        yc2 --> yc2d["..."]:::note --> yc5[" "]:::gray --> yc8([" "]):::rd
+        yc1 --> yc1d["..."]:::note --> yc4[" "]:::gray --> yc7([" "]):::lg
+        yc7 --> yc10(["Output"])
+    end
+    subgraph yS2["CoT"]
+        yb1(["Input"]) --> yb2["thought 1"]:::gray --> yb3["..."]:::note --> yb4["thought N"]:::gray --> yb5(["Output"])
+    end
+    subgraph yS1["No CoT"]
+        ya1(["Input"]) --> ya2(["Output"])
+    end
+    classDef gray fill:#e9ecef,stroke:#868e96,color:#1e1e1e
+    classDef lg fill:#b2f2bb,stroke:#868e96,color:#1e1e1e
+    classDef dg fill:#2f9e44,stroke:#1e1e1e,color:#ffffff
+    classDef pk fill:#ffc9c9,stroke:#868e96,color:#1e1e1e
+    classDef rd fill:#e03131,stroke:#868e96,color:#ffffff
+    classDef note fill:none,stroke:none
+```
+
+```mermaid
+flowchart TB
+    ydN["=> more efficient due to pruning"]:::note
+    subgraph yS4["ToT"]
+        yd0(["Input"]) --> ydC[" "]:::rd & ydB[" "]:::dg & ydA[" "]:::lg
+        ydB --> ydB4[" "]:::rd & ydB3[" "]:::dg & ydB2[" "]:::rd & ydB1[" "]:::pk
+        ydA --> ydA1[" "]:::lg
+        ydB3 --> ydB33[" "]:::lg & ydB32[" "]:::dg & ydB31[" "]:::pk
+        ydA1 --> ydA12[" "]:::rd & ydA11[" "]:::lg
+        ydB32 --> ydd["..."]:::note --> ydO(["Output"])
+    end
+    classDef gray fill:#e9ecef,stroke:#868e96,color:#1e1e1e
+    classDef lg fill:#b2f2bb,stroke:#868e96,color:#1e1e1e
+    classDef dg fill:#2f9e44,stroke:#1e1e1e,color:#ffffff
+    classDef pk fill:#ffc9c9,stroke:#868e96,color:#1e1e1e
+    classDef rd fill:#e03131,stroke:#868e96,color:#ffffff
+    classDef note fill:none,stroke:none
+```
 
 *Sơ đồ cây: độ sâu là số tầng (vòng `for` ngoài cùng), độ rộng là số suy nghĩ mới mỗi nút; `frontier` là các nút còn được giữ ở mỗi tầng.*
 

@@ -55,7 +55,24 @@ Notebook đi theo lộ trình 6 phần:
 5. **Build a RAG:** nối system prompt, retriever và LLM.
 6. **(Tuỳ chọn) Streamlit UI:** bọc mọi thứ vào một web app đơn giản.
 
-![Sơ đồ RAG: retrieval và generation được bọc trong một chain](tai-lieu/02-2-project-chatbot-rag/slides/18-63m20s.jpg)
+```mermaid
+---
+title: Retrieval-Augmented Generation (RAG)
+---
+flowchart TB
+    DB[("Document database<br/>(PDFs, Images, HTMLs, etc.)")]
+    Q["What is the<br/>refund policy?"]
+    subgraph CH["chain"]
+        R["Retrieval"]
+        G["Generation"]
+    end
+    A["You can return items for<br/>any reason within 30 days<br/>of your purchase"]
+    DB <--> R
+    Q --> R
+    Q --> G
+    R -- "[retrieved 1]<br/>[retrieved 2]<br/>...<br/>[retrieved k]" --> G
+    G --> A
+```
 
 *Retriever tìm các chunk liên quan đến câu hỏi, LLM (generator) dùng chúng làm context để sinh câu trả lời. Cả hai được bọc trong một chain.*
 

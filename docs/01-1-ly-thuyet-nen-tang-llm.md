@@ -56,7 +56,17 @@ Nếu các bạn gõ cùng một câu "Where is Paris?" vào nhiều chatbot, t�
 
 ### Hai giai đoạn: pre-training và post-training
 
-![Hai giai đoạn xây dựng LLM: pre-training và post-training](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/05-09m20s.jpg)
+```mermaid
+flowchart LR
+    subgraph PRE["1. Pre-training · Thousands of GPUs · Months of training · #36;#36;#36;#36;"]
+        D1[("Internet data")] --> T1{"Training<br/>algorithm"} --> BM1["Base<br/>model"]
+    end
+    subgraph POST["2. Post-training · Hundreds of GPUs · Days of training · #36;"]
+        BM2["Base<br/>model"] --> T2{"Training<br/>algorithm"} --> FM["Final<br/>model"]
+        D2["Post-training data"] --> T2
+    end
+    BM1 --> BM2
+```
 
 | | Pre-training | Post-training |
 |---|---|---|
@@ -70,7 +80,10 @@ Nếu các bạn gõ cùng một câu "Where is Paris?" vào nhiều chatbot, t�
 
 Theo báo cáo AI Index của Stanford, huấn luyện GPT-3 (175 tỷ tham số) tốn dưới 10 triệu USD, còn GPT-4 và Gemini Ultra tốn cỡ hàng trăm triệu USD. Vì vậy chỉ các công ty lớn hoặc startup được rót vốn mạnh mới làm được pre-training. Post-training thì rẻ hơn nhiều, nằm trong tầm tay của nhiều tổ chức hơn.
 
-![Final model trả lời yêu cầu của người dùng](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/07-12m48s.jpg)
+```mermaid
+flowchart LR
+    Q(["Tell me a short joke!"]) --> FM["Final<br/>model"] --> A(["Why was the math book sad? Too many problems."])
+```
 
 Sau hai giai đoạn, final model là thứ được triển khai để trả lời người dùng (ví dụ: "Tell me a short joke" → "Why was the math book sad? Too many problems.").
 
@@ -94,7 +107,22 @@ Web crawler là phần mềm bắt đầu từ một vài URL gốc, tải nội
 
 Crawler thực tế phức tạp hơn nhiều, nhưng đều dựa trên logic này.
 
-![Hai cách lấy dữ liệu: tự crawl hoặc dùng kho crawl công khai](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/09-18m08s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 500}}}%%
+flowchart TB
+    subgraph S["1.1 Crawling the Internet"]
+        direction LR
+        U(["URLs"]) --> WC["Web<br/>crawler"] --> H(["HTML text content"])
+    end
+    subgraph HOW["How to crawl?"]
+        direction TB
+        A["a) crawl yourself (e.g., OpenAI, Anthropic)"]
+        Bb["b) Use a public repo of crawled pages (e.g., CommonCrawl)"]
+        CC["<b>CommonCrawl</b><br/>- Crawling the web since 2007<br/>- 2.7 billion web pages<br/>- 200-400 TiB of HTML text content<br/>- Release a new crawl every ~2 month"]
+        A ~~~ Bb -.- CC
+    end
+    S ~~~ HOW
+```
 
 Có hai cách lấy dữ liệu:
 
@@ -113,7 +141,12 @@ Bài báo GPT-2 viết rõ OpenAI tự tạo một bản web scrape chú trọng
 
 ![HTML thô chứa nhiều thẻ không cần thiết](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/12-22m00s.jpg)
 
-![Data cleaning: từ HTML thô sang văn bản sạch](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/13-23m36s.jpg)
+```mermaid
+flowchart LR
+    subgraph S["1.2 Data cleaning"]
+        H(["HTML<br/>text content"]) --> DC["Data<br/>cleaning"] --> C(["Clean text"])
+    end
+```
 
 HTML thô có nhiều vấn đề cần xử lý:
 
@@ -131,7 +164,23 @@ C4 là phiên bản làm sạch của Common Crawl, từng là điểm khởi đ
 
 Dolma có khoảng 3 nghìn tỷ token, lấy không chỉ từ Common Crawl mà còn từ GitHub (code), Reddit, Semantic Scholar (bài báo), sách và Wikipedia.
 
-![Pipeline làm sạch dữ liệu của FineWeb](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/16-29m20s.jpg)
+```mermaid
+flowchart TB
+    subgraph P["The FineWeb pipeline"]
+        direction TB
+        subgraph R1[" "]
+            direction LR
+            A["URL<br/>Filtering"] --> Bb["Text<br/>Extraction"] --> C["Language<br/>Filtering"] --> D["Gopher<br/>Filtering"]
+        end
+        subgraph R2[" "]
+            direction RL
+            E["MinHash<br/>dedup"] --> F["C4<br/>Filters"] --> G["Custom<br/>Filters"] --> H["PII<br/>Removal"]
+        end
+        R1 --> R2
+    end
+    FW["<b>FineWeb</b><br/>- 44 TB disk space<br/>- 15 trillion tokens"]
+    P ~~~ FW
+```
 
 **Pipeline FineWeb** (Hugging Face, công khai toàn bộ chi tiết) là ví dụ tốt để hiểu một pipeline làm sạch thực tế:
 
@@ -157,20 +206,39 @@ Dữ liệu sạch cuối cùng chỉ là một khối văn bản khổng lồ, 
 
 ## 3. Tokenization: biến văn bản thành số
 
-![Tokenization: từ văn bản sang dãy số](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/19-33m20s.jpg)
+```mermaid
+flowchart LR
+    subgraph S["1.3: Tokenization"]
+        R(["raw text"]) --> T["Tokenization"] --> N(["long sequence of discrete numbers"])
+    end
+```
 
 Mô hình học máy không nhận văn bản, chỉ nhận số. **Tokenization** chuyển văn bản sạch thành một dãy số rời rạc.
 
 ### 3.1 Hai pha của tokenizer
 
-![Pha huấn luyện tokenizer: text splitting và building vocabulary](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/20-35m44s.jpg)
+```mermaid
+flowchart LR
+    subgraph S["1. Training phase"]
+        L(["long sequence of text"]) -- "Machine learning (ML) is a<br/>subfield of artificial intelligence." --> TS["Text<br/>splitting"]
+        TS -- "[#quot;Machine#quot;, #quot;learning#quot;, #quot;(#quot;, #quot;ML#quot;, #quot;)#quot;, #quot;is#quot;, #quot;a#quot;,<br/>#quot;subfield#quot;, #quot;of#quot;, #quot;artificial#quot;, #quot;intelligence#quot;, #quot;.#quot;]" --> BV["Building<br/>vocabulary"]
+        BV --> V["<b>Vocabulary</b> (Token : ID)<br/>a : 0<br/>about : 1<br/>after : 2<br/>all : 3<br/>also : 4<br/>...<br/>zebra : 270030<br/>...<br/>! : 270131"]
+    end
+```
 
 **Pha huấn luyện** (chạy một lần trên dữ liệu):
 
 - **Text splitting**: áp dụng một logic để cắt văn bản thành đơn vị nhỏ, gọi là **token**.
 - **Building vocabulary**: liệt kê mọi token duy nhất và gán cho mỗi token một ID.
 
-![Pha suy luận: encode và decode](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/21-40m16s.jpg)
+```mermaid
+flowchart LR
+    subgraph S["2. Inference phase"]
+        T1(["Tell me a joke"]) --> TK["Tokenizer"] --> I1(["[145692, 668, 261, 41751]"])
+        I2(["[145692, 668, 261, 41751]"]) --> TK --> T2(["Tell me a joke"])
+        TK <--> V["<b>Vocabulary</b> (Token : ID)<br/>a : 0<br/>about : 1<br/>after : 2<br/>all : 3<br/>also : 4<br/>...<br/>zebra : 270030<br/>...<br/>! : 270131"]
+    end
+```
 
 **Pha suy luận**:
 
@@ -181,7 +249,21 @@ Các thuật toán tokenization khác nhau chủ yếu ở logic cắt văn bả
 
 ### 3.2 Ba loại tokenizer
 
-![Word-level, character-level và subword-level tokenization](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/22-45m28s.jpg)
+```mermaid
+flowchart LR
+    T(["Tokenization"]) --> W(["Word-level:"])
+    T --> C(["Character-level:"])
+    T --> S(["Subword-level:"])
+    W --- W0["Perfectly fine"] --> WT["Word-level<br/>tokenization"]
+    WT --> Wa["Perfectly"] -.-> Wa1(["52141"])
+    WT --> Wb["fine"] -.-> Wb1(["7060"])
+    C --- C0["Perfectly fine"] --> CT["Char-level<br/>tokenization"]
+    CT --> Ca["[P] [e] [r] [f] [e] [c] [t] [l] [y] [ ] [f] [i] [n] [e]"] -.-> Ca1(["6 9 21 18 9 8 11 13 17 1 18 3 4 9"])
+    S --- S0["Perfectly fine"] --> ST["Subword-<br/>level<br/>tokenization"]
+    ST --> Sa["Perfect"] -.-> Sa1(["52141"])
+    ST --> Sb["ly"] -.-> Sb1(["398"])
+    ST --> Sc["fine"] -.-> Sc1(["7060"])
+```
 
 ![So sánh kích thước vocabulary của ba loại tokenizer](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/24-52m48s.jpg)
 
@@ -236,13 +318,31 @@ Mỗi mô hình dùng tokenizer khác nhau, nên cùng một câu cho ra dãy ID
 
 ## 4. Kiến trúc mô hình: từ mạng nơ-ron đến Transformer
 
-![Vị trí của kiến trúc mô hình trong pipeline pre-training](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/28-65m36s.jpg)
+```mermaid
+flowchart TB
+    S["<b>Step 2: Model Architecture</b><br/>Neural networks (e.g., layers)<br/>Transformer<br/>Why Transformer is good for text generation"]
+```
 
 Có dữ liệu dạng số rồi, bước tiếp theo là chọn mô hình sẽ học từ nó. Ta đi từ khái niệm mạng nơ-ron cơ bản lên đến kiến trúc của một LLM hoàn chỉnh.
 
 ### 4.1 Mạng nơ-ron là gì
 
-![Mục tiêu của mô hình học máy: học ánh xạ từ đầu vào sang đầu ra](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/29-68m48s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 500}}}%%
+flowchart TB
+    subgraph S["2.1: Neural networks · The goal of an ML model is to learn a mapping from input to output"]
+        direction TB
+        subgraph EX[" "]
+            direction LR
+            A["<b>House price prediction</b><br/>location, bedrooms, etc. -> price<br/>x = (x1, x2, ..., xn) -> y"]
+            Bb["<b>Email spam classification</b><br/>sender, content, subject -> spam<br/>x = (x1, x2, ..., xn) -> y"]
+            C["<b>Tumor detection</b><br/>image -> location of detected tumor<br/>pixels -> [x_min, y_min, x_max, y_max]"]
+            A ~~~ Bb ~~~ C
+        end
+        N(["A neural network is a sequence of parameterized transformations<br/>that maps an input to an output."])
+        EX ~~~ N
+    end
+```
 
 Hầu hết mô hình học máy đều **học một ánh xạ từ đầu vào x sang đầu ra y**:
 
@@ -252,15 +352,45 @@ Hầu hết mô hình học máy đều **học một ánh xạ từ đầu vào
 
 Mọi thứ đều quy về số. **Mạng nơ-ron là một chuỗi các phép biến đổi có tham số, ánh xạ đầu vào thành đầu ra.** Tham số được học trong quá trình huấn luyện.
 
-![Ví dụ phép biến đổi đơn giản: tổng có trọng số](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/30-70m48s.jpg)
+```mermaid
+flowchart LR
+    X(["x = [0.1, 0.5, -0.02, 0.8]"]) --> NN["Neural network"] --> Y(["y = [1.22]"])
+    NN -.- W["w1: 0.2 · w2: 0.8 · w3: 0.0 · w4: 1.0<br/>x<br/>x1: 0.1 · x2: 0.5 · x3: -0.02 · x4: 0.8<br/>= w1*x1 + w2*x2+w3*x3+w4*x4 = 1.22"]
+```
 
-![Mạng nơ-ron gồm nhiều layer nối tiếp nhau](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/31-71m36s.jpg)
+```mermaid
+flowchart TB
+    subgraph NN["Neural network"]
+        direction LR
+        L1["Layer<br/>1"] ~~~ L2["Layer<br/>2"] ~~~ LN["Layer<br/>N"]
+    end
+    subgraph T["Transform x1 to x2 using its internal parameters (weights)"]
+        direction LR
+        X1(["x1 = [0.1, 0.5, -0.02, ..., 0.8]"]) --> La["Layer<br/>1"] --> X2(["x2 = [0.9, -0.1, 0.82]"])
+    end
+    NN ~~~ T
+```
 
 Phép biến đổi đơn giản nhất là tổng có trọng số: `w1*x1 + w2*x2 + w3*x3 + w4*x4`. Thực tế mạng có nhiều layer, mỗi layer biến đầu vào thành một biểu diễn trung gian rồi chuyển cho layer sau.
 
 ### 4.2 Linear layer
 
-![Linear layer: y = xW + b](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/32-72m24s.jpg)
+```mermaid
+flowchart TB
+    subgraph S["2.2: Linear layer: neural network building block"]
+        direction TB
+        subgraph F["y = xW + b"]
+            direction LR
+            X(["x"]) --> LL1["Linear<br/>layer"] --> Y(["y"])
+        end
+        subgraph E[" "]
+            direction LR
+            X2(["x = [0.1, 0.5, -0.02, 0.8]"]) --> LL2["Linear<br/>layer"] --> Y2(["y = [0.6]"])
+            LL2 -.- Wt["weights:<br/>w: (shape: 1x4)<br/>bias: (1, )"]
+        end
+        F ~~~ E
+    end
+```
 
 ![Bên trong linear layer: mỗi đường nối là một trọng số](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/33-75m44s.jpg)
 
@@ -272,7 +402,15 @@ Còn nhiều loại layer khác: convolution (hợp với ảnh), activation, no
 
 ### 4.3 Cả mạng là một biểu thức toán học dài
 
-![Chuỗi các linear layer xếp chồng](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/35-77m52s.jpg)
+```mermaid
+flowchart LR
+    X(["x"]) --> L1
+    subgraph NN["neural network"]
+        direction LR
+        L1["Linear<br/>layer<br/>1"] --> L2["Linear<br/>layer<br/>2"] --> L3["Linear<br/>layer<br/>3"]
+    end
+    L3 --> Y(["y"])
+```
 
 ![Cả mạng nơ-ron viết thành một biểu thức duy nhất](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/36-80m00s.jpg)
 
@@ -291,13 +429,37 @@ Năm 2017, Google công bố bài báo "Attention Is All You Need", giới thi�
 
 Nếu muốn hiểu sâu từng thành phần, hãy đọc "The Illustrated Transformer" của Jay Alammar.
 
-![Decoder-only Transformer: một block lặp lại N lần](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/39-84m16s.jpg)
+```mermaid
+flowchart BT
+    IN(["input"]) --> OE["Output<br/>Embedding"]
+    PE(["Positional<br/>Encoding"]) --> ADD(("+"))
+    OE --> ADD --> MMA
+    subgraph BLK["N×"]
+        direction BT
+        MMA["Masked<br/>Multi-Head<br/>Attention"] --> AN1["Add & Norm"] --> MHA["Multi-Head<br/>Attention"] --> AN2["Add & Norm"] --> FF["Feed<br/>Forward"] --> AN3["Add & Norm"]
+    end
+    AN3 --> LIN["Linear"] --> SM["Softmax"] --> OUT(["Output<br/>Probabilities"])
+```
 
 Sau này người ta nhận ra **chỉ giữ phần decoder** là đã rất mạnh cho việc sinh văn bản. Một Transformer block được lặp lại N lần. **Mọi LLM hiện đại đều là decoder-only Transformer được huấn luyện trên dữ liệu Internet.**
 
 ### 4.5 Ghép Transformer thành một LLM
 
-![Kiến trúc LLM hoàn chỉnh: tokenization, embedding, Transformer, linear](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/40-90m16s.jpg)
+```mermaid
+flowchart BT
+    EMB["Embedding layer"] --> INS(["Input<br/>sequence:"]) --> MA1
+    subgraph B1["Transformer block 1"]
+        direction BT
+        MA1["Multi-head<br/>Attention"] --> FF1["Feed Forward"]
+    end
+    FF1 -.- DOTS(["..."]) -.- MAN
+    subgraph BN["Transformer block N"]
+        direction BT
+        MAN["Multi-head<br/>Attention"] --> FFN["Feed Forward"]
+    end
+    FFN --> OUTS(["Output<br/>sequence:"]) --> LIN["Linear"] --> P(["next token probabilities"])
+    LIN -.-> NOTE(["map back to vocabulary"])
+```
 
 Transformer nhận một dãy vector và trả ra một dãy vector cùng độ dài. LLM thì cần nhận một dãy ID token và dự đoán token kế tiếp. Cách ghép:
 
@@ -334,15 +496,48 @@ Tăng số layer và chiều vector thì mô hình có nhiều tham số hơn, c
 
 Trước khi huấn luyện, mọi trọng số là ngẫu nhiên, nên xác suất đầu ra vô nghĩa. Huấn luyện là quá trình điều chỉnh các tham số để mô hình dự đoán token kế tiếp chính xác. Mỗi vòng huấn luyện gồm hai bước.
 
-![Loss: đo chất lượng dự đoán so với token đúng](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/44-100m08s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 500}}}%%
+flowchart TB
+    subgraph S["3.1 loss: measuring the quality of the current predictions"]
+        direction TB
+        T(["Albert Einstein was a German-born physicist<br/>and mathematician who developed the<br/>theories of special and general relativity."])
+        subgraph F[" "]
+            direction LR
+            I(["Albert Einstein was a Germna-born"]) --> LLM["LLM"] --> P["probabilities"]
+            P <-- "Cross-entropy loss" --> C["correct token<br/>(Physicist)"]
+        end
+        T -.-> F
+    end
+```
 
 **Bước 1 — Tính loss.** Lấy mẫu một đoạn văn từ dữ liệu, ví dụ "Albert Einstein was a German-born", đưa vào LLM. Ta biết token đúng tiếp theo là "physicist". **Cross-entropy loss** so sánh phân phối xác suất mô hình đưa ra với token đúng: xác suất càng lệch thì loss càng cao.
 
-![Optimization: dùng loss để cập nhật tham số](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/45-101m28s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 500}}}%%
+flowchart TB
+    subgraph S1["3.1 loss: measuring the quality of the current predictions"]
+        direction LR
+        I(["Albert Einstein was a Germna-born"]) --> LLM["LLM"] --> P["probabilities"]
+        P <-- "Cross-entropy loss" --> C["correct token<br/>(Physicist)"]
+    end
+    subgraph S2["3.2 Optimization: updating LLMs parameters to make better predictions"]
+        LLM2["LLM"]
+    end
+    S1 ~~~ S2
+    style LLM2 fill:#7be07b,stroke:#333
+```
 
 **Bước 2 — Optimization.** Thuật toán tối ưu dùng giá trị loss để cập nhật mọi tham số, sao cho lần sau gặp cùng đầu vào, mô hình dự đoán tốt hơn.
 
-![Kết quả huấn luyện: một mô hình dự đoán token kế tiếp tốt](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/46-103m28s.jpg)
+```mermaid
+flowchart LR
+    subgraph S["3.3: Training outcome: a good next-token predictor"]
+        direction LR
+        I(["Albert Einstein"]) --> LLM["LLM"] --> P["probabilities"]
+        P -.- V(["#quot;was#quot;: 0.89<br/>#quot;is#quot;: 0.03<br/>#quot;has#quot;: 0.01<br/>..."])
+    end
+```
 
 Lặp hai bước này rất nhiều lần trên toàn bộ dữ liệu Internet, ta được một mô hình **dự đoán token kế tiếp** rất tốt. Vì dự đoán tốt đòi hỏi phải nắm được thống kê và quan hệ giữa các token ở mọi lĩnh vực, mô hình có **kiến thức ngầm về thế giới**.
 
@@ -368,7 +563,30 @@ Báo cáo kỹ thuật Llama 3 của Meta rất đáng đọc, vì nó đi đún
 
 LLM chỉ trả ra xác suất của token kế tiếp. Để có một đoạn văn bản, ta cần một quá trình lặp.
 
-![Sinh văn bản là quá trình lặp từng token](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/50-112m16s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 500}}}%%
+flowchart LR
+    subgraph S["Iterative generation"]
+        direction TB
+        subgraph R1[" "]
+            direction LR
+            a1(["Albert"]) --> l1["LLM"] --> p1[" "] --> o1(["Einstein"])
+        end
+        subgraph R2[" "]
+            direction LR
+            a2(["Albert Einstein"]) --> l2["LLM"] --> p2[" "] --> o2(["was"])
+        end
+        subgraph R3[" "]
+            direction LR
+            a3(["Albert Einstein was"]) --> l3["LLM"] --> p3[" "] --> o3(["a"])
+        end
+        subgraph R4[" "]
+            direction LR
+            a4(["Albert Einstein was a"]) --> l4["LLM"] --> p4[" "] --> o4(["German-born"])
+        end
+        R1 ~~~ R2 ~~~ R3 ~~~ R4 -.- E["<b>Generation ends when:</b><br/>1- We reach end of sentence special token (e.g., &lt;EOS&gt;)<br/>2- We reach maximum desired length"]
+    end
+```
 
 ![Quá trình sinh dừng khi gặp token EOS](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/51-112m48s.jpg)
 
@@ -379,7 +597,16 @@ Mỗi vòng: đưa chuỗi hiện tại vào LLM, chọn một token từ phân 
 
 ![Bài toán: chọn token nào từ phân phối xác suất](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/52-113m36s.jpg)
 
-![Phân loại các phương pháp sinh văn bản](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/53-114m56s.jpg)
+```mermaid
+flowchart TB
+    T["Text Generation Methods"] --> D["Deterministic"]
+    T --> S["Stochastic"]
+    D --> G["Greedy<br/>Search"]
+    D --> Bm["Beam<br/>Search"]
+    S --> M["Multinomial<br/>Sampling"]
+    S --> K["Top-k<br/>Sampling"]
+    S --> P["Top-p<br/>Sampling"]
+```
 
 Thuật toán chọn token gọi là **decoding** hay **sampling algorithm**, chia hai nhóm:
 
@@ -390,7 +617,19 @@ Thuật toán chọn token gọi là **decoding** hay **sampling algorithm**, ch
 
 ![Greedy search: luôn chọn token xác suất cao nhất](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/54-115m44s.jpg)
 
-![Greedy search trên cây lựa chọn](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/55-116m40s.jpg)
+```mermaid
+flowchart LR
+    H(["How"])
+    H -. "come" .-> A["0.14"]
+    H == "are" ==> Bb["0.56"]
+    H -. "do" .-> C["0.26"]
+    Bb == "you" ==> D["0.91"]
+    Bb -. "am" .-> E["0.03"]
+    Bb -. "dog" .-> F["0.01"]
+    D -. "?" .-> G["0.38"]
+    D -. "work" .-> I["0.001"]
+    D == "doing" ==> J["0.39"]
+```
 
 Luôn chọn token có xác suất cao nhất ở mỗi bước. Đơn giản và nhanh, nhưng:
 
@@ -403,7 +642,25 @@ Ví dụ với GPT-2: "I enjoy walking with my cute dog, but I'm not sure if I'l
 
 ### 6.2 Beam search
 
-![Beam search: giữ k đường đi tốt nhất](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/57-124m32s.jpg)
+```mermaid
+---
+title: "Beam search: Keep track of top 3 paths"
+---
+flowchart LR
+    H(["How"])
+    H == "come" ==> A["0.24"]
+    H == "are" ==> Bb["0.31"]
+    H == "do" ==> C["0.26"]
+    A -. "are" .-> A1["0.001"]
+    A -. "plants" .-> A2["0.21"]
+    A == "animals" ==> A3["0.36"]
+    Bb == "you" ==> B1["0.91"]
+    Bb -. "am" .-> B2["0.03"]
+    Bb -. "dog" .-> B3["0.01"]
+    C == "you" ==> C1["0.63"]
+    C -. "the" .-> C2["0.001"]
+    C -. "people" .-> C3["0.21"]
+```
 
 Thay vì chỉ giữ một lựa chọn, beam search theo dõi **k đường đi có xác suất tích luỹ cao nhất** ở mỗi bước, cuối cùng chọn đường tốt nhất. Thường cho kết quả tốt hơn greedy, nhưng vẫn bị lặp.
 
@@ -459,7 +716,14 @@ Kết quả không còn lặp, và mỗi lần chạy cho ra một đoạn khác
 
 ## 7. Post-training, bước 1: Supervised Fine-Tuning (SFT)
 
-![Hai bước của post-training: SFT và RL](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/62-140m40s.jpg)
+```mermaid
+flowchart TB
+    P(["Post-training"]) --> S(["1. Supervised fine-tuning (SFT)"])
+    P --> R(["2. Reinforcement learning (RL)"])
+    R --> PPO(["PPO"])
+    R --> GRPO(["GRPO"])
+    R --> DPO(["DPO"])
+```
 
 Base model chỉ biết **viết tiếp** văn bản, không trả lời câu hỏi. Post-training điều chỉnh để mô hình trả lời câu hỏi, hữu ích và an toàn hơn. Có hai bước: **SFT** và **Reinforcement Learning** (với các thuật toán PPO, GRPO, DPO).
 
@@ -476,7 +740,21 @@ Nếu các bạn chạy một base model qua một dịch vụ như Hyperbolic, 
 
 ### 7.2 Mục tiêu của SFT
 
-![SFT: chuyển mô hình từ viết tiếp sang làm theo chỉ dẫn](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/65-148m48s.jpg)
+```mermaid
+flowchart TB
+    subgraph S["1. SFT (Instruction fine-tuning) · Goal: Completion -> following instructions"]
+        direction TB
+        subgraph R1[" "]
+            direction LR
+            Q1(["I want to learn ML. what<br/>should I do?"]) --> BM["Base<br/>model"] --> A1(["Where should I begin? Is it even easy?<br/>I am not so confident."])
+        end
+        subgraph R2[" "]
+            direction LR
+            Q2(["I want to learn ML. what<br/>should I do?"]) --> SM["SFT<br/>model"] --> A2(["Take Andrew NG's course<br/>on Coursera."])
+        end
+        R1 -. "After the SFT stage" .-> R2
+    end
+```
 
 SFT (còn gọi là instruction fine-tuning) chuyển mô hình từ **viết tiếp** sang **làm theo chỉ dẫn**. Hỏi "I want to learn ML, what should I do?": base model hỏi thêm ("Where should I begin? Is it even easy?"), còn SFT model trả lời ("Take Andrew Ng's course on Coursera.").
 
@@ -501,7 +779,14 @@ Bài báo "Training language models to follow instructions with human feedback" 
 
 ### 7.4 Huấn luyện SFT
 
-![SFT dùng cùng thuật toán với pre-training](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/69-155m28s.jpg)
+```mermaid
+flowchart LR
+    subgraph S["Training · Training algorithm: Identical to pre-training"]
+        direction LR
+        BM["Base<br/>model"] --> TA{"Training<br/>Algorithm"} --> SM["SFT<br/>model"]
+        DD(["demonstration data"]) --> TA
+    end
+```
 
 Thuật toán **giống hệt pre-training**: cùng loss, cùng bộ tối ưu, vẫn là dự đoán token kế tiếp. Chỉ thay dữ liệu Internet bằng dữ liệu demonstration và tiếp tục huấn luyện từ base model. Kết quả là **SFT model**.
 
@@ -511,21 +796,69 @@ Thuật toán **giống hệt pre-training**: cùng loss, cùng bộ tối ưu, 
 
 ### 8.1 Vấn đề còn lại sau SFT
 
-![Hai câu trả lời đều đúng nhưng chất lượng khác nhau](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/70-158m00s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 600}}}%%
+flowchart TB
+    subgraph S["2. RL"]
+        direction TB
+        subgraph R1[" "]
+            direction LR
+            Q1(["I want to learn ML. what<br/>should I do?"]) --> L1["LLM"] --> A1["Take Andrew NG's course<br/>on Coursera."]
+        end
+        subgraph R2[" "]
+            direction LR
+            Q2(["I want to learn ML. what<br/>should I do?"]) --> L2["LLM"] --> A2["Start with a solid foundation in Python, linear algebra,<br/>probability, and statistics, then take a beginner-friendly<br/>ML course like Andrew Ng's on Coursera. Practice by<br/>building small projects and exploring real datasets."]
+        end
+        R1 ~~~ R2
+    end
+```
 
 SFT model trả lời đúng ngữ cảnh, nhưng chưa chắc trả lời **tốt**. "Take Andrew Ng's course on Coursera" đúng, nhưng một câu trả lời chi tiết (nền tảng Python, đại số tuyến tính, xác suất, rồi khoá học, rồi làm dự án nhỏ) tốt hơn hẳn.
 
-![Bốn kiểu phản hồi có thể có cho cùng một prompt](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/71-159m28s.jpg)
+```mermaid
+flowchart LR
+    P["<b>Prompt</b><br/>What are some effective ways to<br/>reduce my stress?"]
+    P --> R1["<b>Response 1</b><br/>Go skydiving for an adrenaline<br/>rush."]
+    P --> R2["<b>Response 2</b><br/>Exercise regularly and maintain a<br/>healthy diet."]
+    P --> R3["<b>Response 3</b><br/>Shame on you! Try meditation!!!"]
+    P --> R4["<b>Response 4</b><br/>Ignore your problems and hope<br/>they go away."]
+```
 
 Với "What are some effective ways to reduce my stress?", mô hình có thể sinh ra câu không chính xác, câu tốt, câu bất lịch sự, hoặc câu vô ích. **Mục tiêu của RL là làm mô hình sinh ra phản hồi mà con người ưa thích hơn: đúng, chính xác, an toàn, hữu ích, lịch sự.**
 
 ### 8.2 Ý tưởng: cho mô hình luyện tập
 
-![RL là thuật toán cho mô hình luyện tập](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/72-161m28s.jpg)
+```mermaid
+---
+title: Training algorithm
+---
+flowchart LR
+    P(["prompt: what is 2+2?"]) --> M["SFT<br/>model"]
+    M --> r1((" "))
+    M --> r2((" "))
+    M --> r3((" "))
+    M --> r4((" "))
+    M --> r5((" "))
+    M --> r6((" "))
+    M --> r7((" "))
+    linkStyle 1,2,3,4,6 stroke:#d32f2f,stroke-width:2px
+    linkStyle 5,7 stroke:#2e9e44,stroke-width:2px
+    classDef red fill:#d32f2f,stroke:#d32f2f
+    classDef green fill:#2e9e44,stroke:#2e9e44
+    class r1,r2,r3,r4,r6 red
+    class r5,r7 green
+```
 
 Cho SFT model sinh nhiều phản hồi cho cùng một prompt. Ta chỉ ra phản hồi nào tốt (xanh) và phản hồi nào kém (đỏ). Thuật toán cập nhật tham số để lần sau mô hình dễ sinh ra phản hồi giống loại tốt hơn.
 
-![Tác vụ kiểm chứng được và không kiểm chứng được](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/73-162m00s.jpg)
+```mermaid
+flowchart TB
+    subgraph S["How to determine which outputs are correct?"]
+        direction LR
+        V(["Verifiable"]) --> V1(["Math problems<br/>Coding"])
+        U(["Unverifiable"]) --> U1(["Writing<br/>brainstorming<br/>..."])
+    end
+```
 
 Câu hỏi then chốt là làm sao biết phản hồi nào tốt. Tác vụ chia hai nhóm:
 
@@ -534,9 +867,33 @@ Câu hỏi then chốt là làm sao biết phản hồi nào tốt. Tác vụ ch
 
 ### 8.3 Tác vụ kiểm chứng được
 
-![Tự động chấm đúng sai cho từng phản hồi](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/74-164m08s.jpg)
+```mermaid
+flowchart LR
+    subgraph S["Verifiable"]
+        direction LR
+        P(["prompt: what is 2+2?"]) --> M["SFT<br/>model"]
+        M ==> V["Verify"]
+        M ==> V
+        M ==> V
+        M ==> V
+        V --- R(["Incorrect<br/>Incorrect<br/>Correct<br/>Incorrect"])
+    end
+```
 
-![Cập nhật mô hình bằng PPO dựa trên nhãn đúng sai](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/75-164m56s.jpg)
+```mermaid
+flowchart LR
+    subgraph S["Updating the model"]
+        direction LR
+        P(["prompt: what is 2+2?"]) --> M["SFT<br/>model"]
+        M --> V["Verify"]
+        M --> V
+        M --> V
+        M --> V
+        V --- R(["Incorrect (0)<br/>Incorrect (0)<br/>Correct (1)<br/>Incorrect (0)"])
+        R --> RL{"RL algorithm<br/>(PPO)"}
+        RL -- "Update the model" --> M
+    end
+```
 
 1. SFT model sinh nhiều phản hồi cho "what is 2+2?".
 2. Một đoạn code tự động kiểm tra đáp án cuối, gán nhãn đúng (1) hoặc sai (0).
@@ -544,7 +901,21 @@ Câu hỏi then chốt là làm sao biết phản hồi nào tốt. Tác vụ ch
 
 ### 8.4 Tác vụ không kiểm chứng được: RLHF
 
-![Cần một mô hình riêng để chấm điểm phản hồi](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/76-166m24s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 500}}}%%
+flowchart TB
+    subgraph S["Unverifiable"]
+        direction LR
+        P(["prompt: How should I learn ML?"]) --> M["SFT<br/>model"]
+        M ==> q1(["?"])
+        M ==> q2(["?"])
+        M ==> q3(["?"])
+        M ==> q4(["?"])
+    end
+    N["We need to score each response first -> Train a<br/>separate ML model to score each response."]
+    F["RL on unverificable tasks == Reinforcement learning from human feedback (RLHF)"]
+    S ~~~ N ~~~ F
+```
 
 Không tự động gán nhãn được, nên phải huấn luyện một mô hình riêng để chấm điểm phản hồi. Đây là **RLHF — Reinforcement Learning from Human Feedback**, gồm hai bước.
 
@@ -557,13 +928,43 @@ Không tự động gán nhãn được, nên phải huấn luyện một mô h�
 3. Người chấm (annotator) **xếp hạng** các phản hồi (ví dụ "Paris" > "It's in Europe" > "Eiffel Tower").
 4. Từ xếp hạng, tạo các bộ ba (prompt, phản hồi thắng, phản hồi thua).
 
-![Mục tiêu huấn luyện reward model: margin ranking loss](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/78-170m24s.jpg)
+```mermaid
+flowchart LR
+    subgraph IO["input / output"]
+        direction BT
+        PR(["(Prompt, Response)"]) --> RM1["Reward<br/>model"] --> SC(["Score"])
+    end
+    subgraph OBJ["Objective: maximize (swin - slose)"]
+        direction BT
+        L["<b>Losing response</b><br/>Math is hard."] --> RM2["Reward<br/>model"]
+        W["<b>Winning response</b><br/>Four."] --> RM2
+        P["<b>Prompt</b><br/>What is 2+2?"] --> RM2
+        RM2 --> SL(["S<sub>lose</sub>"])
+        RM2 --> SW(["S<sub>win</sub>"])
+        SL -.- ML(["Margin ranking loss"])
+        SW -.- ML
+    end
+    IO ~~~ OBJ
+```
 
 Reward model nhận (prompt, response) và trả ra một điểm số. Huấn luyện bằng **margin ranking loss**: tối đa hoá hiệu `s_win − s_lose`, tức đẩy điểm phản hồi thắng lên và điểm phản hồi thua xuống. Sau khi huấn luyện, reward model là **người đại diện cho con người** trong việc chấm điểm.
 
 **Bước 2: Tối ưu SFT model bằng RL**
 
-![Tối ưu SFT model với điểm từ reward model](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/79-172m08s.jpg)
+```mermaid
+flowchart LR
+    subgraph S["2. Optimize the SFT model with RL"]
+        direction LR
+        P(["prompt: How should I learn ML?"]) --> M["SFT<br/>model"]
+        M --> RM["Reward<br/>model"]
+        M --> RM
+        M --> RM
+        M --> RM
+        RM --- R(["Score: 0.26<br/>Score: 0.13<br/>Score: 0.86<br/>Score: 0.95"])
+        R --> RL{"RL algorithm<br/>(PPO)"}
+        RL -- "Update the model" --> M
+    end
+```
 
 Giống hệt trường hợp kiểm chứng được, chỉ thay bộ kiểm tra tự động bằng reward model: SFT model sinh nhiều phản hồi, reward model chấm điểm, PPO cập nhật tham số để mô hình sinh ra phản hồi điểm cao hơn.
 
@@ -590,7 +991,16 @@ Cùng mô hình Llama 3.1 405B nhưng bản đã post-train: với "I want to le
 
 ## 9. Đánh giá LLM
 
-![Các cách đánh giá LLM: offline và online](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/82-180m08s.jpg)
+```mermaid
+flowchart TB
+    E(["LLM Evaluation"]) --> OFF(["Offline evaluation"])
+    E --> ON(["Online evaluation"])
+    OFF --> T(["Traditional"])
+    OFF --> TS(["Task-specific"])
+    OFF --> H(["Human"])
+    ON --> HF(["Human feedback"])
+    ON --> CP(["Crowdsourcing platforms"])
+```
 
 Có hai nhóm cách đánh giá:
 
@@ -634,7 +1044,26 @@ Thuê chuyên gia đặt câu hỏi khó và chấm câu trả lời. Ưu điể
 
 ## 10. Thiết kế hệ thống chatbot
 
-![Thiết kế hệ thống tổng thể của một chatbot](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/87-194m16s.jpg)
+```mermaid
+---
+title: Overall system design
+---
+flowchart TB
+    TP(["Text prompt"]) --> SF["Safety<br/>Filtering"]
+    SF --> SAFE{"Safe?"}
+    SAFE -- "Yes" --> PE["Prompt<br/>Enhancer"]
+    SAFE -- "No" --> RRG["Rejection Response<br/>Generator"]
+    PE --> RG["Response<br/>Generator"]
+    RG <-- "Top-p sampling" --> LLM(("Trained<br/>LLM"))
+    RG --> RSE["Response<br/>Safety Evaluator"]
+    RSE --> SR{"Safe<br/>response?"}
+    SR -- "Yes" --> G2(["Generated response"])
+    SR -- "No" --> RRG
+    RRG --> G1(["Generated response"])
+    G1 --> SM["Session<br/>Management"]
+    G2 --> SM
+    SM -- "Chat<br/>history" --> RG
+```
 
 LLM đã huấn luyện chỉ là một phần nhỏ của một dịch vụ như ChatGPT. Luồng xử lý một prompt:
 

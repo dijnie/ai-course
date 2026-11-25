@@ -36,7 +36,14 @@ Rất nhiều người muốn vào ngành AI: người từ lĩnh vực khác, s
 
 ### Learn by Doing
 
-![Learn by Doing: từ passive learning sang active learning](tai-lieu/00-gioi-thieu-khoa-hoc/slides/04-06m32s.jpg)
+```mermaid
+flowchart LR
+    P["<b>Passive learning</b><br/>Watch tutorials<br/>Read papers"]
+    Q["<b>Active learning</b><br/>Implement<br/>Fix errors and try"]
+    R(["Doing is where real understanding happens."])
+    P --> Q
+    Q -.- R
+```
 
 - **Passive learning** (xem tutorial, đọc paper) vẫn cần, nhưng chỉ học theo cách này thì các bạn thường vẫn không tự tin để xây hệ thống AI, vì không biết hệ thống được xây thế nào trong thực tế.
 - **Active learning** đến sau passive learning: tự xây một thứ gì đó. Trong lúc xây, các bạn hiểu ra hệ thống có những thành phần nào, xây từng phần ra sao và ghép chúng lại thế nào. Quá trình này gồm nhiều lần cài đặt, gặp lỗi và sửa lỗi, và chính các lần sửa lỗi đó dạy các bạn nhiều nhất.
@@ -71,9 +78,26 @@ Theo mình, đây là nguyên tắc quan trọng nhất.
 
 ## Bức tranh AI engineering: các chủ đề nối với nhau thế nào
 
-![6-Week Journey: bức tranh AI engineering theo các vòng đồng tâm](tai-lieu/00-gioi-thieu-khoa-hoc/slides/20-74m48s.jpg)
+```mermaid
+flowchart TB
+    subgraph MM["Multi-Modal"]
+        mm["Router · Image Generation · Diffusion models<br/>LDM · Video Generation · Auto-regressive models"]
+        subgraph AG["Agents"]
+            ag["Workflows · Multi-agent systems · Tools<br/>ReAct · Reflexion · Function calling"]
+            subgraph RG["RAGs"]
+                rg["Prompt engineering · Retrieval · ANN<br/>Adapters · LoRA · RAFT"]
+                subgraph RS["Reasoning LLMs"]
+                    rs["CoT Prompting · ToT · Self-consistency<br/>STaR · Search against a verifier"]
+                    subgraph LLM["LLM"]
+                        llm["Tokenization · FineWeb · SFT<br/>RLHF · Reward Models · Post-training"]
+                    end
+                end
+            end
+        end
+    end
+```
 
-*Sơ đồ các vòng đồng tâm tóm tắt những gì một AI engineer cần biết. Khoá học bao phủ gần hết các vòng này.*
+*Sơ đồ 6-Week Journey gồm các vòng lồng nhau, tóm tắt những gì một AI engineer cần biết. Khoá học bao phủ gần hết các vòng này.*
 
 Đọc sơ đồ từ trong ra ngoài, mỗi vòng xây trên vòng bên trong:
 
@@ -107,7 +131,10 @@ Khoá gồm 5 tuần học, mỗi tuần một chủ đề và một project, cu
 | 5 | Image and Video Generation | Project 5: A Multi-modal Generation Agent | [Sinh ảnh và video](05-1-ly-thuyet-sinh-anh-video.md), [Project 5](05-2-project-agent-sinh-anh-video.md) |
 | Cuối khoá | Capstone | Project của riêng các bạn | [Học từ các dự án capstone](06-demo-capstone.md) |
 
-![Week 5: Image and Video Generation, project A Multi-modal Generation Agent](tai-lieu/00-gioi-thieu-khoa-hoc/slides/19-35m12s.jpg)
+```mermaid
+flowchart LR
+    W["<b>Week 5: What you will learn</b><br/>Image and Video Generation"] --> X["<b>What you will build</b><br/>A Multi-modal Generation Agent"]
+```
 
 ### Ba thành phần của mỗi tuần
 

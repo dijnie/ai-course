@@ -51,7 +51,26 @@ Sau bài này, các bạn sẽ:
 
 ## Ôn nhanh: diffusion và sampling
 
-![Bài giảng tuần 5: mục lục các phần đã học](tai-lieu/05-2-project-agent-sinh-anh-video/slides/01-03m28s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart LR
+    W["Week 5: Image and Video Generation"]
+    W --> OV["Overview"]
+    W --> GM["Generative models"]
+    W --> TI["Text-to-image"]
+    W --> TV["Text-to-video"]
+    GM --> GM1["VAEs"]
+    GM --> GM2["GANS"]
+    GM --> GM3["Auto-regressive Transformers"]
+    GM --> GM4["Diffusion Models"]
+    TI --> TI1["Data preparation"]
+    TI --> TI2["Model architecture (Unet, DiT, etc.)"]
+    TI --> TI3["Forward and backward process"]
+    TI --> TI4["Sampling process"]
+    TV --> TV1["Latent diffusion models"]
+    TV --> TV2["Compression models"]
+    TV --> TV3["Super-resolution models"]
+```
 
 Những gì cần nhớ từ bài giảng tuần 5:
 
@@ -130,7 +149,19 @@ Trên Colab hầu hết thư viện đã có sẵn. Kết quả `CUDA: True` ngh
 
 Notebook dùng **Stable Diffusion XL (SDXL)** của Stability AI, một model diffusion mã nguồn mở cho ảnh chất lượng cao và chi tiết, inference tương đối hiệu quả so với các phiên bản trước. Tài liệu `diffusers` ở `huggingface.co/docs/diffusers/main/index`.
 
-![Model architecture: diffusion input-output với text encoder](tai-lieu/05-2-project-agent-sinh-anh-video/slides/08-15m12s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart LR
+    subgraph IO["Diffusion Input-output"]
+        direction LR
+        TXT["A boat on<br/>an ocean"] --> TE["Text Encoder"]
+        NI["Noisy image<br/>from previous step"] --> DM["Diffusion<br/>Model"]
+        TE --> DM
+        DM --> PN["Predicted<br/>noise"]
+        PN -- "Noise removal<br/>(noisy image − predicted noise<br/>= refined image)" --> RI["Refined<br/>image"]
+    end
+    ARCH["Diffusion architectures:<br/>1- U-Net<br/>2- Diffusion Transformer (DiT)"]
+```
 
 ### Vì sao load mặc định dễ hết bộ nhớ
 
@@ -277,7 +308,24 @@ Các công ty sinh ảnh đầu tư nhiều vào hiệu quả, nên model triể
 
 Mọi thứ các bạn vừa học với ảnh áp dụng y hệt cho video, chỉ là model được huấn luyện trên video. Model tốt nhất hiện nay vẫn là **DiT**.
 
-![Modify patchify: patchify cho ảnh và cho video](tai-lieu/05-2-project-agent-sinh-anh-video/slides/19-58m32s.jpg)
+```mermaid
+flowchart BT
+    subgraph MP["Modify patchify"]
+        direction BT
+        VID["Video"] --> PV
+        subgraph PV["Patchify"]
+            direction BT
+            DV["Divide"] ~~~ FV["Flatten"] ~~~ PRV["Projection"]
+        end
+        PV --> EV["Patch embedding<br/>(C × 18)"]
+        IMG["Image"] --> PI
+        subgraph PI["Patchify"]
+            direction BT
+            DI["Divide"] ~~~ FI["Flatten"] ~~~ PRI["Projection"]
+        end
+        PI --> EI["Patch embedding<br/>(C × 9)"]
+    end
+```
 
 Khác biệt chính giữa model text-to-image và text-to-video nằm ở **patchify**. Với ảnh, patchify chia ảnh thành các patch rồi làm phẳng thành chuỗi vector. Video có thêm **chiều thời gian**, nhưng vẫn chia và làm phẳng được, cuối cùng cũng thành chuỗi vector. Phần còn lại (positional encoding, transformer, unpatchify) rất giống nhau: dữ liệu huấn luyện là video thay cho ảnh, patchifier khác đi, còn kiến trúc model trùng nhiều. Lý thuyết ở [mục 16 bài giảng tuần 5](05-1-ly-thuyet-sinh-anh-video.md#17-mở-rộng-dit-cho-video).
 
@@ -722,7 +770,23 @@ Có ba khía cạnh: **chất lượng**, **đa dạng** và **khớp ảnh-văn
 - Chất lượng: **FID** là metric rất phổ biến, ngay cả các paper sinh ảnh mới nhất vẫn báo cáo FID. FID cũng phản ánh phần nào độ đa dạng.
 - Khớp ảnh-văn bản: ảnh phải tuân theo prompt (hỏi chó thì không ra mèo), thường đo bằng **CLIP score**.
 
-![Image-text alignment: dùng CLIP đo độ khớp](tai-lieu/05-2-project-agent-sinh-anh-video/slides/47-148m56s.jpg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
+flowchart LR
+    subgraph ITA["Image-text alignment: Use a pre-trained model like CLIP to measure alignment"]
+        direction LR
+        IMG["(image)"] --> IE
+        T3["A train in city"] --> TE
+        T2["A boat in lake"] --> TE
+        T1["A boat on an ocean"] --> TE
+        subgraph CLIP["CLIP model"]
+            IE["Image<br/>Encoder"]
+            TE["Text<br/>Encoder"]
+        end
+        IE --> ES["Embedding space"]
+        TE --> ES
+    end
+```
 
 CLIP có không gian embedding chung: prompt đi qua text encoder, ảnh đi qua image encoder, rồi đo khoảng cách giữa hai embedding; khớp tốt thì khoảng cách nhỏ. Lý thuyết ở [mục 12 bài giảng tuần 5](05-1-ly-thuyet-sinh-anh-video.md#13-đánh-giá-model-text-to-image).
 
