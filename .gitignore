@@ -13,10 +13,8 @@ __pycache__/
 *.pyc
 .venv/
 
-# Local secrets / settings
+# Local secrets / settings / agent configs
 .env
 .env.*
-.claude/settings.local.json
-
-# Runtime logs
-.claude/hooks/.logs/
+/.agentkit/
+/.claude/
