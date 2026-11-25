@@ -1,6 +1,6 @@
-# Capstone: Học từ 10 dự án AI cuối khoá — bài toán, kiến trúc và bài học kinh nghiệm
+# Bài 12: Phân tích 10 dự án AI thực tế — bài toán, kiến trúc và bài học kinh nghiệm
 
-[← Bài trước](05-2-project-agent-sinh-anh-video.md) · [Mục lục](README.md)
+[← Bài trước](11-xay-dung-agent-da-phuong-thuc-sinh-anh-video.md) · [Mục lục](README.md)
 
 Sau năm tuần học về LLM, RAG, agent, reasoning model và sinh ảnh/video, bước khó nhất là ghép tất cả lại thành một sản phẩm chạy được. Bài này phân tích 10 dự án capstone thực tế: mỗi dự án giải một bài toán khác nhau, chọn stack khác nhau và vấp phải những vấn đề khác nhau. Đọc kỹ cách họ thiết kế, những chỗ họ phải đổi hướng và cách họ đo kết quả, các bạn sẽ có một "thư viện mẫu" để thiết kế dự án của riêng mình.
 
@@ -42,7 +42,7 @@ Sau bài này, các bạn sẽ:
 
 Một trợ lý du lịch lên kế hoạch trọn gói: chọn chuyến bay, chọn khách sạn và viết lịch trình từng ngày, **kèm lý do cho mỗi lựa chọn**.
 
-![Giao diện AI Travel Planner: form nhập chuyến đi và phần AI chọn chuyến bay](tai-lieu/06-demo-capstone/slides/02-14m48s.jpg)
+![Giao diện AI Travel Planner: form nhập chuyến đi và phần AI chọn chuyến bay](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/02-14m48s.jpg)
 
 ### 1.2. Kiến trúc và tech stack
 
@@ -61,11 +61,11 @@ Nếu các bạn nhập sân bay đi `SFO`, sân bay đến `ORD` (Chicago), ng�
 
 - **Chuyến bay:** SerpAPI trả về ba lựa chọn (United $619, United $737, American $814). AI chọn chuyến 1 và giải thích theo từng tiêu chí: **giá** rẻ nhất, **thời gian bay** ngắn nhất (262 phút so với 265 và 274 phút), **bay thẳng**, cùng hạng Economy.
 
-![AI chọn khách sạn Happy Homes và giải thích lý do](tai-lieu/06-demo-capstone/slides/03-11m44s.jpg)
+![AI chọn khách sạn Happy Homes và giải thích lý do](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/03-11m44s.jpg)
 
 - **Khách sạn:** AI chọn **Happy Homes** ($90/đêm) dù có lựa chọn rẻ hơn ($63, một hostel), vì Happy Homes có rating 4.8, cao nhất trong 18 khách sạn.
 
-![Lịch trình từng ngày do AI tạo](tai-lieu/06-demo-capstone/slides/04-09m04s.jpg)
+![Lịch trình từng ngày do AI tạo](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/04-09m04s.jpg)
 
 - **Lịch trình:** AI viết lịch trình 6 ngày: ngày đầu di chuyển từ sân bay về khách sạn (taxi, ride share, hoặc tàu CTA Blue Line), các ngày sau đi Art Institute of Chicago, bảo tàng, mua sắm…
 
@@ -88,7 +88,7 @@ Nếu các bạn nhập sân bay đi `SFO`, sân bay đến `ORD` (Chicago), ng�
 
 Hỏi dữ liệu bằng tiếng Anh thường, hệ thống tự sinh SQL, chạy query và đưa ra nhận định, giống như trò chuyện với một data analyst.
 
-![Giao diện SQL Query Buddy với các câu hỏi mẫu](tai-lieu/06-demo-capstone/slides/05-17m20s.jpg)
+![Giao diện SQL Query Buddy với các câu hỏi mẫu](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/05-17m20s.jpg)
 
 Cơ sở dữ liệu bán lẻ có vài bảng nối với nhau bằng primary key và foreign key. Ví dụ câu hỏi:
 
@@ -138,7 +138,7 @@ Không có dữ liệu thật thì tự tạo. Script `generate_data.py` đọc 
 
 ### 2.4. Chỉnh prompt để LLM sinh SQL đúng ý
 
-![Câu hỏi "salesperson nào bán nhiều nhất tháng trước" trả về cả tên lẫn ID](tai-lieu/06-demo-capstone/slides/07-24m48s.jpg)
+![Câu hỏi "salesperson nào bán nhiều nhất tháng trước" trả về cả tên lẫn ID](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/07-24m48s.jpg)
 
 Phần lớn chất lượng đến từ các quy tắc trong prompt:
 
@@ -156,7 +156,7 @@ Phần lớn chất lượng đến từ các quy tắc trong prompt:
 
 Đưa CV vào, hệ thống tự tìm việc phù hợp và soạn email ứng tuyển cho từng công ty.
 
-![Notebook job_app_no_agent: chức năng và hướng thương mại hoá](tai-lieu/06-demo-capstone/slides/08-33m52s.jpg)
+![Notebook job_app_no_agent: chức năng và hướng thương mại hoá](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/08-33m52s.jpg)
 
 ### 3.2. Kiến trúc và tech stack
 
@@ -165,7 +165,7 @@ Phần lớn chất lượng đến từ các quy tắc trong prompt:
 3. Gọi API việc làm thật **Remotive** với các kỹ năng đó, giới hạn top 5 công việc.
 4. Trả về tên công việc, công ty, URL, rồi dùng LLM **soạn email ứng tuyển** cho từng công ty. Email được lưu thành file text để người dùng xem lại và tự gửi.
 
-![Notebook trên Google Colab: các bước và lệnh cài đặt](tai-lieu/06-demo-capstone/slides/09-35m28s.jpg)
+![Notebook trên Google Colab: các bước và lệnh cài đặt](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/09-35m28s.jpg)
 
 Dự án có hai phiên bản: notebook Jupyter chạy local (soạn email bằng `Gemma3:4b`) và notebook trên Google Colab dùng Gemma 2B instruct. Các bước trên Colab: cài thư viện, upload CV, build FAISS index, tóm tắt và trích kỹ năng, gọi Remotive API, sinh danh sách việc làm và email. Phần import cho thấy pipeline dựa trên LangChain:
 
@@ -197,7 +197,7 @@ Deploy lên AWS ECS + API Gateway + DynamoDB (multi-tenant); tích hợp LinkedI
 
 ### 4.1. Bài toán
 
-![The Problem: vì sao LLM đa dụng không phù hợp cho tài chính](tai-lieu/06-demo-capstone/slides/10-43m52s.jpg)
+![The Problem: vì sao LLM đa dụng không phù hợp cho tài chính](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/10-43m52s.jpg)
 
 Theo một khảo sát, **47% người trưởng thành ở Mỹ dùng ChatGPT để xin lời khuyên về cổ phiếu**. Nhưng LLM đa dụng có ba vấn đề:
 
@@ -207,7 +207,7 @@ Theo một khảo sát, **47% người trưởng thành ở Mỹ dùng ChatGPT �
 
 Giải pháp: grounding LLM bằng dữ liệu tài chính cụ thể, tức RAG trên các báo cáo 10-K của SEC, và trả lời có **trích dẫn nguồn**.
 
-![10kiq.com trả lời câu hỏi về Apple, có trích dẫn Item 8 và điểm tin cậy cho từng nguồn](tai-lieu/06-demo-capstone/slides/11-46m08s.jpg)
+![10kiq.com trả lời câu hỏi về Apple, có trích dẫn Item 8 và điểm tin cậy cho từng nguồn](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/11-46m08s.jpg)
 
 Khi các bạn hỏi "What is Apple's revenue?", hệ thống sẽ chạy qua các bước: tiền xử lý câu hỏi → kiểm tra đã có dữ liệu chưa (chưa thì tải về và embed) → embed câu hỏi → tìm chunk trong vector DB → gửi chunk cho LLM. Panel **Debug Logs** hiện thời gian của từng bước, giúp cả người dùng lẫn người phát triển thấy hệ thống đang làm gì.
 
@@ -332,7 +332,7 @@ Dữ liệu được nạp **offline**: tải trước báo cáo 10-K của năm
 
 ### 4.4. Vì sao chọn stack này
 
-![Why This Stack?](tai-lieu/06-demo-capstone/slides/15-54m00s.jpg)
+![Why This Stack?](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/15-54m00s.jpg)
 
 | Lựa chọn | Lý do |
 |---|---|
@@ -346,7 +346,7 @@ Bản đang chạy dùng một GPU thuê trên Vast.ai. Vì chỉ có một GPU 
 
 ### 4.5. Bài học 1: cấu trúc dữ liệu đơn giản thắng kiến trúc phức tạp
 
-![Key Challenge: truy vấn nhiều công ty](tai-lieu/06-demo-capstone/slides/16-55m04s.jpg)
+![Key Challenge: truy vấn nhiều công ty](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/16-55m04s.jpg)
 
 Câu hỏi "So sánh doanh thu Apple và Microsoft" lấy top-5 chunk thì được 5 chunk của Apple và **0 chunk của Microsoft**, vì vector search thiên về công ty được nhắc trước. Phản xạ đầu tiên là thiết kế lại thành multi-agent, nhưng cách giải hoá ra đơn giản hơn nhiều: **đổi list thành dictionary**, trích ticker từ câu hỏi, tìm riêng cho mỗi công ty (top-5 mỗi công ty), rồi gộp lại thành 10 chunk. Kết quả: Apple 5 chunk, Microsoft 5 chunk.
 
@@ -354,7 +354,7 @@ Câu hỏi "So sánh doanh thu Apple và Microsoft" lấy top-5 chunk thì đư�
 
 ### 4.6. Bài học 2: dùng logic deterministic thay cho LLM khi có thể
 
-![Deterministic planning và LLM-based routing](tai-lieu/06-demo-capstone/slides/17-55m52s.jpg)
+![Deterministic planning và LLM-based routing](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/17-55m52s.jpg)
 
 | Cách làm | Chi tiết | Thời gian trung bình |
 |---|---|---|
@@ -365,7 +365,7 @@ Câu hỏi "So sánh doanh thu Apple và Microsoft" lấy top-5 chunk thì đư�
 
 ### 4.7. Bài học 3: model lớn hơn không chắc tốt hơn
 
-![Model Selection & Performance Testing](tai-lieu/06-demo-capstone/slides/18-58m24s.jpg)
+![Model Selection & Performance Testing](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/18-58m24s.jpg)
 
 Sáu cấu hình model được thử trên câu hỏi tài chính thật. `llama3.1:8b` thắng với tốc độ trung bình 30 giây, độ chính xác 72,5%, độ dao động thấp (8,7 giây). Kết luận: "Bigger ≠ Better", model 8B tốt hơn model 72B (nhanh hơn 23 lần), và dùng một loại model đồng nhất tốt hơn trộn nhiều model.
 
@@ -377,7 +377,7 @@ Sáu cấu hình model được thử trên câu hỏi tài chính thật. `llam
 
 Chatbot chăm sóc khách hàng cho một phòng massage (hư cấu) tên "Serenity". Khách nhắn qua **Telegram**, nhân viên theo dõi trên giao diện admin. Bot phải trả lời câu hỏi thông tin và tự xử lý đặt, huỷ, đổi lịch hẹn.
 
-![Bên trái là Telegram của khách, bên phải là trang Clinic Admin của nhân viên](tai-lieu/06-demo-capstone/slides/19-65m52s.jpg)
+![Bên trái là Telegram của khách, bên phải là trang Clinic Admin của nhân viên](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/19-65m52s.jpg)
 
 ### 5.2. Kiến trúc và tech stack
 
@@ -444,17 +444,17 @@ flowchart TB
 
 ### 6.3. Tab 1: hỏi đáp có nguồn
 
-![Câu trả lời về quy tắc một phần ba kèm các nguồn RAG](tai-lieu/06-demo-capstone/slides/21-74m40s.jpg)
+![Câu trả lời về quy tắc một phần ba kèm các nguồn RAG](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/21-74m40s.jpg)
 
 Nếu các bạn hỏi "How do I use the rule of thirds?", sau vài giây model sẽ trả lời và liệt kê **nguồn** (tên file PDF và đoạn văn được trích) trong mục "Show Sources (RAG Retrieval)".
 
 ### 6.4. Tab 2: danh sách cảnh chụp bằng chain-of-thought
 
-![Creative Shot List Generator](tai-lieu/06-demo-capstone/slides/22-75m12s.jpg)
+![Creative Shot List Generator](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/22-75m12s.jpg)
 
 Prompt template gán vai trò **photography director**, có câu kích hoạt chain-of-thought "Let's think through this step by step", yêu cầu xác định mood và tone trước, rồi lần lượt các shot: wide-angle establishing, medium action, close-up, và cuối cùng là hero shot.
 
-![Kết quả: danh sách cảnh chụp cho chủ đề "Urban street photography in Tokyo at night"](tai-lieu/06-demo-capstone/slides/23-77m28s.jpg)
+![Kết quả: danh sách cảnh chụp cho chủ đề "Urban street photography in Tokyo at night"](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/23-77m28s.jpg)
 
 Với chủ đề chụp phố đêm Tokyo, model trả về danh sách cảnh chụp có thứ tự: shot 1 góc rộng để làm nổi bối cảnh đô thị, các shot tiếp theo cận cảnh chủ thể… Danh sách có thể tải về.
 
@@ -507,7 +507,7 @@ Cùng bài toán text-to-SQL với SQL Query Buddy, nhưng dùng stack khác:
 
 Cách nạp schema: toàn bộ file SQL schema được nạp vào vector DB một lần, **mỗi bảng là một dòng**. Với câu hỏi cần JOIN (ví dụ customer và address), embedding search trả về cả hai cấu trúc bảng để gửi cho LLM.
 
-![Câu hỏi mẫu về Lifetime Value và percentile 95](tai-lieu/06-demo-capstone/slides/25-88m40s.jpg)
+![Câu hỏi mẫu về Lifetime Value và percentile 95](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/25-88m40s.jpg)
 
 Câu hỏi mẫu kiểu business analyst: *"Calculates the Lifetime Value (LTV) for every customer, finds the 95th percentile of that LTV, and returns a list of all customer_ids, LTV and loyalty tier whose LTV exceeds this threshold."* Hệ thống in câu SQL đã sinh và kết quả.
 
@@ -560,13 +560,13 @@ Dự án đến từ lĩnh vực **Data Loss Prevention (DLP)**, tức ngăn th�
 
 ### 8.1. Bài toán
 
-![Goals: Playground và AI as a Compliance Officer](tai-lieu/06-demo-capstone/slides/27-98m00s.jpg)
+![Goals: Playground và AI as a Compliance Officer](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/27-98m00s.jpg)
 
-![Playground: môi trường phát triển có đo lường](tai-lieu/06-demo-capstone/slides/28-98m24s.jpg)
+![Playground: môi trường phát triển có đo lường](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/28-98m24s.jpg)
 
 **Mục tiêu 1: dựng một "playground"** giống môi trường kỹ sư dùng ở công ty: quy trình phát triển chuyên nghiệp, đủ tài nguyên, có thể thử nhiều model, chi phí hợp lý, và quan trọng nhất là **có đo lường** (accuracy, latency, cost) để cải thiện dần. Cụ thể: VS Code kết nối qua SSH tới một VM trên GCP, Ollama host các model.
 
-![Compliance Officer: các quy định bảo vệ dữ liệu và mục tiêu dự án](tai-lieu/06-demo-capstone/slides/29-99m12s.jpg)
+![Compliance Officer: các quy định bảo vệ dữ liệu và mục tiêu dự án](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/29-99m12s.jpg)
 
 **Mục tiêu 2: AI làm compliance officer.** Có nhiều quy định bảo vệ dữ liệu (PII, PHI, PCI, GDPR…). Hệ thống cần:
 
@@ -601,7 +601,7 @@ Hai model cho kết quả khác nhau trên cùng một câu. Thử vài câu th�
 
 ### 8.3. Prompt và structured output
 
-![System prompt của DLP extractor](tai-lieu/06-demo-capstone/slides/30-104m40s.jpg)
+![System prompt của DLP extractor](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/30-104m40s.jpg)
 
 System prompt nằm trong file `pii/prompts.py`:
 
@@ -670,7 +670,7 @@ class PiiGraphState(TypedDict, total=False):
 
 ### 8.4. Đánh giá có hệ thống
 
-![report.csv: so sánh phi4 và gemma3 bằng TP, FP, FN, TN, F-score và latency](tai-lieu/06-demo-capstone/slides/31-107m04s.jpg)
+![report.csv: so sánh phi4 và gemma3 bằng TP, FP, FN, TN, F-score và latency](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/31-107m04s.jpg)
 
 Quy trình đánh giá gồm ba bước:
 
@@ -700,7 +700,7 @@ Bước tiếp theo để tăng F-score: prompt engineering, sau đó là fine-t
 
 Một chatbot giúp tìm sách theo chủ đề, sở thích hoặc tác giả, đồng thời gom lại nhiều kỹ thuật đã học trong khoá.
 
-![Giao diện AI Book Discovery Chat](tai-lieu/06-demo-capstone/slides/32-116m48s.jpg)
+![Giao diện AI Book Discovery Chat](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/32-116m48s.jpg)
 
 ### 9.2. Kiến trúc và tech stack
 
@@ -741,7 +741,7 @@ Nếu các bạn tìm sách trí tuệ nhân tạo của một tác giả cụ t
 
 Tự sinh câu hỏi trắc nghiệm từ tài liệu khoá học để người học tự kiểm tra kiến thức, thay vì phải đọc đi đọc lại nhiều lần.
 
-![README của QuizMaster AI](tai-lieu/06-demo-capstone/slides/34-124m16s.jpg)
+![README của QuizMaster AI](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/34-124m16s.jpg)
 
 Ý tưởng lớn là đọc toàn bộ slide, sơ đồ, PDF của khoá để sinh câu hỏi cả dạng factual lẫn reasoning. Bản POC thu hẹp lại để chạy được trước:
 
@@ -750,7 +750,7 @@ Tự sinh câu hỏi trắc nghiệm từ tài liệu khoá học để người
 - **Engine sinh câu hỏi:** lấy chunk liên quan rồi tạo câu hỏi trắc nghiệm bằng model Ollama (**mistral:7b** và **phi3:mini**). Output được chuẩn hoá thành JSON có cấu trúc để UI luôn hiển thị nhất quán.
 - **UI Streamlit**, chạy hoàn toàn local, không gọi API.
 
-![Trang lịch học của khoá được dùng làm corpus](tai-lieu/06-demo-capstone/slides/35-125m12s.jpg)
+![Trang lịch học của khoá được dùng làm corpus](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/35-125m12s.jpg)
 
 ### 10.2. Kiến trúc và code sinh câu hỏi
 
@@ -760,7 +760,7 @@ Ba file chính:
 - `scripts/generate_questions.py`: lấy chunk từ vector store, đưa cho model, parse output thành JSON, trả về cho Streamlit.
 - `scripts/ollama_utils.py`: model mặc định, nạp model, prompt template, gọi inference local qua Ollama.
 
-![generate_questions.py: retrieval và parse câu hỏi](tai-lieu/06-demo-capstone/slides/36-130m48s.jpg)
+![generate_questions.py: retrieval và parse câu hỏi](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/36-130m48s.jpg)
 
 Phần chính của `scripts/generate_questions.py`:
 
@@ -809,7 +809,7 @@ Những dòng quan trọng:
 
 ### 10.3. Kết quả
 
-![Quiz chủ đề "Reasoning Models" sinh bằng mistral:7b](tai-lieu/06-demo-capstone/slides/37-135m36s.jpg)
+![Quiz chủ đề "Reasoning Models" sinh bằng mistral:7b](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/37-135m36s.jpg)
 
 Khi các bạn chọn chủ đề "Reasoning Models" với `mistral:7b`, sinh một quiz thường mất 30–40 giây và chậm hơn nhiều khi máy đang thiếu bộ nhớ. Các câu hỏi bám đúng nội dung corpus, ví dụ "Bài nào được xếp lịch vào thứ Bảy, 1/11?", "Khoá học có bao nhiêu phần?". Sau khi nộp bài, điểm được lưu vào CSV, và sidebar cập nhật lịch sử: chủ đề, model, điểm, phần trăm, điểm cao nhất.
 
@@ -909,4 +909,4 @@ Riêng tư (dữ liệu không ra ngoài), không tốn phí theo token, hiệu 
 
 ---
 
-[← Bài trước](05-2-project-agent-sinh-anh-video.md) · [Mục lục](README.md)
+[← Bài trước](11-xay-dung-agent-da-phuong-thuc-sinh-anh-video.md) · [Mục lục](README.md)

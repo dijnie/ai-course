@@ -1,6 +1,6 @@
-# Tuần 5: Sinh ảnh và video bằng AI, từ VAE, GAN, Diffusion đến Text-to-Image và Text-to-Video
+# Bài 10: Sinh ảnh và video bằng AI — từ VAE, GAN, Diffusion đến Text-to-Image và Text-to-Video
 
-[← Bài trước](04-2-project-deep-research.md) · [Mục lục](README.md) · [Bài tiếp →](05-2-project-agent-sinh-anh-video.md)
+[← Bài trước](09-xay-dung-he-thong-deep-research.md) · [Mục lục](README.md) · [Bài tiếp →](11-xay-dung-agent-da-phuong-thuc-sinh-anh-video.md)
 
 Bốn tuần trước, chúng ta làm việc với văn bản: LLM, RAG, agent, reasoning model. Bài này chuyển sang một chủ đề khác nhưng rất quan trọng: **sinh ảnh và sinh video**. Các bạn sẽ đi qua bốn họ mô hình sinh ảnh (VAE, GAN, autoregressive, diffusion), hiểu vì sao diffusion thắng thế, rồi học từng bước cách xây một model text-to-image: dữ liệu, kiến trúc (U-Net, DiT), huấn luyện, sampling và đánh giá. Cuối bài, các bạn sẽ thấy text-to-video thực chất là text-to-image mở rộng thêm chiều thời gian, cùng những kỹ thuật giúp bài toán đắt đỏ này khả thi: latent diffusion, compression network và super-resolution.
 
@@ -49,15 +49,15 @@ Sau bài này, các bạn sẽ:
 
 ## Chuẩn bị
 
-- Kiến thức nền từ [tuần 1](01-1-ly-thuyet-nen-tang-llm.md): neural network, vòng lặp huấn luyện PyTorch, Transformer và self-attention.
-- Kiến thức về embedding và CLIP từ [tuần 2](02-1-ly-thuyet-finetune-prompt-rag.md).
+- Kiến thức nền từ [tuần 1](02-nen-tang-llm-tu-du-lieu-den-chatbot.md): neural network, vòng lặp huấn luyện PyTorch, Transformer và self-attention.
+- Kiến thức về embedding và CLIP từ [tuần 2](04-fine-tuning-prompt-engineering-va-rag.md).
 - Để chạy ví dụ VAE: Python, PyTorch, matplotlib và một GPU có CUDA (đoạn code gọi `.to('cuda')`). Google Colab với GPU miễn phí là đủ.
 
 ---
 
 ## 1. Sinh ảnh bằng AI làm được gì
 
-![ChatGPT sinh sơ đồ "System design of a multi-step agent"](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/02-04m56s.jpg)
+![ChatGPT sinh sơ đồ "System design of a multi-step agent"](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/02-04m56s.jpg)
 
 *Ảnh do ChatGPT (GPT-4o) sinh từ một prompt yêu cầu vẽ sơ đồ thiết kế hệ thống của một multi-step agent.*
 
@@ -95,7 +95,7 @@ flowchart TB
 
 VAE là một trong những nỗ lực đầu tiên sinh được ảnh thật bằng neural network. Khi mới xuất hiện, cộng đồng rất hào hứng vì lần đầu tiên có một mạng neural sinh được nội dung một cách hợp lý.
 
-![Paper "Auto-Encoding Variational Bayes" (Kingma và Welling)](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/04-07m20s.jpg)
+![Paper "Auto-Encoding Variational Bayes" (Kingma và Welling)](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/04-07m20s.jpg)
 
 Ý tưởng được giới thiệu trong paper **Auto-Encoding Variational Bayes** (Kingma và Welling, 2013, arXiv 1312.6114). Autoencoder đơn giản đã có từ những năm 1980; paper này làm cho ý tưởng trở nên **xác suất** (probabilistic), nhờ đó model học được phân phối dữ liệu và có thể **lấy mẫu** (sample) ra dữ liệu mới giống phân phối gốc. Paper nặng toán vì cách diễn giải xác suất, nhưng ý tưởng cốt lõi rất đơn giản:
 
@@ -108,7 +108,7 @@ VAE là một trong những nỗ lực đầu tiên sinh được ảnh thật b
 
 ### Thực hành: VAE trên MNIST
 
-![Bộ dữ liệu MNIST trên TensorFlow Datasets](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/05-13m52s.jpg)
+![Bộ dữ liệu MNIST trên TensorFlow Datasets](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/05-13m52s.jpg)
 
 **MNIST** là cơ sở dữ liệu chữ số viết tay: 60.000 ảnh huấn luyện, 10.000 ảnh test, ảnh đen trắng 28×28. Mục tiêu là huấn luyện VAE học phân phối này để sinh ra ảnh chữ số trông như viết tay nhưng không có trong dữ liệu gốc.
 
@@ -116,7 +116,7 @@ VAE **rất dễ cài đặt**: nó chỉ là một class Python kế thừa `nn
 
 **Bước 1: định nghĩa model.**
 
-![Class VAE trong notebook MNIST](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/06-16m08s.jpg)
+![Class VAE trong notebook MNIST](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/06-16m08s.jpg)
 
 ```python
 class VAE(nn.Module):
@@ -175,7 +175,7 @@ class VAE(nn.Module):
 
 **Bước 2: loss và vòng lặp huấn luyện.**
 
-![Loss function và vòng lặp huấn luyện VAE](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/07-19m44s.jpg)
+![Loss function và vòng lặp huấn luyện VAE](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/07-19m44s.jpg)
 
 ```python
 model = VAE().to('cuda')
@@ -209,13 +209,13 @@ def train(model, optimizer, epochs, x_dim=784):
 ```
 
 - Loss gồm hai phần: **binary cross-entropy** giữa ảnh ra và ảnh vào (`reproduction_loss`), cộng với **KL divergence** (`KLD`) đo khoảng cách giữa phân phối (mean, variance) mà encoder xuất ra và phân phối chuẩn (mean 0, variance 1). VAE có thể dùng nhiều loại loss tái tạo khác nhau, MSE cũng là lựa chọn phổ biến.
-- Vòng lặp huấn luyện là vòng lặp PyTorch chuẩn (xem lại phần huấn luyện ở [tuần 1](01-1-ly-thuyet-nen-tang-llm.md)): lặp qua các epoch, mỗi lần lấy một batch từ data loader, tính loss, `backward()`, `step()`.
+- Vòng lặp huấn luyện là vòng lặp PyTorch chuẩn (xem lại phần huấn luyện ở [tuần 1](02-nen-tang-llm-tu-du-lieu-den-chatbot.md)): lặp qua các epoch, mỗi lần lấy một batch từ data loader, tính loss, `backward()`, `step()`.
 - Dòng `x.view(100, x_dim)` đổi batch 100 ảnh 28×28 thành 100 vector 784 chiều, vì layer đầu của encoder chỉ nhận đầu vào một chiều.
 - Gọi `train(model, optimizer, epochs=50)` để huấn luyện 50 epoch. Nên lưu model sau khi huấn luyện (ví dụ vào `mnist_autoencoder.pt`) và lần sau nạp lại nếu file đã có, thay vì huấn luyện lại từ đầu.
 
 **Bước 3: bỏ encoder, dùng decoder để sinh chữ số mới.**
 
-![Bỏ encoder, dùng decoder để sinh chữ số mới](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/08-20m40s.jpg)
+![Bỏ encoder, dùng decoder để sinh chữ số mới](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/08-20m40s.jpg)
 
 ```python
 MEAN=.2
@@ -233,7 +233,7 @@ plt.show()
 
 ### Latent space của VAE
 
-![VAE Latent Space Explorer](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/09-23m12s.jpg)
+![VAE Latent Space Explorer](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/09-23m12s.jpg)
 
 Nếu nhìn vào **latent space** đã học (không gian 2D sau khi mã hoá), các ảnh huấn luyện tạo thành các **cụm**: tất cả số 1 nằm một vùng, số 3 một vùng… Encoder cố tách các chữ số ra để decoder dễ tái tạo. Chọn một điểm bất kỳ trong không gian này sẽ ra một ảnh:
 
@@ -249,7 +249,7 @@ Nếu nhìn vào **latent space** đã học (không gian 2D sau khi mã hoá), 
 
 GAN là một kỹ thuật mang tính cách mạng vào thời điểm ra đời: trước đó, công cụ tốt nhất là VAE với ảnh nhỏ, mờ, chất lượng thấp, còn GAN đột nhiên thay đổi được điều đó.
 
-![Paper "Generative Adversarial Nets" (2014)](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/10-25m52s.jpg)
+![Paper "Generative Adversarial Nets" (2014)](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/10-25m52s.jpg)
 
 Ý tưởng do **Ian Goodfellow** và các cộng sự ở Université de Montréal đưa ra trong paper **Generative Adversarial Nets** (2014). Paper nhanh chóng trở thành một trong những paper phổ biến nhất trong lịch sử thị giác máy tính và neural network, được trích dẫn rất nhiều lần. Về toán, GAN đơn giản hơn VAE nhiều và dựa nhiều vào **lý thuyết trò chơi**.
 
@@ -289,7 +289,7 @@ Huấn luyện GAN có nhiều khó khăn như **mode collapse** và **vanishing
 
 **Sinh ảnh với GAN (inference):** bỏ discriminator, chỉ giữ generator, lấy mẫu nhiễu từ cùng phân phối chuẩn đã dùng khi huấn luyện, và generator sinh ra ảnh trông như dữ liệu huấn luyện.
 
-![StyleGAN2: Official TensorFlow Implementation](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/12-32m24s.jpg)
+![StyleGAN2: Official TensorFlow Implementation](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/12-32m24s.jpg)
 
 GAN có rất nhiều biến thể (trang Wikipedia liệt kê conditional GAN, DCGAN, SAGAN, VAEGAN, TransGAN, FlowGAN, bidirectional GAN, CycleGAN…), phần lớn là cải tiến dần so với paper gốc. Đến **StyleGAN** của NVIDIA (rồi StyleGAN2, StyleGAN3), ảnh khuôn mặt trông thật hơn hẳn so với chữ số viết tay của VAE. Điểm thú vị của StyleGAN là cho phép **chỉnh thuộc tính khuôn mặt** (cười, buồn, đeo kính…), vì phân phối học được rất **mượt**: đi trên nó không có bước nhảy, và một số chiều tương ứng với những thuộc tính nhất định.
 
@@ -322,17 +322,17 @@ Autoregressive modeling đặt bài toán theo cách khác: **sinh ảnh là bà
 - **Huấn luyện:** chuyển ảnh thật thành chuỗi (1, 2, 3, …, mỗi số là một pixel), rồi huấn luyện model học **phân phối có điều kiện** và cách các pixel đồng xuất hiện (co-occurrence), giống hệt cách LLM học dự đoán token tiếp theo.
 - **Sinh ảnh:** bắt đầu từ một pixel khởi tạo ngẫu nhiên, model sinh từng pixel một, mỗi pixel **có điều kiện trên mọi pixel đã sinh trước đó**, cho đến end token. Sau đó chuyển chuỗi ngược lại thành ảnh.
 
-![PixelCNN (arXiv 1606.05328)](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/14-36m32s.jpg)
+![PixelCNN (arXiv 1606.05328)](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/14-36m32s.jpg)
 
 Ý tưởng này xuất hiện trong paper **Conditional Image Generation with PixelCNN Decoders** (DeepMind, 2016). Model dùng **CNN** để quét ảnh và học tính cục bộ, dự đoán mỗi pixel từ các pixel lân cận đã sinh. Paper này chưa dùng Transformer.
 
-![Paper "Image Transformer" (Google Brain, 2018)](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/15-37m36s.jpg)
+![Paper "Image Transformer" (Google Brain, 2018)](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/15-37m36s.jpg)
 
-Paper **Image Transformer** (Google Brain, 2018) giữ ý tưởng của PixelCNN nhưng thay CNN bằng **Transformer**. Transformer được thiết kế cho chuỗi (xem lại [tuần 1](01-1-ly-thuyet-nen-tang-llm.md)): self-attention cho phép chú ý đến mọi pixel đã sinh để dự đoán pixel tiếp theo. Điểm mới của paper chủ yếu là thay backbone.
+Paper **Image Transformer** (Google Brain, 2018) giữ ý tưởng của PixelCNN nhưng thay CNN bằng **Transformer**. Transformer được thiết kế cho chuỗi (xem lại [tuần 1](02-nen-tang-llm-tu-du-lieu-den-chatbot.md)): self-attention cho phép chú ý đến mọi pixel đã sinh để dự đoán pixel tiếp theo. Điểm mới của paper chủ yếu là thay backbone.
 
 **Lợi thế lớn của Transformer: dễ thêm điều kiện.** Ta có thể chỉ định loại ảnh muốn sinh (chó, mèo, đĩa…) bằng các **cross-attention layer** để model chú ý đến điều kiện đó trong suốt quá trình sinh. Mở rộng tự nhiên là dùng **mô tả bằng văn bản** làm điều kiện: văn bản được tokenize thành chuỗi số, và khi dự đoán pixel tiếp theo, model cross-attend đến chuỗi đó. Đây chính là **text-to-image**.
 
-![DALL·E: "an armchair in the shape of an avocado"](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/16-40m56s.jpg)
+![DALL·E: "an armchair in the shape of an avocado"](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/16-40m56s.jpg)
 
 Nỗ lực thành công đầu tiên dùng Transformer cho text-to-image là **DALL·E** của OpenAI (công bố ngày 5/1/2021, paper *Zero-Shot Text-to-Image Generation*): Transformer dự đoán lần lượt từng image token, có điều kiện trên văn bản. Ví dụ nổi tiếng là "an armchair in the shape of an avocado".
 
@@ -342,7 +342,7 @@ Nỗ lực thành công đầu tiên dùng Transformer cho text-to-image là **D
 
 ## 5. Diffusion models
 
-![Diffusion models: diffusion training và diffusion inference](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/17-43m20s.jpg)
+![Diffusion models: diffusion training và diffusion inference](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/17-43m20s.jpg)
 
 Diffusion models coi sinh ảnh là một **quá trình lặp**: một neural network khử nhiễu (denoise) ảnh từng bước, biến nhiễu thành một ảnh có nghĩa.
 
@@ -351,14 +351,14 @@ Diffusion models coi sinh ảnh là một **quá trình lặp**: một neural ne
 
 Diffusion là nền tảng của hầu hết model text-to-image và text-to-video tốt nhất hiện nay, nên phần còn lại của bài tập trung vào cách xây, huấn luyện và dùng diffusion model.
 
-![DDPM (arXiv 2006.11239): mẫu CelebA-HQ 256×256](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/18-45m28s.jpg)
+![DDPM (arXiv 2006.11239): mẫu CelebA-HQ 256×256](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/18-45m28s.jpg)
 
 Hai paper nền tảng các bạn nên biết:
 
 - Diffusion được giới thiệu lần đầu năm **2015** trong paper *Deep Unsupervised Learning using Nonequilibrium Thermodynamics* (Stanford, UC Berkeley), rất nặng lý thuyết: forward process, backward process, học phân phối dữ liệu…
 - Năm **2020**, paper **Denoising Diffusion Probabilistic Models (DDPM)** của UC Berkeley lần đầu dùng diffusion sinh thành công ảnh độ phân giải cao hơn. Ảnh mẫu 256×256 trên CelebA-HQ trông như thật, gây bất ngờ lớn cho cộng đồng lúc đó.
 
-![DALL·E 2: các mẫu 1024×1024](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/19-47m20s.jpg)
+![DALL·E 2: các mẫu 1024×1024](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/19-47m20s.jpg)
 
 Không lâu sau, OpenAI công bố **DALL·E 2**. Khác DALL·E 1 (autoregressive), DALL·E 2 chuyển sang **diffusion** do thành công của phương pháp này, vẫn có điều kiện trên văn bản. Ví dụ "a teddy bear on a skateboard in Times Square" trông tự nhiên và chất lượng cao. Từ MNIST đến đây chỉ mất vài năm, và ngày nay các model còn sinh ảnh chất lượng cao hơn, nhanh hơn và rẻ hơn nhiều.
 
@@ -443,21 +443,21 @@ Mỗi thế hệ mới đều tốt hơn rõ rệt: độ phân giải cao hơn,
 
 ### OpenAI
 
-![DALL·E 2: "A photorealistic image of an astronaut riding a horse"](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/23-54m32s.jpg)
+![DALL·E 2: "A photorealistic image of an astronaut riding a horse"](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/23-54m32s.jpg)
 
 **DALL·E 2** chủ yếu giống DALL·E 1, khác biệt chính là chuyển từ autoregressive sang diffusion, nhờ đó chất lượng tăng mạnh và sinh được ảnh 512 và 1K. Ví dụ "a photorealistic image of an astronaut riding a horse" bám sát văn bản và chất lượng cao.
 
-![Kiến trúc unCLIP trong paper DALL·E 2](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/24-56m00s.jpg)
+![Kiến trúc unCLIP trong paper DALL·E 2](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/24-56m00s.jpg)
 
-Điểm hay của DALL·E 2 là có **paper kỹ thuật** (*Hierarchical Text-Conditional Image Generation with CLIP Latents*). Kiến trúc unCLIP dùng CLIP (đã học ở [tuần 2](02-1-ly-thuyet-finetune-prompt-rag.md)) cùng các thành phần bổ sung như **prior**: phía trên đường chấm là quá trình huấn luyện CLIP, phía dưới là quá trình text-to-image, trong đó CLIP text embedding đi qua prior để thành image embedding, rồi decoder diffusion sinh ảnh. Phần diffusion trong bài này chồng lấn nhiều với DALL·E 2; nếu muốn biết các chi tiết riêng như prior, các bạn có thể đọc paper.
+Điểm hay của DALL·E 2 là có **paper kỹ thuật** (*Hierarchical Text-Conditional Image Generation with CLIP Latents*). Kiến trúc unCLIP dùng CLIP (đã học ở [tuần 2](04-fine-tuning-prompt-engineering-va-rag.md)) cùng các thành phần bổ sung như **prior**: phía trên đường chấm là quá trình huấn luyện CLIP, phía dưới là quá trình text-to-image, trong đó CLIP text embedding đi qua prior để thành image embedding, rồi decoder diffusion sinh ảnh. Phần diffusion trong bài này chồng lấn nhiều với DALL·E 2; nếu muốn biết các chi tiết riêng như prior, các bạn có thể đọc paper.
 
 **DALL·E 3** (2023) sinh được 1K và nhiều tỉ lệ khung hình (vuông, ngang, dọc). Trang giới thiệu chỉ có ví dụ, không có chi tiết kỹ thuật.
 
-![Ví dụ sinh ảnh của GPT-4o: bảng trắng viết tay](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/25-58m08s.jpg)
+![Ví dụ sinh ảnh của GPT-4o: bảng trắng viết tay](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/25-58m08s.jpg)
 
 Năm 2025, OpenAI ra **GPT-4o image generation** (tháng 3) rồi đưa **gpt-image-1** lên API (khoảng tháng 4). Hai model này cũng không có chi tiết kỹ thuật công khai, nhưng rất giỏi **render chữ**, điểm mà các model trước thường kém (sai chính tả, chữ vô nghĩa). Trong ví dụ bảng trắng viết tay, chữ gần như không có lỗi và nội dung bám một chủ đề có nghĩa.
 
-![GPT-ImgEval (arXiv 2504.02782): ba kiến trúc phỏng đoán cho GPT-4o](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/26-59m20s.jpg)
+![GPT-ImgEval (arXiv 2504.02782): ba kiến trúc phỏng đoán cho GPT-4o](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/26-59m20s.jpg)
 
 Paper **GPT-ImgEval** đánh giá và "dịch ngược" để phỏng đoán cách GPT-4o sinh ảnh. Hình 1 liệt kê ba kiểu pipeline: (a) AR + diffusion head, (b) native AR, (c) stitching AR + diffusion. Tóm lại, nhóm tác giả cho rằng có thể đó là **kiến trúc lai**: phần autoregressive giúp model render chữ tốt, còn một decoder diffusion giúp sinh ảnh rất chất lượng. Đây chỉ là phỏng đoán nhưng đáng đọc.
 
@@ -465,25 +465,25 @@ Paper **GPT-ImgEval** đánh giá và "dịch ngược" để phỏng đoán cá
 
 Cách tốt nhất để cảm nhận khác biệt giữa các model là chạy cùng một prompt. Nếu các bạn đưa prompt *"a taco studying machine learning at sunrise on a mountaintop"* cho ChatGPT, Gemini và FLUX, cả ba đều cho ảnh hợp lý, nhưng khác nhau rõ ở bố cục và độ chân thực:
 
-![ChatGPT (o3) sinh ảnh "a taco studying machine learning at sunrise on a mountaintop"](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/27-60m00s.jpg)
+![ChatGPT (o3) sinh ảnh "a taco studying machine learning at sunrise on a mountaintop"](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/27-60m00s.jpg)
 
 **ChatGPT (dùng gpt-image-1):** kết quả hợp lý, bám prompt, nhưng có thể tốt hơn: chiếc laptop quay sai hướng, lẽ ra chiếc taco phải nhìn vào laptop.
 
-![Gemini 2.5 Pro sinh ảnh taco](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/30-63m36s.jpg)
+![Gemini 2.5 Pro sinh ảnh taco](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/30-63m36s.jpg)
 
-**Gemini 2.5 Pro:** model suy nghĩ trước (phần thinking cho thấy nó quyết định gọi tool `image_generation`), đúng như cơ chế [tool calling](03-1-ly-thuyet-agent.md) và [reasoning](04-1-ly-thuyet-reasoning-model.md) đã học. Ở ví dụ này, ảnh của Gemini tốt hơn ảnh của ChatGPT: taco nhìn vào cuốn sách machine learning, laptop có sơ đồ, sách xếp chồng hợp lý về vật lý.
+**Gemini 2.5 Pro:** model suy nghĩ trước (phần thinking cho thấy nó quyết định gọi tool `image_generation`), đúng như cơ chế [tool calling](06-ai-agent-workflow-tool-calling-va-mcp.md) và [reasoning](08-reasoning-model-va-inference-time-scaling.md) đã học. Ở ví dụ này, ảnh của Gemini tốt hơn ảnh của ChatGPT: taco nhìn vào cuốn sách machine learning, laptop có sơ đồ, sách xếp chồng hợp lý về vật lý.
 
-![FLUX Playground sinh ảnh taco](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/31-65m52s.jpg)
+![FLUX Playground sinh ảnh taco](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/31-65m52s.jpg)
 
 **FLUX:** chiếc taco nhìn vào thiết bị đang cầm nên bố cục hợp lý hơn ảnh của OpenAI, dù chiếc taco trông kém thật hơn của Google. Đánh giá kiểu này mang tính chủ quan, nên khi chọn model cho sản phẩm, các bạn hãy tự thử với các prompt của chính mình.
 
 ### Google
 
-![Ví dụ sinh bằng Imagen 4 Ultra trên Google for Developers](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/28-61m28s.jpg)
+![Ví dụ sinh bằng Imagen 4 Ultra trên Google for Developers](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/28-61m28s.jpg)
 
 Google bắt đầu với **Imagen 1** (2022, chỉ 64×64), rồi Imagen 2 (1K), Imagen 3 (1K, nhiều tỉ lệ), và mới nhất là **Imagen 4** và **Imagen 4 Ultra**. Imagen 4 ấn tượng không kém model của OpenAI: render chữ rất tốt, bám prompt cao, sinh được nhiều phong cách và lĩnh vực.
 
-![Thông số Imagen 4 trên Vertex AI](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/29-62m08s.jpg)
+![Thông số Imagen 4 trên Vertex AI](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/29-62m08s.jpg)
 
 Khi dùng Imagen 4 qua Vertex AI, các bạn cần biết các thông số:
 
@@ -502,15 +502,15 @@ Ngoài OpenAI và Google còn rất nhiều công ty xây model riêng: **FLUX**
 
 Ngoài ra có các nền tảng cho dùng thử và so sánh nhiều model ảnh, video (ví dụ Qwen-Image) trên cùng một giao diện, tiện để các bạn thử nhanh trước khi chọn.
 
-![Từ MNIST năm 2015 đến ảnh taco năm 2025](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/32-66m08s.jpg)
+![Từ MNIST năm 2015 đến ảnh taco năm 2025](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/32-66m08s.jpg)
 
 *Chỉ trong khoảng 10 năm, ta đi từ chữ số viết tay mờ của VAE đến những ảnh như chiếc taco.*
 
 ### Leaderboard text-to-image
 
-![Text-to-image leaderboard trên LMArena](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/33-67m20s.jpg)
+![Text-to-image leaderboard trên LMArena](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/33-67m20s.jpg)
 
-Giống như LLM ([tuần 1](01-1-ly-thuyet-nen-tang-llm.md)), text-to-image cũng có **leaderboard** trên LMArena:
+Giống như LLM ([tuần 1](02-nen-tang-llm-tu-du-lieu-den-chatbot.md)), text-to-image cũng có **leaderboard** trên LMArena:
 
 | Hạng | Model | Score | Tổ chức |
 |---|---|---|---|
@@ -584,11 +584,11 @@ Hệ thống nhận prompt ("A boat on an ocean") và sinh ảnh, nên dữ li�
 
 ### Bộ dữ liệu mở
 
-![Blog LAION: LAION-Aesthetics, LAION-5B, LAION-400M](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/36-78m24s.jpg)
+![Blog LAION: LAION-Aesthetics, LAION-5B, LAION-400M](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/36-78m24s.jpg)
 
 Các bạn không nhất thiết phải tự thu thập từ đầu. Bộ dữ liệu mở nổi tiếng nhất là của **LAION**: **LAION-400M** (2021, 400 triệu cặp ảnh và text) và **LAION-5B** (2022, 5,85 tỉ cặp). Quy mô rất quan trọng để diffusion model hoạt động tốt và tổng quát hoá. Các công ty lớn như Google còn có dữ liệu nội bộ, dùng được nếu giấy phép cho phép.
 
-![Paper "High-Resolution Image Synthesis with Latent Diffusion Models" (arXiv 2112.10752)](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/37-79m20s.jpg)
+![Paper "High-Resolution Image Synthesis with Latent Diffusion Models" (arXiv 2112.10752)](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/37-79m20s.jpg)
 
 Để tham khảo cách huấn luyện diffusion model và lọc dữ liệu trong thực tế, hãy đọc paper **High-Resolution Image Synthesis with Latent Diffusion Models** (LMU Munich, IWR Heidelberg và Runway ML). **Stable Diffusion** của Stability AI được xây dựng dựa trên paper này. Paper làm việc trong latent space, khác một chút so với phần text-to-image ở đây; các bạn sẽ học latent space ở phần text-to-video.
 
@@ -611,7 +611,7 @@ flowchart TB
     IO ~~~ ARCH
 ```
 
-Kiến trúc là cách ghép các layer (xem lại phần kiến trúc ở [tuần 1](01-1-ly-thuyet-nen-tang-llm.md)) thành model. Trước hết, hãy xác định **đầu vào và đầu ra** của diffusion model:
+Kiến trúc là cách ghép các layer (xem lại phần kiến trúc ở [tuần 1](02-nen-tang-llm-tu-du-lieu-den-chatbot.md)) thành model. Trước hết, hãy xác định **đầu vào và đầu ra** của diffusion model:
 
 - **Đầu vào:** ảnh nhiễu từ bước trước, cùng văn bản (ví dụ "A boat on an ocean") đã đi qua text encoder.
 - **Đầu ra:** model dự đoán **nhiễu**. Lấy ảnh nhiễu trừ nhiễu dự đoán, ta được ảnh rõ hơn (refined image).
@@ -620,7 +620,7 @@ Hai kiến trúc phổ biến cho sinh ảnh là **U-Net** và **Diffusion Trans
 
 ### U-Net
 
-![Paper U-Net (2015): kiến trúc hình chữ U](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/39-83m44s.jpg)
+![Paper U-Net (2015): kiến trúc hình chữ U](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/39-83m44s.jpg)
 
 U-Net ra đời trong paper *U-Net: Convolutional Networks for Biomedical Image Segmentation* (2015), ban đầu không phải để sinh ảnh mà để phân đoạn ảnh y sinh. Nhưng kiến trúc có những đặc điểm khiến nó rất hợp với sinh ảnh. Nó gồm các **convolution layer** (trượt kernel qua ảnh), **downsampling** (thu nhỏ feature map) và **upsampling** (phóng to lại). Đi xuống, ảnh nhỏ dần còn số kênh (độ sâu feature) tăng dần; đi lên thì ngược lại.
 
@@ -655,11 +655,11 @@ Theo dõi kích thước tensor qua U-Net trong hình:
 - Mỗi **downsampling block** là chuỗi convolution, có thể kèm normalization và activation.
 - Mỗi **upsampling block** dùng **transposed convolution** để tăng kích thước, kèm normalization và phi tuyến.
 
-U-Net gốc **không có điều kiện**. Để thêm văn bản, ta mã hoá văn bản bằng **text encoder** (một text embedding model đã huấn luyện sẵn như ở [tuần 2](02-1-ly-thuyet-finetune-prompt-rag.md), văn bản nghĩa gần nhau thì vector gần nhau), rồi thêm các layer như **cross-attention** để khi học feature mới, model chú ý đến các token văn bản.
+U-Net gốc **không có điều kiện**. Để thêm văn bản, ta mã hoá văn bản bằng **text encoder** (một text embedding model đã huấn luyện sẵn như ở [tuần 2](04-fine-tuning-prompt-engineering-va-rag.md), văn bản nghĩa gần nhau thì vector gần nhau), rồi thêm các layer như **cross-attention** để khi học feature mới, model chú ý đến các token văn bản.
 
 ### DiT: Diffusion Transformer
 
-![Paper "Scalable Diffusion Models with Transformers" (arXiv 2212.09748)](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/41-87m36s.jpg)
+![Paper "Scalable Diffusion Models with Transformers" (arXiv 2212.09748)](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/41-87m36s.jpg)
 
 Paper **DiT** (*Scalable Diffusion Models with Transformers*, Peebles và Xie) chuyển từ model dựa trên convolution sang model **hoàn toàn dựa trên Transformer**. Các model gần đây đều dựa trên DiT thay cho U-Net, vì self-attention giúp ảnh chất lượng hơn nhiều, và Transformer **scale** tốt: càng nhiều dữ liệu, càng nhiều compute thì model càng tốt.
 
@@ -881,13 +881,13 @@ flowchart LR
     end
 ```
 
-Metric phổ biến là **CLIP similarity score**. CLIP có text encoder và image encoder được huấn luyện để dùng chung một không gian embedding (xem [tuần 2](02-1-ly-thuyet-finetune-prompt-rag.md)). Với mỗi prompt, ta lấy ảnh do model sinh ra, ánh xạ cả hai vào không gian embedding và đo khoảng cách: gần thì khớp cao, xa thì ảnh không đúng prompt. Trong hình, ảnh chiếc thuyền nằm gần "A boat on an ocean" và "A boat in lake", xa "A train in city".
+Metric phổ biến là **CLIP similarity score**. CLIP có text encoder và image encoder được huấn luyện để dùng chung một không gian embedding (xem [tuần 2](04-fine-tuning-prompt-engineering-va-rag.md)). Với mỗi prompt, ta lấy ảnh do model sinh ra, ánh xạ cả hai vào không gian embedding và đo khoảng cách: gần thì khớp cao, xa thì ảnh không đúng prompt. Trong hình, ảnh chiếc thuyền nằm gần "A boat on an ocean" và "A boat in lake", xa "A train in city".
 
 ---
 
 ## 14. Các model text-to-video hiện nay
 
-![Paper "Video Diffusion Models"](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/50-114m16s.jpg)
+![Paper "Video Diffusion Models"](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/50-114m16s.jpg)
 
 Ngay sau thành công của diffusion với ảnh, paper **Video Diffusion Models** của Google mở rộng U-Net cho dữ liệu video. Kết quả lúc đó ấn tượng nhưng ngày nay trông khá đơn giản.
 
@@ -905,11 +905,11 @@ Tương tự ảnh, các công ty bắt đầu xây và cải tiến dòng text-
 - **OpenAI Sora:** công bố tháng 2/2024 với bài viết *Video generation models as world simulators*. Bài không có chi tiết kiến trúc, chỉ nói Sora dựa trên diffusion và dùng một **compressor** để nén pixel vào latent space nhỏ hơn. Cộng đồng có dự án **Open-Sora** để tái tạo gần giống Sora.
 - Các công ty khác: **Kling**, **Wan**, **Seedance** (ByteDance)…
 
-![Sora sinh video taco từ cùng prompt](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/52-118m56s.jpg)
+![Sora sinh video taco từ cùng prompt](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/52-118m56s.jpg)
 
 Sora có trong giao diện ChatGPT: trang Explore để xem nội dung đã sinh, ô mô tả video, và các tuỳ chọn loại (video), tỉ lệ khung hình (dọc, vuông, ngang), độ phân giải (tối đa khoảng 1K), thời lượng (5 đến 20 giây) và số video (1, 2 hoặc 4). Nếu các bạn dùng lại prompt taco với độ phân giải cao, 10 giây, video sinh ra có thể khá "ngớ ngẩn": chiếc taco đột nhiên biến mất, laptop xoay rồi taco lại xuất hiện. Model rất ấn tượng nhưng chưa hoàn hảo, nhất là với những lĩnh vực mà dữ liệu huấn luyện chưa phủ tốt. Giữ cho vật thể nhất quán qua các frame là một trong những điểm khó nhất của sinh video.
 
-![Artificial Analysis Video Arena Leaderboard (Text to Video)](tai-lieu/05-1-ly-thuyet-sinh-anh-video/slides/53-119m36s.jpg)
+![Artificial Analysis Video Arena Leaderboard (Text to Video)](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/53-119m36s.jpg)
 
 Leaderboard video (Artificial Analysis Video Arena trên Hugging Face):
 
@@ -1317,4 +1317,4 @@ Quá đắt. Hệ thống thực tế sinh video nhỏ trong latent space, decod
 
 ---
 
-[← Bài trước](04-2-project-deep-research.md) · [Mục lục](README.md) · [Bài tiếp →](05-2-project-agent-sinh-anh-video.md)
+[← Bài trước](09-xay-dung-he-thong-deep-research.md) · [Mục lục](README.md) · [Bài tiếp →](11-xay-dung-agent-da-phuong-thuc-sinh-anh-video.md)

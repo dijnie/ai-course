@@ -1,6 +1,6 @@
-# Bài 0: Cách học khoá AI Engineering hiệu quả
+# Bài 1: Lộ trình và cách học AI Engineering hiệu quả
 
-[Mục lục](README.md) · [Bài tiếp →](01-1-ly-thuyet-nen-tang-llm.md)
+[Mục lục](README.md) · [Bài tiếp →](02-nen-tang-llm-tu-du-lieu-den-chatbot.md)
 
 Trước khi đi vào LLM, RAG hay agent, các bạn nên nắm được bức tranh tổng thể: một AI engineer cần biết những gì, các chủ đề trong khoá nối với nhau ra sao, mỗi tuần học theo nhịp nào, và nên học thế nào để thật sự tự xây được hệ thống AI chứ không chỉ biết gọi API. Bài này là tấm bản đồ đó. Đọc kỹ một lần, rồi quay lại mỗi khi các bạn thấy mình bị lạc giữa các tuần.
 
@@ -30,7 +30,7 @@ Sau bài này, các bạn sẽ:
 
 ## Ba nguyên tắc học của khoá
 
-![Our Approach to AI Engineering: ba nguyên tắc Learn by Doing, Learn the Right Depth, Learn in a Community](tai-lieu/00-gioi-thieu-khoa-hoc/slides/03-05m04s.jpg)
+![Our Approach to AI Engineering: ba nguyên tắc Learn by Doing, Learn the Right Depth, Learn in a Community](tai-lieu/01-lo-trinh-hoc-ai-engineering/slides/03-05m04s.jpg)
 
 Rất nhiều người muốn vào ngành AI: người từ lĩnh vực khác, software engineer muốn chuyển hướng, hay AI engineer muốn nâng kỹ năng. Điểm chung của họ là đã học nhiều tài liệu nhưng vẫn thấy thiếu một thứ: khả năng tự xây một hệ thống AI. Khoá học được thiết kế quanh ba nguyên tắc để lấp đúng khoảng trống đó.
 
@@ -52,7 +52,7 @@ flowchart LR
 
 ### Learn the Right Depth
 
-![Learn the Right Depth: nằm giữa math-heavy và shallow](tai-lieu/00-gioi-thieu-khoa-hoc/slides/05-09m20s.jpg)
+![Learn the Right Depth: nằm giữa math-heavy và shallow](tai-lieu/01-lo-trinh-hoc-ai-engineering/slides/05-09m20s.jpg)
 
 Phần lớn tài liệu AI rơi vào một trong hai thái cực:
 
@@ -69,7 +69,7 @@ Khoá học đi theo hướng ngược lại: bắt đầu từ một bộ nội
 
 ### Learn in a Community
 
-![Learn in a Community: học một mình và học cùng bạn bè](tai-lieu/00-gioi-thieu-khoa-hoc/slides/06-11m36s.jpg)
+![Learn in a Community: học một mình và học cùng bạn bè](tai-lieu/01-lo-trinh-hoc-ai-engineering/slides/06-11m36s.jpg)
 
 Theo mình, đây là nguyên tắc quan trọng nhất.
 
@@ -124,12 +124,12 @@ Khoá gồm 5 tuần học, mỗi tuần một chủ đề và một project, cu
 
 | Tuần | Chủ đề | Project | Bài học tương ứng |
 |---|---|---|---|
-| 1 | LLM Foundations | Project 1: Build an LLM Playground | [Nền tảng LLM](01-1-ly-thuyet-nen-tang-llm.md), [Project 1](01-2-project-llm-playground.md) |
-| 2 | RAGs | Project 2: Build a Customer Support Chatbot | [Fine-tuning, prompt, RAG](02-1-ly-thuyet-finetune-prompt-rag.md), [Project 2](02-2-project-chatbot-rag.md) |
-| 3 | Agents | Project 3: Build an "Ask-the-Web" Agent | [Agent](03-1-ly-thuyet-agent.md), [Project 3](03-2-project-agent-hoi-web.md) |
-| 4 | Thinking and Reasoning LLMs | Project 4: Build "Deep Research" Capability | [Reasoning model](04-1-ly-thuyet-reasoning-model.md), [Project 4](04-2-project-deep-research.md) |
-| 5 | Image and Video Generation | Project 5: A Multi-modal Generation Agent | [Sinh ảnh và video](05-1-ly-thuyet-sinh-anh-video.md), [Project 5](05-2-project-agent-sinh-anh-video.md) |
-| Cuối khoá | Capstone | Project của riêng các bạn | [Học từ các dự án capstone](06-demo-capstone.md) |
+| 1 | LLM Foundations | Project 1: Build an LLM Playground | [Nền tảng LLM](02-nen-tang-llm-tu-du-lieu-den-chatbot.md), [Project 1](03-tu-dung-llm-playground-voi-gpt2.md) |
+| 2 | RAGs | Project 2: Build a Customer Support Chatbot | [Fine-tuning, prompt, RAG](04-fine-tuning-prompt-engineering-va-rag.md), [Project 2](05-xay-dung-chatbot-cham-soc-khach-hang-rag.md) |
+| 3 | Agents | Project 3: Build an "Ask-the-Web" Agent | [Agent](06-ai-agent-workflow-tool-calling-va-mcp.md), [Project 3](07-xay-dung-agent-tim-kiem-va-hoi-dap-web.md) |
+| 4 | Thinking and Reasoning LLMs | Project 4: Build "Deep Research" Capability | [Reasoning model](08-reasoning-model-va-inference-time-scaling.md), [Project 4](09-xay-dung-he-thong-deep-research.md) |
+| 5 | Image and Video Generation | Project 5: A Multi-modal Generation Agent | [Sinh ảnh và video](10-mo-hinh-sinh-anh-va-video-diffusion-dit.md), [Project 5](11-xay-dung-agent-da-phuong-thuc-sinh-anh-video.md) |
+| Cuối khoá | Capstone | Project của riêng các bạn | [Học từ các dự án capstone](12-phan-tich-10-du-an-ai-thuc-te.md) |
 
 ```mermaid
 flowchart LR
@@ -142,7 +142,7 @@ flowchart LR
 2. **Project template:** phát hành đầu tuần, các bạn có cả tuần để làm. Project là một notebook gồm nhiều cell; mỗi cell giải thích mục tiêu và các bước, kèm code. Một số chỗ để trống (`your code here`) cho các bạn tự cài đặt, thường là phần kiến thức cốt lõi, ví dụ xem các layer hay đếm số tham số của model trong Project 1. Những phần phụ như UI đã được cài sẵn.
 3. **Deep dive (đầu tuần sau):** đi qua project từng cell, giải thích từng dòng, viết những phần để trống và chạy thử. Buổi này chỉ nói về code: thư viện, tool và chi tiết của chúng, không dạy khái niệm mới.
 
-![Trang Project 1: overview, learning objectives, thời gian ước lượng và hướng dẫn chạy notebook](tai-lieu/00-gioi-thieu-khoa-hoc/slides/08-18m48s.jpg)
+![Trang Project 1: overview, learning objectives, thời gian ước lượng và hướng dẫn chạy notebook](tai-lieu/01-lo-trinh-hoc-ai-engineering/slides/08-18m48s.jpg)
 
 *Mỗi project có overview, learning objectives, thời gian ước lượng và hướng dẫn. Project 1 nhắm tới tokenization, cơ bản về GPT-2 và Transformer, nạp LLM huấn luyện sẵn bằng Hugging Face, các chiến lược decoding, và so sánh model completion với model instruction-tuned, trong khoảng 90 phút.*
 
@@ -194,7 +194,7 @@ Vì sao deployment không phải trọng tâm? Vì nó gần như không phụ t
 
 ## Dùng AI khi học thế nào cho đúng
 
-![Course Policies: tôn trọng nhau, được dùng AI, hỏi ở kênh chung](tai-lieu/00-gioi-thieu-khoa-hoc/slides/13-23m28s.jpg)
+![Course Policies: tôn trọng nhau, được dùng AI, hỏi ở kênh chung](tai-lieu/01-lo-trinh-hoc-ai-engineering/slides/13-23m28s.jpg)
 
 Các bạn được dùng AI, nhưng cách dùng quyết định các bạn có học được hay không:
 
@@ -213,13 +213,13 @@ Project hằng tuần không tốn nhiều thời gian; capstone mới là proje
 - **Nghĩ lớn.** Capstone không nhất thiết liên quan đến nội dung khoá học; nó có thể là thứ các bạn luôn muốn xây. Hãy coi khoá học là bệ phóng cho ý tưởng đó.
 - **Ước lượng chi phí và tính khả thi sớm.** Trước khi chọn hướng, hãy kiểm tra phần nào chạy được trên máy cá nhân (ví dụ model 1–2 tỷ tham số) và phần nào cần GPU hay API trả phí, để không đi sai hướng giữa chừng.
 
-Xem các dự án capstone mẫu trong [Học từ các dự án capstone](06-demo-capstone.md).
+Xem các dự án capstone mẫu trong [Học từ các dự án capstone](12-phan-tich-10-du-an-ai-thuc-te.md).
 
 ## Mẹo học tốt
 
 ### Thành công trong ngắn hạn
 
-![Succeed in the Short Term: năm thói quen](tai-lieu/00-gioi-thieu-khoa-hoc/slides/14-25m04s.jpg)
+![Succeed in the Short Term: năm thói quen](tai-lieu/01-lo-trinh-hoc-ai-engineering/slides/14-25m04s.jpg)
 
 - **Ask Questions:** cứ hỏi, kể cả câu đơn giản, để gỡ kẹt ngay khi gặp vấn đề. Hỏi ở kênh chung thay vì nhắn riêng: người khác có thể có cùng câu hỏi.
 - **Engage:** trả lời câu hỏi và góp ý cho bạn học.
@@ -229,7 +229,7 @@ Xem các dự án capstone mẫu trong [Học từ các dự án capstone](06-de
 
 ### Xây dựng cho dài hạn
 
-![Build for the Long Term: kết nối, kiên trì, nghĩ lớn](tai-lieu/00-gioi-thieu-khoa-hoc/slides/15-26m32s.jpg)
+![Build for the Long Term: kết nối, kiên trì, nghĩ lớn](tai-lieu/01-lo-trinh-hoc-ai-engineering/slides/15-26m32s.jpg)
 
 - **Build Connections:** các mối quan hệ với bạn học kéo dài sau khoá, và có thể dẫn tới ý tưởng hay sản phẩm chung.
 - **Persistence:** hành trình học nào cũng có lúc thất bại và bị kẹt. Tiến bộ đến từ sự kiên trì chứ không phải sự hoàn hảo: lặp lại, thực hành, học từ lỗi và đặt câu hỏi.
@@ -237,7 +237,7 @@ Xem các dự án capstone mẫu trong [Học từ các dự án capstone](06-de
 
 ### Các bạn sẽ có gì cuối khoá
 
-![By the End of This Cohort: bốn kết quả](tai-lieu/00-gioi-thieu-khoa-hoc/slides/16-27m52s.jpg)
+![By the End of This Cohort: bốn kết quả](tai-lieu/01-lo-trinh-hoc-ai-engineering/slides/16-27m52s.jpg)
 
 - **Projects:** 5 prototype AI cộng với capstone, để giới thiệu hoặc phát triển tiếp.
 - **Prototyping Skills:** đi nhanh từ ý tưởng đến prototype bằng tool, thư viện và model open-source có sẵn.
@@ -285,4 +285,4 @@ Tuần customer support chatbot (RAG) rất sát với use case doanh nghiệp. 
 
 ---
 
-[Mục lục](README.md) · [Bài tiếp →](01-1-ly-thuyet-nen-tang-llm.md)
+[Mục lục](README.md) · [Bài tiếp →](02-nen-tang-llm-tu-du-lieu-den-chatbot.md)

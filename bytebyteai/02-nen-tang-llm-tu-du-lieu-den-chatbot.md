@@ -1,6 +1,6 @@
-# Tuần 1: Nền tảng LLM — từ dữ liệu Internet đến chatbot
+# Bài 2: Nền tảng LLM — từ dữ liệu Internet đến chatbot
 
-[← Bài trước](00-gioi-thieu-khoa-hoc.md) · [Mục lục](README.md) · [Bài tiếp →](01-2-project-llm-playground.md)
+[← Bài trước](01-lo-trinh-hoc-ai-engineering.md) · [Mục lục](README.md) · [Bài tiếp →](03-tu-dung-llm-playground-voi-gpt2.md)
 
 Mọi thứ các bạn sẽ làm trong khoá này (agent, reasoning model, công cụ viết code, công cụ năng suất) đều xây trên một nền móng chung: mô hình ngôn ngữ lớn (LLM). Bài này đi trọn vòng đời của một LLM: dữ liệu được thu thập và làm sạch ra sao, văn bản biến thành số thế nào, mô hình được cấu tạo và huấn luyện ra sao, làm sao để nó sinh văn bản, làm sao để nó biết trả lời câu hỏi, cách đánh giá nó, và cuối cùng một chatbot như ChatGPT được ghép từ những thành phần nào. Hiểu chắc phần này, các bạn sẽ thấy các bài sau (prompt, RAG, agent, reasoning) chỉ là những lớp xây thêm lên trên.
 
@@ -44,13 +44,13 @@ Sau bài này, các bạn sẽ:
 
 ## 1. LLM là gì và được xây dựng như thế nào
 
-![Định nghĩa LLM và các chatbot phổ biến](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/02-02m00s.jpg)
+![Định nghĩa LLM và các chatbot phổ biến](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/02-02m00s.jpg)
 
 **LLM là một mô hình AI có thể hiểu và sinh văn bản.** Khi được huấn luyện tốt, các bạn có thể hỏi nó, hỏi tiếp, và trò chuyện với nó qua nhiều lượt. Các chatbot phổ biến: ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Grok (xAI), Meta AI (Meta).
 
-![ChatGPT trả lời câu hỏi "Where is Paris?"](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/03-04m24s.jpg)
+![ChatGPT trả lời câu hỏi "Where is Paris?"](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/03-04m24s.jpg)
 
-![Claude trả lời cùng câu hỏi "Where is Paris?"](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/04-05m36s.jpg)
+![Claude trả lời cùng câu hỏi "Where is Paris?"](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/04-05m36s.jpg)
 
 Nếu các bạn gõ cùng một câu "Where is Paris?" vào nhiều chatbot, tất cả đều trả lời đúng, nhưng chúng sẽ khác nhau về giọng văn, cấu trúc và mức chi tiết. Với câu hỏi khó hơn, một số mô hình sẽ trả lời sai, đó là lý do có mô hình mạnh hơn mô hình khác, và thứ hạng thay đổi liên tục khi các công ty ra mô hình mới.
 
@@ -76,7 +76,7 @@ flowchart LR
 | Chi phí | Rất đắt | Rẻ hơn nhiều |
 | Kết quả | **Base model**: có kiến thức ngầm về thế giới | **Final model**: dùng để triển khai chatbot |
 
-![Chi phí huấn luyện các mô hình theo báo cáo Stanford AI Index](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/06-11m36s.jpg)
+![Chi phí huấn luyện các mô hình theo báo cáo Stanford AI Index](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/06-11m36s.jpg)
 
 Theo báo cáo AI Index của Stanford, huấn luyện GPT-3 (175 tỷ tham số) tốn dưới 10 triệu USD, còn GPT-4 và Gemini Ultra tốn cỡ hàng trăm triệu USD. Vì vậy chỉ các công ty lớn hoặc startup được rót vốn mạnh mới làm được pre-training. Post-training thì rẻ hơn nhiều, nằm trong tầm tay của nhiều tổ chức hơn.
 
@@ -97,7 +97,7 @@ Chuẩn bị dữ liệu có ba bước: **crawl Internet → làm sạch dữ l
 
 ### 2.1 Crawl Internet
 
-![Web crawler đơn giản viết bằng Python](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/08-17m04s.jpg)
+![Web crawler đơn giản viết bằng Python](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/08-17m04s.jpg)
 
 Web crawler là phần mềm bắt đầu từ một vài URL gốc, tải nội dung, tìm các link đi ra, rồi lặp lại với các link đó. Logic cốt lõi chỉ gồm:
 
@@ -129,17 +129,17 @@ Có hai cách lấy dữ liệu:
 - **Tự crawl** (OpenAI, Anthropic): linh hoạt hơn, phù hợp công ty lớn.
 - **Dùng kho dữ liệu crawl công khai** như Common Crawl: phù hợp thử nghiệm nhanh, startup, công ty nhỏ.
 
-![Đoạn trong bài báo GPT-2 mô tả việc OpenAI tự crawl](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/10-18m48s.jpg)
+![Đoạn trong bài báo GPT-2 mô tả việc OpenAI tự crawl](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/10-18m48s.jpg)
 
 Bài báo GPT-2 viết rõ OpenAI tự tạo một bản web scrape chú trọng chất lượng tài liệu (bộ WebText).
 
-![Trang tải dữ liệu của Common Crawl](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/11-19m52s.jpg)
+![Trang tải dữ liệu của Common Crawl](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/11-19m52s.jpg)
 
 **Common Crawl** là tổ chức phi lợi nhuận crawl web từ 2007, mỗi đợt khoảng 2,7 tỷ trang, 200–400 TiB nội dung HTML, và phát hành đợt mới mỗi 1–2 tháng.
 
 ### 2.2 Làm sạch dữ liệu
 
-![HTML thô chứa nhiều thẻ không cần thiết](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/12-22m00s.jpg)
+![HTML thô chứa nhiều thẻ không cần thiết](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/12-22m00s.jpg)
 
 ```mermaid
 flowchart LR
@@ -156,11 +156,11 @@ HTML thô có nhiều vấn đề cần xử lý:
 
 Các bạn không phải tự làm từ đầu: đã có nhiều bộ dữ liệu làm sạch từ Common Crawl như **C4** (Google), **Dolma**, **RefinedWeb**, **FineWeb**.
 
-![Bộ dữ liệu C4 trên Hugging Face](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/14-25m36s.jpg)
+![Bộ dữ liệu C4 trên Hugging Face](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/14-25m36s.jpg)
 
 C4 là phiên bản làm sạch của Common Crawl, từng là điểm khởi đầu của nhiều LLM đời đầu. Sau khi làm sạch, dữ liệu là một bảng gồm cột `text` và cột `url`.
 
-![Thành phần các nguồn dữ liệu của Dolma](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/15-27m44s.jpg)
+![Thành phần các nguồn dữ liệu của Dolma](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/15-27m44s.jpg)
 
 Dolma có khoảng 3 nghìn tỷ token, lấy không chỉ từ Common Crawl mà còn từ GitHub (code), Reddit, Semantic Scholar (bài báo), sách và Wikipedia.
 
@@ -194,11 +194,11 @@ flowchart TB
 
 Kết quả: 44 TB dung lượng, khoảng 15 nghìn tỷ token.
 
-![Danh sách chặn URL chia theo danh mục](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/17-29m44s.jpg)
+![Danh sách chặn URL chia theo danh mục](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/17-29m44s.jpg)
 
 Danh sách chặn chia theo danh mục (ví dụ nội dung người lớn). Việc chọn danh mục nào khá chủ quan, mỗi công ty một khác.
 
-![Dữ liệu FineWeb sau khi làm sạch](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/18-32m24s.jpg)
+![Dữ liệu FineWeb sau khi làm sạch](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/18-32m24s.jpg)
 
 Dữ liệu sạch cuối cùng chỉ là một khối văn bản khổng lồ, đủ mọi chủ đề. Nếu cần dữ liệu pre-training, mình khuyên các bạn bắt đầu từ một bộ mã nguồn mở như FineWeb thay vì tự viết pipeline.
 
@@ -265,7 +265,7 @@ flowchart LR
     ST --> Sc["fine"] -.-> Sc1(["7060"])
 ```
 
-![So sánh kích thước vocabulary của ba loại tokenizer](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/24-52m48s.jpg)
+![So sánh kích thước vocabulary của ba loại tokenizer](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/24-52m48s.jpg)
 
 | Loại | Cách cắt | Vocabulary | Hạn chế |
 |---|---|---|---|
@@ -277,7 +277,7 @@ Subword-level giữ các từ phổ biến ("the", "of", "home") thành token ri
 
 ### 3.3 Byte Pair Encoding (BPE)
 
-![Minh hoạ thuật toán BPE gộp dần các cặp token](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/23-49m36s.jpg)
+![Minh hoạ thuật toán BPE gộp dần các cặp token](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/23-49m36s.jpg)
 
 BPE là thuật toán subword phổ biến nhất (GPT-2, Llama 3 đều dùng biến thể của nó):
 
@@ -290,13 +290,13 @@ Vì ta tự quyết khi nào dừng gộp, BPE cho phép kiểm soát hoàn toà
 
 ### 3.4 Thực hành với tokenizer
 
-![Tiktokenizer trực quan hoá cách một câu bị cắt thành token](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/25-58m08s.jpg)
+![Tiktokenizer trực quan hoá cách một câu bị cắt thành token](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/25-58m08s.jpg)
 
 Trang **tiktokenizer.vercel.app** cho thấy một câu được cắt thành những token nào và mỗi token có ID gì. Nếu các bạn gõ một chuỗi ký tự vô nghĩa, các bạn sẽ thấy nó bị cắt thành nhiều mảnh nhỏ vì không có token nào ứng với cả chuỗi.
 
-![Thư viện tiktoken của OpenAI](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/26-59m12s.jpg)
+![Thư viện tiktoken của OpenAI](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/26-59m12s.jpg)
 
-![Dùng tiktoken để encode và decode trong notebook](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/27-62m16s.jpg)
+![Dùng tiktoken để encode và decode trong notebook](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/27-62m16s.jpg)
 
 Thư viện **tiktoken** của OpenAI là một BPE tokenizer nhanh (nhanh hơn 3–6 lần so với các lựa chọn khác) và đi kèm tokenizer đã huấn luyện sẵn:
 
@@ -392,11 +392,11 @@ flowchart TB
     end
 ```
 
-![Bên trong linear layer: mỗi đường nối là một trọng số](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/33-75m44s.jpg)
+![Bên trong linear layer: mỗi đường nối là một trọng số](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/33-75m44s.jpg)
 
 **Linear layer** là khối xây dựng cơ bản nhất: `y = xW + b`, với `W` (weights) và `b` (bias) là tham số học được. Đầu vào 4 số, đầu ra 1 số thì `W` có kích thước 1×4. Nếu vẽ đầu vào và đầu ra thành các vòng tròn (nơ-ron) thì mỗi đường nối là một trọng số, đó là nguồn gốc cái tên "neural network". Về bản chất, linear layer chỉ là một biểu thức toán học.
 
-![Các loại layer khác trong mạng nơ-ron](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/34-76m32s.jpg)
+![Các loại layer khác trong mạng nơ-ron](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/34-76m32s.jpg)
 
 Còn nhiều loại layer khác: convolution (hợp với ảnh), activation, normalization, attention, embedding, softmax. Chúng chỉ khác nhau ở công thức biến đổi.
 
@@ -412,17 +412,17 @@ flowchart LR
     L3 --> Y(["y"])
 ```
 
-![Cả mạng nơ-ron viết thành một biểu thức duy nhất](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/36-80m00s.jpg)
+![Cả mạng nơ-ron viết thành một biểu thức duy nhất](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/36-80m00s.jpg)
 
 Xếp chồng nhiều layer thì cả mạng vẫn chỉ là một biểu thức toán học dài gồm các phép nhân và cộng, tính y từ x và mọi trọng số. Đây là trực giác quan trọng: dù LLM có hàng trăm tỷ tham số, nó vẫn chỉ là một hàm số rất lớn.
 
 ### 4.4 Transformer và decoder-only Transformer
 
-![Kiến trúc Transformer trong bài báo gốc](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/37-81m12s.jpg)
+![Kiến trúc Transformer trong bài báo gốc](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/37-81m12s.jpg)
 
 Năm 2017, Google công bố bài báo "Attention Is All You Need", giới thiệu **Transformer**: một cách kết hợp các layer đặc biệt hiệu quả. Bài toán ban đầu là dịch máy.
 
-![Encoder và decoder trong Transformer](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/38-82m48s.jpg)
+![Encoder và decoder trong Transformer](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/38-82m48s.jpg)
 
 - **Encoder** (nửa trái): mã hoá câu ở ngôn ngữ nguồn.
 - **Decoder** (nửa phải): giải mã thành câu ở ngôn ngữ đích.
@@ -469,13 +469,13 @@ Transformer nhận một dãy vector và trả ra một dãy vector cùng độ 
 4. Chỉ giữ **vector cuối cùng**.
 5. **Linear layer** (và softmax): biến vector đó thành một vector có độ dài bằng kích thước vocabulary, mỗi ô là xác suất của một token.
 
-![Đầu ra của LLM: phân phối xác suất cho token kế tiếp](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/41-91m44s.jpg)
+![Đầu ra của LLM: phân phối xác suất cho token kế tiếp](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/41-91m44s.jpg)
 
 Ví dụ, với đầu vào "I hope you are", mô hình cho "well" xác suất 86%, hợp lý nhất về nghĩa.
 
 ### 4.6 Các LLM khác nhau ở siêu tham số
 
-![Các biến thể kích thước của GPT-2](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/42-93m20s.jpg)
+![Các biến thể kích thước của GPT-2](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/42-93m20s.jpg)
 
 Kiến trúc thì giống nhau; điều làm các LLM khác nhau chủ yếu là siêu tham số như số layer và chiều vector:
 
@@ -492,7 +492,7 @@ Tăng số layer và chiều vector thì mô hình có nhiều tham số hơn, c
 
 ## 5. Huấn luyện: dạy mô hình dự đoán token kế tiếp
 
-![Vị trí của bước huấn luyện trong pipeline pre-training](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/43-97m20s.jpg)
+![Vị trí của bước huấn luyện trong pipeline pre-training](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/43-97m20s.jpg)
 
 Trước khi huấn luyện, mọi trọng số là ngẫu nhiên, nên xác suất đầu ra vô nghĩa. Huấn luyện là quá trình điều chỉnh các tham số để mô hình dự đoán token kế tiếp chính xác. Mỗi vòng huấn luyện gồm hai bước.
 
@@ -543,7 +543,7 @@ Lặp hai bước này rất nhiều lần trên toàn bộ dữ liệu Internet
 
 ### Thách thức kỹ thuật
 
-![Tài nguyên cần để huấn luyện mô hình 405 tỷ tham số](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/47-105m28s.jpg)
+![Tài nguyên cần để huấn luyện mô hình 405 tỷ tham số](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/47-105m28s.jpg)
 
 Lý thuyết thì đơn giản, nhưng về kỹ thuật thì rất khó. Với mô hình 405 tỷ tham số:
 
@@ -551,9 +551,9 @@ Lý thuyết thì đơn giản, nhưng về kỹ thuật thì rất khó. Với 
 - Không GPU đơn lẻ nào chứa nổi, thực tế cần từ 2.000 GPU trở lên và huấn luyện phân tán.
 - Mỗi checkpoint chiếm 2–5 TB lưu trữ.
 
-![Báo cáo kỹ thuật Llama 3 của Meta](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/48-106m24s.jpg)
+![Báo cáo kỹ thuật Llama 3 của Meta](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/48-106m24s.jpg)
 
-![Hạ tầng huấn luyện Llama 3](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/49-108m24s.jpg)
+![Hạ tầng huấn luyện Llama 3](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/49-108m24s.jpg)
 
 Báo cáo kỹ thuật Llama 3 của Meta rất đáng đọc, vì nó đi đúng trình tự các bạn vừa học: làm sạch dữ liệu, kiến trúc Transformer chuẩn, rồi huấn luyện. Llama 3 405B được huấn luyện trên tới 16.000 GPU H100, kèm nhiều kỹ thuật song song hoá để đưa mọi thứ vừa bộ nhớ.
 
@@ -588,14 +588,14 @@ flowchart LR
     end
 ```
 
-![Quá trình sinh dừng khi gặp token EOS](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/51-112m48s.jpg)
+![Quá trình sinh dừng khi gặp token EOS](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/51-112m48s.jpg)
 
 Mỗi vòng: đưa chuỗi hiện tại vào LLM, chọn một token từ phân phối xác suất, nối vào chuỗi, lặp lại. Dừng khi:
 
 1. Mô hình sinh ra token đặc biệt kết thúc câu (`<EOS>`), hoặc
 2. Đạt độ dài tối đa cho phép.
 
-![Bài toán: chọn token nào từ phân phối xác suất](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/52-113m36s.jpg)
+![Bài toán: chọn token nào từ phân phối xác suất](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/52-113m36s.jpg)
 
 ```mermaid
 flowchart TB
@@ -615,7 +615,7 @@ Thuật toán chọn token gọi là **decoding** hay **sampling algorithm**, ch
 
 ### 6.1 Greedy search
 
-![Greedy search: luôn chọn token xác suất cao nhất](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/54-115m44s.jpg)
+![Greedy search: luôn chọn token xác suất cao nhất](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/54-115m44s.jpg)
 
 ```mermaid
 flowchart LR
@@ -636,7 +636,7 @@ Luôn chọn token có xác suất cao nhất ở mỗi bước. Đơn giản v�
 - **Không nhìn trước**: có thể bỏ lỡ nhánh khác có xác suất tổng thể cao hơn.
 - **Lặp lại**: dễ sinh ra cùng một chuỗi token lặp đi lặp lại.
 
-![Greedy search với GPT-2 sinh ra văn bản lặp](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/56-121m12s.jpg)
+![Greedy search với GPT-2 sinh ra văn bản lặp](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/56-121m12s.jpg)
 
 Ví dụ với GPT-2: "I enjoy walking with my cute dog, but I'm not sure if I'll ever be able to walk with my dog. I'm not sure if I'll ever be able to walk with my dog..."
 
@@ -670,13 +670,13 @@ Lấy mẫu ngẫu nhiên theo đúng phân phối xác suất (token 37% đư�
 
 ### 6.4 Top-k sampling
 
-![Top-k sampling: chỉ lấy mẫu trong k token tốt nhất](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/58-129m12s.jpg)
+![Top-k sampling: chỉ lấy mẫu trong k token tốt nhất](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/58-129m12s.jpg)
 
 Giữ lại k token xác suất cao nhất, bỏ phần còn lại, rồi lấy mẫu trong k token đó. Nhược điểm: **k cố định**, không quan tâm hình dạng phân phối. Khi mô hình rất chắc chắn (một token 89%), top-k vẫn xét thêm các token kém; khi mô hình phân vân giữa nhiều token tốt, top-k lại cắt bớt.
 
 ### 6.5 Top-p sampling
 
-![Top-p sampling: chọn tập token có xác suất tích luỹ vượt ngưỡng p](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/59-131m28s.jpg)
+![Top-p sampling: chọn tập token có xác suất tích luỹ vượt ngưỡng p](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/59-131m28s.jpg)
 
 Chọn tập token nhỏ nhất có **xác suất tích luỹ vượt ngưỡng p**, rồi lấy mẫu trong tập đó. Với p = 0,88:
 
@@ -685,7 +685,7 @@ Chọn tập token nhỏ nhất có **xác suất tích luỹ vượt ngưỡng 
 
 Top-p chính là top-k với k thay đổi linh hoạt theo hình dạng phân phối. **Đây là phương pháp được dùng phổ biến nhất trong LLM hiện nay.**
 
-![Top-p sampling với GPT-2 trong notebook](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/60-135m20s.jpg)
+![Top-p sampling với GPT-2 trong notebook](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/60-135m20s.jpg)
 
 Với thư viện `transformers`, các bạn bật top-p như sau:
 
@@ -702,7 +702,7 @@ Kết quả không còn lặp, và mỗi lần chạy cho ra một đoạn khác
 
 ### 6.6 Temperature và giá trị gợi ý
 
-![Gợi ý temperature và top-p theo từng loại tác vụ](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/61-138m40s.jpg)
+![Gợi ý temperature và top-p theo từng loại tác vụ](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/61-138m40s.jpg)
 
 **Temperature** làm phân phối xác suất nhọn hơn hoặc phẳng hơn. Không có giá trị tối ưu chung, các bạn phải thử theo mô hình và tác vụ. Bảng sau là điểm xuất phát tốt:
 
@@ -729,9 +729,9 @@ Base model chỉ biết **viết tiếp** văn bản, không trả lời câu h�
 
 ### 7.1 Base model chỉ viết tiếp
 
-![GPT-2 viết tiếp câu hỏi thay vì trả lời](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/63-144m00s.jpg)
+![GPT-2 viết tiếp câu hỏi thay vì trả lời](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/63-144m00s.jpg)
 
-![Llama 3.1 405B bản base chạy trên Hyperbolic](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/64-145m28s.jpg)
+![Llama 3.1 405B bản base chạy trên Hyperbolic](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/64-145m28s.jpg)
 
 - GPT-2 với "How is the weather?" viết tiếp thành "Weather is one of the most common problems for people who are tired and stressed..."
 - Llama 3.1 405B **base** viết tiếp mạch lạc và đúng chủ đề hơn nhiều (mô hình lớn có kiến thức ngầm tốt hơn), nhưng khi hỏi "What is the best way to learn machine learning?" nó vẫn chỉ viết tiếp ("originally appeared on Quora...") chứ không trả lời.
@@ -760,7 +760,7 @@ SFT (còn gọi là instruction fine-tuning) chuyển mô hình từ **viết ti
 
 ### 7.3 Dữ liệu demonstration
 
-![Dữ liệu demonstration dạng cặp prompt và response](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/66-150m08s.jpg)
+![Dữ liệu demonstration dạng cặp prompt và response](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/66-150m08s.jpg)
 
 Dữ liệu có dạng cặp **(prompt, response)**, gọi là **demonstration data**, do chuyên gia soạn thủ công.
 
@@ -769,11 +769,11 @@ Dữ liệu có dạng cặp **(prompt, response)**, gọi là **demonstration d
 | Kích thước | Cả Internet, hàng nghìn tỷ token | Khoảng 10.000 đến 100.000 cặp |
 | Chất lượng | Thấp, nhiều nhiễu | Rất cao, chuyên gia chọn lọc |
 
-![Bộ dữ liệu Alpaca](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/67-151m20s.jpg)
+![Bộ dữ liệu Alpaca](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/67-151m20s.jpg)
 
 Các bộ dữ liệu tiêu biểu: InstructGPT (OpenAI, khoảng 14.500 cặp, không công khai), Alpaca (Stanford, 52.000), Dolly-15K (Databricks), FLAN 2022 (Google, khoảng 104.000).
 
-![Bài báo InstructGPT của OpenAI](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/68-152m32s.jpg)
+![Bài báo InstructGPT của OpenAI](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/68-152m32s.jpg)
 
 Bài báo "Training language models to follow instructions with human feedback" (OpenAI, 3/2022) áp dụng SFT rồi RL lên GPT-3. ChatGPT ra mắt vài tháng sau đó.
 
@@ -921,7 +921,7 @@ Không tự động gán nhãn được, nên phải huấn luyện một mô h�
 
 **Bước 1: Huấn luyện reward model**
 
-![Thu thập dữ liệu xếp hạng cho reward model](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/77-167m36s.jpg)
+![Thu thập dữ liệu xếp hạng cho reward model](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/77-167m36s.jpg)
 
 1. Thu thập các prompt.
 2. SFT model sinh nhiều phản hồi cho mỗi prompt.
@@ -970,13 +970,13 @@ Giống hệt trường hợp kiểm chứng được, chỉ thay bộ kiểm tr
 
 ### 8.5 Kết quả: từ base model đến trợ lý
 
-![Llama 3.1 405B bản đã post-train trả lời câu hỏi chi tiết](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/80-176m00s.jpg)
+![Llama 3.1 405B bản đã post-train trả lời câu hỏi chi tiết](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/80-176m00s.jpg)
 
 Cùng mô hình Llama 3.1 405B nhưng bản đã post-train: với "I want to learn ML. What should I do?" nó trả lời từng bước, chi tiết, có định dạng (danh sách, chữ đậm), thay vì viết tiếp như bản base.
 
 ### 8.6 Bảng tổng hợp các giai đoạn huấn luyện
 
-![Tóm tắt các giai đoạn huấn luyện LLM](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/81-178m24s.jpg)
+![Tóm tắt các giai đoạn huấn luyện LLM](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/81-178m24s.jpg)
 
 | | Pre-training | Supervised fine-tuning | Reward modeling | Reinforcement learning |
 |---|---|---|---|---|
@@ -1009,13 +1009,13 @@ Có hai nhóm cách đánh giá:
 
 ### 9.1 Offline — chỉ số truyền thống
 
-![Perplexity: đo khả năng dự đoán chuỗi token có sẵn](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/83-180m48s.jpg)
+![Perplexity: đo khả năng dự đoán chuỗi token có sẵn](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/83-180m48s.jpg)
 
 **Perplexity** đo mô hình dự đoán chính xác đến đâu một chuỗi token có sẵn trong dữ liệu đánh giá: lấy xác suất của từng token đúng, lấy log, cộng lại. Chỉ số này giờ ít ý nghĩa, vì nó chỉ cho biết mô hình tái tạo được một chuỗi, còn điều ta muốn là mô hình trả lời đúng và hữu ích.
 
 ### 9.2 Offline — đánh giá theo tác vụ
 
-![Đánh giá theo tác vụ bằng các benchmark](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/84-183m04s.jpg)
+![Đánh giá theo tác vụ bằng các benchmark](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/84-183m04s.jpg)
 
 Dùng **benchmark** (bộ câu hỏi kèm đáp án đúng) cho từng lĩnh vực ta quan tâm. Đây là cách phổ biến nhất:
 
@@ -1032,11 +1032,11 @@ Thuê chuyên gia đặt câu hỏi khó và chấm câu trả lời. Ưu điể
 
 ### 9.4 Online
 
-![Nút phản hồi của người dùng trong giao diện chatbot](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/85-186m32s.jpg)
+![Nút phản hồi của người dùng trong giao diện chatbot](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/85-186m32s.jpg)
 
 - **Human feedback**: nút thích hoặc không thích trong giao diện chatbot. Vừa là tín hiệu đánh giá, vừa có thể dùng để fine-tune hoặc RL tiếp.
 
-![Bảng xếp hạng LMArena](tai-lieu/01-1-ly-thuyet-nen-tang-llm/slides/86-188m24s.jpg)
+![Bảng xếp hạng LMArena](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/86-188m24s.jpg)
 
 - **Crowdsourcing**: **LMArena** cho người dùng nhập prompt, xem phản hồi từ hai mô hình ẩn danh, rồi bình chọn câu tốt hơn. Phiếu bầu được dùng để xếp hạng các LLM. Bảng thay đổi liên tục vì mô hình mới thường tốt hơn.
 
@@ -1136,4 +1136,4 @@ Top-k luôn giữ đúng k token, bất kể mô hình chắc chắn hay phân v
 
 ---
 
-[← Bài trước](00-gioi-thieu-khoa-hoc.md) · [Mục lục](README.md) · [Bài tiếp →](01-2-project-llm-playground.md)
+[← Bài trước](01-lo-trinh-hoc-ai-engineering.md) · [Mục lục](README.md) · [Bài tiếp →](03-tu-dung-llm-playground-voi-gpt2.md)

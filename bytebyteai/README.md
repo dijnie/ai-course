@@ -1,36 +1,25 @@
 # Mục lục khoá học AI Engineering
 
-Học theo thứ tự từ trên xuống. Mỗi tuần có 2 bài:
+Học lần lượt từ Bài 1 đến Bài 12. Các bài khái niệm nền tảng và bài thực hành dựng ứng dụng được xen kẽ theo đúng trình tự kiến thức.
 
-- **Bài lý thuyết** (`NN-1-ly-thuyet-...`) giải thích khái niệm.
-- **Bài project** (`NN-2-project-...`) code từng bước một ứng dụng dùng kiến thức của tuần đó.
+Mọi bài học (file `.md`) nằm chung trong thư mục này. Đầu và cuối mỗi bài đều có thanh điều hướng **Bài trước / Mục lục / Bài tiếp**.
 
-Nên đọc lý thuyết trước rồi mới làm project.
+Tài liệu đi kèm từng bài nằm trong `tai-lieu/<tên-bài>/`:
 
-Mọi bài học (file `.md`) nằm chung trong thư mục này. Đầu và cuối mỗi bài có link **Bài trước / Mục lục / Bài tiếp** để chuyển bài.
-
-Tài liệu đi kèm từng bài nằm trong `tai-lieu/<tên bài>/`:
-
-- `slides/` chứa ảnh slide và màn hình code cắt từ video, tên file ghi mốc thời gian trong video.
+- `slides/` chứa ảnh minh hoạ và màn hình thực hành đi kèm bài học.
 - `transcript.txt` / `transcript.json` là bản ghi lời giảng gốc (tiếng Anh) để tra cứu khi cần.
 
-| Bước | Bài | Nội dung chính |
+| Bài | Chủ đề | Nội dung chính |
 |---|---|---|
-| 0 | [Cách học khoá này hiệu quả](00-gioi-thieu-khoa-hoc.md) | Nguyên tắc học, các chủ đề nối với nhau thế nào, tech stack, mẹo học |
-| **Tuần 1** | | |
-| 1.1 | [Lý thuyết: nền tảng LLM](01-1-ly-thuyet-nen-tang-llm.md) | Tokenization, Transformer, pre-training, SFT, RLHF, đánh giá LLM |
-| 1.2 | [Project: LLM Playground](01-2-project-llm-playground.md) | Tokenization, từ linear layer đến GPT-2, logits và top-k, sinh văn bản với Hugging Face |
-| **Tuần 2** | | |
-| 2.1 | [Lý thuyết: fine-tuning, prompt engineering, RAG](02-1-ly-thuyet-finetune-prompt-rag.md) | LoRA/PEFT, few-shot, chain-of-thought, indexing, retrieval |
-| 2.2 | [Project: chatbot hỗ trợ khách hàng bằng RAG](02-2-project-chatbot-rag.md) | FAISS, LangChain, Ollama, Gemma 3, Streamlit |
-| **Tuần 3** | | |
-| 3.1 | [Lý thuyết: agent](03-1-ly-thuyet-agent.md) | Workflow, tool calling, MCP, multi-step agent, multi-agent, A2A |
-| 3.2 | [Project: agent hỏi đáp trên web](03-2-project-agent-hoi-web.md) | Tool calling, ReAct, LangGraph, web search kiểu Perplexity |
-| **Tuần 4** | | |
-| 4.1 | [Lý thuyết: reasoning model](04-1-ly-thuyet-reasoning-model.md) | Inference-time scaling, self-consistency, Tree of Thoughts, STaR, ORM/PRM |
-| 4.2 | [Project: hệ thống deep research](04-2-project-deep-research.md) | Thực hành CoT, self-consistency, Tree of Thoughts, agent deep research với DeepSeek-R1 |
-| **Tuần 5** | | |
-| 5.1 | [Lý thuyết: sinh ảnh và video](05-1-ly-thuyet-sinh-anh-video.md) | VAE, GAN, diffusion, U-Net/DiT, text-to-image, text-to-video |
-| 5.2 | [Project: agent sinh ảnh và video](05-2-project-agent-sinh-anh-video.md) | Stable Diffusion XL, text-to-video, agent chọn model phù hợp, giao diện Gradio |
-| **Cuối khoá** | | |
-| 6 | [Học từ 10 dự án capstone](06-demo-capstone.md) | Bài toán, kiến trúc, tech stack và bài học từ 10 dự án thực tế |
+| 01 | [Lộ trình và cách học AI Engineering hiệu quả](01-lo-trinh-hoc-ai-engineering.md) | Bản đồ kiến thức AI Engineer, liên kết giữa các chủ đề, tech stack và cách học |
+| 02 | [Nền tảng LLM — từ dữ liệu Internet đến chatbot](02-nen-tang-llm-tu-du-lieu-den-chatbot.md) | Thu thập dữ liệu, Tokenization, Transformer, pre-training, SFT, RLHF và đánh giá LLM |
+| 03 | [Tự dựng LLM Playground — từ tokenizer đến GPT-2](03-tu-dung-llm-playground-voi-gpt2.md) | Tự cài đặt tokenizer, linear layer, khám phá bên trong GPT-2, logits/top-k và sinh văn bản |
+| 04 | [Tùy biến LLM với Fine-tuning, Prompt Engineering và RAG](04-fine-tuning-prompt-engineering-va-rag.md) | LoRA/PEFT, few-shot, Chain-of-Thought, document parsing, chunking, indexing và retrieval |
+| 05 | [Tự xây chatbot chăm sóc khách hàng bằng RAG](05-xay-dung-chatbot-cham-soc-khach-hang-rag.md) | Xây dựng ứng dụng RAG hoàn chỉnh với FAISS, LangChain, Ollama (Gemma 3) và Streamlit |
+| 06 | [Hiểu và xây dựng AI Agent — từ workflow, tool calling, MCP đến multi-agent](06-ai-agent-workflow-tool-calling-va-mcp.md) | Các mẫu workflow, function/tool calling, giao thức MCP, ReAct, multi-step agent và A2A |
+| 07 | [Xây dựng Agent tìm kiếm và hỏi đáp trên web](07-xay-dung-agent-tim-kiem-va-hoi-dap-web.md) | Tự viết vòng lặp tool calling, tích hợp MCP, LangChain/LangGraph và web search kiểu Perplexity |
+| 08 | [Reasoning Model — Inference-time Scaling, huấn luyện suy luận và Deep Research](08-reasoning-model-va-inference-time-scaling.md) | CoT, Self-consistency, Tree of Thoughts, STaR, ORM/PRM và kiến trúc Deep Research |
+| 09 | [Xây dựng hệ thống Deep Research — từ Chain-of-Thought đến agent biết suy luận](09-xay-dung-he-thong-deep-research.md) | Cài đặt CoT, Self-consistency, Sequential Revision, Tree of Thoughts và DeepSeek-R1 + web search |
+| 10 | [Sinh ảnh và video bằng AI — từ VAE, GAN, Diffusion đến Text-to-Image và Text-to-Video](10-mo-hinh-sinh-anh-va-video-diffusion-dit.md) | Bốn họ mô hình sinh ảnh, huấn luyện & sampling Diffusion, kiến trúc U-Net/DiT và sinh video |
+| 11 | [Xây dựng agent đa phương thức sinh ảnh và video](11-xay-dung-agent-da-phuong-thuc-sinh-anh-video.md) | Stable Diffusion XL, Text-to-Video, LLM Router tự chọn công cụ và giao diện Gradio |
+| 12 | [Phân tích 10 dự án AI thực tế — bài toán, kiến trúc và bài học kinh nghiệm](12-phan-tich-10-du-an-ai-thuc-te.md) | Phân tích thiết kế hệ thống, lựa chọn tech stack, cách gỡ vướng mắc và kết quả từ 10 dự án thực tế |

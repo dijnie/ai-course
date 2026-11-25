@@ -1,6 +1,6 @@
-# Tuần 2: Biến LLM đa dụng thành chatbot chăm sóc khách hàng với Fine-tuning, Prompt engineering và RAG
+# Bài 4: Tùy biến LLM với Fine-tuning, Prompt Engineering và RAG
 
-[← Bài trước](01-2-project-llm-playground.md) · [Mục lục](README.md) · [Bài tiếp →](02-2-project-chatbot-rag.md)
+[← Bài trước](03-tu-dung-llm-playground-voi-gpt2.md) · [Mục lục](README.md) · [Bài tiếp →](05-xay-dung-chatbot-cham-soc-khach-hang-rag.md)
 
 Ở tuần 1 các bạn đã biết LLM hoạt động bên trong ra sao và cách huấn luyện một LLM đa dụng. Bài này giải quyết bước tiếp theo: làm sao để một LLM đa dụng trả lời **chính xác** câu hỏi về một domain riêng, ví dụ chatbot chăm sóc khách hàng của một cửa hàng bán lẻ, dựa trên tài liệu nội bộ của chính cửa hàng đó. Các bạn sẽ đi qua ba kỹ thuật adapt LLM, rồi đi sâu vào RAG, kỹ thuật được dùng nhiều nhất trong thực tế và là nền cho Project 2.
 
@@ -111,20 +111,20 @@ Hai kỹ thuật phổ biến nhất là **adapters** và **LoRA**.
 
 ### Adapters
 
-![Adapters: đóng băng model gốc, chỉ huấn luyện các layer mới (màu đỏ)](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/05-10m40s.jpg)
+![Adapters: đóng băng model gốc, chỉ huấn luyện các layer mới (màu đỏ)](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/05-10m40s.jpg)
 *Phần màu xám là trọng số gốc đã đóng băng, phần màu đỏ là adapter được học.*
 
 - **Đóng băng** (freeze) toàn bộ trọng số của LLM gốc, tức là optimizer không được cập nhật chúng.
 - **Chèn** thêm các layer mới có thể huấn luyện vào mỗi block, sau attention và MLP.
 - Chỉ các adapter được học. Trọng số gốc giữ nguyên.
 
-![Paper "Parameter-Efficient Transfer Learning for NLP" (2019) với kiến trúc adapter dạng bottleneck](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/06-10m16s.jpg)
+![Paper "Parameter-Efficient Transfer Learning for NLP" (2019) với kiến trúc adapter dạng bottleneck](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/06-10m16s.jpg)
 
 Paper gốc: *Parameter-Efficient Transfer Learning for NLP* (2019). Mỗi adapter là một bottleneck nhỏ (feedforward chiếu xuống, hàm phi tuyến, feedforward chiếu lên) có skip-connection.
 
 ### LoRA
 
-![LoRA: thêm nhánh B·A song song với trọng số W đã đóng băng](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/07-12m16s.jpg)
+![LoRA: thêm nhánh B·A song song với trọng số W đã đóng băng](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/07-12m16s.jpg)
 
 Một linear layer biến input `x` thành output bằng ma trận trọng số `W` kích thước `d_out × d_in`. LoRA làm như sau:
 
@@ -137,7 +137,7 @@ Paper gốc: *LoRA: Low-Rank Adaptation of Large Language Models*. So với adap
 
 ### Thực hành: gắn LoRA vào Qwen2.5-3B bằng thư viện PEFT
 
-![Thư viện huggingface/peft](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/08-13m36s.jpg)
+![Thư viện huggingface/peft](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/08-13m36s.jpg)
 
 Thư viện [huggingface/peft](https://github.com/huggingface/peft) bọc một model sẵn có, chèn các layer mới và chỉ huấn luyện những layer đó. Các bạn không phải tự viết LoRA.
 
@@ -156,7 +156,7 @@ print(model)   # embed_tokens, 36 layer decoder (self_attn, mlp...), lm_head
 print(sum(p.numel() for p in model.parameters()))   # 3085938688, đúng là khoảng 3 tỷ
 ```
 
-![Cấu trúc Qwen2.5-3B-Instruct khi in model](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/09-15m04s.jpg)
+![Cấu trúc Qwen2.5-3B-Instruct khi in model](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/09-15m04s.jpg)
 *`print(model)` cho thấy lớp embedding, 36 layer decoder (self-attention, MLP) và `lm_head`.*
 
 Dòng cuối đếm tổng số tham số: 3.085.938.688, đúng với con số "3B" trong tên model.
@@ -177,7 +177,7 @@ model.print_trainable_parameters()
 model.save_pretrained("qwen2.5-3b-lora")
 ```
 
-![Áp dụng LoRA: chỉ 0,12% tham số được huấn luyện](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/10-17m36s.jpg)
+![Áp dụng LoRA: chỉ 0,12% tham số được huấn luyện](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/10-17m36s.jpg)
 
 - `r=16` là hạng của hai ma trận A và B. `r` càng nhỏ thì càng ít tham số phải học.
 - `get_peft_model` bọc model gốc và chèn các nhánh LoRA.
@@ -217,7 +217,7 @@ Các kỹ thuật chính: **few-shot**, **zero-shot**, **chain-of-thought (CoT)*
 
 Để thấy rõ tác dụng của few-shot, các bạn hãy thử với một **base model**, loại model chỉ biết viết tiếp văn bản, ví dụ **Llama 3.1 405B BASE** trên [Hyperbolic](https://app.hyperbolic.ai). Nếu các bạn hỏi thẳng "How can I learn machine learning?" thì model trả lời lạc đề ("Vài năm trước tôi cũng tự hỏi điều này, khi bắt đầu học PhD…") hoặc viết tiếp bằng một câu hỏi khác.
 
-![Few-shot trên base model: định dạng Q/A](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/12-25m20s.jpg)
+![Few-shot trên base model: định dạng Q/A](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/12-25m20s.jpg)
 
 Few-shot đưa vài cặp hỏi đáp mẫu vào prompt, rồi đặt câu hỏi thật ở cuối:
 
@@ -230,7 +230,7 @@ Q: How can I learn ML? A:
 
 Model trả lời "Take the class." theo đúng định dạng. Câu trả lời ngắn và không hữu ích lắm vì các ví dụ mẫu cũng ngắn như vậy: model bắt chước cả độ dài lẫn phong cách của ví dụ. Điểm quan trọng là **ngay cả base model cũng trả lời được câu hỏi** khi có few-shot.
 
-![Few-shot trên model đã post-train: ép định dạng câu trả lời](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/13-27m44s.jpg)
+![Few-shot trên model đã post-train: ép định dạng câu trả lời](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/13-27m44s.jpg)
 
 Few-shot cũng hữu ích với model đã post-train. Nếu các bạn hỏi Llama 3.1 405B Instruct "John has 4 books and buys 3 more. How many books does he have?" thì model trả lời dài: "Easy one! John has 4 books initially… John now has 7 books!". Nếu các bạn chỉ muốn đáp số, hãy đưa một ví dụ:
 
@@ -267,14 +267,14 @@ Zero-shot được dùng rất nhiều trong thực tế.
 
 CoT là kỹ thuật prompt nổi tiếng nhất, và sau này là nền móng cho **thinking model** (các bạn sẽ học ở các tuần sau).
 
-![Paper Chain-of-Thought: standard prompting và CoT prompting](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/15-34m32s.jpg)
+![Paper Chain-of-Thought: standard prompting và CoT prompting](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/15-34m32s.jpg)
 
 Paper *Chain-of-Thought Prompting* (Google Brain, tháng 1/2022) so sánh hai cách:
 
 - **Standard prompting** (few-shot thường): ví dụ mẫu chỉ có đáp số ("The answer is 11."). Với câu "Căng tin có 23 quả táo, dùng 20 quả nấu bữa trưa, mua thêm 6 quả, hỏi còn bao nhiêu?", model trả lời **27**, sai. Nó không có "thời gian" suy nghĩ mà ném ra luôn một con số.
 - **CoT prompting:** ví dụ mẫu có cả lập luận từng bước ("Roger có 5 quả bóng. 2 hộp, mỗi hộp 3 quả là 6 quả. 5 + 6 = 11. Đáp án là 11."). Model làm theo: "Ban đầu có 23 quả, dùng 20 còn 3, mua thêm 6 thành 3 + 6 = 9. Đáp án là **9**."
 
-![Tỷ lệ giải đúng GSM8K tăng từ 18% lên 57%](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/16-35m20s.jpg)
+![Tỷ lệ giải đúng GSM8K tăng từ 18% lên 57%](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/16-35m20s.jpg)
 
 Trên bộ đề toán GSM8K, PaLM 540B với standard prompting giải đúng **18%**. Chỉ đổi sang CoT prompting, model y hệt, không huấn luyện gì thêm, tỷ lệ tăng lên **57%**.
 
@@ -286,7 +286,7 @@ flowchart TB
     end
 ```
 
-![Paper "Large Language Models are Zero-Shot Reasoners"](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/18-38m24s.jpg)
+![Paper "Large Language Models are Zero-Shot Reasoners"](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/18-38m24s.jpg)
 
 Sau đó (tháng 5/2022, arXiv 2205.11916), paper *Large Language Models are Zero-Shot Reasoners* đề xuất **zero-shot CoT**: không cần ví dụ mẫu, chỉ cần thêm câu **"Let's think step by step."** vào cuối prompt. Model sẽ tự chia bài toán thành các bước nhỏ và giải đúng hơn hẳn.
 
@@ -400,7 +400,7 @@ Từ kho tài liệu (PDF, ảnh, HTML…) đến index có ba bước: **docume
 
 ### Document parsing
 
-![Document parsing: phát hiện layout, trích text, tạo output có cấu trúc](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/23-55m28s.jpg)
+![Document parsing: phát hiện layout, trích text, tạo output có cấu trúc](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/23-55m28s.jpg)
 
 LLM không đọc được PDF, nó cần chuỗi text. Document parsing chuyển tài liệu thành nội dung text có cấu trúc. Có hai hướng: **rule-based** (ít dùng) và **AI-based** (phổ biến hiện nay). Quy trình gồm:
 
@@ -408,9 +408,9 @@ LLM không đọc được PDF, nó cần chuỗi text. Document parsing chuyể
 2. **Text extraction:** dùng OCR hoặc model AI để trích text trong từng vùng.
 3. **Structured output:** ghép lại thành các khối text. Với ảnh thì lưu toạ độ để index riêng.
 
-![LayoutParser: phát hiện vùng text, tiêu đề, hình, bảng](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/24-58m00s.jpg)
+![LayoutParser: phát hiện vùng text, tiêu đề, hình, bảng](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/24-58m00s.jpg)
 
-![Dedoc: quy trình chuyển nhiều định dạng tài liệu về một dạng trung gian thống nhất](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/25-57m12s.jpg)
+![Dedoc: quy trình chuyển nhiều định dạng tài liệu về một dạng trung gian thống nhất](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/25-57m12s.jpg)
 
 Thư viện phổ biến:
 
@@ -421,7 +421,7 @@ Các bạn không cần tự cài đặt các bước trên, chỉ vài dòng co
 
 ### Document chunking
 
-![Lý do và lợi ích của chunking](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/26-65m28s.jpg)
+![Lý do và lợi ích của chunking](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/26-65m28s.jpg)
 
 Nếu lấy cả một cuốn sách hay báo cáo làm kết quả tìm kiếm thì **quá rộng**, và có thể **vượt context window** (ví dụ 128K). Chunking chia tài liệu thành các mảnh nhỏ dễ quản lý gọi là **chunk**. Lợi ích:
 
@@ -471,11 +471,11 @@ Thư viện phổ biến: [**Text Splitters của LangChain**](https://python.la
 
 Indexing là lưu các chunk vào một cấu trúc dữ liệu dễ tìm kiếm. Có nhiều kiểu: **keyword**, **full-text**, **knowledge graph** và **vector**. Khoảng 90–95% trường hợp thực tế dùng **vector-based**.
 
-![Index dạng text (keyword, full-text) với Elasticsearch](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/29-68m40s.jpg)
+![Index dạng text (keyword, full-text) với Elasticsearch](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/29-68m40s.jpg)
 
 **Text-based (keyword, full-text):** khớp một phần hoặc khớp chính xác từ khoá với nội dung tài liệu, ví dụ dùng Elasticsearch với inverted index. **Nhanh và đơn giản**, nhưng **không hiểu nghĩa** của câu hỏi. Người dùng gõ từ đồng nghĩa là không tìm thấy.
 
-![Embedding model và Word2Vec](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/30-70m24s.jpg)
+![Embedding model và Word2Vec](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/30-70m24s.jpg)
 
 **Vector-based:** dùng một **embedding model** đã huấn luyện sẵn để biến mỗi chunk thành một vector.
 
@@ -483,7 +483,7 @@ Indexing là lưu các chunk vào một cấu trúc dữ liệu dễ tìm kiếm
 - Ý tưởng này nổi lên từ **Word2Vec**. Ví dụ, hướng đi từ "woman" đến "man" giống hướng đi từ "queen" đến "king".
 - Kết quả là một bảng: mỗi chunk text ứng với một vector.
 
-![Một số embedding model và số chiều của vector](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/31-73m20s.jpg)
+![Một số embedding model và số chiều của vector](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/31-73m20s.jpg)
 
 | Model | Số chiều | License |
 |---|---|---|
@@ -511,7 +511,7 @@ vector = emb.data[0].embedding   # list số thực
 
 PDF và HTML thường có biểu đồ, hình minh hoạ. Có hai cách để index ảnh.
 
-![CLIP: huấn luyện đối chiếu (contrastive) text encoder và image encoder](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/32-76m00s.jpg)
+![CLIP: huấn luyện đối chiếu (contrastive) text encoder và image encoder](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/32-76m00s.jpg)
 
 **Cách 1: image embedding model có không gian embedding chung với text**, ví dụ [**CLIP**](https://github.com/openai/CLIP) của OpenAI.
 
@@ -519,7 +519,7 @@ PDF và HTML thường có biểu đồ, hình minh hoạ. Có hai cách để i
 - Text và ảnh có nghĩa giống nhau sẽ có vector nằm gần nhau trong **cùng một không gian**.
 - **Quan trọng:** phải dùng **text encoder của chính CLIP** để index các chunk text. Nếu dùng hai model khác nhau thì vector text và vector ảnh không liên quan gì đến nhau.
 
-![Cách 2: dùng model sinh caption cho ảnh rồi embed caption](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/33-78m08s.jpg)
+![Cách 2: dùng model sinh caption cho ảnh rồi embed caption](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/33-78m08s.jpg)
 
 **Cách 2: image captioning model.** Model mô tả ảnh bằng chữ (ví dụ "The image shows a cat sitting on a cluttered office desk…"), rồi embed caption đó bằng text embedding model bất kỳ.
 
@@ -571,7 +571,7 @@ Khi có câu hỏi, retrieval làm ba việc:
 
 ### Exact và approximate nearest neighbor
 
-![Nearest neighbor search: tìm k điểm gần E_q nhất](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/36-84m56s.jpg)
+![Nearest neighbor search: tìm k điểm gần E_q nhất](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/36-84m56s.jpg)
 
 Cho nhiều điểm trong không gian nhiều chiều và điểm truy vấn `E_q`, ta cần tìm **k điểm gần nhất** (ví dụ k = 3).
 
@@ -580,24 +580,24 @@ Cho nhiều điểm trong không gian nhiều chiều và điểm truy vấn `E_
 
 ### Ba nhóm thuật toán ANN
 
-![Clustering-based ANN](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/37-86m24s.jpg)
+![Clustering-based ANN](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/37-86m24s.jpg)
 
 **Clustering-based:** gom các điểm thành cụm, mỗi cụm có một điểm đại diện (thường là tâm cụm). Khi có truy vấn, trước hết tìm cụm chứa nó, rồi chỉ tìm trong cụm đó. Có thể bỏ sót điểm gần hơn ở cụm bên cạnh, nhưng trong thực tế độ chính xác hy sinh này chấp nhận được.
 
-![Tree-based ANN](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/38-88m24s.jpg)
+![Tree-based ANN](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/38-88m24s.jpg)
 
 **Tree-based:** chia không gian thành các vùng con theo cấu trúc cây, mỗi lá là một vùng. Khi có truy vấn, đi theo cây xuống lá rồi tìm trong vùng đó.
 
-![Locality sensitive hashing](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/39-89m28s.jpg)
+![Locality sensitive hashing](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/39-89m28s.jpg)
 
 **Locality sensitive hashing (LSH):** dùng hàm băm đặc biệt sao cho hai input giống nhau sẽ cho kết quả băm giống nhau, tức là rơi vào cùng bucket. Tiền xử lý bằng cách băm mọi điểm vào bucket. Khi có truy vấn, băm nó rồi chỉ tìm trong bucket tương ứng.
 
 Ngoài ra còn nhóm **graph-based** (bài này không đi sâu). Mọi nhóm đều chung ý tưởng: tổ chức trước các điểm để lúc truy vấn chỉ phải tìm trong một phần nhỏ.
 
-![Toàn bộ luồng retrieval: tìm cụm (inter-cluster) rồi tìm trong cụm (intra-cluster)](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/40-91m28s.jpg)
+![Toàn bộ luồng retrieval: tìm cụm (inter-cluster) rồi tìm trong cụm (intra-cluster)](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/40-91m28s.jpg)
 *Ghép lại toàn bộ luồng retrieval với ANN dạng clustering: tìm cụm gần nhất trước, rồi tìm trong cụm.*
 
-![Thư viện Faiss của Meta](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/41-92m32s.jpg)
+![Thư viện Faiss của Meta](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/41-92m32s.jpg)
 
 Các bạn không cần tự cài đặt ANN. Có sẵn [**Faiss**](https://github.com/facebookresearch/faiss) (Meta), thư viện tìm kiếm tương đồng và phân cụm vector dày đặc, viết bằng C++ có wrapper Python và chạy được trên GPU. Google có **ScaNN**.
 
@@ -623,7 +623,7 @@ flowchart LR
 
 Cốt lõi của generation là một **LLM đa dụng**: các chunk đã lấy được ghép với câu hỏi thành prompt rồi đưa vào LLM. Bản nâng cao **kết hợp với prompt engineering**: các chunk và câu hỏi đi qua bước prompt engineering (thêm vai trò, CoT…) trước khi vào LLM. Đây là chỗ mọi kỹ thuật ở phần prompt engineering được dùng lại.
 
-![Mẫu prompt kết hợp nhiều kỹ thuật](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/43-96m40s.jpg)
+![Mẫu prompt kết hợp nhiều kỹ thuật](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/43-96m40s.jpg)
 
 Một mẫu prompt kết hợp nhiều kỹ thuật:
 
@@ -638,7 +638,7 @@ Một mẫu prompt kết hợp nhiều kỹ thuật:
 
 ### RAFT: fine-tune LLM để bỏ qua tài liệu không liên quan
 
-![RAFT: huấn luyện LLM phân biệt tài liệu liên quan và gây nhiễu](tai-lieu/02-1-ly-thuyet-finetune-prompt-rag/slides/44-99m04s.jpg)
+![RAFT: huấn luyện LLM phân biệt tài liệu liên quan và gây nhiễu](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/44-99m04s.jpg)
 
 LLM đa dụng tin tất cả các chunk được đưa vào. Nếu retrieval kém (embedding model chưa tốt) và trả về đoạn không liên quan, LLM có thể trả lời sai.
 
@@ -813,4 +813,4 @@ Có thể. Ví dụ với clustering-based, một điểm gần hơn ở cụm b
 
 ---
 
-[← Bài trước](01-2-project-llm-playground.md) · [Mục lục](README.md) · [Bài tiếp →](02-2-project-chatbot-rag.md)
+[← Bài trước](03-tu-dung-llm-playground-voi-gpt2.md) · [Mục lục](README.md) · [Bài tiếp →](05-xay-dung-chatbot-cham-soc-khach-hang-rag.md)

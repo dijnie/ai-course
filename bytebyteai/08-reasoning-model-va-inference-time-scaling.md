@@ -1,6 +1,6 @@
-# Tuần 4: Reasoning model — Inference-time Scaling, huấn luyện khả năng suy luận và Deep Research
+# Bài 8: Reasoning Model — Inference-time Scaling, huấn luyện suy luận và Deep Research
 
-[← Bài trước](03-2-project-agent-hoi-web.md) · [Mục lục](README.md) · [Bài tiếp →](04-2-project-deep-research.md)
+[← Bài trước](07-xay-dung-agent-tim-kiem-va-hoi-dap-web.md) · [Mục lục](README.md) · [Bài tiếp →](09-xay-dung-he-thong-deep-research.md)
 
 Phần lớn những điều ấn tượng mà AI làm được hiện nay đến từ **reasoning model** (còn gọi là thinking model), nhóm LLM có năng lực cao nhất ở thời điểm này. Trong bài này các bạn sẽ hiểu reasoning model là gì, vì sao chúng trả lời tốt hơn, và quan trọng nhất là chúng được xây dựng ra sao: từ các kỹ thuật cho model "nghĩ thêm" lúc suy luận (inference-time scaling) đến các cách huấn luyện để model tự biết suy luận, tự sửa sai và tự search. Cuối bài, chúng ta nối tất cả lại với **deep research**, nền tảng cho Project 4 ở bài tiếp theo.
 
@@ -38,9 +38,9 @@ Sau bài này, các bạn sẽ:
 
 Bài này xây trên kiến thức của các tuần trước, các bạn nên ôn lại nếu cần:
 
-- **Tuần 1:** [post-training, reinforcement learning và RLHF](01-1-ly-thuyet-nen-tang-llm.md#8-post-training-bước-2-reinforcement-learning-và-rlhf) (reward model, PPO) và [đánh giá LLM](01-1-ly-thuyet-nen-tang-llm.md#9-đánh-giá-llm) (LMArena).
-- **Tuần 2:** [chain-of-thought (CoT)](02-1-ly-thuyet-finetune-prompt-rag.md#chain-of-thought-cot) trong prompt engineering.
-- **Tuần 3:** [multi-step agent](03-1-ly-thuyet-agent.md#mức-4-multi-step-agents) và [multi-agent](03-1-ly-thuyet-agent.md#mức-5-multi-agent-systems-và-giao-thức-a2a).
+- **Tuần 1:** [post-training, reinforcement learning và RLHF](02-nen-tang-llm-tu-du-lieu-den-chatbot.md#8-post-training-bước-2-reinforcement-learning-và-rlhf) (reward model, PPO) và [đánh giá LLM](02-nen-tang-llm-tu-du-lieu-den-chatbot.md#9-đánh-giá-llm) (LMArena).
+- **Tuần 2:** [chain-of-thought (CoT)](04-fine-tuning-prompt-engineering-va-rag.md#chain-of-thought-cot) trong prompt engineering.
+- **Tuần 3:** [multi-step agent](06-ai-agent-workflow-tool-calling-va-mcp.md#mức-4-multi-step-agents) và [multi-agent](06-ai-agent-workflow-tool-calling-va-mcp.md#mức-5-multi-agent-systems-và-giao-thức-a2a).
 
 Để tự thử các ví dụ, các bạn cần truy cập một reasoning model (ví dụ o3/o4-mini trên ChatGPT, hoặc DeepSeek-R1 qua một nhà cung cấp như Hyperbolic) và một model nhỏ không chuyên reasoning như Llama-3.2-3B-Instruct.
 
@@ -84,7 +84,7 @@ Cái giá phải trả là **token**: reasoning trace càng dài thì càng tố
 
 ## 2. Các reasoning model phổ biến
 
-![Các reasoning model phổ biến và dòng o của OpenAI](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/03-03m28s.jpg)
+![Các reasoning model phổ biến và dòng o của OpenAI](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/03-03m28s.jpg)
 
 Hầu hết các công ty lớn huấn luyện LLM đều có reasoning model riêng: dòng **o** của OpenAI, **Gemini Pro** của Google, **Grok 4**, **DeepSeek-R1**…
 
@@ -100,7 +100,7 @@ Nếu các bạn gửi cùng một prompt mơ hồ như *"count from 1 to 10 and
 | o4-mini | "Thought for 9 seconds", tự viết code đo thời gian | "Mất khoảng 0,0012 giây", hợp lý hơn |
 | o3 | Suy nghĩ khoảng 1 phút, cũng viết code | Kết quả tương tự o4-mini, nhưng sinh nhiều token hơn nên **tốn kém hơn** |
 
-![o4-mini suy nghĩ 9 giây và viết code để đo thời gian](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/04-07m52s.jpg)
+![o4-mini suy nghĩ 9 giây và viết code để đo thời gian](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/04-07m52s.jpg)
 
 *Nếu các bạn mở phần thinking, sẽ thấy model lập luận: "người dùng muốn tôi đếm từ 1 đến 10… tôi là ChatGPT, không theo dõi được thời gian thực…", nên nó quyết định viết code để đo.*
 
@@ -112,7 +112,7 @@ Các hãng khác: Gemini có 2.5 Flash và 2.5 Pro (reasoning, mạnh về toán
 
 ### Bảng xếp hạng LMArena
 
-![Bảng xếp hạng LMArena (Text Arena, 17/7/2025)](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/05-12m00s.jpg)
+![Bảng xếp hạng LMArena (Text Arena, 17/7/2025)](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/05-12m00s.jpg)
 
 Trên bảng xếp hạng Text Arena, các model đứng đầu chủ yếu là reasoning model. Lý do: cho model suy nghĩ, sinh thêm token và thử nhiều lời giải trước khi trả lời thường cho kết quả tốt hơn.
 
@@ -128,7 +128,7 @@ Trên bảng xếp hạng Text Arena, các model đứng đầu chủ yếu là 
 
 ### Kimi K2 và DeepSeek-R1: hai model mở đáng chú ý
 
-![Benchmark của Kimi K2](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/06-13m52s.jpg)
+![Benchmark của Kimi K2](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/06-13m52s.jpg)
 
 **Kimi K2** của Moonshot là một trường hợp thú vị: công ty nhỏ hơn nhiều so với Google hay OpenAI, nhưng model lên hạng 5 trong thời gian ngắn dù **không phải** reasoning model (trang web gọi là "non-thinking model"). Benchmark về agentic, coding, tool use và toán đều tốt. Giấy phép là **Modified MIT**, nên về cơ bản là model mở để các bạn xây ứng dụng.
 
@@ -136,7 +136,7 @@ Trên bảng xếp hạng Text Arena, các model đứng đầu chủ yếu là 
 
 ### Xem reasoning trace thật của DeepSeek-R1
 
-![DeepSeek-R1 trên Hyperbolic: reasoning trace thật và câu trả lời](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/07-19m20s.jpg)
+![DeepSeek-R1 trên Hyperbolic: reasoning trace thật và câu trả lời](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/07-19m20s.jpg)
 
 Nếu các bạn chạy DeepSeek-R1 (ví dụ trên Hyperbolic) với cùng prompt đếm 1 đến 10, hãy nhớ **tăng max tokens lên hàng nghìn** (ví dụ 9000), vì model cần sinh rất nhiều token trước khi ra câu trả lời. Reasoning trace hiển thị **đúng các token model sinh ra**: model cân nhắc dùng thời gian mô phỏng ("mỗi giây đếm một số"), nhận ra prompt mơ hồ (thời gian người đếm hay thời gian máy in ra), rồi quyết định dùng module `time` của Python. Kết quả: đếm 1 đến 10, "Time taken: approximately 0.0002 seconds", kèm ghi chú "là AI, tôi xử lý gần như tức thì".
 
@@ -182,7 +182,7 @@ Nhiều kỹ thuật training có **bản tương ứng** ở inference time (v�
 
 ## 4. Inference-time scaling: CoT prompting
 
-Cách đơn giản nhất là dùng prompt engineering, đặc biệt là **chain-of-thought (CoT)**. Phần lý thuyết và các paper gốc đã có ở [bài tuần 2](02-1-ly-thuyet-finetune-prompt-rag.md#chain-of-thought-cot); ở đây mình chỉ nhấn vào các điểm liên quan đến reasoning model.
+Cách đơn giản nhất là dùng prompt engineering, đặc biệt là **chain-of-thought (CoT)**. Phần lý thuyết và các paper gốc đã có ở [bài tuần 2](04-fine-tuning-prompt-engineering-va-rag.md#chain-of-thought-cot); ở đây mình chỉ nhấn vào các điểm liên quan đến reasoning model.
 
 ### Few-shot CoT
 
@@ -217,13 +217,13 @@ Bài toán ví dụ: *"Có 3 túi đỏ, mỗi túi 5 quả táo, và 2 túi xan
 
 Một lợi ích thực tế: khi model theo đúng định dạng (luôn kết thúc bằng `So, <đáp án>.`), các bạn **dễ dàng parse đáp án cuối** để hiển thị hoặc để đánh giá tự động trên bộ đề toán.
 
-![Llama-3.2-3B trả lời đúng 29 sau khi có ví dụ CoT](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/10-28m32s.jpg)
+![Llama-3.2-3B trả lời đúng 29 sau khi có ví dụ CoT](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/10-28m32s.jpg)
 
 Tác dụng của few-shot CoT thấy rõ nhất trên model nhỏ như **Llama-3.2-3B-Instruct** (model 8B hay 70B thường đã tự biết suy luận nên khó thấy khác biệt). Nếu các bạn hỏi bài toán trên mà không có ví dụ, model sẽ trả lời lạc đề ("There are 3 red bags with 5 apples"). Khi thêm ví dụ vào (có thể cần thử lại vài lần), model sẽ tính riêng túi đỏ (15) và túi xanh (14), rồi kết luận **29 quả táo**. Model không theo đúng định dạng ví dụ, nhưng đã chịu tính từng bước.
 
 ### Zero-shot CoT
 
-![Paper "Large Language Models are Zero-Shot Reasoners"](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/11-30m16s.jpg)
+![Paper "Large Language Models are Zero-Shot Reasoners"](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/11-30m16s.jpg)
 
 **Zero-shot CoT** chỉ cần thêm "Let's think step by step." vào prompt. Nó hoạt động vì trên dữ liệu internet, sau những câu như vậy thường là lời giải chi tiết từng bước. Trong hình của paper: zero-shot (8, sai), few-shot (8, sai), few-shot CoT (4, đúng), zero-shot CoT (4, đúng).
 
@@ -285,7 +285,7 @@ flowchart TB
 
 Paper *Self-Consistency Improves Chain of Thought Reasoning in Language Models* (Google, arXiv 2203.11171) đề xuất **kết hợp self-consistency với CoT**: mỗi nhánh song song đều có chuỗi suy luận riêng, cuối cùng chọn câu trả lời tốt nhất.
 
-![Self-consistency vượt sample-and-rank khi tăng số reasoning path](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/14-36m48s.jpg)
+![Self-consistency vượt sample-and-rank khi tăng số reasoning path](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/14-36m48s.jpg)
 
 Trên GSM8K, MultiArith, ARC… độ chính xác của self-consistency (đường xanh) **tăng dần theo số reasoning path được lấy mẫu**, vượt greedy decode (chỉ sinh một lần) và sample-and-rank.
 
@@ -342,7 +342,7 @@ flowchart LR
     classDef plain fill:none,stroke:none
 ```
 
-**Cách 2: reward model** (xem lại ở [tuần 1](01-1-ly-thuyet-nen-tang-llm.md#8-post-training-bước-2-reinforcement-learning-và-rlhf)). Reward model được huấn luyện trên các cặp (prompt, response) có điểm do người gán; kiến trúc có thể giống LLM (decoder-only Transformer) nhưng output là một điểm số. Ở inference time: sinh 5 câu trả lời → reward model chấm điểm từng cặp (prompt, response) → chọn câu điểm cao nhất. Cách này mở rộng được sang mọi domain, miễn là có reward model huấn luyện trên dữ liệu tương tự (ví dụ "Write a 3-day trip plan to Hawaii").
+**Cách 2: reward model** (xem lại ở [tuần 1](02-nen-tang-llm-tu-du-lieu-den-chatbot.md#8-post-training-bước-2-reinforcement-learning-và-rlhf)). Reward model được huấn luyện trên các cặp (prompt, response) có điểm do người gán; kiến trúc có thể giống LLM (decoder-only Transformer) nhưng output là một điểm số. Ở inference time: sinh 5 câu trả lời → reward model chấm điểm từng cặp (prompt, response) → chọn câu điểm cao nhất. Cách này mở rộng được sang mọi domain, miễn là có reward model huấn luyện trên dữ liệu tương tự (ví dụ "Write a 3-day trip plan to Hawaii").
 
 CoT và self-consistency thường được dùng cùng nhau, và nhiều LLM có khả năng suy luận thời đầu chỉ dựa vào hai kỹ thuật này.
 
@@ -417,11 +417,11 @@ Nhìn chuỗi No CoT → CoT → CoT + SC, các bạn sẽ thấy việc sinh v�
 
 So với CoT + SC, ToT không khác nhiều về bản chất. Nếu đủ compute, CoT + SC với nhiều nhánh cũng cho kết quả rất tốt. Ưu điểm chính của ToT là **hiệu quả nhờ pruning**: nhánh nào bị đánh giá là không có tiềm năng thì dừng ngay, trong khi CoT + SC để mọi nhánh sinh đến hết rồi mới đánh giá.
 
-![Paper "Scaling LLM Test-Time Compute Optimally": độ chính xác tăng theo generation budget](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/18-47m20s.jpg)
+![Paper "Scaling LLM Test-Time Compute Optimally": độ chính xác tăng theo generation budget](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/18-47m20s.jpg)
 
 Mình rất khuyến khích các bạn đọc paper *Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters* (DeepMind, 2024, arXiv 2408.03314). Paper phân tích cách inference-time scaling cải thiện độ chính xác trên toán khi tăng generation budget, so sánh parallel sampling với majority voting, best-of-N weighted…
 
-![So sánh Best-of-N, Beam Search và Lookahead Search với PRM](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/19-48m32s.jpg)
+![So sánh Best-of-N, Beam Search và Lookahead Search với PRM](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/19-48m32s.jpg)
 
 Paper so sánh các thuật toán search dùng verifier:
 
@@ -499,7 +499,7 @@ flowchart LR
 
 ### STaR: cách thu thập CoT data
 
-![Paper STaR: vòng lặp tự sinh rationale](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/22-60m40s.jpg)
+![Paper STaR: vòng lặp tự sinh rationale](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/22-60m40s.jpg)
 
 Câu hỏi chính là **làm sao có CoT data**. Paper **STaR: Self-Taught Reasoner** (2022, arXiv 2203.14465) đưa ra một cơ chế sinh dữ liệu, sau này được dùng cho nhiều cải tiến khác:
 
@@ -539,7 +539,7 @@ Với câu bị trả lời sai, STaR đưa đáp án đúng làm **gợi ý (hi
 
 ### Special token cho phần suy nghĩ
 
-![Tiktokenizer: `<think>` là một token duy nhất của DeepSeek-R1](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/24-65m12s.jpg)
+![Tiktokenizer: `<think>` là một token duy nhất của DeepSeek-R1](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/24-65m12s.jpg)
 
 Có CoT data rồi, bước tiếp theo là **thêm special token** để tách phần suy luận khỏi đáp án cuối, ví dụ `<think>…</think>` hoặc `<scratchpad>…</scratchpad>`. Paper STaR dùng scratchpad.
 
@@ -585,7 +585,7 @@ Tag `<answer>` có thể bỏ (mọi thứ ngoài `<think>` là đáp án), như
 
 ### Model "thường" cũng học từ reasoning trace
 
-![GPT-4o vẫn liệt kê giả định và tính từng bước khi được hỏi đi bộ lên Mặt Trăng](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/26-68m32s.jpg)
+![GPT-4o vẫn liệt kê giả định và tính từng bước khi được hỏi đi bộ lên Mặt Trăng](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/26-68m32s.jpg)
 
 Ngay cả model không được quảng cáo là reasoning model cũng thường được huấn luyện trên dữ liệu có reasoning trace. Nếu các bạn hỏi GPT-4o "đi bộ từ San Francisco lên Mặt Trăng mất bao lâu?", nó sẽ không trả ngay "27 năm" mà liệt kê giả định (khoảng cách ~238.855 dặm, tốc độ 3 dặm/giờ, đi 8 giờ/ngày), rồi tính qua ba bước (24 dặm/ngày → 9.952 ngày → 27,25 năm). Có thể coi đây là model "ăn gian" bằng các bước trung gian dễ hơn mà nó đã biết.
 
@@ -624,7 +624,7 @@ flowchart TB
     style W stroke-dasharray: 3 3
 ```
 
-Quy trình gồm hai bước: **(1)** huấn luyện verifier/reward model, **(2)** dùng reward model để cải thiện LLM. Sơ đồ giống phần [post-training của tuần 1](01-1-ly-thuyet-nen-tang-llm.md#8-post-training-bước-2-reinforcement-learning-và-rlhf): với prompt "How should I learn ML?", LLM (đã train với CoT) sinh nhiều rollout, reward model chấm điểm (0,26; 0,13; 0,86; 0,95), thuật toán RL như **PPO** cập nhật LLM để dễ sinh câu điểm cao và khó sinh câu điểm thấp. Lặp nhiều vòng.
+Quy trình gồm hai bước: **(1)** huấn luyện verifier/reward model, **(2)** dùng reward model để cải thiện LLM. Sơ đồ giống phần [post-training của tuần 1](02-nen-tang-llm-tu-du-lieu-den-chatbot.md#8-post-training-bước-2-reinforcement-learning-và-rlhf): với prompt "How should I learn ML?", LLM (đã train với CoT) sinh nhiều rollout, reward model chấm điểm (0,26; 0,13; 0,86; 0,95), thuật toán RL như **PPO** cập nhật LLM để dễ sinh câu điểm cao và khó sinh câu điểm thấp. Lặp nhiều vòng.
 
 Câu hỏi chính: **xây reward model thế nào?** Có hai cách: ORM và PRM.
 
@@ -746,11 +746,11 @@ Công thức huấn luyện PRM:
 
 PRM hiểu rõ từng bước của chuỗi CoT nên mạnh hơn. **Vấn đề:** điểm từng bước phải chấm thủ công, **không tự động hoá được dù là tác vụ kiểm chứng được**, nên khó mở rộng.
 
-![Giao diện gán nhãn từng bước trong paper Let's Verify Step by Step](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/33-83m20s.jpg)
+![Giao diện gán nhãn từng bước trong paper Let's Verify Step by Step](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/33-83m20s.jpg)
 
 *Ví dụ gán nhãn từng bước trong paper của OpenAI.* Với bài "Mẫu số của một phân số nhỏ hơn 3 lần tử số 7 đơn vị. Nếu phân số bằng 2/5, tử số là bao nhiêu? (Đáp án: 14)", người gán nhãn chấm từng bước bằng một trong ba mặt cười. Bước cuối "So x = 7." bị đánh dấu đỏ vì sai (từ 5x = 6x − 14 phải ra x = 14). Trong bộ dữ liệu PRM800K, ba nhãn là positive, neutral và negative; các bạn có thể quy đổi thành điểm 1, 0,5 và 0.
 
-![Abstract paper OmegaPRM (arXiv 2406.06592)](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/32-82m24s.jpg)
+![Abstract paper OmegaPRM (arXiv 2406.06592)](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/32-82m24s.jpg)
 
 Để giải bài toán gán nhãn thủ công, một paper sau đó của DeepMind (arXiv 2406.06592) đề xuất **OmegaPRM**, dùng thuật toán kiểu **Monte Carlo Tree Search** để tự động thu thập và gán nhãn các bước trung gian. Theo abstract, họ thu được hơn 1,5 triệu nhãn process supervision; Gemini Pro tăng từ 51% lên 69,4% trên MATH500, Gemma2 27B tăng từ 42,3% lên 58,2% trên MATH500.
 
@@ -948,7 +948,7 @@ flowchart TB
 
 ### Self-correction bằng training compute
 
-![SFT và RL cho self-correction (SCoRe)](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/40-97m12s.jpg)
+![SFT và RL cho self-correction (SCoRe)](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/40-97m12s.jpg)
 
 Ý tưởng giống train với CoT data: **thu thập revision data rồi fine-tune**. Revision data có dạng trajectory: **một chuỗi câu trả lời sai, theo sau là câu trả lời đúng**. Model học rằng sau các câu sai sẽ có câu đúng, nên khi lỡ sinh câu sai, nó biết sửa.
 
@@ -984,7 +984,7 @@ Trong thực tế, các công ty có PRM/ORM nội bộ và có tool (ví dụ c
 
 ## 11. Training with reasoning 4: internalizing search (Meta-CoT)
 
-![Internalizing search (e.g., Meta-CoT)](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/42-103m04s.jpg)
+![Internalizing search (e.g., Meta-CoT)](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/42-103m04s.jpg)
 
 **Trực giác:**
 
@@ -995,7 +995,7 @@ Trong thực tế, các công ty có PRM/ORM nội bộ và có tool (ví dụ c
 
 ### Meta-CoT
 
-![Paper Meta-CoT (arXiv 2501.04682): CoT cổ điển không chứa quá trình sinh dữ liệu thật](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/43-105m04s.jpg)
+![Paper Meta-CoT (arXiv 2501.04682): CoT cổ điển không chứa quá trình sinh dữ liệu thật](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/43-105m04s.jpg)
 
 Paper *Towards System 2 Reasoning in LLMs: Learning How to Think With Meta Chain-of-Thought* (arXiv 2501.04682) phân biệt **System 1** (câu hỏi đơn giản) và **System 2** (câu hỏi phức tạp, cần chú ý và thử nhiều cách). Ý chính:
 
@@ -1010,7 +1010,7 @@ q → z_1 → … → z_K → (s_1, …, s_n, a)
 
 Trong đó `z_1 … z_K` là các **latent thought**, mỗi cái là một chuỗi thought có thể chưa đúng, cuối cùng là lời giải đúng `(s_1, …, s_n)` kèm đáp án `a`. Huấn luyện trên dữ liệu như vậy, model học cách thử nhiều hướng, backtrack và tiếp tục cho đến khi ra lời giải.
 
-![Data preparation cho Meta-CoT](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/44-106m48s.jpg)
+![Data preparation cho Meta-CoT](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/44-106m48s.jpg)
 
 Quy trình gồm ba phần:
 
@@ -1020,19 +1020,19 @@ Quy trình gồm ba phần:
 
 Phần khó nhất là **chuẩn bị dữ liệu**. Bài phức tạp có nhiều latent thought, bài đơn giản có ít latent thought.
 
-![Biểu diễn token hoá của thuật toán A* trong paper Meta-CoT](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/45-110m08s.jpg)
+![Biểu diễn token hoá của thuật toán A* trong paper Meta-CoT](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/45-110m08s.jpg)
 
 Paper Meta-CoT thử nghiệm nhiều cách huấn luyện và thu thập dữ liệu có backtracking, ví dụ token hoá quá trình chạy thuật toán A* trên bài toán tìm đường trong mê cung.
 
 ### Dấu hiệu search trong các reasoning model
 
-![Các bước backtracking (vàng) trong lời giải của o1 và DeepSeek-R1](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/46-110m48s.jpg)
+![Các bước backtracking (vàng) trong lời giải của o1 và DeepSeek-R1](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/46-110m48s.jpg)
 
 Paper cũng phân tích output của o1, DeepSeek-R1 và Gemini 2.0 Flash Thinking, đánh dấu các bước **backtracking**: o1 viết "But we can consider q(x) = …", DeepSeek-R1 viết "wait, actually, since p(x) is monic of degree 2n, the leading term…". Đây là bằng chứng rằng các model này có internalize search. Paper cũng nhận xét o1 dùng nhiều compute hơn cho câu khó và ít hơn cho câu dễ.
 
 **Một quan sát thú vị:** vì dữ liệu có ít latent thought cho câu đơn giản và nhiều latent thought cho câu phức tạp, model học được điều đó. Lúc inference, câu đơn giản được trả lời nhanh, câu khó thì model search lâu hơn và backtrack nhiều hơn.
 
-![o3 suy nghĩ 3 phút 32 giây rồi trả lời câu hỏi về IMO](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/47-114m24s.jpg)
+![o3 suy nghĩ 3 phút 32 giây rồi trả lời câu hỏi về IMO](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/47-114m24s.jpg)
 
 Các dấu hiệu này cũng thấy được trên o3. Nếu các bạn hỏi o3: *"Can you figure out what are the most difficult questions in international mathematical olympiad (IMO) and share why you believe it is the most difficult?"*, trong phần suy nghĩ model sẽ lập kế hoạch tìm bài báo xếp hạng độ khó, tìm web, đổi chiến lược khi trang khó mở… Bỏ qua phần tìm kiếm, phần còn lại chính là các latent thought đang search qua các khả năng. Với câu hỏi này, model có thể suy nghĩ đến **3 phút 32 giây** rồi mới trả về danh sách các bài IMO khó nhất kèm lý do.
 
@@ -1060,13 +1060,13 @@ flowchart TB
     classDef plain fill:none,stroke:none
 ```
 
-Ở [tuần 3](03-1-ly-thuyet-agent.md#mức-4-multi-step-agents) các bạn đã học multi-step agent: agent giao tiếp với LLM, tool và memory, và dùng prompt engineering (như ReAct) để ép LLM suy nghĩ. Với reasoning model, ta có thể **thay LLM thường bằng thinking LLM** và bỏ bớt phần prompt engineering không cần thiết, vì model đã tự biết suy nghĩ, search và backtrack. Các công cụ deep research trong thực tế được xây như vậy, không dùng LLM thường kèm ReAct.
+Ở [tuần 3](06-ai-agent-workflow-tool-calling-va-mcp.md#mức-4-multi-step-agents) các bạn đã học multi-step agent: agent giao tiếp với LLM, tool và memory, và dùng prompt engineering (như ReAct) để ép LLM suy nghĩ. Với reasoning model, ta có thể **thay LLM thường bằng thinking LLM** và bỏ bớt phần prompt engineering không cần thiết, vì model đã tự biết suy nghĩ, search và backtrack. Các công cụ deep research trong thực tế được xây như vậy, không dùng LLM thường kèm ReAct.
 
-![Trang giới thiệu deep research của OpenAI](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/49-117m52s.jpg)
+![Trang giới thiệu deep research của OpenAI](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/49-117m52s.jpg)
 
 OpenAI giới thiệu **deep research** khoảng tháng 2/2025, mô tả là "một năng lực agent mới, thực hiện nghiên cứu nhiều bước trên internet cho nhiệm vụ phức tạp, hoàn thành trong vài chục phút việc con người mất nhiều giờ". Họ không nói chi tiết cách xây. Bản cập nhật 17/7/2025 cho deep research dùng thêm **trình duyệt trực quan** (visual browser) như một phần của ChatGPT agent.
 
-![Deep research trên ChatGPT hỏi lại để làm rõ yêu cầu](tai-lieu/04-1-ly-thuyet-reasoning-model/slides/50-119m52s.jpg)
+![Deep research trên ChatGPT hỏi lại để làm rõ yêu cầu](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/50-119m52s.jpg)
 
 Nếu các bạn chọn deep research và hỏi, ví dụ, "Can you create a detailed summary of every technique for training thinking and reasoning models", hệ thống thường **hỏi lại để làm rõ** trước (ở đây là hỏi "thinking and reasoning models" là LLM hay khoa học nhận thức), rồi mới bắt đầu quy trình agent và hiện activity cùng các nguồn. Một lượt deep research thường mất vài chục phút.
 
@@ -1106,13 +1106,13 @@ flowchart TB
     style G3 stroke-dasharray: 3 3
 ```
 
-Như ở [tuần 3, phần multi-agent](03-1-ly-thuyet-agent.md#mức-5-multi-agent-systems-và-giao-thức-a2a), deep research trong thực tế là **multi-agent**:
+Như ở [tuần 3, phần multi-agent](06-ai-agent-workflow-tool-calling-va-mcp.md#mức-5-multi-agent-systems-và-giao-thức-a2a), deep research trong thực tế là **multi-agent**:
 
 1. **Prompt rewriter** (người dùng không thấy) sửa ngữ pháp, chính tả của prompt.
 2. **Manager agent** chạy song song nhiều **web search agent**, mỗi agent có tool, thinking LLM và memory riêng.
 3. Khi các agent xong, manager agent tổng hợp thông tin thành báo cáo cuối gửi người dùng.
 
-Ở [Project 4](04-2-project-deep-research.md), các bạn sẽ thực hành nhiều kỹ thuật inference-time scaling và xây một hệ thống giống deep research nhưng đơn giản hơn nhiều.
+Ở [Project 4](09-xay-dung-he-thong-deep-research.md), các bạn sẽ thực hành nhiều kỹ thuật inference-time scaling và xây một hệ thống giống deep research nhưng đơn giản hơn nhiều.
 
 ---
 
@@ -1163,4 +1163,4 @@ Thường là không cần nhiều. Thinking LLM đã tự lập kế hoạch, s
 
 ---
 
-[← Bài trước](03-2-project-agent-hoi-web.md) · [Mục lục](README.md) · [Bài tiếp →](04-2-project-deep-research.md)
+[← Bài trước](07-xay-dung-agent-tim-kiem-va-hoi-dap-web.md) · [Mục lục](README.md) · [Bài tiếp →](09-xay-dung-he-thong-deep-research.md)
