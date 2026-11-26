@@ -2,7 +2,7 @@
 
 [← Bài trước](09-xay-dung-he-thong-deep-research.md) · [Mục lục](README.md) · [Bài tiếp →](11-xay-dung-agent-da-phuong-thuc-sinh-anh-video.md)
 
-Bốn tuần trước, chúng ta làm việc với văn bản: LLM, RAG, agent, reasoning model. Bài này chuyển sang một chủ đề khác nhưng rất quan trọng: **sinh ảnh và sinh video**. Các bạn sẽ đi qua bốn họ mô hình sinh ảnh (VAE, GAN, autoregressive, diffusion), hiểu vì sao diffusion thắng thế, rồi học từng bước cách xây một model text-to-image: dữ liệu, kiến trúc (U-Net, DiT), huấn luyện, sampling và đánh giá. Cuối bài, các bạn sẽ thấy text-to-video thực chất là text-to-image mở rộng thêm chiều thời gian, cùng những kỹ thuật giúp bài toán đắt đỏ này khả thi: latent diffusion, compression network và super-resolution.
+Trong bốn tuần vừa qua, chúng ta làm việc với văn bản: LLM, RAG, agent, reasoning model. Bài này chuyển sang một chủ đề khác nhưng rất quan trọng: **sinh ảnh và sinh video**. Các bạn sẽ đi qua bốn họ mô hình sinh ảnh (VAE, GAN, autoregressive, diffusion), hiểu vì sao diffusion thắng thế, rồi học từng bước cách xây một model text-to-image: dữ liệu, kiến trúc (U-Net, DiT), huấn luyện, sampling và đánh giá. Cuối bài, các bạn sẽ thấy text-to-video thực chất là text-to-image mở rộng thêm chiều thời gian, cùng những kỹ thuật giúp bài toán đắt đỏ này khả thi: latent diffusion, compression network và super-resolution.
 
 Đây cũng là nền tảng lý thuyết cho Project 5, nơi các bạn xây một multi-modal generation agent: một hệ thống giống ChatGPT nhưng đơn giản hơn nhiều, tự nhận diện yêu cầu là câu hỏi thông thường, sinh ảnh hay sinh video, rồi gọi model tương ứng.
 
@@ -427,7 +427,7 @@ flowchart TB
         D["DALL·E 1 (2021) --> 256 × 256 px<br/>DALL·E 2 (2022) --> 256px, 512px, 1024px<br/>DALL·E 3 (2023) --> 1024 × 1024 px (square), 1792 × 1024 px (landscape), 1024 × 1792 px (portrait)<br/>GPT-4o and GPT-image-1 (2025)"]
     end
     subgraph GI["Google's Imagen — https://deepmind.google/models/imagen/"]
-        I["Imagen 1 (2022) --> 64 x 64 (1024px after two super-res stages)<br/>Imagen 2 (2023-24) --> 1024 × 1024 px (can be up-scaled 2K or 4K)<br/>Imagen 3 (2025) --> 1024 × 1024 px (1:1, 3:4, 4:3, 9:16, 16:9)<br/>Imagen 4 Ultra (June 2025)"]
+        I["Imagen 1 (2022) --> 64 x 64 (1024px after two super-res stages)<br/>Imagen 2 (2023-24) --> 1024 × 1024 px (can be up-scaled 2K or 4K)<br/>Imagen 3 (2024) --> 1024 × 1024 px (1:1, 3:4, 4:3, 9:16, 16:9)<br/>Imagen 4 Ultra (June 2025)"]
     end
     OA ~~~ GI
 ```
@@ -436,7 +436,7 @@ flowchart TB
 |---|---|---|---|
 | DALL·E 1 (2021) | 256×256 px | Imagen 1 (2022) | 64×64 (1024 px sau hai tầng super-resolution) |
 | DALL·E 2 (2022) | 256, 512, 1024 px | Imagen 2 (2023–24) | 1024×1024 (có thể upscale lên 2K hoặc 4K) |
-| DALL·E 3 (2023) | 1024×1024 (vuông), 1792×1024 (ngang), 1024×1792 (dọc) | Imagen 3 (2025) | 1024×1024 (tỉ lệ 1:1, 3:4, 4:3, 9:16, 16:9) |
+| DALL·E 3 (2023) | 1024×1024 (vuông), 1792×1024 (ngang), 1024×1792 (dọc) | Imagen 3 (2024) | 1024×1024 (tỉ lệ 1:1, 3:4, 4:3, 9:16, 16:9) |
 | GPT-4o và GPT-image-1 (2025) | | Imagen 4 Ultra (tháng 6/2025) | |
 
 Mỗi thế hệ mới đều tốt hơn rõ rệt: độ phân giải cao hơn, nhiều tỉ lệ khung hình hơn.
@@ -456,6 +456,8 @@ Mỗi thế hệ mới đều tốt hơn rõ rệt: độ phân giải cao hơn,
 ![Ví dụ sinh ảnh của GPT-4o: bảng trắng viết tay](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/25-58m08s.jpg)
 
 Năm 2025, OpenAI ra **GPT-4o image generation** (tháng 3) rồi đưa **gpt-image-1** lên API (khoảng tháng 4). Hai model này cũng không có chi tiết kỹ thuật công khai, nhưng rất giỏi **render chữ**, điểm mà các model trước thường kém (sai chính tả, chữ vô nghĩa). Trong ví dụ bảng trắng viết tay, chữ gần như không có lỗi và nội dung bám một chủ đề có nghĩa.
+
+> **Cập nhật (11/2026):** OpenAI đã ra thế hệ kế tiếp là **gpt-image-2** (ChatGPT Images 2.0, tháng 4/2026). Bài này giữ các ví dụ từ giữa năm 2025; hãy xem trang model của OpenAI để biết model hiện hành.
 
 ![GPT-ImgEval (arXiv 2504.02782): ba kiến trúc phỏng đoán cho GPT-4o](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/26-59m20s.jpg)
 
@@ -481,7 +483,7 @@ Cách tốt nhất để cảm nhận khác biệt giữa các model là chạy 
 
 ![Ví dụ sinh bằng Imagen 4 Ultra trên Google for Developers](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/28-61m28s.jpg)
 
-Google bắt đầu với **Imagen 1** (2022, chỉ 64×64), rồi Imagen 2 (1K), Imagen 3 (1K, nhiều tỉ lệ), và mới nhất là **Imagen 4** và **Imagen 4 Ultra**. Imagen 4 ấn tượng không kém model của OpenAI: render chữ rất tốt, bám prompt cao, sinh được nhiều phong cách và lĩnh vực.
+Google bắt đầu với **Imagen 1** (2022, chỉ 64×64), rồi Imagen 2 (1K), Imagen 3 (1K, nhiều tỉ lệ), và (tính đến giữa năm 2025) mới nhất là **Imagen 4** và **Imagen 4 Ultra**; từ cuối năm 2025 Google còn có dòng sinh ảnh dựa trên Gemini là Nano Banana, Nano Banana Pro và Nano Banana 2 (tháng 2/2026). Imagen 4 ấn tượng không kém model của OpenAI: render chữ rất tốt, bám prompt cao, sinh được nhiều phong cách và lĩnh vực.
 
 ![Thông số Imagen 4 trên Vertex AI](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/29-62m08s.jpg)
 
@@ -534,7 +536,7 @@ Các model trong top 10 đều có giấy phép **Proprietary** (đóng). Model 
 flowchart TB
     subgraph Q["How to build a Text-to-Image model?"]
         direction TB
-        S1["1- Data preparation"] ~~~ S2["2- Model architecture"] ~~~ S3["3- Diffusion training"] ~~~ S4["4- Diffusion smapling"]
+        S1["1- Data preparation"] ~~~ S2["2- Model architecture"] ~~~ S3["3- Diffusion training"] ~~~ S4["4- Diffusion sampling"]
     end
 ```
 
@@ -730,7 +732,7 @@ Dù dùng U-Net hay DiT, đầu vào và đầu ra đều giống nhau: ảnh nh
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 700}}}%%
 flowchart TB
-    L["<b>For each training pair:</b><br/>1#46; Noise addition: Randomly sample a timestep and use it to add noise to the input video.<br/>2#46; Preparation of conditioning signals<br/>3#46; Noise prediction: The model receives the noisy image as input and predicts the added noise<br/>4#46; Loss calculation: MSE between the actual noise and the predicted noise"]
+    L["<b>For each training pair:</b><br/>1#46; Noise addition: Randomly sample a timestep and use it to add noise to the input image.<br/>2#46; Preparation of conditioning signals<br/>3#46; Noise prediction: The model receives the noisy image as input and predicts the added noise<br/>4#46; Loss calculation: MSE between the actual noise and the predicted noise"]
     subgraph LOOP["Training loop"]
         direction LR
         DS["<b>Training dataset</b><br/>ID 1: [image], caption #quot;A boat in an ocean#quot;<br/>ID 2: ..."] --> FWD["Forward<br/>Process"]
@@ -777,7 +779,7 @@ Sau khi huấn luyện, sampling khá đơn giản và là một **quá trình l
 2. Đưa vào diffusion model cùng **input text prompt** và timestep. Model dự đoán nhiễu, trừ đi để được `x_998` ít nhiễu hơn (đã thấy chút dấu vết hình ảnh).
 3. Lặp lại cho đến `x_1`; bước cuối cho ra `x_0` rõ nét, không còn nhiễu.
 
-Vì khi huấn luyện timestep lấy trong khoảng 0 đến 1000, sampling truyền thống cũng mất **1000 bước**, nên rất chậm. Các cải tiến:
+Vì khi huấn luyện timestep lấy trong khoảng 1 đến 1000, sampling truyền thống cũng mất **1000 bước**, nên rất chậm. Các cải tiến:
 
 - Paper **DDIM** đặt lại bài toán sampling, loại bỏ tính ngẫu nhiên, giảm từ 1000 xuống còn khoảng **50 bước**.
 - **Distillation** và **consistency models** giảm tiếp xuống 20 hoặc 10 bước, cực đoan là 2 hoặc 1 bước.
@@ -827,7 +829,7 @@ IS đo cả chất lượng và độ đa dạng, gồm năm bước:
 2. **Computing class probabilities:** đưa ảnh qua **Inception V3**, một model phân loại đã huấn luyện sẵn (khoảng 1000 lớp), để được phân phối xác suất lớp cho từng ảnh. Phân phối **nhọn** nghĩa là ảnh rõ ràng thuộc một lớp (tốt); phân phối **phẳng** nghĩa là không rõ ảnh là gì.
 3. **Calculating the marginal distribution:** có thể hình dung là trung bình các phân phối trên. Nếu ảnh đa dạng, phân phối biên phải **phẳng** (ảnh phủ mọi lớp).
 4. **Computing KL divergence** giữa phân phối của từng ảnh và phân phối biên, ra một score cho mỗi ảnh. Ta muốn các score này **cao** (từng ảnh nhọn, phân phối biên phẳng).
-5. **Calculating the Inception score:** gộp các score, ví dụ lấy trung bình hoặc cách gộp phức tạp hơn.
+5. **Calculating the Inception score:** lấy trung bình các KL divergence trên mọi ảnh rồi lấy hàm mũ: IS = exp(E[KL(p(y|x) ‖ p(y))]).
 
 ### FID
 
@@ -901,13 +903,15 @@ flowchart TB
 
 Tương tự ảnh, các công ty bắt đầu xây và cải tiến dòng text-to-video riêng:
 
-- **Google Veo:** Veo 1, Veo 2, gần đây là **Veo 3**, sinh được cả **âm thanh** cùng video.
+- **Google Veo:** Veo 1, Veo 2, **Veo 3** (tháng 5/2025) sinh được cả **âm thanh** cùng video; bản kế tiếp là Veo 3.1 (cuối năm 2025).
 - **OpenAI Sora:** công bố tháng 2/2024 với bài viết *Video generation models as world simulators*. Bài không có chi tiết kiến trúc, chỉ nói Sora dựa trên diffusion và dùng một **compressor** để nén pixel vào latent space nhỏ hơn. Cộng đồng có dự án **Open-Sora** để tái tạo gần giống Sora.
 - Các công ty khác: **Kling**, **Wan**, **Seedance** (ByteDance)…
 
 ![Sora sinh video taco từ cùng prompt](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/52-118m56s.jpg)
 
-Sora có trong giao diện ChatGPT: trang Explore để xem nội dung đã sinh, ô mô tả video, và các tuỳ chọn loại (video), tỉ lệ khung hình (dọc, vuông, ngang), độ phân giải (tối đa khoảng 1K), thời lượng (5 đến 20 giây) và số video (1, 2 hoặc 4). Nếu các bạn dùng lại prompt taco với độ phân giải cao, 10 giây, video sinh ra có thể khá "ngớ ngẩn": chiếc taco đột nhiên biến mất, laptop xoay rồi taco lại xuất hiện. Model rất ấn tượng nhưng chưa hoàn hảo, nhất là với những lĩnh vực mà dữ liệu huấn luyện chưa phủ tốt. Giữ cho vật thể nhất quán qua các frame là một trong những điểm khó nhất của sinh video.
+Tại thời điểm bài giảng (giữa năm 2025), Sora có trong giao diện ChatGPT: trang Explore để xem nội dung đã sinh, ô mô tả video, và các tuỳ chọn loại (video), tỉ lệ khung hình (dọc, vuông, ngang), độ phân giải (tối đa khoảng 1K), thời lượng (5 đến 20 giây) và số video (1, 2 hoặc 4). Nếu các bạn dùng lại prompt taco với độ phân giải cao, 10 giây, video sinh ra có thể khá "ngớ ngẩn": chiếc taco đột nhiên biến mất, laptop xoay rồi taco lại xuất hiện. Model rất ấn tượng nhưng chưa hoàn hảo, nhất là với những lĩnh vực mà dữ liệu huấn luyện chưa phủ tốt. Giữ cho vật thể nhất quán qua các frame là một trong những điểm khó nhất của sinh video.
+
+> **Cập nhật (11/2026):** OpenAI ra Sora 2 cuối tháng 9/2025, rồi thông báo ngừng Sora vào ngày 24/3/2026. Phần mô tả giao diện ở trên chỉ còn giá trị minh hoạ.
 
 ![Artificial Analysis Video Arena Leaderboard (Text to Video)](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/53-119m36s.jpg)
 
@@ -1191,7 +1195,7 @@ flowchart TB
 
 Ghép lại, pipeline sinh video hiệu quả trông như sau:
 
-1. **Latent Diffusion Model (DiT)** sinh video trong latent space (khối 40 × 23 × 8), nhỏ và chưa xem được.
+1. **Latent Diffusion Model (DiT)** sinh video trong latent space (khối 40 × 23 × 8), nhỏ và chưa xem được. Đây là số minh hoạ đã làm tròn: 180/8 = 22,5 và 60/8 = 7,5.
 2. **Visual Decoder** của VAE đưa về pixel space: 320 × 180, 60 frame. Đã là video xem được, nhưng độ phân giải thấp và chỉ 60 frame.
 3. **Spatial Super-Resolution (4X upsampling)** tăng độ phân giải lên 1280 × 720, giữ nguyên 60 frame.
 4. **Temporal Super-Resolution (2X upsampling)** giữ nguyên độ phân giải, tăng lên 120 frame. Ví dụ model sinh 12 FPS thì temporal super-resolution nâng lên 24 FPS, FPS mong muốn.

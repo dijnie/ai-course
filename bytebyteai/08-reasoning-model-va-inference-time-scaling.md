@@ -42,7 +42,7 @@ Bài này xây trên kiến thức của các tuần trước, các bạn nên �
 - **Tuần 2:** [chain-of-thought (CoT)](04-fine-tuning-prompt-engineering-va-rag.md#chain-of-thought-cot) trong prompt engineering.
 - **Tuần 3:** [multi-step agent](06-ai-agent-workflow-tool-calling-va-mcp.md#mức-4-multi-step-agents) và [multi-agent](06-ai-agent-workflow-tool-calling-va-mcp.md#mức-5-multi-agent-systems-và-giao-thức-a2a).
 
-Để tự thử các ví dụ, các bạn cần truy cập một reasoning model (ví dụ o3/o4-mini trên ChatGPT, hoặc DeepSeek-R1 qua một nhà cung cấp như Hyperbolic) và một model nhỏ không chuyên reasoning như Llama-3.2-3B-Instruct.
+Để tự thử các ví dụ, các bạn cần truy cập một reasoning model (ví dụ chế độ Thinking trên ChatGPT, hoặc DeepSeek-R1 qua một nhà cung cấp như Hyperbolic; các ví dụ trong bài dùng o3/o4-mini của giữa năm 2025) và một model nhỏ không chuyên reasoning như Llama-3.2-3B-Instruct.
 
 ---
 
@@ -90,7 +90,9 @@ Hầu hết các công ty lớn huấn luyện LLM đều có reasoning model ri
 
 ### Dòng o của OpenAI và cách chọn model
 
-Trong ChatGPT, model mặc định là **GPT-4o**, không phải reasoning model. Danh sách model có o3, o3-pro, o4-mini, o4-mini-high… Cách đặt tên khá khó hiểu, nhưng các bạn có thể nhớ quy tắc đơn giản: **model bắt đầu bằng "o" là reasoning model**, còn model bắt đầu bằng số (GPT-4o, GPT-4.5, GPT-4.1) thì không. Những model này có thể thể hiện chút khả năng suy luận khi trả lời, nhưng không được huấn luyện chuyên cho reasoning.
+> **Cập nhật (11/2026):** phần này mô tả ChatGPT tại thời điểm ghi hình (tháng 7/2025). Từ tháng 8/2025, dòng GPT-5 thay thế các model dưới đây và gộp reasoning vào cùng một model (các chế độ Instant, Thinking, Pro); GPT-4o và o4-mini đã bị gỡ khỏi ChatGPT từ tháng 2/2026. Quy tắc đặt tên bên dưới chỉ còn giá trị lịch sử.
+
+Khi đó, model mặc định trong ChatGPT là **GPT-4o**, không phải reasoning model. Danh sách model có o3, o3-pro, o4-mini, o4-mini-high… Cách đặt tên khá khó hiểu, nhưng các bạn có thể nhớ quy tắc đơn giản: **model bắt đầu bằng "o" là reasoning model**, còn model bắt đầu bằng số (GPT-4o, GPT-4.5, GPT-4.1) thì không. Những model này có thể thể hiện chút khả năng suy luận khi trả lời, nhưng không được huấn luyện chuyên cho reasoning.
 
 Nếu các bạn gửi cùng một prompt mơ hồ như *"count from 1 to 10 and then tell me how long it took"* cho các model khác nhau, sự khác biệt sẽ hiện ra rất rõ:
 
@@ -108,7 +110,7 @@ Lưu ý: **OpenAI không hiển thị reasoning trace thật**, mà là một ph
 
 Theo kinh nghiệm của mình: dùng **o3** cho phần lớn việc phức tạp hằng ngày; **o3-pro** khi cần câu trả lời tin cậy hơn (nhưng phải chờ rất lâu); **o4-mini** khi không muốn chờ. Với câu hỏi đơn giản thì dùng reasoning model là thừa.
 
-Các hãng khác: Gemini có 2.5 Flash và 2.5 Pro (reasoning, mạnh về toán và code); Claude có Claude Opus 4, một dạng reasoning model "hybrid".
+Các hãng khác (tại thời điểm tháng 7/2025): Gemini có 2.5 Flash và 2.5 Pro (reasoning, mạnh về toán và code); Claude có Claude Opus 4, một dạng reasoning model "hybrid".
 
 ### Bảng xếp hạng LMArena
 
@@ -638,7 +640,7 @@ config:
     wrappingWidth: 700
 ---
 flowchart TB
-    D["Data: #lt;CoT response, score)"]:::plain
+    D["Data: #lt;CoT response, score#gt;"]:::plain
     D ~~~ P(["Prompt"])
     P --> t1[" "]:::th --> d["..."]:::plain --> tn[" "]:::th --> FA(["Final<br/>answer"])
     FA --> SC["Score = 1.0"]:::plain
@@ -822,7 +824,7 @@ Một PRM tốt còn dùng được **lúc inference**: khi search trên cây th
 
 ```mermaid
 ---
-title: "4. Self-correction"
+title: "3. Self-correction"
 ---
 flowchart TB
     subgraph A["No reasoning-related Training"]
@@ -1119,7 +1121,7 @@ Như ở [tuần 3, phần multi-agent](06-ai-agent-workflow-tool-calling-va-mcp
 ## Lỗi thường gặp và mẹo
 
 - **Đặt max tokens quá thấp với reasoning model.** Model như DeepSeek-R1 sinh rất nhiều token suy luận trước khi trả lời; giới hạn vài trăm token có thể cắt ngang phần thinking. Hãy đặt lên hàng nghìn (ví dụ 9000).
-- **Dùng reasoning model cho mọi câu hỏi.** Câu hỏi đơn giản không cần reasoning; các bạn chỉ tốn thêm thời gian và token. Chọn o4-mini khi cần nhanh, o3 cho việc phức tạp, o3-pro khi cần độ tin cậy cao.
+- **Dùng reasoning model cho mọi câu hỏi.** Câu hỏi đơn giản không cần reasoning; các bạn chỉ tốn thêm thời gian và token. Chọn chế độ nhanh khi cần tốc độ, chế độ thinking cho việc phức tạp, và bậc cao nhất (kiểu Pro) khi cần độ tin cậy cao; ở thời điểm ghi hình, ba lựa chọn đó lần lượt là o4-mini, o3 và o3-pro.
 - **Tin rằng phần thinking hiển thị là trace thật.** Với OpenAI, đó là bản diễn đạt lại. Nếu cần xem token suy luận thật (để nghiên cứu hay debug), dùng model mở như DeepSeek-R1.
 - **Thử CoT trên model quá lớn để "thấy tác dụng".** Model 8B, 70B thường đã tự suy luận; dùng model nhỏ như Llama-3.2-3B để thấy rõ khác biệt. Model nhỏ có thể không theo đúng định dạng ví dụ, nên cần thử lại vài lần.
 - **Dùng majority voting cho tác vụ mở.** Bỏ phiếu chỉ có nghĩa khi đáp án parse được và so sánh được (toán, trắc nghiệm). Với viết lách, dùng reward model.

@@ -78,7 +78,7 @@ flowchart LR
 
 ![Chi phí huấn luyện các mô hình theo báo cáo Stanford AI Index](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/06-11m36s.jpg)
 
-Theo báo cáo AI Index của Stanford, huấn luyện GPT-3 (175 tỷ tham số) tốn dưới 10 triệu USD, còn GPT-4 và Gemini Ultra tốn cỡ hàng trăm triệu USD. Vì vậy chỉ các công ty lớn hoặc startup được rót vốn mạnh mới làm được pre-training. Post-training thì rẻ hơn nhiều, nằm trong tầm tay của nhiều tổ chức hơn.
+Theo báo cáo AI Index của Stanford, huấn luyện GPT-3 (175 tỷ tham số) tốn dưới 10 triệu USD, GPT-4 khoảng 78 triệu USD, còn Gemini Ultra khoảng 191 triệu USD. Vì vậy chỉ các công ty lớn hoặc startup được rót vốn mạnh mới làm được pre-training. Post-training thì rẻ hơn nhiều, nằm trong tầm tay của nhiều tổ chức hơn.
 
 ```mermaid
 flowchart LR
@@ -135,7 +135,7 @@ Bài báo GPT-2 viết rõ OpenAI tự tạo một bản web scrape chú trọng
 
 ![Trang tải dữ liệu của Common Crawl](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/11-19m52s.jpg)
 
-**Common Crawl** là tổ chức phi lợi nhuận crawl web từ 2007, mỗi đợt khoảng 2,7 tỷ trang, 200–400 TiB nội dung HTML, và phát hành đợt mới mỗi 1–2 tháng.
+**Common Crawl** là tổ chức phi lợi nhuận thành lập năm 2007 và crawl web từ 2008, mỗi đợt khoảng 2,7 tỷ trang, 200–400 TiB nội dung HTML, và phát hành đợt mới mỗi 1–2 tháng.
 
 ### 2.2 Làm sạch dữ liệu
 
@@ -190,7 +190,7 @@ flowchart TB
 4. **Gopher filtering**: lọc chất lượng.
 5. **MinHash dedup**: loại nội dung gần trùng nhau.
 6. **C4 filters** và **custom filters**.
-7. **PII removal**: xoá thông tin nhạy cảm như số tài khoản, số điện thoại.
+7. **PII removal**: ẩn danh hoá thông tin cá nhân; FineWeb xử lý cụ thể địa chỉ email và địa chỉ IP công khai.
 
 Kết quả: 44 TB dung lượng, khoảng 15 nghìn tỷ token.
 
@@ -234,15 +234,15 @@ flowchart LR
 ```mermaid
 flowchart LR
     subgraph S["2. Inference phase"]
-        T1(["Tell me a joke"]) --> TK["Tokenizer"] --> I1(["[145692, 668, 261, 41751]"])
-        I2(["[145692, 668, 261, 41751]"]) --> TK --> T2(["Tell me a joke"])
+        T1(["Tell me a joke"]) --> TK["Tokenizer"] --> I1(["[60751, 668, 261, 41751]"])
+        I2(["[60751, 668, 261, 41751]"]) --> TK --> T2(["Tell me a joke"])
         TK <--> V["<b>Vocabulary</b> (Token : ID)<br/>a : 0<br/>about : 1<br/>after : 2<br/>all : 3<br/>also : 4<br/>...<br/>zebra : 270030<br/>...<br/>! : 270131"]
     end
 ```
 
 **Pha suy luận**:
 
-- **Encode**: cắt văn bản bằng cùng logic, rồi thay mỗi token bằng ID trong vocabulary. "Tell me a joke" → `[145692, 668, 261, 41751]`.
+- **Encode**: cắt văn bản bằng cùng logic, rồi thay mỗi token bằng ID trong vocabulary. "Tell me a joke" → `[60751, 668, 261, 41751]`.
 - **Decode**: dùng bảng ngược (ID → token) để khôi phục văn bản gốc.
 
 Các thuật toán tokenization khác nhau chủ yếu ở logic cắt văn bản.
@@ -394,7 +394,7 @@ flowchart TB
 
 ![Bên trong linear layer: mỗi đường nối là một trọng số](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/33-75m44s.jpg)
 
-**Linear layer** là khối xây dựng cơ bản nhất: `y = xW + b`, với `W` (weights) và `b` (bias) là tham số học được. Đầu vào 4 số, đầu ra 1 số thì `W` có kích thước 1×4. Nếu vẽ đầu vào và đầu ra thành các vòng tròn (nơ-ron) thì mỗi đường nối là một trọng số, đó là nguồn gốc cái tên "neural network". Về bản chất, linear layer chỉ là một biểu thức toán học.
+**Linear layer** là khối xây dựng cơ bản nhất: `y = xW + b`, với `W` (weights) và `b` (bias) là tham số học được. Đầu vào 4 số, đầu ra 1 số thì `W` có 4 trọng số; PyTorch lưu nó dưới dạng ma trận 1×4 (số output × số input) và tính `y = xWᵀ + b`. Nếu vẽ đầu vào và đầu ra thành các vòng tròn (nơ-ron) thì mỗi đường nối là một trọng số, đó là nguồn gốc cái tên "neural network". Về bản chất, linear layer chỉ là một biểu thức toán học.
 
 ![Các loại layer khác trong mạng nơ-ron](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/34-76m32s.jpg)
 
@@ -443,6 +443,8 @@ flowchart BT
 
 Sau này người ta nhận ra **chỉ giữ phần decoder** là đã rất mạnh cho việc sinh văn bản. Một Transformer block được lặp lại N lần. **Mọi LLM hiện đại đều là decoder-only Transformer được huấn luyện trên dữ liệu Internet.**
 
+> **Lưu ý:** khối Multi-Head Attention ở giữa sơ đồ là cross-attention của kiến trúc gốc năm 2017 (nhìn sang encoder). Mô hình decoder-only như GPT không có encoder nên bỏ khối này; mỗi block chỉ còn Masked Multi-Head Attention và Feed Forward.
+
 ### 4.5 Ghép Transformer thành một LLM
 
 ```mermaid
@@ -481,7 +483,7 @@ Kiến trúc thì giống nhau; điều làm các LLM khác nhau chủ yếu là
 
 | Mô hình | Tham số | Số layer | Chiều vector |
 |---|---|---|---|
-| GPT-2 nhỏ nhất | 117 triệu | 12 | 768 |
+| GPT-2 nhỏ nhất | 124 triệu (bài báo gốc ghi 117 triệu do tính sai) | 12 | 768 |
 | GPT-2 lớn nhất | 1,5 tỷ | 48 | 1.600 |
 | GPT-3 lớn nhất | 175 tỷ | 96 | khoảng 12.000 |
 | Llama 3 lớn nhất | 405 tỷ | — | — |
@@ -504,7 +506,7 @@ flowchart TB
         T(["Albert Einstein was a German-born physicist<br/>and mathematician who developed the<br/>theories of special and general relativity."])
         subgraph F[" "]
             direction LR
-            I(["Albert Einstein was a Germna-born"]) --> LLM["LLM"] --> P["probabilities"]
+            I(["Albert Einstein was a German-born"]) --> LLM["LLM"] --> P["probabilities"]
             P <-- "Cross-entropy loss" --> C["correct token<br/>(Physicist)"]
         end
         T -.-> F
@@ -518,7 +520,7 @@ flowchart TB
 flowchart TB
     subgraph S1["3.1 loss: measuring the quality of the current predictions"]
         direction LR
-        I(["Albert Einstein was a Germna-born"]) --> LLM["LLM"] --> P["probabilities"]
+        I(["Albert Einstein was a German-born"]) --> LLM["LLM"] --> P["probabilities"]
         P <-- "Cross-entropy loss" --> C["correct token<br/>(Physicist)"]
     end
     subgraph S2["3.2 Optimization: updating LLMs parameters to make better predictions"]
@@ -913,7 +915,7 @@ flowchart TB
         M ==> q4(["?"])
     end
     N["We need to score each response first -> Train a<br/>separate ML model to score each response."]
-    F["RL on unverificable tasks == Reinforcement learning from human feedback (RLHF)"]
+    F["RL on unverifiable tasks == Reinforcement learning from human feedback (RLHF)"]
     S ~~~ N ~~~ F
 ```
 
@@ -1011,7 +1013,7 @@ Có hai nhóm cách đánh giá:
 
 ![Perplexity: đo khả năng dự đoán chuỗi token có sẵn](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/83-180m48s.jpg)
 
-**Perplexity** đo mô hình dự đoán chính xác đến đâu một chuỗi token có sẵn trong dữ liệu đánh giá: lấy xác suất của từng token đúng, lấy log, cộng lại. Chỉ số này giờ ít ý nghĩa, vì nó chỉ cho biết mô hình tái tạo được một chuỗi, còn điều ta muốn là mô hình trả lời đúng và hữu ích.
+**Perplexity** đo mô hình dự đoán chính xác đến đâu một chuỗi token có sẵn trong dữ liệu đánh giá: lấy xác suất của từng token đúng, lấy log, tính trung bình, đổi dấu rồi lấy luỹ thừa: `PPL = exp(−(1/N)·Σ log P(xᵢ | x₁…xᵢ₋₁))`. Perplexity càng thấp thì mô hình dự đoán chuỗi càng tốt. Chỉ số này giờ ít ý nghĩa, vì nó chỉ cho biết mô hình tái tạo được một chuỗi, còn điều ta muốn là mô hình trả lời đúng và hữu ích.
 
 ### 9.2 Offline — đánh giá theo tác vụ
 
@@ -1038,7 +1040,7 @@ Thuê chuyên gia đặt câu hỏi khó và chấm câu trả lời. Ưu điể
 
 ![Bảng xếp hạng LMArena](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/86-188m24s.jpg)
 
-- **Crowdsourcing**: **LMArena** cho người dùng nhập prompt, xem phản hồi từ hai mô hình ẩn danh, rồi bình chọn câu tốt hơn. Phiếu bầu được dùng để xếp hạng các LLM. Bảng thay đổi liên tục vì mô hình mới thường tốt hơn.
+- **Crowdsourcing**: **LMArena** (đổi tên thành **Arena** từ tháng 1/2026, địa chỉ arena.ai) cho người dùng nhập prompt, xem phản hồi từ hai mô hình ẩn danh, rồi bình chọn câu tốt hơn. Phiếu bầu được dùng để xếp hạng các LLM. Bảng thay đổi liên tục vì mô hình mới thường tốt hơn.
 
 ---
 

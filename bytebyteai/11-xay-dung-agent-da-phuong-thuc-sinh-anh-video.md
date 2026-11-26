@@ -4,7 +4,7 @@
 
 Bốn project đầu xoay quanh LLM và **sinh văn bản**, vì phần lớn ứng dụng AI hiện nay dựa trên sinh văn bản. Nhưng còn một mảng lớn khác là **sinh ảnh và video**: các công ty thiên về sáng tạo như Adobe, Canva và nhiều startup dịch vụ sáng tạo dựa chủ yếu vào nhóm kỹ thuật này. Trong bài này các bạn sẽ dùng model diffusion huấn luyện sẵn để sinh ảnh và video, rồi ghép chúng với một LLM nhỏ làm **router** để có một agent đa phương thức: hỏi gì cũng được, yêu cầu văn bản thì trả lời bằng văn bản, yêu cầu ảnh thì sinh ảnh, yêu cầu video thì sinh video. Cuối cùng, các bạn bọc agent bằng giao diện Gradio.
 
-Lý thuyết nền (diffusion, U-Net/DiT, sampling, đánh giá, text-to-video) nằm ở [Week 5: Image và Video Generation](10-mo-hinh-sinh-anh-va-video-diffusion-dit.md); mẫu routing dùng LLM ở [mục 5.2 bài giảng tuần 3](06-ai-agent-workflow-tool-calling-va-mcp.md#routing). Bài này chỉ nhắc lại ngắn gọn khi cần.
+Lý thuyết nền (diffusion, U-Net/DiT, sampling, đánh giá, text-to-video) nằm ở [Week 5: Image và Video Generation](10-mo-hinh-sinh-anh-va-video-diffusion-dit.md); mẫu routing dùng LLM ở [phần Routing (Mức 2: Workflows) của bài giảng tuần 3](06-ai-agent-workflow-tool-calling-va-mcp.md#routing). Bài này chỉ nhắc lại ngắn gọn khi cần.
 
 ## Mục lục
 
@@ -82,7 +82,7 @@ Khi chuyển sang code, các bạn không cần tự cài DiT hay vòng lặp di
 
 ![Diffusion training và diffusion inference](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/02-05m04s.jpg)
 
-**Sampling** bắt đầu từ **nhiễu thuần tuý**. Model được huấn luyện để khử nhiễu từng bước: đưa ảnh nhiễu vào, model dự đoán nhiễu, lấy đầu vào trừ đi nhiễu dự đoán thì được ảnh ít nhiễu hơn, rồi lặp lại. Paper DDPM gốc dùng **1000 bước** để đi từ nhiễu đến ảnh rõ. Vì sinh một ảnh như vậy quá lâu, nhiều công trình sau tập trung vào hiệu quả, ví dụ **DDIM** chỉ cần khoảng **50 bước**, và các công trình sau nữa còn giảm thêm. Cũng như top-p hay top-k sampling ở LLM, vòng lặp này đã được Hugging Face cài sẵn. Lý thuyết chi tiết ở [mục 11 bài giảng tuần 5](10-mo-hinh-sinh-anh-va-video-diffusion-dit.md#12-bước-4-diffusion-sampling).
+**Sampling** bắt đầu từ **nhiễu thuần tuý**. Model được huấn luyện để khử nhiễu từng bước: đưa ảnh nhiễu vào, model dự đoán nhiễu, lấy đầu vào trừ đi nhiễu dự đoán thì được ảnh ít nhiễu hơn, rồi lặp lại. Paper DDPM gốc dùng **1000 bước** để đi từ nhiễu đến ảnh rõ. Vì sinh một ảnh như vậy quá lâu, nhiều công trình sau tập trung vào hiệu quả, ví dụ **DDIM** chỉ cần khoảng **50 bước**, và các công trình sau nữa còn giảm thêm. Cũng như top-p hay top-k sampling ở LLM, vòng lặp này đã được Hugging Face cài sẵn. Lý thuyết chi tiết ở [mục 12 bài giảng tuần 5](10-mo-hinh-sinh-anh-va-video-diffusion-dit.md#12-bước-4-diffusion-sampling).
 
 ---
 
@@ -169,7 +169,7 @@ Nếu load SDXL theo cách mặc định trên GPU miễn phí, các bạn gần
 
 **1. Load với độ chính xác thấp hơn.** Mặc định trọng số mạng nơ-ron (cả LLM lẫn diffusion) được lưu ở **float32**, mỗi tham số tốn 4 byte. Chuyển sang **float16** thì mỗi tham số chỉ còn 2 byte: model cần 20 GB bộ nhớ giờ chỉ còn khoảng 10 GB. Điều này rất quan trọng, vì ngay cả GPU mạnh như H100 cũng chỉ có khoảng 80 GB, và các bạn còn phải chừa bộ nhớ cho quá trình sinh. Tham số `variant='fp16'` yêu cầu tải bản trọng số đã lưu sẵn ở fp16, nên tải về nhẹ hơn.
 
-**2. Dùng attention hiệu quả hơn.** Chi phí attention tăng theo bình phương độ dài chuỗi (S²). Ảnh và video được chuyển thành chuỗi vector để transformer xử lý; với ảnh, video độ phân giải cao thì chuỗi rất dài, nên tính attention score trong DiT tốn nhiều thời gian và bộ nhớ. **Attention thường là nút thắt cổ chai.**
+**2. Dùng attention hiệu quả hơn.** Chi phí attention tăng theo bình phương độ dài chuỗi (S²). Ảnh và video được chuyển thành chuỗi vector để transformer xử lý; với ảnh, video độ phân giải cao thì chuỗi rất dài, nên tính attention score (trong DiT, hay trong các khối attention của U-Net như ở SDXL) tốn nhiều thời gian và bộ nhớ. **Attention thường là nút thắt cổ chai.** Lưu ý: SDXL là latent diffusion với backbone U-Net, chưa phải DiT; các model mới hơn như SD3 và FLUX mới dùng transformer.
 
 ![Paper FlashAttention-3 (arXiv 2407.08608)](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/16-28m56s.jpg)
 
@@ -203,7 +203,7 @@ pipe_img.enable_attention_slicing()
 
 Lần load đầu khá lâu vì model có hàng tỉ tham số. Pipeline tải về:
 
-- **Text encoder** và tokenizer của nó: mô tả văn bản đi qua text encoder (thường được huấn luyện riêng) thành một chuỗi vector. Chuỗi vector này cùng với nhiễu đi vào diffusion model; đó là cách văn bản điều khiển việc sinh ảnh (xem [mục 9 bài giảng tuần 5](10-mo-hinh-sinh-anh-va-video-diffusion-dit.md#10-bước-2-kiến-trúc-u-net-và-dit)).
+- **Text encoder** và tokenizer của nó: mô tả văn bản đi qua text encoder (thường được huấn luyện riêng) thành một chuỗi vector. Chuỗi vector này cùng với nhiễu đi vào diffusion model; đó là cách văn bản điều khiển việc sinh ảnh (xem [mục 10 bài giảng tuần 5](10-mo-hinh-sinh-anh-va-video-diffusion-dit.md#10-bước-2-kiến-trúc-u-net-và-dit)).
 - Các file **config** chứa hyperparameter của model.
 - Các file **safetensors** chứa trọng số thật, cần khoảng 10 GB dung lượng.
 
@@ -306,7 +306,7 @@ Các công ty sinh ảnh đầu tư nhiều vào hiệu quả, nên model triể
 
 ## Bước 5: Load model text-to-video
 
-Mọi thứ các bạn vừa học với ảnh áp dụng y hệt cho video, chỉ là model được huấn luyện trên video. Model tốt nhất hiện nay vẫn là **DiT**.
+Mọi thứ các bạn vừa học với ảnh áp dụng y hệt cho video, chỉ là model được huấn luyện trên video. Model tốt nhất hiện nay vẫn là **DiT** (riêng model nhỏ dùng trong notebook này, ModelScope text-to-video 1.7B, là một 3D U-Net đời cũ hơn).
 
 ```mermaid
 flowchart BT
@@ -327,7 +327,7 @@ flowchart BT
     end
 ```
 
-Khác biệt chính giữa model text-to-image và text-to-video nằm ở **patchify**. Với ảnh, patchify chia ảnh thành các patch rồi làm phẳng thành chuỗi vector. Video có thêm **chiều thời gian**, nhưng vẫn chia và làm phẳng được, cuối cùng cũng thành chuỗi vector. Phần còn lại (positional encoding, transformer, unpatchify) rất giống nhau: dữ liệu huấn luyện là video thay cho ảnh, patchifier khác đi, còn kiến trúc model trùng nhiều. Lý thuyết ở [mục 16 bài giảng tuần 5](10-mo-hinh-sinh-anh-va-video-diffusion-dit.md#17-mở-rộng-dit-cho-video).
+Khác biệt chính giữa model text-to-image và text-to-video nằm ở **patchify**. Với ảnh, patchify chia ảnh thành các patch rồi làm phẳng thành chuỗi vector. Video có thêm **chiều thời gian**, nhưng vẫn chia và làm phẳng được, cuối cùng cũng thành chuỗi vector. Phần còn lại (positional encoding, transformer, unpatchify) rất giống nhau: dữ liệu huấn luyện là video thay cho ảnh, patchifier khác đi, còn kiến trúc model trùng nhiều. Lý thuyết ở [mục 17 bài giảng tuần 5](10-mo-hinh-sinh-anh-va-video-diffusion-dit.md#17-mở-rộng-dit-cho-video).
 
 ![Trang model text-to-video-ms-1.7b trên Hugging Face](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/20-59m04s.jpg)
 
@@ -707,7 +707,7 @@ class ImageGenerationPipeline():
     def __call__(self, prompt, num_inference_steps):
         # generate image
         for i in range(num_inference_steps):
-            # denosie
+            # denoise
             image = self.model(prompt, image)
         return image
 ```
@@ -788,7 +788,7 @@ flowchart LR
     end
 ```
 
-CLIP có không gian embedding chung: prompt đi qua text encoder, ảnh đi qua image encoder, rồi đo khoảng cách giữa hai embedding; khớp tốt thì khoảng cách nhỏ. Lý thuyết ở [mục 12 bài giảng tuần 5](10-mo-hinh-sinh-anh-va-video-diffusion-dit.md#13-đánh-giá-model-text-to-image).
+CLIP có không gian embedding chung: prompt đi qua text encoder, ảnh đi qua image encoder, rồi đo khoảng cách giữa hai embedding; khớp tốt thì khoảng cách nhỏ. Lý thuyết ở [mục 13 bài giảng tuần 5](10-mo-hinh-sinh-anh-va-video-diffusion-dit.md#13-đánh-giá-model-text-to-image).
 
 Trong sản phẩm thật, đánh giá diễn ra liên tục cho cả ba chế độ văn bản, ảnh, video:
 
@@ -843,7 +843,7 @@ Tóm lại, xác định các bạn đang xây gì (agent, model văn bản, hay
 - **Text-to-image:** `DiffusionPipeline.from_pretrained('stabilityai/stable-diffusion-xl-base-1.0')`, gọi `pipe_img(prompt).images[0]`. Pipeline tải text encoder, tokenizer, config và safetensors (khoảng 10 GB); vòng lặp khử nhiễu đã được `diffusers` cài sẵn.
 - **Số bước suy luận:** DDPM dùng 1000 bước, DDIM giảm còn khoảng 50; SDXL mặc định 50 bước. 5 bước không dùng được, 30 chưa bằng 50, trên 50 cải thiện không đáng kể. Consistency models giảm xuống vài bước hoặc 1 bước.
 - **Bộ nhớ:** float16 (2 byte/tham số thay vì 4) với `variant='fp16'`, `enable_attention_slicing()`, `enable_model_cpu_offload()`; attention O(S²) là nút thắt, FlashAttention là lời giải phổ biến. Kiểm tra cảnh báo `dtype` bị bỏ qua (dùng `torch_dtype`). Tách ô load model riêng.
-- **Text-to-video:** khác text-to-image chủ yếu ở patchify (thêm chiều thời gian), vẫn là DiT. `damo-vilab/text-to-video-ms-1.7b` với `DPMSolverMultistepScheduler`; 16 khung hình, 25 bước, khoảng 1 phút, shape (16, 256, 256, 3). Nhân 255 và đổi `uint8` để xem khung hình, `export_to_video` ra MP4, `Video(..., embed=True)` để xem. Muốn video đẹp hơn chỉ cần đổi model.
+- **Text-to-video:** về lý thuyết khác text-to-image chủ yếu ở patchify (thêm chiều thời gian) của DiT. Notebook dùng `damo-vilab/text-to-video-ms-1.7b` (một 3D U-Net) với `DPMSolverMultistepScheduler`; 16 khung hình, 25 bước, khoảng 1 phút, shape (16, 256, 256, 3). Nhân 255 và đổi `uint8` để xem khung hình, `export_to_video` ra MP4, `Video(..., embed=True)` để xem. Muốn video đẹp hơn chỉ cần đổi model.
 - **Agent:** `gemma-3-1b-it` qua `pipeline("text-generation")`; `generate_media` cho ảnh/video, `llm_generate` cho văn bản; `classify_prompt` yêu cầu trả `{"type", "expanded_prompt"}` với temperature 0.2, trích bằng regex, fallback về `qa`; `multimodal_agent` điều hướng; Gradio `gr.Blocks` với ba đầu ra văn bản, ảnh, video.
 - **Mở rộng:** cố định seed để tái tạo kết quả; sửa ảnh, điền khung hình hay tuỳ biến thương hiệu (DreamBooth) đều là chuyện cách huấn luyện và dữ liệu; kiểm tra an toàn bằng VLM; đánh giá bằng FID và CLIP score; text-to-3D và image-to-3D cùng một khuôn với dữ liệu khác.
 

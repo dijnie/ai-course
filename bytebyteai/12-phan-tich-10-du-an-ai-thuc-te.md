@@ -177,6 +177,8 @@ from langchain_community.embeddings import HuggingFaceEmbeddings
 # ...
 ```
 
+> **Lưu ý:** đây là các import theo LangChain 0.x của notebook gốc. Với LangChain 1.x, dùng `from langchain_text_splitters import RecursiveCharacterTextSplitter` và `from langchain_huggingface import HuggingFaceEmbeddings`.
+
 ### 3.3. Điểm hay và bài học: khi agent không chạy nổi
 
 Bản đầu dùng LangChain agent có tool. Model cứ sinh "Thought:" rồi treo, cuối cùng **hết bộ nhớ** (OOM) khi vừa suy nghĩ vừa gọi tool, dù đã thử nhiều model khác nhau. Giải pháp: bỏ agent, chuyển sang **pipeline RAG cố định** (notebook `job_app_no_agent`).
@@ -435,7 +437,7 @@ flowchart TB
 - **Offline ingestion:** gom các PDF hướng dẫn nhiếp ảnh miễn phí, công khai (không vi phạm bản quyền), đặt trong thư mục `data`. Script ingest đọc chúng rồi tạo FAISS index. Dữ liệu duy nhất được lưu là FAISS index (các embedding), PDF không được đưa vào database.
 - **Online:** câu hỏi được embed, FAISS semantic search lấy khoảng 3 tài liệu liên quan, ghép thành context cùng prompt, đưa vào **TinyLlama**. Toàn bộ do **LangChain** điều phối.
 - Chạy hoàn toàn local trên CPU của một chiếc MacBook Air cũ, không gọi API nào. TinyLlama chỉ khoảng 670 MB.
-- Áp dụng các bài: dùng LLM và chat completion (bài 1), RAG (bài 2), chain-of-thought (bài 4).
+- Áp dụng kiến thức các tuần: dùng LLM và chat completion (tuần 1), RAG (tuần 2), chain-of-thought (tuần 4).
 
 | Tab | Luồng | Temperature |
 |---|---|---|
@@ -544,6 +546,8 @@ Kiến trúc ba lớp:
 - **FastAPI** của một ứng dụng quản lý đơn hàng (order, product, shipment…).
 - **MCP server** đặt trên lớp API: mọi API được expose thành tool qua MCP (ví dụ `create_order`, `check_inventory`, `normalize_address`).
 - **Agent** nói chuyện với MCP server và với LLM. Luồng: LLM phân tích prompt (ví dụ "Create order for customer id 7 for product id 3 with quantity 2") → agent `GET /tools` để lấy danh sách tool → chọn tool theo intent → `POST /invoke` → MCP map sang lệnh gọi API backend → kết quả được LLM diễn đạt lại thành câu trả lời thân thiện.
+
+> **Lưu ý:** `GET /tools` và `POST /invoke` là cách đặt tên trong sơ đồ của dự án. Trong giao thức MCP chuẩn, hai thao tác này là các message JSON-RPC `tools/list` và `tools/call`.
 
 **Use case:** nhân viên call center. Khi khách gọi đến, nhân viên phải thao tác trên năm ứng dụng khác nhau. Một agent đứng trên MCP giúp họ xử lý yêu cầu nhanh hơn nhiều. Phần MCP không dùng RAG: tool được chọn trực tiếp từ danh sách MCP trả về.
 
@@ -687,7 +691,7 @@ Quy trình đánh giá gồm ba bước:
 
 - **F-score** là độ đo hay dùng cho bài toán phân loại, càng cao càng tốt: F1 = 2·TP / (2·TP + FP + FN). Ví dụ phi4 là 32/45 ≈ 0,711, gemma3 là 36/48 = 0,75.
 - Kết quả bất ngờ: **Gemma 3 4B nhỉnh hơn Phi-4 14B** dù nhỏ hơn nhiều, và nhanh hơn: khoảng 1,1 giây mỗi request so với khoảng 1,5 giây.
-- **Đo latency:** chạy Ollama ở chế độ verbose thì response metadata có trường `total_duration`, dùng để tính latency trung bình và P90.
+- **Đo latency:** response của Ollama API luôn kèm trường `total_duration` (đơn vị nano giây; với CLI thì xem bằng `ollama run --verbose`), dùng để tính latency trung bình và P90.
 - Mục tiêu đặt ra là F-score khoảng **0,9** trên bộ dữ liệu này, vì dữ liệu thực tế sẽ cho kết quả kém hơn.
 
 Bước tiếp theo để tăng F-score: prompt engineering, sau đó là fine-tuning.

@@ -131,7 +131,7 @@ Một linear layer biến input `x` thành output bằng ma trận trọng số 
 - Giữ nguyên `W` (đóng băng). Nhánh chính vẫn cho ra `Wx`.
 - Thêm một nhánh song song gồm **hai ma trận hạng thấp A và B**. Nhánh này cho ra `BAx`, có cùng shape với `Wx`.
 - Output cuối cùng là `Wx + BAx`. Chỉ A và B được học.
-- LoRA áp dụng cho **tất cả linear layer** trong model.
+- LoRA có thể gắn vào **bất kỳ linear layer nào** trong model. Trong thực tế người ta thường chỉ chọn một số layer (ví dụ các ma trận `q_proj`, `v_proj` của attention); thư viện `peft` mặc định cũng chỉ gắn vào hai layer này với Qwen, và con số 3.686.400 tham số ở Bước 2 ứng với đúng hai layer đó.
 
 Paper gốc: *LoRA: Low-Rank Adaptation of Large Language Models*. So với adapters, LoRA có một số ưu điểm, ví dụ inference nhanh hơn.
 
@@ -188,7 +188,8 @@ model.save_pretrained("qwen2.5-3b-lora")
 **Bước 3: inference với adapter LoRA.** Tải adapter lên trên model gốc rồi sinh câu trả lời như bình thường:
 
 ```python
-model = PeftModel.from_pretrained(model, "qwen2.5-3b-lora")
+base_model = AutoModelForCausalLM.from_pretrained(model_id, device_map=device)   # tải lại model gốc
+model = PeftModel.from_pretrained(base_model, "qwen2.5-3b-lora")
 inputs = tokenizer("What is the refund policy?", return_tensors="pt")
 outputs = model.generate(**inputs.to(device), max_new_tokens=50)
 print(tokenizer.decode(outputs[0], skip_special_tokens=True))
@@ -215,7 +216,7 @@ Các kỹ thuật chính: **few-shot**, **zero-shot**, **chain-of-thought (CoT)*
 
 ### Few-shot prompting: đưa ví dụ vào prompt
 
-Để thấy rõ tác dụng của few-shot, các bạn hãy thử với một **base model**, loại model chỉ biết viết tiếp văn bản, ví dụ **Llama 3.1 405B BASE** trên [Hyperbolic](https://app.hyperbolic.ai). Nếu các bạn hỏi thẳng "How can I learn machine learning?" thì model trả lời lạc đề ("Vài năm trước tôi cũng tự hỏi điều này, khi bắt đầu học PhD…") hoặc viết tiếp bằng một câu hỏi khác.
+Để thấy rõ tác dụng của few-shot, các bạn hãy thử với một **base model**, loại model chỉ biết viết tiếp văn bản, ví dụ **Llama 3.1 405B BASE** trên [Hyperbolic](https://app.hyperbolic.ai) (model dùng lúc ghi hình; nếu nhà cung cấp không còn model này, các bạn dùng bất kỳ base model nào khác, tức bản không qua post-training). Nếu các bạn hỏi thẳng "How can I learn machine learning?" thì model trả lời lạc đề ("Vài năm trước tôi cũng tự hỏi điều này, khi bắt đầu học PhD…") hoặc viết tiếp bằng một câu hỏi khác.
 
 ![Few-shot trên base model: định dạng Q/A](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/12-25m20s.jpg)
 
@@ -414,7 +415,7 @@ LLM không đọc được PDF, nó cần chuỗi text. Document parsing chuyể
 
 Thư viện phổ biến:
 
-- [**Docling**](https://github.com/docling-project/docling): parse tự động nhiều định dạng (PDF, DOCX, XLSX, HTML, ảnh…) về một dạng thống nhất.
+- [**Dedoc**](https://github.com/ispras/dedoc): parse tự động nhiều định dạng (PDF, DOCX, XLSX, HTML, ảnh…) về một dạng thống nhất.
 - [**LayoutParser**](https://github.com/Layout-Parser/layout-parser): bộ công cụ deep learning để phân tích ảnh tài liệu. Dùng được cho paper, tạp chí scan, website, tài liệu lịch sử.
 
 Các bạn không cần tự cài đặt các bước trên, chỉ vài dòng code với các thư viện này là có output có cấu trúc.
@@ -461,9 +462,9 @@ flowchart LR
     style P fill:none,stroke:none
 ```
 
-Thư viện phổ biến: [**Text Splitters của LangChain**](https://python.langchain.com/docs/concepts/text_splitters/). Các siêu tham số chính:
+Thư viện phổ biến: [**Text Splitters của LangChain**](https://docs.langchain.com/oss/python/integrations/splitters). Các siêu tham số chính:
 
-- `chunk_size`: kích thước mong muốn của mỗi chunk (ví dụ 35 ký tự).
+- `chunk_size`: kích thước tối đa mong muốn của mỗi chunk, tính bằng ký tự (sơ đồ trên ghi 35 theo slide gốc; các chunk vẽ trong sơ đồ chỉ để minh hoạ và thực tế dài hơn 35 ký tự).
 - `chunk_overlap`: số ký tự hai chunk liền nhau dùng chung (ví dụ 10), để tránh cắt ở chỗ không hợp lý.
 - `separator`: ký tự dùng để tách.
 
@@ -489,10 +490,10 @@ Indexing là lưu các chunk vào một cấu trúc dữ liệu dễ tìm kiếm
 |---|---|---|
 | OpenAI text-embedding-3-large | 3072 | Chỉ dùng qua API |
 | OpenAI text-embedding-3-small | 1536 | Chỉ dùng qua API |
-| Gemini text-embedding-004 | 768 | Chỉ dùng qua API |
+| Gemini text-embedding-004 (đã ngừng từ tháng 1/2026; thay bằng gemini-embedding-001, mặc định 3072 chiều) | 768 | Chỉ dùng qua API |
 | Jina Embeddings v3 | 1024 | cc-by-nc-4.0 |
 | Cohere Embed v3 | 1024 | Chỉ dùng qua API |
-| voyage-3-large | 2048 | Chỉ dùng qua API |
+| voyage-3-large | 1024 (mặc định; tối đa 2048) | Chỉ dùng qua API |
 | Stella 400M / 1.5B v5 | 1024 | MIT |
 | ModernBERT Embed Base / Large | 768 / 1024 | Apache 2 |
 
@@ -553,7 +554,7 @@ Dù chọn cách nào, cuối cùng các bạn có **hai index** (ảnh và text
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 460}}}%%
 flowchart LR
-    subgraph T["How to search from the index and run-time?<br/>For a given input text, retrieve relevant chunks of documents efficiently"]
+    subgraph T["How to search from the index at run-time?<br/>For a given input text, retrieve relevant chunks of documents efficiently"]
         direction LR
         Q["What is your<br/>refund policy?"] --> TE["Text encoder"]
         TE -- "[0.1, 0.32, ..., 0.28]" --> NN["Nearest neighbor<br/>Search"]
@@ -802,10 +803,10 @@ Có thể. Ví dụ với clustering-based, một điểm gần hơn ở cụm b
 ## Tóm tắt
 
 - **Bài toán:** LLM đa dụng không biết dữ liệu riêng của công ty và sẽ hallucinate. Cần adapt nó bằng tài liệu nội bộ.
-- **Fine-tuning:** huấn luyện tiếp trên tài liệu. Cập nhật toàn bộ tham số thì rất tốn kém, nên dùng **PEFT**. **Adapters** chèn module nhỏ vào mỗi block. **LoRA** thêm nhánh `BAx` song song với `Wx` ở mọi linear layer. Với Qwen2.5-3B, LoRA r=16 chỉ cần huấn luyện **0,12%** tham số.
+- **Fine-tuning:** huấn luyện tiếp trên tài liệu. Cập nhật toàn bộ tham số thì rất tốn kém, nên dùng **PEFT**. **Adapters** chèn module nhỏ vào mỗi block. **LoRA** thêm nhánh `BAx` song song với `Wx` ở các linear layer được chọn (mặc định của `peft` với Qwen là `q_proj`, `v_proj`). Với Qwen2.5-3B, LoRA r=16 chỉ cần huấn luyện **0,12%** tham số.
 - **Prompt engineering:** **few-shot** (đưa ví dụ), **zero-shot** (chỉ dẫn, ép JSON), **CoT** (lập luận từng bước, GSM8K tăng từ 18% lên 57%), **zero-shot CoT** ("Let's think step by step."), **role-specific**. Phần chỉ dẫn nằm trong system prompt, câu hỏi nằm trong user prompt. Nhét hết tài liệu vào prompt sẽ vượt **context window**.
 - **RAG = Retrieval + Generation.** Retrieval là bài toán tìm kiếm.
-- **Xây index:** parsing (Docling, LayoutParser) → chunking (LangChain splitter, `chunk_size`, `chunk_overlap`) → embedding (OpenAI text-embedding-3, CLIP cho ảnh, hoặc sinh caption cho ảnh rồi embed).
+- **Xây index:** parsing (Dedoc, LayoutParser) → chunking (LangChain splitter, `chunk_size`, `chunk_overlap`) → embedding (OpenAI text-embedding-3, CLIP cho ảnh, hoặc sinh caption cho ảnh rồi embed).
 - **Tìm kiếm:** embed câu hỏi bằng cùng encoder → nearest neighbor theo cosine → dùng **ANN** (clustering, tree, LSH) cho quy mô lớn → thư viện Faiss hoặc ScaNN.
 - **Generation:** prompt engineering + LLM. **RAFT** fine-tune LLM để bỏ qua tài liệu gây nhiễu.
 - **Đánh giá:** context relevance (Hit rate, MRR, NDCG, Precision@k), faithfulness (con người, fact-check), answer correctness (BLEU, ROUGE, METEOR).

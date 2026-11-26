@@ -226,7 +226,7 @@ Kết quả tách: `['Un', 'bel', 'iev', 'able', 'Ġtoken', 'ization', 'Ġpowers
 
 - Ký tự `Ġ` biểu diễn **dấu cách** đứng trước token. Tokenizer ánh xạ mỗi byte sang một ký tự Unicode in được, nên khoảng trắng được hiển thị thành `Ġ`.
 - Emoji 🚀 bị tách thành nhiều token. Qua huấn luyện, model học được rằng tổ hợp ID đó mang nghĩa của emoji này.
-- Tokenizer mới hơn (`o200k_base`) tách khác: ví dụ "evable" có thể là một token thay vì hai.
+- Tokenizer mới hơn (`o200k_base`) tách khác: ví dụ "ievable" là một token thay vì hai ("iev" + "able").
 
 ### So sánh tokenizer cũ và mới bằng tiktoken
 
@@ -460,7 +460,7 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 
 MODELS = {"gpt2": "gpt2"}
 tokenizers, models = {}, {}
-device = "cuda" if torch.cuda.is_available() else "mps"   # Mac dùng "mps"
+device = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
 
 for key, mid in MODELS.items():
     tok = AutoTokenizer.from_pretrained(mid)
@@ -492,7 +492,7 @@ for prompt in tests:
 Các dòng quan trọng:
 
 - `MODELS`: từ điển key → tên model trên Hugging Face. Model và tokenizer luôn được tải theo cặp.
-- `device`: dùng `cuda` nếu có GPU NVIDIA, ngược lại dùng `mps` (GPU của Mac).
+- `device`: dùng `cuda` nếu có GPU NVIDIA, `mps` nếu là Mac Apple Silicon, còn lại dùng `cpu`.
 - `tok.pad_token = tok.eos_token`: GPT-2 không có pad token riêng nên dùng tạm token kết thúc.
 - `strategy` quyết định cách chọn token ở mỗi bước:
   - **Greedy** (`do_sample=False`): luôn chọn token có xác suất cao nhất, cho kết quả cố định.
@@ -505,14 +505,14 @@ Kết quả mong đợi: GPT-2 chỉ **viết tiếp** câu, ví dụ "Once upon
 
 ![Phần Try It Yourself của notebook](tai-lieu/03-tu-dung-llm-playground-voi-gpt2/slides/18-86m32s.jpg)
 
-**Tự thử:** sửa danh sách `tests`, đổi chiến lược (`greedy`, `beam`, `top_k`, `top_p`), chỉnh temperature trong khoảng 0.2–2.0 và các ngưỡng k, p. Mình đặc biệt khuyên các bạn so sánh cùng một prompt với `greedy` và `top_p` (0.9).
+**Tự thử:** sửa danh sách `tests`, đổi chiến lược (`greedy`, `top_k`, `top_p`; muốn thử beam search thì tự thêm một nhánh `elif strategy == "beam": gen_args.update(dict(do_sample=False, num_beams=5))`), chỉnh temperature trong khoảng 0.2–2.0 và các ngưỡng k, p. Mình đặc biệt khuyên các bạn so sánh cùng một prompt với `greedy` và `top_p` (0.9).
 
 ### Chọn chiến lược decoding và tham số
 
 ![Khoảng temperature và top-p gợi ý theo từng loại tác vụ](tai-lieu/03-tu-dung-llm-playground-voi-gpt2/slides/30-132m40s.jpg)
 
 - **Đừng dùng greedy trong production:** nó dễ bị lặp vòng.
-- **Top-p** là lựa chọn tốt nhất hiện nay. Ngoài ra còn các kỹ thuật mới như speculative decoding.
+- **Top-p** là lựa chọn tốt nhất hiện nay. Ngoài ra còn speculative decoding, nhưng đó là kỹ thuật tăng tốc inference (model nhỏ đoán trước, model lớn kiểm tra), không phải một cách chọn token khác.
 - Không có con số đúng cho mọi trường hợp. Muốn sáng tạo thì tăng temperature, muốn ổn định thì giảm. Ví dụ, tạo dataset hoặc viết caption cho ảnh nên dùng temperature thấp.
 
 | Tác vụ | Temperature | Top-p | Ghi chú |
@@ -534,7 +534,7 @@ GPT-2 chỉ viết tiếp văn bản. Nó không trò chuyện và không làm t
 - **Từ chối** hoặc trả lời an toàn khi yêu cầu không phù hợp.
 - Giữ một **persona** nhất quán (ví dụ "Assistant") thay vì trôi sang viết tiếp truyện.
 
-Notebook gốc so sánh GPT-2 với Qwen1.5-8B-Chat. Model này chạy được trên Colab có GPU, nhưng quá nặng với laptop thông thường. Nếu chạy trên máy cá nhân, các bạn có thể dùng hai model nhỏ: **Qwen3-0.6B** và **Gemma-3-270M** (Google). Code giống hệt bước 7, chỉ thêm model vào `MODELS` (ví dụ một mục với key `"qwen"`), rồi chạy:
+Notebook gốc so sánh GPT-2 với Qwen1.5-1.8B-Chat (tiêu đề notebook ghi "Qwen1.5-8B", nhưng dòng Qwen1.5 không có cỡ 8B; cỡ gần nhất là 1,8 tỷ tham số). Model này chạy được trên Colab có GPU, nhưng quá nặng với laptop thông thường. Nếu chạy trên máy cá nhân, các bạn có thể dùng hai model nhỏ: **Qwen3-0.6B** và **Gemma-3-270M** (Google). Code giống hệt bước 7, chỉ thêm model vào `MODELS` (ví dụ một mục với key `"qwen"`), rồi chạy:
 
 ```python
 tests = [("Once upon a time", "greedy"), ("What is 2+2?", "top_k"), ("Suggest a party theme.", "top_p")]
@@ -549,8 +549,8 @@ for prompt, strategy in tests:
 Kết quả với Qwen3-0.6B:
 
 - Văn bản mạch lạc hơn GPT-2 rõ rệt.
-- Nhưng đây **không phải bản chat**, nên model vẫn viết tiếp chứ không trả lời. Với greedy, model lặp lại "The number of people who are in the town is 3000…". Với "What is 2+2?", model tự viết thêm các câu đố "Solve this puzzle!".
-- Muốn thấy model trả lời đúng kiểu chat, hãy dùng bản **Instruct/Chat** (ví dụ trên Colab có GPU). Trên Hugging Face, model có chữ `Instruct` trong tên là bản dùng để chat.
+- Nhưng hàm `generate()` đưa prompt thô vào model mà không bọc bằng chat template, nên model vẫn viết tiếp chứ không trả lời. Với greedy, model lặp lại "The number of people who are in the town is 3000…". Với "What is 2+2?", model tự viết thêm các câu đố "Solve this puzzle!".
+- Muốn thấy model trả lời đúng kiểu chat, hãy dùng bản đã post-train và bọc prompt bằng `tok.apply_chat_template(...)`. Cách đặt tên mỗi họ một khác: có họ gắn hậu tố `Instruct`, `Chat` hoặc `-it` cho bản chat, có họ (như Qwen3) để bản chat không hậu tố và gắn `-Base` cho bản base; hãy đọc model card.
 
 ---
 
@@ -617,7 +617,7 @@ Những gì các bạn sẽ quan sát được:
 - **ID ngẫu nhiên ngoài vocabulary:** khi tạo token giả để thử model, ID phải nằm trong `[0, vocab_size)`, nếu không embedding layer sẽ báo lỗi.
 - **Block trả về tuple:** một số phiên bản `transformers` trả về tuple thay vì tensor; lấy phần tử `[0]` như trong code bước 5.
 - **Thiếu pad token:** GPT-2 không có pad token; gán `tok.pad_token = tok.eos_token` trước khi sinh văn bản.
-- **Model quá nặng cho máy:** model 8B (như Qwen1.5-8B-Chat) cần GPU; trên laptop hãy dùng model nhỏ như Qwen3-0.6B hoặc Gemma-3-270M, hoặc chạy trên Colab.
+- **Model quá nặng cho máy:** model cỡ gần 2 tỷ tham số (như Qwen1.5-1.8B-Chat) nên chạy trên GPU; trên laptop hãy dùng model nhỏ như Qwen3-0.6B hoặc Gemma-3-270M, hoặc chạy trên Colab.
 - **Model nhỏ không trả lời câu hỏi:** nếu model chỉ viết tiếp, kiểm tra xem đó có phải bản `Instruct`/`Chat` không.
 - **Model và tokenizer phải đi theo cặp:** luôn tải tokenizer cùng tên với model.
 
@@ -712,7 +712,7 @@ Quy trình vẫn y hệt, chỉ thay tokenizer: một tokenizer khác biến pix
 
 ![LM Arena: bảng xếp hạng Vision Arena](tai-lieu/03-tu-dung-llm-playground-voi-gpt2/slides/27-100m40s.jpg)
 
-Đó là các vision language model, được huấn luyện trên cả token văn bản lẫn token hình ảnh. Gần đây có **Qwen3-VL** (mã nguồn mở). Xem bảng xếp hạng **Vision** trên [LM Arena](https://lmarena.ai) để so sánh model mở và model đóng.
+Đó là các vision language model, được huấn luyện trên cả token văn bản lẫn token hình ảnh. Ví dụ **Qwen3-VL** (mã nguồn mở, phát hành tháng 9/2025). Xem bảng xếp hạng **Vision** trên [Arena](https://arena.ai) (tên cũ: LM Arena) để so sánh model mở và model đóng.
 
 ### Hallucination xảy ra vì sao? Có cách nào giảm?
 

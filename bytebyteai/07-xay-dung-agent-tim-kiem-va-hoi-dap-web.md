@@ -415,7 +415,7 @@ def get_weather(city: str) -> str:
 - `REACT_DOCSTORE`: có document store để tra cứu.
 - `SELF_ASK_WITH_SEARCH`: tách câu hỏi phức tạp thành các câu hỏi đơn giản rồi dùng search.
 
-Các API này đã được đánh dấu deprecated. Bản mới hơn dùng `create_react_agent`, chữ ký khác nhưng bên dưới vẫn là cùng một cơ chế, kiến thức không đổi.
+Các API này đã được đánh dấu deprecated. Từ LangChain 1.0 (tháng 10/2025), API được khuyến nghị là `create_agent` trong `langchain.agents`; `create_react_agent` của LangGraph cũng đã bị deprecated. Chữ ký khác nhưng bên dưới vẫn là cùng một cơ chế, kiến thức không đổi.
 
 ![Agent ReAct với ChatOllama và ZERO_SHOT_REACT_DESCRIPTION](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/18-60m24s.jpg)
 
@@ -692,7 +692,7 @@ System prompt thường **tĩnh**, user prompt là yêu cầu mới nhất. Các
 
 ### Context window là gì?
 
-Khi huấn luyện, model được train trên chuỗi có độ dài cố định, ví dụ 4.096 token. Đó là context length hay context window: độ dài input tối đa model xử lý hiệu quả. Nhiều model hiện nay được train ở khoảng 100.000 token. System prompt, câu hỏi, tool spec, lịch sử chat, và cả các chunk truy hồi được trong RAG (tham số k), tất cả gộp lại thành context đưa vào LLM.
+Khi huấn luyện, model được train trên chuỗi có độ dài cố định, ví dụ 4.096 token. Đó là context length hay context window: độ dài input tối đa model xử lý hiệu quả. Nhiều model hiện nay có context window từ khoảng 100.000 đến hơn 1 triệu token. System prompt, câu hỏi, tool spec, lịch sử chat, và cả các chunk truy hồi được trong RAG (tham số k), tất cả gộp lại thành context đưa vào LLM.
 
 ### Có hàng nghìn tool thì system prompt có quá dài không?
 
@@ -712,15 +712,15 @@ flowchart LR
     subgraph S3["3#46; Introduce tools (MCP servers) to your LLM"]
         direction TB
         L["LLM"] <---> SW["Software"]
-        SW <---> J1["<div style='text-align:left'>#quot;mcpServers#quot;: {<br/>&nbsp;&nbsp;#quot;github#quot;: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;command#quot;: #quot;npx#quot;,<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;args#quot;: [#quot;-y#quot;, #quot;@modelcontextprotocol/server-github#quot;],<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;env#quot;: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#quot;GITHUB_TOKEN#quot;: #quot;#lt;YOUR_TOKEN#gt;#quot;<br/>&nbsp;&nbsp;&nbsp;&nbsp;}<br/>&nbsp;&nbsp;}<br/>}</div><i>servers.json</i>"]
+        SW <---> J1["<div style='text-align:left'>#quot;mcpServers#quot;: {<br/>&nbsp;&nbsp;#quot;github#quot;: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;command#quot;: #quot;npx#quot;,<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;args#quot;: [#quot;-y#quot;, #quot;@modelcontextprotocol/server-github#quot;],<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;env#quot;: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#quot;GITHUB_PERSONAL_ACCESS_TOKEN#quot;: #quot;#lt;YOUR_TOKEN#gt;#quot;<br/>&nbsp;&nbsp;&nbsp;&nbsp;}<br/>&nbsp;&nbsp;}<br/>}</div><i>servers.json</i>"]
     end
     subgraph S4["4#46; Easily add, remove, or update tools"]
-        J2["<div style='text-align:left'>#quot;mcpServers#quot;: {<br/>&nbsp;&nbsp;#quot;github#quot;: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;command#quot;: #quot;npx#quot;,<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;args#quot;: [#quot;-y#quot;, #quot;@modelcontextprotocol/server-github#quot;],<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;env#quot;: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#quot;GITHUB_TOKEN#quot;: #quot;#lt;YOUR_TOKEN#gt;#quot;<br/>&nbsp;&nbsp;&nbsp;&nbsp;}<br/>&nbsp;&nbsp;}<br/>&nbsp;&nbsp;#quot;slack#quot;: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;...<br/>&nbsp;&nbsp;}<br/>&nbsp;&nbsp;#quot;get_weather#quot;: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;...<br/>&nbsp;&nbsp;}<br/>}</div><i>servers.json</i>"]
+        J2["<div style='text-align:left'>#quot;mcpServers#quot;: {<br/>&nbsp;&nbsp;#quot;github#quot;: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;command#quot;: #quot;npx#quot;,<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;args#quot;: [#quot;-y#quot;, #quot;@modelcontextprotocol/server-github#quot;],<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;env#quot;: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#quot;GITHUB_PERSONAL_ACCESS_TOKEN#quot;: #quot;#lt;YOUR_TOKEN#gt;#quot;<br/>&nbsp;&nbsp;&nbsp;&nbsp;}<br/>&nbsp;&nbsp;},<br/>&nbsp;&nbsp;#quot;slack#quot;: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;...<br/>&nbsp;&nbsp;},<br/>&nbsp;&nbsp;#quot;get_weather#quot;: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;...<br/>&nbsp;&nbsp;}<br/>}</div><i>servers.json</i>"]
     end
     S3 ~~~ S4
 ```
 
-Dù dùng MCP thì cuối cùng vẫn có một file cấu hình như `servers.json`, và luôn phải có cách cho LLM biết có những hàm nào, mô tả ra sao; nếu không, LLM chỉ đoán được từ tên. Việc các bạn phải làm tuỳ vai trò:
+Dù dùng MCP thì cuối cùng vẫn có một file cấu hình như `servers.json`, và luôn phải có cách cho LLM biết có những hàm nào, mô tả ra sao; nếu không, LLM chỉ đoán được từ tên. Cấu hình trong sơ đồ chỉ để minh hoạ: gói `@modelcontextprotocol/server-github` đã bị deprecated, server GitHub chính thức hiện là `github/github-mcp-server`. Việc các bạn phải làm tuỳ vai trò:
 
 - **Người dùng AI:** vào trang của MCP server, xem cần thêm gì vào file JSON, thêm vào là xong. MCP client tự lo phần còn lại. Đó là sức mạnh của MCP.
 - **Người xây AI:** nếu tự làm tool thì phải tự viết mô tả. Nếu dùng MCP server có sẵn nhưng cần tuỳ biến thì phải sửa code của nó.
@@ -811,6 +811,8 @@ async with stdio_client(server_params) as (read, write):
 ```
 
 Chỉ cần `load_mcp_tools` để biến các method của MCP server thành tool, rồi tạo ReAct agent với các tool đó như trước.
+
+> **Cập nhật (11/2026):** đoạn code trên theo README tại thời điểm ghi hình. README hiện tại của `langchain-mcp-adapters` dùng `from langchain.agents import create_agent` và `agent = create_agent("openai:gpt-4.1", tools)`, vì `langgraph.prebuilt.create_react_agent` đã bị deprecated từ LangGraph 1.0.
 
 ### Ưu tiên nguồn đáng tin (như AccuWeather) thế nào?
 

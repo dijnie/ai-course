@@ -148,7 +148,7 @@ flowchart LR
 
 ### Thứ tự học nên theo
 
-1. Đọc lướt project của tuần trước để biết có những phần nào và cần đạt được gì.
+1. Đọc lướt project của tuần đó trước, để biết có những phần nào và cần đạt được gì.
 2. Học phần guided learning với các câu hỏi đó trong đầu.
 3. Quay lại làm project khi thấy đã đủ tự tin với chủ đề. Học lý thuyết và làm project song song cũng hoàn toàn được.
 4. Xem deep dive để đối chiếu cách làm của các bạn với lời giải, và hiểu những chỗ còn kẹt.

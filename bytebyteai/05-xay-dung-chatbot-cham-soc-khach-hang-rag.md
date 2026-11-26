@@ -252,7 +252,7 @@ print(chunks[0])
 
 Kết quả mong đợi: 42 chunk.
 
-`RecursiveCharacterTextSplitter` là cách chia đơn giản nhất, theo số ký tự. Trang *Text splitters* của LangChain có các cách chia thông minh hơn, theo cấu trúc hoặc ý nghĩa logic của văn bản.
+`RecursiveCharacterTextSplitter` là một cách chia đơn giản: nó thử tách lần lượt theo đoạn (`\n\n`), dòng (`\n`), dấu cách rồi mới đến từng ký tự, sao cho mỗi chunk không vượt quá `chunk_size` ký tự. Trang *Text splitters* của LangChain có các cách chia thông minh hơn, theo cấu trúc hoặc ý nghĩa logic của văn bản.
 
 ## Bước 5: Sinh embedding
 
@@ -282,7 +282,7 @@ embeddings = SentenceTransformerEmbeddings(model_name="thenlper/gte-small")   # 
 print(embeddings)   # có max_seq_length = 512
 ```
 
-- `max_seq_length = 512` chính là context window của embedding model. Input dài hơn 512 token sẽ không được xử lý hiệu quả. Các chunk 300 ký tự của ta đủ ngắn.
+- `max_seq_length = 512` chính là context window của embedding model. Input dài hơn 512 token sẽ bị cắt bớt (truncate): phần vượt quá không được đưa vào embedding. Các chunk 300 ký tự của ta đủ ngắn.
 - Nên để việc load model ở một cell riêng, để không phải load lại mỗi lần chạy các cell phía sau.
 
 ![Thử embed: vector có 384 chiều](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/10-34m48s.jpg)
@@ -308,7 +308,7 @@ Về lý thuyết, các bạn có thể lặp qua từng chunk và gọi `embed_
 
 ### FAISS và các thư viện ANN
 
-Theo tài liệu `langchain_community.vectorstores.faiss.FAISS`, `FAISS.from_documents(docs, embedding)` nhận list document và embedding model, rồi trả về một vector database. Bên trong, FAISS dùng các cấu trúc dữ liệu chuyên dụng cho tìm kiếm láng giềng gần đúng (ANN), nên kể cả khi có hàng triệu chunk và embedding model lớn hơn nhiều, việc tìm kiếm vẫn tương đối nhanh.
+Theo tài liệu `langchain_community.vectorstores.faiss.FAISS`, `FAISS.from_documents(docs, embedding)` nhận list document và embedding model, rồi trả về một vector database. Thư viện FAISS có các cấu trúc dữ liệu chuyên dụng cho tìm kiếm láng giềng gần đúng (ANN) như IVF hay HNSW, nên kể cả khi có hàng triệu chunk và embedding model lớn hơn nhiều, việc tìm kiếm vẫn tương đối nhanh. Lưu ý: `FAISS.from_documents` của LangChain mặc định tạo index phẳng `IndexFlatL2`, tức so sánh chính xác với mọi vector theo khoảng cách Euclid; với 42 chunk thì như vậy là đủ, còn muốn dùng ANN thì phải tự tạo index tương ứng.
 
 FAISS không phải lựa chọn duy nhất. Google có **ScaNN** (Scalable Nearest Neighbors) làm cùng việc.
 
@@ -493,7 +493,7 @@ chain = ConversationalRetrievalChain.from_llm(
 - `return_source_documents=True` yêu cầu chain trả về các tài liệu đã truy hồi, phục vụ việc trích dẫn và debug.
 - Chain tự biết đưa các chunk truy hồi được vào `{context}` và câu hỏi vào `{question}`; logic này nằm trong class `ConversationalRetrievalChain` (chi tiết xem tài liệu của thư viện). Với `k=8`, `{context}` chính là 8 chunk giống câu hỏi nhất.
 
-Các API này có thể bị deprecate và thay bằng cách mới theo thời gian, nhưng nếu các bạn giữ đúng môi trường conda với phiên bản đã cố định thì code vẫn chạy.
+Các API này đã bị deprecate: từ LangChain 1.0 (tháng 10/2025), `ConversationalRetrievalChain` và các import kiểu `langchain.chains`, `langchain.llms` được chuyển sang gói `langchain-classic`, còn cách mới là LCEL/LangGraph, nhưng nếu các bạn giữ đúng môi trường conda với phiên bản đã cố định thì code vẫn chạy.
 
 ### Kiểm thử với 3 câu hỏi
 
@@ -524,7 +524,7 @@ for q in test_questions:
 Đừng chỉ nhìn xem chatbot "có trả lời"; hãy so với tài liệu gốc:
 
 - **Refund:** model mở đầu đúng như system prompt yêu cầu ("based on the provided context"). Tài liệu ghi 30 ngày kể từ khi giao hàng để hoàn tiền hoặc đổi size miễn phí, nhưng model nói hoàn tiền cho hàng lỗi "within 12 days of delivery", và ở lần chạy khác còn nói "3-day return window". Đó là **hallucination**.
-- **Delivery:** khá ổn, có thời gian giao và cách theo dõi đơn.
+- **Delivery:** tạm ổn, có thời gian giao và cách theo dõi đơn. Tuy vậy con số "approximately 7.95 days" trong câu trả lời trông đáng ngờ; hãy mở PDF chính sách giao hàng để đối chiếu.
 - **Contact:** đúng giờ live chat 08:00–18:00 MT và email `logistics@everstorm.example`. Số điện thoại gần đúng nhưng sai vài chữ số so với tài liệu (+1 (406) 555-0199).
 
 Đây là giới hạn của model 1B. Với model từ 8B trở lên (ví dụ Llama 8B), các lỗi hiển nhiên như sai email hay số điện thoại với câu hỏi đơn giản gần như biến mất.
@@ -726,7 +726,7 @@ Chỉ dùng text thường không đủ. Mỗi công ty làm khác nhau: Pintere
 
 ![LMArena: cột license của từng model](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/32-111m12s.jpg)
 
-Tuỳ license. Có model open-weight không cho phép dùng thương mại, khi đó không được dùng để làm sản phẩm có doanh thu. Bảng xếp hạng LMArena có cột license (Proprietary, Apache 2.0, MIT…) để các bạn tra nhanh. Ở công ty, bộ phận pháp lý thường là nơi quyết định model nào được dùng.
+Tuỳ license. Có model open-weight không cho phép dùng thương mại, khi đó không được dùng để làm sản phẩm có doanh thu. Bảng xếp hạng LMArena (đổi tên thành Arena từ tháng 1/2026, địa chỉ arena.ai) có cột license (Proprietary, Apache 2.0, MIT…) để các bạn tra nhanh. Ở công ty, bộ phận pháp lý thường là nơi quyết định model nào được dùng.
 
 ## Tóm tắt
 

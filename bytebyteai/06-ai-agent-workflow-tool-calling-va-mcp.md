@@ -37,7 +37,7 @@ Sau bài này, các bạn sẽ:
 
 - Kiến thức của tuần 1 và 2: LLM sinh token thế nào, system prompt và user prompt, prompt engineering, RAG.
 - Python cơ bản (hàm, type hints, docstring) để đọc các đoạn code minh hoạ.
-- Nếu các bạn muốn tự chạy lại các ví dụ về tool calling, chỉ cần một playground LLM bất kỳ cho phép sửa system prompt, max tokens và temperature. Các ví dụ trong bài dùng playground của **Hyperbolic** với các model Llama.
+- Nếu các bạn muốn tự chạy lại các ví dụ về tool calling, chỉ cần một playground LLM bất kỳ cho phép sửa system prompt, max tokens và temperature. Các ví dụ trong bài dùng playground của **Hyperbolic** với các model Llama (tại thời điểm ghi hình, năm 2025). Nếu playground không còn các model này, các bạn dùng nhà cung cấp khác hoặc chạy model cục bộ bằng Ollama đều được.
 
 ---
 
@@ -94,14 +94,14 @@ So sánh hai yêu cầu:
 | Legal agents | Tự động nghiên cứu, soạn thảo, phân tích pháp lý | Harvey |
 | AI sales agents | Tự động bán hàng: tìm khách tiềm năng, khôi phục lead… | 11x |
 | Phone agents | Tự động xử lý cuộc gọi với khách hàng từ đầu đến cuối | Bland |
-| Computer-using agents | Dùng máy tính và trình duyệt để hoàn thành nhiệm vụ | OpenAI Operator |
+| Computer-using agents | Dùng máy tính và trình duyệt để hoàn thành nhiệm vụ | OpenAI Operator (nay gộp vào ChatGPT agent) |
 | Coding agents | Tự động làm các tác vụ phát triển phần mềm | OpenAI Codex |
 | Agent đa dụng | Làm các nhiệm vụ phức tạp bất kỳ | OpenAI agent (agent mode của ChatGPT) |
 
 Ba sản phẩm của OpenAI minh hoạ rõ agent làm được gì:
 
 - **Codex:** kết nối với codebase hoặc Git repo, các bạn mô tả một task ("có bug ở nhánh này, tìm và sửa giúp") và agent lo toàn bộ quy trình, có thể gửi cả pull request.
-- **Operator:** agent dùng trình duyệt riêng, tự mở web, tìm kiếm, quyết định vào thêm trang nào, rồi chia sẻ kết quả.
+- **Operator** (bản độc lập đã ngừng từ tháng 8/2025, chức năng được gộp vào ChatGPT agent): agent dùng trình duyệt riêng, tự mở web, tìm kiếm, quyết định vào thêm trang nào, rồi chia sẻ kết quả.
 - **Agent mode** của ChatGPT: hỏi bất kỳ điều gì, agent tự lập kế hoạch, tìm web, dùng nhiều tool. Thường mất vài phút đến 10–20 phút hoặc hơn.
 
 ![Kết quả agent mode: khách sạn 5 sao ở Bora Bora và chuyến bay từ San Francisco](tai-lieu/06-ai-agent-workflow-tool-calling-va-mcp/slides/05-09m12s.jpg)
@@ -218,7 +218,7 @@ flowchart LR
 config:
   flowchart:
     wrappingWidth: 800
-title: Differet levels of agency
+title: Different levels of agency
 ---
 flowchart TB
     T["Agents have autonomy. LLMs don't.<br/>Agentic systems can have different levels of agency:"]
@@ -254,7 +254,7 @@ flowchart LR
     A2["How is the weather today<br/>in San Francisco? It"] --> B2["LLM"] --> C2["is"]
     A3["How is the weather today<br/>in San Francisco? It is"] --> B3["LLM"] --> C3["sunny"]
     A4["How is the weather today<br/>in San Francisco? It is<br/>sunny"] --> B4["LLM"] --> C4["."]
-    A5["How is the weather today<br/>in San Francisco? It is<br/>sunny"] --> B5["LLM"] --> C5["#lt;EOS#gt;"]
+    A5["How is the weather today<br/>in San Francisco? It is<br/>sunny."] --> B5["LLM"] --> C5["#lt;EOS#gt;"]
     classDef llm fill:#b2f2bb,stroke:#333
     classDef plain fill:none,stroke:none
     class B1,B2,B3,B4,B5 llm
@@ -1111,14 +1111,14 @@ flowchart RL
 
 **Trước MCP:** N công ty, M dịch vụ/API (Slack, Google Drive, database nội bộ…) → tổng cộng **N × M** tích hợp, mỗi mũi tên là một wrapper phải tự viết.
 
-**MCP** do Anthropic giới thiệu ngày 25/11/2024, theo định nghĩa của họ là *"a universal, open standard for connecting AI systems with data sources"*: một chuẩn mở, một giao thức để nối hệ thống AI (bên trái) với nguồn dữ liệu và tool (bên phải). Khác với auto-formatting, MCP chuẩn hoá ở **mức tích hợp**.
+**MCP** do Anthropic giới thiệu ngày 25/11/2024 (từ tháng 12/2025 được chuyển giao cho Agentic AI Foundation thuộc Linux Foundation quản lý), theo định nghĩa của họ là *"a universal, open standard for connecting AI systems with data sources"*: một chuẩn mở, một giao thức để nối hệ thống AI (bên trái) với nguồn dữ liệu và tool (bên phải). Khác với auto-formatting, MCP chuẩn hoá ở **mức tích hợp**.
 
 ```mermaid
 ---
 config:
   flowchart:
     wrappingWidth: 800
-title: "Create MCP Servers and MCP Clinets"
+title: "Create MCP Servers and MCP Clients"
 ---
 flowchart LR
     C["Company 1<br/>Tools"] --> MC["MCP<br/>Client"]
@@ -1185,8 +1185,8 @@ Hình trên là một cách hình dung mình thấy rất dễ nhớ: một bên
 
 **Quy trình dùng MCP:**
 
-1. **Remote MCP servers:** các server do nhà cung cấp phát triển sẵn (Slack, Git, Google Drive…).
-2. **Local MCP servers:** tự viết server theo cùng giao thức để nối database nội bộ (ví dụ trả lời "đơn hàng của tôi đâu?" cho cửa hàng bán lẻ).
+1. **Server có sẵn:** các server do nhà cung cấp hoặc cộng đồng phát triển sẵn (Slack, Git, Google Drive…). Chúng có thể chạy **local** (tiến trình trên máy mình, nói chuyện qua stdio, như ví dụ `npx` bên dưới) hoặc **remote** (nhà cung cấp tự host, kết nối qua HTTP).
+2. **Server tự viết:** tự viết server theo cùng giao thức để nối database nội bộ (ví dụ trả lời "đơn hàng của tôi đâu?" cho cửa hàng bán lẻ).
 3. **Giới thiệu tool (MCP servers) cho LLM** bằng một file cấu hình:
 
 ```mermaid
@@ -1198,7 +1198,7 @@ title: "3. Introduce tools (MCP servers) to your LLM"
 ---
 flowchart TB
     L["LLM"] <--> SW["Software"]
-    SW <--> J["#quot;mcpServers#quot;: {<br/>#nbsp;#nbsp;#quot;github#quot;: {<br/>#nbsp;#nbsp;#nbsp;#nbsp;#quot;command#quot;: #quot;npx#quot;,<br/>#nbsp;#nbsp;#nbsp;#nbsp;#quot;args#quot;: [#quot;-y#quot;, #quot;@modelcontextprotocol/server-github#quot;],<br/>#nbsp;#nbsp;#nbsp;#nbsp;#quot;env#quot;: {<br/>#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#quot;GITHUB_TOKEN#quot;: #quot;#lt;YOUR_TOKEN#gt;#quot;<br/>#nbsp;#nbsp;#nbsp;#nbsp;}<br/>#nbsp;#nbsp;}<br/>}"]
+    SW <--> J["#quot;mcpServers#quot;: {<br/>#nbsp;#nbsp;#quot;github#quot;: {<br/>#nbsp;#nbsp;#nbsp;#nbsp;#quot;command#quot;: #quot;npx#quot;,<br/>#nbsp;#nbsp;#nbsp;#nbsp;#quot;args#quot;: [#quot;-y#quot;, #quot;@modelcontextprotocol/server-github#quot;],<br/>#nbsp;#nbsp;#nbsp;#nbsp;#quot;env#quot;: {<br/>#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#nbsp;#quot;GITHUB_PERSONAL_ACCESS_TOKEN#quot;: #quot;#lt;YOUR_TOKEN#gt;#quot;<br/>#nbsp;#nbsp;#nbsp;#nbsp;}<br/>#nbsp;#nbsp;}<br/>}"]
     J ~~~ JN["servers.json"]
     style JN fill:none,stroke:none
     style J fill:none,stroke:#333,text-align:left
@@ -1212,11 +1212,13 @@ flowchart TB
     "command": "npx",
     "args": ["-y", "@modelcontextprotocol/server-github"],
     "env": {
-      "GITHUB_TOKEN": "<YOUR_TOKEN>"
+      "GITHUB_PERSONAL_ACCESS_TOKEN": "<YOUR_TOKEN>"
     }
   }
 }
 ```
+
+> **Lưu ý:** gói `@modelcontextprotocol/server-github` trong ví dụ đã ngừng phát triển từ năm 2025; server GitHub chính thức hiện nằm ở `github/github-mcp-server`. Cấu trúc file cấu hình vẫn như trên.
 
 Phần mềm chỉ cần viết một lần để biết đọc `servers.json`. Khi LLM sinh token gọi tool, phần mềm tìm MCP server tương ứng, gửi request, nhận response, đưa lại cho LLM và tiếp tục sinh.
 
@@ -1269,6 +1271,7 @@ Theo hướng dẫn "How to do tool/function calling" của LangChain: định n
 ```python
 from langchain.chat_models import init_chat_model
 
+# Lưu ý: gemini-2.0-flash đã ngừng từ tháng 6/2026; hãy thay bằng model Flash hiện hành của Gemini API
 llm = init_chat_model("gemini-2.0-flash", model_provider="google_genai")
 llm_with_tools = llm.bind_tools(tools)
 ```
@@ -1277,7 +1280,7 @@ llm_with_tools = llm.bind_tools(tools)
 
 ![Bảng search tool có sẵn trong LangChain](tai-lieu/06-ai-agent-workflow-tool-calling-va-mcp/slides/50-107m12s.jpg)
 
-LangChain còn có sẵn rất nhiều tool tích hợp chỉ cần đổi vài dòng: search (Bing, Brave, DuckDuckGo, Exa, Google Search, Google Serper, Jina, Mojeek, SearchApi, SearxNG, SerpAPI…, có loại miễn phí, có loại trả phí hoặc có hạn mức miễn phí), code interpreter, productivity tools (GitHub, Gmail, Jira, Office365…).
+LangChain còn có sẵn rất nhiều tool tích hợp chỉ cần đổi vài dòng: search (Brave, DuckDuckGo, Exa, Google Search, Google Serper, Jina, Mojeek, SearchApi, SearxNG, SerpAPI…, có loại miễn phí, có loại trả phí hoặc có hạn mức miễn phí), code interpreter, productivity tools (GitHub, Gmail, Jira, Office365…).
 
 ---
 
@@ -1424,7 +1427,7 @@ Action :
 }
 ```
 
-Module action parse và chạy tool, output đi vào observation. Observation (gồm thought, action và kết quả thật của tool) được đưa lại cho module think để quyết định cần thêm bước hay đã đủ để trả lời. Code mẫu tham khảo: `github.com/anthropics/anthropic-cookbook/tree/main/patterns/agents`.
+Module action parse và chạy tool, output đi vào observation. Observation (gồm thought, action và kết quả thật của tool) được đưa lại cho module think để quyết định cần thêm bước hay đã đủ để trả lời. Code mẫu tham khảo: `github.com/anthropics/claude-cookbooks/tree/main/patterns/agents` (repo trước đây tên là `anthropic-cookbook`).
 
 ![Think: các loại suy nghĩ](tai-lieu/06-ai-agent-workflow-tool-calling-va-mcp/slides/56-114m24s.jpg)
 
@@ -1536,7 +1539,7 @@ config:
 title: "Workflows vs. Multi-step agents"
 ---
 flowchart LR
-    P["Predictibality"] --- PD["workflows offer predictability and consistency for well-<br/>defined tasks, whereas agents are the better option when<br/>flexibility and model-driven decision-making are needed at<br/>scale."]
+    P["Predictability"] --- PD["workflows offer predictability and consistency for well-<br/>defined tasks, whereas agents are the better option when<br/>flexibility and model-driven decision-making are needed at<br/>scale."]
     A["Adaptability"] --- AD["Agents can adapt to new situations, like answering a<br/>customer's unique question. Workflows are rigid, better for<br/>repeating the same process, like scheduling maintenance."]
     U["agents vs workflow: https://huggingface.co/blog/VirtualOasis/agents-vs-workflows-en"]
     classDef plain fill:none,stroke:none
@@ -1675,7 +1678,7 @@ Multi-agent cho agency cao nhất nhưng khó làm. Các lab lớn xây chúng r
 
 ![Agent2Agent (A2A): giao thức mở để các agent giao tiếp](tai-lieu/06-ai-agent-workflow-tool-calling-va-mcp/slides/69-139m04s.jpg)
 
-Giống như tool cần MCP, các agent cũng cần một giao thức chuẩn để giao tiếp với nhau. **Agent2Agent (A2A)** là *giao thức mở cho phép các AI agent (bất kể ai xây) giao tiếp với nhau*, do Google công bố. Hình "How A2A works" có client agent, remote agent, và các khối secure collaboration, task and state management, user experience negotiation, capability discovery. Giao thức có nhiều đối tác cùng đóng góp.
+Giống như tool cần MCP, các agent cũng cần một giao thức chuẩn để giao tiếp với nhau. **Agent2Agent (A2A)** là *giao thức mở cho phép các AI agent (bất kể ai xây) giao tiếp với nhau*, do Google công bố (từ tháng 6/2025 đã được chuyển cho Linux Foundation quản lý). Hình "How A2A works" có client agent, remote agent, và các khối secure collaboration, task and state management, user experience negotiation, capability discovery. Giao thức có nhiều đối tác cùng đóng góp.
 
 ![Bài công bố Agent2Agent Protocol của Google](tai-lieu/06-ai-agent-workflow-tool-calling-va-mcp/slides/70-139m36s.jpg)
 

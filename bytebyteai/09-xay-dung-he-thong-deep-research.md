@@ -607,7 +607,7 @@ print(tree_of_thought("hit", "cog", vocab))   # one candidate solution: ['hit', 
 
 ### Ví dụ 2: ToT tổng quát dùng LLM
 
-Giờ áp dụng cùng cấu trúc cho một câu hỏi mở: *"Design a plan for a weekend science workshop for 12-yeas-old."* Cây có độ sâu 2, độ rộng 2. Ta cần hai hàm dùng LLM: một hàm **mở rộng** và một hàm **chấm điểm**.
+Giờ áp dụng cùng cấu trúc cho một câu hỏi mở: *"Design a plan for a weekend science workshop for 12-yeas-old."* ("yeas" là lỗi gõ của "years" trong notebook gốc, giữ nguyên để khớp code.) Cây có độ sâu 2, độ rộng 2. Ta cần hai hàm dùng LLM: một hàm **mở rộng** và một hàm **chấm điểm**.
 
 ![propose_thoughts: LLM đề xuất k suy nghĩ tiếp theo](tai-lieu/09-xay-dung-he-thong-deep-research/slides/25-74m00s.jpg)
 
@@ -636,7 +636,7 @@ def propose_thoughts(question, state, k=2):
     return [c.message.content.strip() for c in r.choices]
 ```
 
-`propose_thoughts` là bước **mở rộng**: cho câu hỏi và trạng thái hiện tại, đề xuất tối đa k suy nghĩ tiếp theo. Tham số `n=k` xin k câu trả lời trong một lời gọi, và temperature 0.9 để các đề xuất khác nhau. "Một suy nghĩ" nghĩa là gì thì để LLM tự quyết, và phần lớn thời gian nó làm khá ổn.
+`propose_thoughts` là bước **mở rộng**: cho câu hỏi và trạng thái hiện tại, đề xuất tối đa k suy nghĩ tiếp theo. Tham số `n=k` xin k câu trả lời trong một lời gọi, và temperature 0.9 để các đề xuất khác nhau. Lưu ý: endpoint tương thích OpenAI của Ollama không hỗ trợ `n` và chỉ trả về một lựa chọn; muốn có đủ k đề xuất khi chạy qua Ollama, hãy gọi model k lần trong một vòng lặp (`for _ in range(k)`) rồi gom kết quả. "Một suy nghĩ" nghĩa là gì thì để LLM tự quyết, và phần lớn thời gian nó làm khá ổn.
 
 ![score_state: LLM chấm từ 1 đến 10, có giá trị dự phòng 5](tai-lieu/09-xay-dung-he-thong-deep-research/slides/26-117m44s.jpg)
 
@@ -984,7 +984,7 @@ Với câu hỏi mở (triết học, lịch sử…), model được kỳ vọn
 
 ![Tiktokenizer: hội thoại có system, user, assistant, user](tai-lieu/09-xay-dung-he-thong-deep-research/slides/45-154m40s.jpg)
 
-Vì model không có trí nhớ giữa các lời gọi: nó chỉ thấy những gì nằm trong context. Trong ChatGPT, mỗi lượt hỏi đều được định dạng thành user prompt, và cả lịch sử được gửi lại. Nếu các bạn nhập vào Tiktokenizer chuỗi system "You are a helpful assistant", user "What is your name?", assistant "My name is chatgpt", user "why chatgpt?". thì sẽ thấy model nhận **toàn bộ** chuỗi đó, kể cả câu hỏi ban đầu; đó là cách giữ lịch sử hội thoại. Sequential revision cũng vậy: thiếu câu hỏi gốc, model không biết bản nháp đang trả lời cho câu nào nên không sửa đúng hướng được.
+Vì model không có trí nhớ giữa các lời gọi: nó chỉ thấy những gì nằm trong context. Trong ChatGPT, mỗi lượt hỏi đều được định dạng thành user prompt, và cả lịch sử được gửi lại. Nếu các bạn nhập vào Tiktokenizer chuỗi system "You are a helpful assistant", user "What is your name?", assistant "My name is chatgpt", user "why chatgpt?" thì sẽ thấy model nhận **toàn bộ** chuỗi đó, kể cả câu hỏi ban đầu; đó là cách giữ lịch sử hội thoại. Sequential revision cũng vậy: thiếu câu hỏi gốc, model không biết bản nháp đang trả lời cho câu nào nên không sửa đúng hướng được.
 
 ### Muốn tự huấn luyện model thì quy trình thế nào?
 
