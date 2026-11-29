@@ -1,6 +1,4 @@
-# Vibe Coding 2026
 
-Khoá học dành cho người đã biết lập trình và muốn giao cho AI một phần công việc trên dự án thật. Các bạn bắt đầu bằng một model chạy trên máy, sau đó giao cho agent viết tính năng, đọc diff, chạy thử và quyết định thay đổi nào đủ tốt để đưa vào Git. Dự án Mini Social ở Bài 7–8 nối các kỹ năng đó lại, từ giao diện dùng dữ liệu mẫu đến backend có database riêng.
 
 ## Lộ trình 11 bài
 
@@ -17,11 +15,3 @@ Khoá học dành cho người đã biết lập trình và muốn giao cho AI m
 | 08 | [Skills, subagent và hooks trong Claude Code](08-claude-code-skills-subagent-hooks.md) | Mở rộng Mini Social, giao việc review cho subagent, rồi dựng backend NestJS kết nối MySQL. |
 | 09 | [Spec-driven development với GitHub Spec Kit](09-spec-driven-development-voi-spec-kit.md) | Viết đặc tả cho trang flash sale và lần từ tiêu chí nghiệm thu đến task, code và kết quả chạy thử. |
 | 10 | [Tổng kết qua POC trợ lý chăm sóc khách hàng](10-tong-ket-poc-va-kinh-nghiem.md) | Dựng bản thử nghiệm để nhân viên đối chiếu gợi ý với một tình huống đã xử lý và tự quyết định câu trả lời. |
-
-## Cách học
-
-Bắt đầu với Git, một editor và một thư mục thực hành. Bài 1 hướng dẫn chạy model cục bộ. Tới bài nào cần tài khoản, API key hoặc database, mục **Chuẩn bị** của bài đó ghi rõ. Khi tính chi phí cho dự án của mình, dùng số token đã đo và bảng giá của đúng model. Các ví dụ trong khoá lấy mốc tháng 11/2026.
-
-Nếu đang làm trên repo có sẵn, các bạn có thể bắt đầu ở Bài 3 và thử giao cho agent một thay đổi nhỏ mà mình biết cách kiểm tra. Nếu muốn làm trọn Mini Social, hãy giữ lại repo sau Bài 7. Bài 8 dùng tiếp chính thư mục `frontend/`, kế hoạch trong `docs/social-plan.md` và rule trong `.claude/rules/frontend.md`. Bài 6 có thể học riêng sau khi đã hiểu tool calling, MCP và quyền truy cập.
-
-Cuối khoá, chọn một tính năng nhỏ trong công việc của các bạn. Lưu yêu cầu ban đầu, commit triển khai và một tình huống chạy thử mà người khác có thể lặp lại. Ba thứ đó giúp các bạn giải thích được mình giao gì cho agent, agent đã sửa gì và dựa vào đâu để chấp nhận kết quả.
