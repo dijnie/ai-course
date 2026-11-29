@@ -1,0 +1,1195 @@
+0:37 &#7900; hello em anh may check ch�t x�u nha. N�y kh�ng n�y gi&#7901; kh�ng c� ai h&#7871;t
+0:49 r&#7891;i. C&#7843;m &#417;n nh�. &#272;&#7875;
+0:55 &#273;&#7875; x�u &#273; m&#7903; c�i record l�n c�i &#273;�. C�i v&#7873; &#273;&#7907;i m&#7897;t ch�t x�u nha.
+1:22 H�m nay l&#7899;p v&#7845;n qu� ta. R&#7891;i ok. &#7900; hello m&#7885;i ng&#432;&#7901;i ha. M�nh xem
+1:34 m�n h�nh r&#7891;i. C�c b&#7841;n &#273;� nh&#7853;n &#273;&#432;&#7907;c m�n h�nh c&#7911;a m�nh ch&#432;a &#7841;? Cho m�nh xin c�i
+1:37 reaction nh�. R&#7891;i ok. Th� h�m nay � theo l&#7883;ch tr�nh
+1:44 th� &#273;�y l� kh�a CA02 l� kh�a tr&#432;&#7899;c c&#7911;a ch�ng ta &#273;� c�c b&#7841;n. Do l� c�i n&#7897;i dung
+1:49 n�y n� do th&#7857;ng minus b�y gi&#7901; n� t&#7889;n ti&#7873;n �. Nh&#432; h�m tr&#432;&#7899;c th� m�nh c&#361;ng b&#7887;
+1:54 qua &#273;� r&#7891;i ha. M�nh ch&#7881; n�i s&#417; v&#7899;i c�i Zenpark th�i m� d&#7843; n�y Zenpark c&#361;ng
+1:58 kh�ng ok l&#7855;m n&#7919;a. &#7900; th� l&#7869; ra th� h�m nay ch�ng ta s&#7869; &#273;&#7871;n c�i bu&#7893;i t&#7889;i &#432;u v&#7873;
+2:04 contex. H�m tr&#432;&#7899;c l� m�nh l�m t&#7889;i &#432;u contact cho c�c b&#7841;n r&#7891;i �. &#272;� ch�nh l�
+2:07 c�i bu&#7893;i t&#7889;i &#432;u contax c&#417; b&#7843;n. Sau &#273;� th� s&#7869; l� c�i bu&#7893;i li�n quan t&#7899;i ki&#7871;n
+2:13 tr�c. Th&#7853;t ra th� ki&#7871;n tr�c th� n� kh�ng c� li�n quan g� t&#7899;i c�i kh�a AI &#273;�u c�c
+2:16 b&#7841;n. Nh&#432;ng m� n� c� hai l� do. &#272;� l� th&#7913; nh&#7845;t &#7901; n� li�n quan tr&#7921;c ti&#7871;p &#273;&#7871;n c�i
+2:22 ph&#7847;n m� AI n� hi&#7879;u qu&#7843;. T&#7913;c l� khi m� ch�ng ta l�m ki&#7871;n tr�c hi&#7879;u qu&#7843; th� b&#7843;n
+2:25 th�n l� AI n� c&#361;ng n� c&#361;ng s&#7869; t&#7889;t h&#417;n cho c�i ph&#7847;n context.
+2:30 T&#7913;c l� n� &#273;&#7885;c &#273;�ng file h&#417;n l� n� ph&#7843;i &#273;i &#273;&#7885;c d�.
+2:34 &#7900; th� v� c�i l� do th&#7913; hai � l� kh�a tr&#432;&#7899;c c&#361;ng r&#7845;t l� quan t�m t&#7899;i ki&#7871;n tr�c
+2:38 Hexagonal v� th&#7853;m ch� m&#7845;y b&#7841;n h&#7887;i m�nh m&#7897;t s&#7889; c�u h&#7887;i li�n quan t&#7899;i DDD m&#7863;c d�
+2:43 kh�ng nhi&#7873;u nh&#432;ng m� c&#361;ng kh� l� &#273;�ng k&#7875;.
+2:47 H�m nay th� l&#7869; ra l� t�nh n�i bu&#7893;i ki&#7871;n tr�c nh&#432;ng m� ch&#7855;c l� th�i m�nh s&#7869; xin
+2:51 &#273;&#432;&#7907;c ph�p l� &#273;�n m�nh &#273;&#7843;o dung &#273;&#432;&#7907;c ch�t x�u ha cho n� c�
+2:55 ph&#7847;n li�n t&#7909;c � c�c b&#7841;n. Th� h�m nay ch&#7855;c l� m�nh s&#7869; n�i t&#7899;i c�i con MCB
+3:01 tr&#432;&#7899;c nha. C�i con custom agent n�y ch&#432;a nh&#432;ng m� h�m nay m�nh s&#7869; n�i MCB &#273;&#7875; cho
+3:05 m&#7885;i ng&#432;&#7901;i l&#7855;p MCB v� x�i lu�n. T&#7841;i v� m�nh c� &#273;&#7875; � l� b�y gi&#7901; m� kh�ng c� MCB
+3:11 � c�c b&#7841;n th� n� e n� h&#417;i n� h&#417;i &#273;&#417; c�c b&#7841;n &#7841;. T&#7841;i do b�y gi&#7901; m&#7845;y c�i
+3:18 &#7901; library framework n� c&#361;ng update r&#7891;i cho n�n l� c�i ph&#7847;n quan tr&#7885;ng ch&#7855;c m�nh
+3:23 s&#7869; &#273;&#432;&#7907;c ph�p gi&#7901; l�n. R&#7891;i ch&#7895; n�y ok kh�ng &#7841;? Cho m�nh xin c�i reaction nh�.
+3:32 R&#7891;i th� trong qu� tr�nh m&#7845;y b&#7841;n x�i AI hay l� code v&#7899;i AI � th� n&#7871;u c� c�u h&#7887;i
+3:37 g� c�c b&#7841;n c&#7913; &#273;&#7915;ng c� ng&#7841;i chat l�n nha. &#7900; ok. Ng�y h�m nay th� nh&#432;ng m� tr&#432;&#7899;c
+3:42 khi x�i ai � th� m�nh s&#7869; n�i c�i ph&#7847;n &#273;i t&#7915;ng b&#432;&#7899;c &#273;i c�i ph&#7847;n c&#417; b&#7843;n tr&#432;&#7899;c t&#7841;i
+3:47 v� c� m&#7897;t s&#7889; b&#7841;n h&#7887;i m�nh l� &#7901; kh�a n�y c� l&#7853;p tr�nh MCB kh�ng? H�nh
+3:54 nh&#432; c� h&#7887;i trong Discord &#7845;y th� c� nha c�c b&#7841;n. Tuy nhi�n � l� &#273;&#7875; l&#7853;p tr�nh
+3:59 &#273;&#432;&#7907;c MCB m� ch&#7841;y th&#7853;t l� n� kh�ng kh� nh&#432;ng m� n� c&#7847;n c�c b&#7841;n c�i c�i &#273;c n�y.
+4:05 T&#7913;c l� n� s&#7869; c� c�i &#273;&#7889;c &#7901; c&#7911;a c�i MCB SD case.
+4:12 &#7900; &#273;&#7875; m�nh m&#7903; l&#7841;i c�i &#7901; c�i link cho c�c b&#7841;n xem nha.
+4:23 &#272;�y th� n� ch�nh l� c�i n�y n� c�c b&#7841;n. &#272;� ch�nh l� c�i T script SK. T&#7841;i v� b�nh
+4:26 th&#432;&#7901;ng m�nh vi&#7871;t MCP th� m�nh s&#7869; d�ng c�i n�y th� m�nh s&#7869;
+4:30 b&#7887; v�. &#7900; th&#7853;t ra th� c�i k&#7929; thu&#7853;t n�y � n� c&#361;ng l�u &#273;&#7901;i r&#7891;i c�c b&#7841;n. V� n� c�
+4:36 m&#7897;t th&#7913; m� ch&#7855;c c�c b&#7841;n c�n nh&#7899; tr&#432;&#7899;c &#273;� m�nh b&#7883; � &#273;� ch�nh l� c�i con
+4:42 &#7901; c�i con Twin V4 &#273;�ng kh�ng c�c b&#7841;n? C�c b&#7841;n th&#7845;y l� khi m� c�c b&#7841;n gen code
+4:46 � th� ch&#7855;c h�m tr&#432;&#7899;c l� &#273;� l�m cho n� l&#7895;i r&#7891;i cho n�n m�nh s&#7869; kh�ng c� demo
+4:50 l&#7841;i nha. th� n� b&#7883; m&#7897;t c�i v&#7845;n &#273;&#7873; &#273;� l� n� n� gen ra m&#7897;t c�i project sain PH4
+4:56 nh&#432;ng m� n� kh�ng bi&#7871;t d�ng, n� c&#361;ng kh�ng bi&#7871;t c�i v� d&#7851;n &#273;&#7871;n l� n� s&#7869; sao
+5:00 c�c b&#7841;n n� s&#7869; r&#7845;t l� ngu ha. T&#7913;c l� n� kh�ng n� kh�ng l�m &#273;�ng v� d&#7851;n &#273;&#7871;n l� n�
+5:04 break h&#7871;t m&#7845;y c�i c&#7911;a ch�ng ta. Th� b�y gi&#7901; n� l&#7841;i c� hai
+5:08 c�ch. M&#7897;t � l� c�c b&#7841;n s&#7869; add document c&#7911;a c�i v� &#273;�y. Nh&#432;ng m� tr&#432;&#7899;c khi l�m
+5:14 th� &#273;&#7875; m�nh n�i l&#7841;i c�i ch&#7895; n�y m&#7897;t t� ha. C�c b&#7841;n v� c�i cser n�.
+5:18 Sau &#273;� c�c b&#7841;n v� c�i setting &#7901; c&#417; s&#7913;c n&#259;ng n�y th� c&#417; s&#7903; v� wins &#273;&#7873;u
+5:25 c� nh&#432; c�c b&#7841;n &#273;&#7915;ng c� lo ha. Th� n� s&#7869; c� c�i ph&#7847;n index product. M&#7895;i m&#7897;t con
+5:29 c� th&#7875; n&#7857;m kh�c nhau m&#7897;t t� nh&#432;ng m� c&#417; b&#7843;n th� &#273;&#7873;u c�. &#7900; th� t&#7899;i c�i ch&#7895; m� doc
+5:34 n�y n� c�c b&#7841;n th� c�c b&#7841;n c� th&#7875; add v�o &#7901; c�i add c�i addc n�y � n� t&#432;&#417;ng t&#7921;
+5:39 nh&#432; l� c�c b&#7841;n &#273;ang &#273;ang b&#7887; t�i li&#7879;u � v�o AI th�i ch&#7913; kh�ng g� h&#7871;t tr&#417;n �. Th�
+5:44 b�y gi&#7901; th� d&#7909; nh&#432; c�c b&#7841;n c&#7847;n con Twin V4 th� m�nh s&#7869; m&#7903; l&#7841;i c�i con
+5:53 Twin CSS v� n&#7871;u m�nh nh&#7899; kh�ng l&#7847;m. &#272;�y th� c�i trang n�y n� c�c b&#7841;n. Th� c�c
+6:00 b&#7841;n qu&#259;ng c�i trang n�y v� trong c�i t�i li&#7879;u n�y.
+6:06 Ok ha. V� d&#7909; nh&#432; &#273;�y m�nh s&#7869; add n� v� th&#7871; n�y c�c b&#7841;n. Enter.
+6:12 &#272;�. V� &#273;�y ch�nh l� the win file n� c�c b&#7841;n. M�nh &#273;&#7863;t c�i t�n cho d&#7877; nh&#7899; th�i.
+6:17 &#272;&#7845;y. V� m�nh s&#7869; add v�. Th� khi m� add c�i n�y v� n� s&#7869; c� m&#7897;t c�i d&#7845;u xanh
+6:22 xanh m�u v�ng l� n� &#273;ang &#273;&#7885;c v� index. V� khi xanh l�n th� n� s&#7869; &#273;&#7911;. &#272;�y l�
+6:27 t&#7893;ng c&#7897;ng l� n� s&#7869; c�i trang n�y ra cho c�c b&#7841;n n�. C�c b&#7841;n s&#7869; th&#7845;y l� c�i trang
+6:31 n�y n� bao g&#7891;m lu�n m&#7845;y c�i link t&#7899;i m&#7845;y c�i lavail solic g� &#273;� ha. &#272;� r&#7891;i r
+6:38 kit g� &#273;&#7845;y th� n� &#273;&#7911; h&#7871;t lu. B�y gi&#7901; m�nh s&#7869; test l&#7841;i nhanh c�i n�y cho c�c
+6:41 b&#7841;n xem nh�. Th� ok m�nh s&#7869; th&#7917; cho c�c b&#7841;n xem nh&#432; th&#7871; n�y n�. &#272;� l�
+6:48 &#7915; ok m�nh s&#7869; m&#7903; con con n�y l�n r&#7891;i ch&#7855;c h�m nay l� x�i log 4 &#273;i ha c�c b&#7841;n ha.
+6:55 M�nh kh�ng bi&#7871;t c�n &#273;&#7911; cota &#273;&#7875; x�i kh�ng nh&#432;ng m� &#273;&#7841;i kh�i m�nh s&#7869; test nhanh c�i
+6:57 n�y &#273;� l� create reay a to do &#273;i ha. Tod do list b&#7887; ti&#7871;ng Anh
+7:04 c�i &#273; to do list app. with Taiwin
+7:10 Taiwin with react Twin PH4 nha with react
+7:16 vi and Taiwin CSS lat ha t&#7841;i v� m�nh c� c�i n�y th� m�nh
+7:22 s&#7869; y�u c&#7847;u latage v� n&#7871;u nh&#432; c�c b&#7841;n mu&#7889;n &#273;&#7843;m b&#7843;o n� s&#7869; x�i &#273;�ng � th� c�c
+7:27 b&#7841;n c&#7913; n�i n� l� follow the document th�i. &#272;�
+7:32 to setup. R&#7891;i b�y gi&#7901; m�nh s&#7869; test th&#7917; � m�nh n�i
+7:36 l� generate code trong m&#7897;t c�i th&#432; m&#7909;c g� &#273;� generate code in
+7:42 &#7901; v� d&#7909; nh&#432; l� m&#7897;t c�i to do &#7901; ok to do to do app &#273;i.
+7:53 Ok c�c b&#7841;n ha. &#272;� i d&#7841;.
+8:04 Sorry c�c b&#7841;n l� m�nh qu�n th&#7845;y n� c�i n� &#273;i &#273;&#7885;c m&#7845;y c�i n�y c&#7911;a m�nh r&#7891;i. &#7900;
+8:08 c�c b&#7841;n &#273;&#7907;i ch�t x�u nha t&#7841;i v� m�nh kh�ng mu&#7889;n n� b&#7883; li�n quan &#7845;y.
+8:13 &#7914; m�nh l contact l&#7841;i nha c�c b&#7841;n. M�nh t&#7841;i
+8:21 v� n� &#273;ang &#273;&#7885;c v� c�i ch&#7895; n�y m�nh s&#7869; n�i n� kh�ng c� li�n n� kh�ng c� n�n coi
+8:25 &#273;� ha. l� &#7901;
+8:30 r ch&#7913; kh�ng hi t&#7889;n contact v� n� s&#7869;
+8:40 generate theo c�i II doc &#273;�. C�n c�i n�y l� m�nh &#273;ang mu&#7889;n l�m ri�ng th�i c�c
+8:44 b&#7841;n. Ok.
+8:52 Th� nh&#432; v&#7853;y l� b&#432;&#7899;c m&#7897;t � th� n� s&#7869; d�ng c�i l&#7879;nh n�y n� t&#7841;o.
+8:56 Ok c�c b&#7841;n. R&#7891;i gi&#7901; n� &#273;ang CD v� th� k&#7879; n� &#273;i ha. &#273;&#7875; cho n� ch&#7841;y &#273;i.
+9:06 &#7900; c�i MBM &#7903; m�y c&#7911;a m�nh � th� m�nh v&#7885;c n� h&#432; r&#7891;i c�c b&#7841;n cho n�n l� n� s&#7869; kh�ng
+9:11 c� n� s&#7869; kh�ng c� ok &#273;�u. N� s&#7869; d�ng c�i l&#7879;nh n�y th&#432;&#7901;ng l� s&#7869;
+9:19 kh�ng c� &#273;&#432;&#7907;c v� th&#432;&#7901;ng m�nh s&#7869; hay n�i � l� s&#7917; d&#7909;ng BNBM � m�nh s&#7869; n�i n� l�
+9:24 use PNBM
+9:28 continue H
+9:56 c&#7913; &#273;&#7875; n� ch&#7841;y ha c�c b&#7841;n &#273;�y th� m�nh &#273;ang mu&#7889;n n� ra l&#7895;i h&#417;n c�c
+10:09 b&#7841;n. M�nh kh�ng mu&#7889;n th�nh c�ng &#273;�u. T&#7841;i v� m�nh mu&#7889;n ngay sau &#273;� � th� m�nh s&#7869;
+10:14 l&#7855;p c�i con n�y v� cho c�c b&#7841;n xem. &#272;� l� con contact s. T&#7841;i v� c�i c�ch m� add
+10:21 nh&#432; v&#7853;y � c�c b&#7841;n n� &#273;� qu� c&#361; r&#7891;i. N� l&#7895;i th&#7901;i &#273;�ng r&#7891;i. V� &#273;�i khi ai n� c&#361;ng
+10:26 m�nh c&#361;ng ch&#7843; hi&#7875;u l� t&#7909;i ai b�y gi&#7901; n� &#273;ang nh&#432; th&#7871; n�o nh&#432;ng m� &#7901; ph&#7847;n l&#7899;n
+10:32 th&#7901;i gian m�nh kh�ng th&#7845;y n� n� t&#7921; lot c�i &#273;� l�n. C� th&#7875; l� n� &#273;ang b&#7883; si&#7871;t
+10:38 l&#7841;i sao. T&#7913;c l� n� h�n xui l&#7855; c�c b&#7841;n. L�c th� l�n l�c kh�ng l�n. Cho n�n l�
+10:40 ch�ng ta s&#7869; ph&#7843;i c�i v� nh&#7919;ng c�i nh&#7919;ng c�i &#273;&#7891; ch&#417;i h&#7895; tr&#7907;. Th� ch&#7855;c trong l�c
+10:45 n� gen code th� m�nh gi&#7899;i thi&#7879;u c�c b&#7841;n con n�y lu�n. &#272;�y l� con contact 7. N�i
+10:49 chung m�nh s&#7869; c� m&#7897;t s&#7889; con &#273;&#7875; h&#7895; tr&#7907; v&#7873; c�i vi&#7879;c
+10:53 &#7901; &#273;&#7875; vi&#7879;c c�i vi&#7879;c m� &#273;&#7875; c�c b&#7841;n c� m&#7897;t s&#7889; c�i t�i li&#7879;u � nh&#7919;ng c�i document
+10:57 implement ch�nh x�c. Th� d&#7909; ch�ng ta s&#7869; c� Next phi�n b&#7843;n m&#7899;i nh&#7845;t, SCN phi�n
+11:02 b&#7843;n m&#7899;i nh&#7845;t ho&#7863;c l� nh&#7919;ng c�i con nh&#432; l� Twin th� c�c b&#7841;n ch&#7881; c&#7847;n g� ch&#7919; the
+11:07 Win v�o &#273;�y th&#7853;m ch� l� theo win an ch&#7883; th�
+11:13 n� c&#361;ng s&#7869; c� m&#7897;t s&#7889; c�i t�i li&#7879;u li�n quan t&#7899;i Twin &#273;�y. V� d&#7909; nh&#432; Twin CSF
+11:18 nha c�c b&#7841;n ha. &#272;� th� &#7903; trong &#273;�y � th� c�c b&#7841;n s&#7869; th&#7845;y n� nh&#432; th&#7871; n�y n�. N&#7871;u
+11:23 nh&#432; m� c�c b&#7841;n qu&#259;ng c�i trang n�y v� &#273;�y � th� &#273;&#432;&#417;ng nhi�n l� khi m� ai &#273;&#7885;c &#7903;
+11:27 &#273;&#7885;c c�i ki&#7875;u v&#7853;y n� c�c b&#7841;n. n� l&#7845;y HTML th� n� s&#7869; d�i l&#7855;m &#7901; v� n� t&#7889;n token m&#7897;t
+11:32 c�ch kh�ng c&#7847;n thi&#7871;t. Th� theo v�o &#273;� th� c�c b�n nh&#432; l� Contact S � th� h&#7885; &#273;�
+11:37 build ra nh&#7919;ng c�i ki&#7875;u d&#7841;ng v&#7853;y l� t&#7913;c l� n� c&#7921;c k&#7923; c&#7921;c k&#7923; v&#7855;n t&#7855;t v� c&#7909;c c&#7921;c
+11:43 k&#7923; r�t g&#7885;n lu�n c�c b&#7841;n. T&#7913;c l� n� th&#7913; nh&#7845;t n� l� md th&#7913; hai � l� n� ng&#7855;n l&#7855;m.
+11:48 T&#7913;c l� m&#7895;i m&#7897;t c�i n�y &#273;�y n� c�c b&#7841;n. &#272;�y l� c�i b&#432;&#7899;c &#273;&#417;n gi&#7843;n &#273;&#7875; m� install
+11:52 c�i win V4 n�y. &#272;�, s&#7909;t l&#7845;y t&#7915; &#273;�u r&#7891;i &#273;�y ch�nh l� c�i sale &#273;&#7875; ch&#7841;y r&#7845;t l� &#273;&#417;n
+11:58 gi&#7843;n. N� ch&#7881; c&#7847;n l�m &#273;�ng theo v&#7853;y th�i l� xong. &#272;�, ch&#7883; n� kh�ng c&#7847;n ph&#7843;i g&#7885;i
+12:02 l� m&#7845;t th&#7901;i gian &#273;&#7875; m� n� &#273;i scan qua c�i &#273;&#7889;ng n�y, th&#7853;m ch� l� n� c� index
+12:07 ha. &#272;�, th� &#273;&#7841;i kh�i n� l&#7841;i nh&#432; th&#7871;. &#7900; &#273;&#7875; coi m�nh &#273;&#7875; m�nh coi ch�t x�u cho
+12:13 b&#7841;n n�y coi n� t&#7899;i &#273;&#7847;u r&#7891;i. &#7900;, you can start. Ok r&#7891;i nh&#432; v&#7853;y n� &#273;�
+12:20 xong 14,2 token &#273;�ng kh�ng? Ph&#7847;n tr&#259;m token &#273;�ng
+12:24 kh�ng? R&#7891;i b�y gi&#7901; m�nh s&#7869; th&#7917; nha. &#7900; � n� &#273;ang run l�n cho m�nh lu�n v&#7853;y.
+12:30 &#272;�y c�c b&#7841;n c&#361;ng s&#7869; th&#7845;y l� n� l&#7895;i n�y. &#272;� m&#7863;c d� l� m�nh &#273;� add c�i doc v�
+12:34 nh&#432;ng m� n� c&#361;ng &#273;� n� l&#7895;i r&#7891;i c�c b&#7841;n. &#272;� th&#7853;t ra n� l&#7895;i t&#7915; l�c m� m�nh th&#7845;y n�
+12:39 gen c�i file n� g� n� ch&#7841;y c�u l&#7879;nh m� n� c�i n� ki&#7871;m n� c�i c�i con
+12:45 c�i con Twin r&#7891;i l� m�nh bi&#7871;t l� n� l&#7895;i r&#7891;i ch&#7913; &#273;�ng th� n� ph&#7843;i ch&#7841;y &#273;�ng theo
+12:49 c�i c�u c�i c�u n�y n� c�c b&#7841;n n� ph&#7843;i v&#7853;y n� v� n� ph&#7843;i ch&#7881;nh &#273;&#432;&#7907;c c�i file
+12:54 n�y. Ok r&#7891;i b� b�y gi&#7901; m�nh s&#7869; drop th� b�y gi&#7901; c�c b&#7841;n th&#7845;y l� m h�n qu� n� ra
+13:01 &#273;�ng c�i th&#7913; m�nh c&#7847;n l� n� b&#7883; l&#7895;i nha c�c b&#7841;n. &#272;�y l� c&#361;ng n� b&#7883; l&#7895;i. Th� b�y
+13:04 gi&#7901; m�nh s&#7869; &#273;i c�i c�i con s m�nh th�o lu�n c�i c�i doc n�y ra nha.
+13:09 &#272;�y. &#272;�. Th�m m&#7897;t l&#7847;n n&#7919;a c�c b&#7841;n th&#7845;y l� nh&#7919;ng c�i n�y n� &#273;ang kh�ng c�n hi&#7879;u
+13:13 qu&#7843; n&#7919;a n�. Th� &#273;�y ch&#7895; n�y m�nh th�o ra lu�n nha.
+13:18 M� m�nh ch&#7843; hi&#7875;u c�i v&#361; n� k&#7923; c&#7909;c gh�. B&#7845;m th�o m� c&#361;ng kh�ng c�
+13:22 kh�ng c� b�o nh&#7855;c lu�n c�c b&#7841;n. Th� c� b&#7909;p lu�n �. n�i l&#7905; tay m� th�o m&#7845;y c�i
+13:27 &#273;ang c&#7847;n th� c&#361;ng ch&#7883;u lu�n &#7845;y. Ok, th�i m�nh b&#7887; c�i n�y &#273;i. R&#7891;i ok ha. Th� b�y
+13:34 gi&#7901; m�nh ch�nh th&#7913;c l� gi&#7899;i thi&#7879;u MCB cho c�c b&#7841;n. R&#7891;i th� MCB th� trong
+13:38 config n� s&#7869; n&#7857;m &#7903; &#273;�y, v&#7883; tr� n�y. Th� &#7903; &#273;�y ch�ng ta c� m&#7897;t v�i c�ch &#273;&#7875; m� add
+13:44 MCP h&#7891;i x&#432;a n� c� c�i giao di&#7879;n add nh&#432;ng m� b�y gi&#7901; n� kh�ng c�n n&#7919;a th� n�
+13:47 s&#7869; l� nh&#432; th&#7871; n�y ha. C�c b&#7841;n s&#7869; c� trong c�i t&#7913;c l� trong c�i th&#432; m&#7909;c
+13:50 project ch�ng ta � th� c�c b&#7841;n t&#7841;o ra m&#7897;t c�i th&#432; m&#7909;c &#273;�y m�nh t&#7841;o ra c�c b&#7841;n
+13:55 th&#7845;y kh�ng? &#272;� l� ch&#7845;m cursor. � m� th&#7853;t ra th� c�i n�y m�nh nh&#7899; l� n�
+14:01 s&#7869; t&#7921; t&#7841;o lu�n. &#272;�y c�c b&#7841;n b&#7845;m v&#7853;y n� th� n� s&#7869; � nh&#432;ng m� sorry c�c b&#7841;n b&#7845;m
+14:05 nh&#432; th&#7871; n�y � th� n� s&#7869; chui v� m&#7897;t c�i v�ng g&#7885;i l� &#7901; c�i file MCB n�y � th� n�
+14:12 l&#7841;i l� c�i v�ng &#7903; ngo�i c�ng n� n&#7857;m &#7903; ngo�i t�ch &#7903; ngo�i kia �. c�i ngo�i th&#432;
+14:16 m&#7909;c &#7901; c&#7911;a m�y c�c b&#7841;n � th� nh&#432; v&#7853;y c�i n�y
+14:20 n� g&#7885;i l� global MCB. Th� m&#7845;y c�i Global MCB th� th&#7853;t ra c�c b&#7841;n l�m g� c&#361;ng &#273;&#432;&#7907;c
+14:25 nh&#432;ng m� m�nh mu&#7889;n MCB n� &#273;i theo project � th� m�nh s&#7869; kh�ng c� d�ng nh&#432;
+14:30 th&#7871;. Th�nh ra l� m�nh s&#7869; t&#7841;o l&#7841;i c�i &#7903; &#273;�y ha. &#272;� l� ch&#7845;m cursor.
+14:36 R&#7891;i th� trong c�i ch c�i th&#432; m&#7909;c ch&#7845;m c&#417;ser n�y � n� s&#7869; c� m&#7897;t c�i file &#273;&#7863;c
+14:40 bi&#7879;t t�n l� mcb.jason. th� c�c b&#7841;n c&#7913; t&#7841;o ti&#7871;p th�i. &#272;� l�
+14:44 mcb.jason. V� &#273;�y ch�nh l� c�i file m� &#273;&#7875; ch�ng ta
+14:51 &#7901; &#273;&#259;ng k� nh&#7919;ng c�i MCP &#7903; &#273;�y. Th� b�y gi&#7901; &#273;&#7875; m� c�i &#273;&#7863;t MCP � th� b�y gi&#7901;
+14:56 ch�ng ta s&#7869; quay v&#7873; c�i trang trang n�y ha. &#272;&#7875; m�nh ch&#7881; v� c�c b&#7841;n ch&#7895;
+15:01 c�i lu�n. &#272;�y
+15:06 th� c�c b&#7841;n c� c�i n�t MCV Server c�c b&#7841;n b&#7845;m v� th� n� s&#7869; bay qua c�i trang
+15:11 thup. &#7900; trong trang kub n�y th� c�c b&#7841;n s&#7869; th&#7845;y c�i ch&#7895; &#273;&#7875; m� c�i &#273;&#7863;t. &#272;�y c�c
+15:17 b&#7841;n th&#7845;y l� n� s&#7869; c� install in c th&#7853;m ch� c� c�i n�t add lu�n.
+15:23 &#272;�y n� c�c b&#7841;n. C�c b&#7841;n b&#7845;m add m&#7897;t c�i l� n� s&#7869; v� th�i. � &#7911;a th&#7857;ng n�y b�y gi&#7901;
+15:29 c&#7847;n ab key r&#7891;i h&#7843;? Ok, &#273;&#7875; m�nh th&#7917; nha. &#272;�y m�nh copy b&#7889;n
+15:35 c�i &#273;o&#7841;n n�y lu�n. C�c b&#7841;n c� th&#7875; b&#7845;m n�t c&#361;ng &#273;&#432;&#7907;c
+15:38 &#273;&#7875; s&#7861;n th� c� c�i file � m�nh l�m cho c�c b&#7841;n xem lu�n nh�.
+15:43 &#272;&#7845;y. R&#7891;i &#273;� th� c�c b&#7841;n x�y c�c n�y. &#7902; &#273;�y n�
+15:49 s&#7869; k�u l� c� m&#7897;t c�i g� &#273;� &#7845;y&#7903; &#273;�y c�c b&#7841;n c� th&#7875; l� enable skip. C�c b&#7841;n c&#7913;
+15:54 ch&#7885;n skip &#273;i &#273;&#7875; x�u n&#7919;a m�nh ch&#7881; c�c b&#7841;n ch&#7895; b&#7853;t l�n ha. R&#7891;i b�y gi&#7901; t&#7899;i contact
+15:59 se key th� b�y gi&#7901; m�nh s&#7869; &#273;o�n l� n� s&#7869; n&#7857;m &#7903; ngo�i &#273;�y. Tr&#432;&#7899;c th� n� kh�ng c�,
+16:05 b�y gi&#7901; n� c� r&#7891;i c�c b&#7841;n &#7841;. Th�i m�nh c&#7913; &#7845;y cho n� &#273;i cho n� ch&#7841;y ha. M�nh s&#7869;
+16:10 &#273;&#259;ng k� v� c�i t�i kho&#7843;n c&#7911;a m�nh. Do kh�ng c� c&#7847;n ph&#7843;i rit card g� h&#7871;t
+16:16 tr&#417;n � th� ch�ng ta c&#7913; x�i th�i. M� m�nh &#273;o�n con n�y ch&#7855;c c&#361;ng s&#7869; thu
+16:22 ph� s&#7855;p t&#7899;i c�c b&#7841;n. &#7910;a c�i g� v&#7853;y? R&#7891;i b�y gi&#7901; m�nh s&#7869; generate ra m&#7897;t c�i
+16:34 ab key. R&#7891;i ok ha. M�nh s&#7869; l&#7845;y c�i n�y lu�n &#273;�. R&#7891;i v� m�nh s&#7869; pass v� c�i con
+16:42 ch&#7895; n�y. R&#7891;i ok ha. &#7902; &#273;�y n&#7871;u nh&#432; c�c b&#7841;n s&#7907; �,
+16:48 c�c b&#7841;n s&#7907; l&#7897; F key ho&#7863;c l� con AI &#273;&#7885;c &#273;&#432;&#7907;c � th� c�c b&#7841;n nh&#7899; cho c�i file c&#417;
+16:56 ignore, file n�y c�c b&#7841;n cure ignore &#7901; n� s&#7869;
+17:02 mcb. Jon &#273;� th� c�i l&#7853;p t&#7913;c n� s&#7869; c� c�i d&#7845;u
+17:07 n�y. Ok c�c b&#7841;n n� s&#7869; c� c�i d&#7845;u n�y th� c�c b&#7841;n th&#7845;y l� c&#417; start s&#7869; kh�ng c�
+17:12 hi&#7879;u l&#7921;c n� b&#7883; disable r&#7891;i �. &#273;� th� n� s&#7869; ok, n� s&#7869; an to�n h&#417;n t&#7841;i m&#7897;t s&#7889; MCV
+17:17 c�c b&#7841;n c� th&#7875; l� c�i AP key n� h&#417;i nh&#7841;y c&#7843;m nha c�c b&#7841;n. Nh&#7899; ch&#7895; n�y n� kh� l�
+17:22 quan tr&#7885;ng � nha. Nh&#432;ng m� do l� trong kh�a h&#7885;c n�y th� m�nh k&#7879; n� &#273;i. T&#7913;c l�
+17:27 c�i n�y m�nh n�i th�m th�i. Do kh�a h&#7885;c n�y th� m&#7845;y c�i n�y m�nh c&#361;ng ch&#7843; c� &#273;&#7875;
+17:30 l�m g� c&#7843;. X�u m�nh c&#361;ng x�a h&#7871;t kh�a h&#7885;c m�nh c&#361;ng x�a. &#272;&#7845;y. R&#7891;i b�y gi&#7901; c�c
+17:34 b&#7841;n s&#7869; quay l&#7841;i c�i m�n h�nh setting. N�y gi&#7901; do m�nh skip � m�nh kh�ng c�
+17:38 enable th� b�y gi&#7901; n� n� nh&#432; th&#7871; n�y n�. Gi&#7901; c�c b&#7841;n enable n� l�n. Ok kh�ng &#7841;?
+17:43 Edible b&#7855;t &#273;&#7847;u n� s&#7869; ph�n t�ch qua you tool. &#7900; c�i vi&#7879;c n�y t&#7899;i &#273;�y n� l&#7841;i c�
+17:48 m&#7897;t c�i m&#7897;t c�i &#273;i&#7875;m nho nh&#7887; nh&#432; th&#7871; n�y n� c�c
+17:52 b&#7841;n. Th� b�y gi&#7901; trong trong m&#7897;t c�i MCP � th� n� s&#7869; c� hai c� m&#7897;t v�i c�i c�ng
+17:58 c&#7909; ha. Trong tr&#432;&#7901;ng h&#7907;p n�y th� trong th&#7857;ng n�y th� n� s&#7869; c� hai c�i c�ng c&#7909;.
+18:01 Ok kh�ng &#7841;? N&#7871;u c�c b&#7841;n r&#417;i chu&#7897;t v� � th� c�c b&#7841;n c&#361;ng s&#7869; th&#7845;y l� c�i &#273;&#7889;ng
+18:07 text c�c b&#7841;n th&#7845;y kh�ng? Res g� g� &#273;� do do b�y gi&#7901; m�nh kh�ng c� l� chu&#7897;t &#273;&#432;&#7907;c
+18:11 ha c�c b&#7841;n th�ng c&#7843;m ha. &#272;�y m�nh ph�ng to l&#7841;i cho c�c b&#7841;n xem. &#272;� th� to�n b&#7897;
+18:16 c�i &#273;&#7889;ng tch n�y n� c�c b&#7841;n th� n� n� s&#7869; &#259;n v� c�i ph&#7847;n contact c&#7911;a c�c b&#7841;n. T&#7913;c
+18:21 l� khi m� c�c b&#7841;n g&#7841;t c�i n�y l�n � th� t&#7845;t c&#7843; nh&#7919;ng c�i t&#7855;t n�y n� th� n� s&#7869;
+18:25 chui v� ph&#7847;n contact n� n&#7857;m. T&#7913;c l� m&#7897;t b&#7903;i khi m� ch�ng ta prom v� ai th� n� s&#7869;
+18:29 t&#7921; &#273;&#7897;ng &#273;&#7849;y c�i ph&#7847;n n�y l�n &#273;&#7875; cho ai bi&#7871;t &#273;&#432;&#7907;c l� n&#7871;u m� n� mu&#7889;n x�i c�i c�ng
+18:32 c&#7909; Resour library ID &#7903; trong c�i th&#7857;ng contact 7 n�y th� n� x�i nh&#432; th&#7871; n�o �
+18:38 c�c b&#7841;n. Ok kh�ng &#7841;? &#272;� th� &#273;�y ch�nh l� c�i
+18:44 &#273;i&#7873;u m� c�c b&#7841;n n�n nh&#7899; v� &#273;&#7875; � &#273;&#7875; n&#7871;u nh&#432; m� c�c b&#7841;n kh�ng c&#7847;n � th� c�c b&#7841;n
+18:50 c&#7913; c�c b&#7841;n kh�ng c&#7847;n x�a &#273;�u. C�c b&#7841;n ch&#7881; c&#7847;n g&#7841;t n� v&#7873; th�i l� xong &#273;&#7875; cho n�
+18:54 n� t&#7841;i v� kh�ng ph&#7843;i l�c n�o ch�ng ta c&#361;ng x�i cho n�n ch�ng ta c&#7913; g&#7841;t n� v&#7873;
+18:58 ha. &#272;�. R&#7891;i ch&#7895; n�y c�c b&#7841;n nghe m�nh n�i th� c�c b&#7841;n c� hi&#7875;u &#273;&#432;&#7907;c kh�ng &#7841;? Ok
+19:04 kh�ng m&#7885;i ng&#432;&#7901;i? &#7914;. C&#7913; h&#7887;i g� &#417;i.
+19:11 >> Anh cho em h&#7887;i c�i l� em v� d&#7909; nh&#432; em kh�ng c� t&#7841;o c�i folder c&#417; s&#7901; n&#7919;a m� em
+19:18 ch&#7881; add mcp v� kh�ng th� n� c� &#273;&#432;&#7907;c kh�ng anh?
+19:22 >> Add mcb v� kh�ng? Th� em add b&#7857;ng c�ch n�o? D&#7841; em th� em c&#361;ng v�o c�i curs
+19:29 setting c�i em c&#361;ng context � ch&#7913; em kh�ng c� t&#7841;o c�i folder c&#417; s r&#7891;i
+19:34 >> th� c&#361;ng &#273;&#432;&#7907;c th�i.
+19:35 >> Th� l�c &#273;� c�i con MCB n� s&#7869; n&#7857;m global c� ngh&#297;a l� n� s&#7869; &#7903; d&#7921; �n n�o c&#361;ng nh�n
+19:40 th&#7845;y h&#7871;t.
+19:41 >> T&#7913;c l� l� d&#7921; �n n�o th� n� c&#361;ng c� c�i &#273;�. N� g&#7885;i l� global
+19:46 &#7901; MCB. C�n b�nh th&#432;&#7901;ng th� anh hay c&#7845;u h�nh l� c&#7845;u h�nh theo t&#7915;ng c�i d&#7921; �n.
+19:52 Ki&#7875;u nh&#432; c�i n�o m� em th&#7845;y em x�i th&#432;&#7901;ng xuy�n �, v� d&#7909; nh&#432; c�i contact se
+19:55 n�y c� th&#7875; n� n&#7857;m &#7903; ngo�i global anh ngh&#297; n� c&#361;ng ok kh�ng v&#7845;n &#273;&#7873; g�.
+20:02 Ok c�c b&#7841;n ha. &#272;�. &#7900;
+20:07 r&#7891;i th� nh&#432;ng m� ch&#7855;c ph&#7843;i n�i l� thuy&#7871;t m&#7897;t x�u th�i c�c b&#7841;n &#7841;. Sorry l� m�nh
+20:12 &#273;ang assume � l� c�c b&#7841;n c�c b&#7841;n &#273;� bi&#7871;t v&#7873; MCB r&#7891;i nh&#432;ng m� ch&#7855;c
+20:20 c&#361;ng ph&#7843;i n�i m&#7897;t ch�t l� thuy&#7871;t chung th�i th� m&#7885;i ng&#432;&#7901;i c&#361;ng s&#7869; kh�ng mu&#7889;n
+20:24 hi&#7875;u. &#7900; sorry m&#7885;i ng&#432;&#7901;i m&#7897;t t� nha &#273;� ch�t x�u
+20:28 nha. R&#7891;i th� ok &#273;�y ch�nh l� m&#7897;t c�i con
+20:34 Aent. Ok ha. &#272;�y l� Aion. V� &#273;&#7875; m� ch&#7841;y &#273;&#432;&#7907;c
+20:39 m&#7897;t con aention � th� n� s&#7869; c&#7847;n m&#7897;t c�i m� h�nh &#273;�ng kh�ng &#7841;? &#272;&#7875; m�nh th&#7845;y l&#7841;i
+20:47 cho n� l� m&#7897;t c�i m� h�nh. Th� &#273;�y ch�nh l� m&#7897;t c�i con e &#273;&#7897;
+20:53 r&#7891;i. V� s&#7869; c&#7847;n memory c&#7911;a n�. C�i ch&#7895; &#273;&#7875; m� n� n� qu&#7843;n l� memory c� th&#7875; l� ch�ng
+21:01 ta &#273;ang &#273;i l&#7845;y nh&#7919;ng c�i &#273;o&#7841;n chat c&#361; nh&#7845;t. d&#7909; l&#7845;y 10 c&#361; nh&#7845;t ho&#7863;c l� ch�ng ta
+21:05 &#273;ang &#273;&#7849;y v� m&#7897;t c�i ch&#7895; n�o &#273;� &#273;&#7875; load l&#7841;i ha t�y c�c b&#7841;n th�i nh&#432;ng m� c&#361;ng
+21:09 &#273;&#7873;u &#273;&#432;&#7907;c g&#7885;i l� memory. V� c�i ph&#7847;n n�y th� n� ch�nh l� contact. C�i ph&#7847;n n�y n�
+21:13 li�n quan m&#7853;t thi&#7871;t t&#7899;i c�i th&#7913; m� ch�ng ta g&#7885;i l� context. Ok ha. R&#7891;i v� th&#7913; ba
+21:20 m&#7897;t ph&#7847;n c&#7921;c k&#7923; quan tr&#7885;ng v� &#273;&#432;&#417;ng nhi�n l� kh�ng th&#7875; thi&#7871;u &#273;&#7875; g&#7885;i &#273;&#432;&#7907;c th�
+21:25 &#273;&#432;&#417;ng nhi�n n� ph&#7843;i c� c�i th&#7857;ng n�y n� ch�nh l� c�i c�ng c&#7909;
+21:29 th� m�nh s&#7869; &#273;ang n�i t&#7899;i c�i ok m�nh t� c�i m�u kh�c. Ok.
+21:39 Th� &#273;�y l� c�i c�ng c&#7909; &#7901; v� th�ng th&#432;&#7901;ng th� ch�ng ta &#273;ang x�i
+21:44 nh&#7919;ng c�i c�ng c&#7909; s&#7861;n c� c&#7911;a n�. Ok kh�ng &#7841;? Th� n� s&#7869; c� v� d&#7909; nh&#432; l� th�m
+21:49 x�a, s&#7917;a file. B�nh th&#432;&#7901;ng th� n� s&#7869; l� nh&#7919;ng c�i c�ng c&#7909; &#273;&#432;&#7907;c c�i s&#7861;n v� con
+21:52 Aention v� n� ch&#7841;y &#7903; client. Ch&#7855;c ch&#7855;n r&#7891;i nh�. C�i con n�y th� n� ch&#7841;y remote.
+21:58 &#7900; v� &#273;�y l� c�i &#273;&#7901;i &#273;&#7847;u. &#272;�y l� m&#7897;t c�i con agent &#273;&#7901;i &#273;&#7847;u.
+22:03 &#7900; sau &#273;� th� n� s&#7869; c� m&#7897;t s&#7889; c�i nh&#432; v&#7853;y n� c�c b&#7841;n. Th� d&#7909; nh&#432; b�y gi&#7901; m�nh s&#7869;
+22:08 c� m&#7897;t c�i API &#7903; b�n &#273;�y. Ok ha. M�nh s&#7869; c� m&#7897;t c�i IPI. I n�y n�
+22:14 l� m&#7897;t abi cung c&#7845;p v&#7873; th�ng tin th&#7901;i ti&#7871;t. V� d&#7909; nh&#432; l� m&#7897;t IER
+22:21 &#273;�y. Th� c�i IP weather n�y &#273;&#417;n gi&#7843;n l� ch�ng ta truy&#7873;n c�i location v� th�
+22:25 ch�ng ta s&#7869; ra &#273;&#432;&#7907;c c�i t�nh tr&#7841;ng th&#7901;i ti&#7871;t v� d&#7909; v&#7853;y ha. Th� v&#7899;i AB n�y nhi&#7873;u
+22:29 l&#7855;m. Th� n&#7871;u nh&#432; m� c�c b&#7841;n ch&#417;i tool c th� c�c b&#7841;n s&#7869; ph&#7843;i &#273;i vi&#7871;t ra m&#7897;t con
+22:37 &#7901; &#273;� l� client &#273;&#7875; request &#273;�ng kh�ng &#7841;? &#272;� th�
+22:41 n� gi&#7889;ng gi&#7889;ng v&#7853;y n�. Th� &#273;&#7875; m�nh n&#7889;i c�i &#273;&#432;&#7901;ng n�y xu&#7889;ng cho c�c b&#7841;n hi&#7875;u.
+22:46 &#272;�. Ok ha. R&#7891;i c�i con n�y � th� n� c� v�
+22:51 &#273;�y &#273;&#7875; n� &#273;i l&#7845;y th� t&#7913;c l� khi ch&#432;a c� MCB c�c b&#7841;n v&#7851;n c� th&#7875; l�m &#273;&#432;&#7907;c &#273;i&#7873;u n�y
+22:57 r&#7845;t l� b�nh th&#432;&#7901;ng. C�i chuy&#7879;n n�y l� chuy&#7879;n r&#7845;t l� b�nh
+23:01 th&#432;&#7901;ng. C�c b&#7841;n ch&#7881; c&#7847;n n�i l� ok gi&#7901; t�i c� c�i IPI nh&#432; v&#7853;y v� trong IP n�y
+23:05 n� s&#7869; c� m&#7897;t c�i g&#7885;i l� tham s&#7889; &#273;�ng kh�ng? Th� c�c b&#7841;n ph&#7843;i bi&#7871;t &#273;&#432;&#7907;c n� l�
+23:09 nh&#7853;n post get tham s&#7889; g� g�&#7903; &#273;�y th� c�c b&#7841;n ch&#7881; c&#7847;n h&#432;&#7899;ng d&#7851;n cho con n�y n�
+23:13 bi&#7871;t th� n� s&#7869; c� m&#7897;t c�i tool &#273;&#7875; m� n� c� quay th&#7871; n�y r&#7891;i. Nh&#432;ng &#273;� l� c�u
+23:21 chuy&#7879;n c&#7911;a &#273;&#7889;i v&#7899;i d�n l&#7853;p tr�nh l� c�i g� &#7841;? C� ngh&#297;a l� &#273;&#7889;i v&#7899;i c�i d�n m� m&#7897;t
+23:26 l� c�c b&#7841;n &#273;ang x�i c&#417; s&#7903; win sub, hai l� c�c b&#7841;n &#273;ang code by thon ra c�i con
+23:30 n�y lu�n. Ok kh�ng &#7841;? V� ba l� c�c b&#7841;n &#273;ang k�o nh&#432; nh&#7919;ng c�i m�i tr&#432;&#7901;ng N8N
+23:35 r&#7891;i nh&#7919;ng c�i m�i tr&#432;&#7901;ng nh&#432; l� &#7901;
+23:40 M hay n�o &#273;� th� c�c b&#7841;n c� th&#7875; d&#7877; l�m &#273;&#432;&#7907;c con n�y l&#7855;m. Nh&#432;ng m� c�i con n�y �
+23:45 n� nh&#432; th&#7871; n�o &#7841;? Th� m&#7895;i �ng m&#7895;i vi&#7871;t lu�n &#7841;. T&#7841;i v� b�n &#273;�y l� m&#7897;t c�i IPI k&#7923;
+23:50 c�i con n�y th� b�y gi&#7901; tr&#7843; v&#7873; &#273;�y th� b�y gi&#7901; m&#7895;i �ng t&#7921; bi&#7871;t con n�y &#273;&#7875; m�
+23:54 ch&#7841;y th� m&#7895;i m&#7895;i m&#7895;i ki&#7875;u v� c�i con n�y n� c&#361;ng kh�ng c� support nh&#7919;ng c�i th&#7913;
+24:00 quan tr&#7885;ng v� nh&#7919;ng c�i g&#7885;i l� &#7901; g&#7885;i l� theo &#273;�ng nh&#432; c�i ki&#7875;u ho&#7841;t &#273;&#7897;ng c&#7911;a LM
+24:05 �. V� d&#7909; c�c b&#7841;n &#273;ang mu&#7889;n n� ph&#7843;i stream token v&#7873;. R&#7891;i th�m m&#7897;t c�i n&#7919;a m�
+24:11 c&#361;ng quan tr&#7885;ng c�c b&#7841;n s&#7869; th&#7845;y v&#7853;y n�. C�i con IB n�y c�c b&#7841;n mu&#7889;n n� &#273;� th�
+24:14 m�nh l&#7845;y v� d&#7909; c�c b&#7841;n ph&#7843;i c� m&#7897;t c�i IPI key gi&#7889;ng nh&#432; con contact 7 &#273;&#7845;y &#273;�ng
+24:19 kh�ng &#7841;? Ph&#7843;i c� IQ th� b�y gi&#7901; n&#7871;u nh&#432; m� c�c b&#7841;n &#273;ang l�m con n�y th� &#273;&#432;&#417;ng
+24:23 nhi�n c�i IPK n�y kh�ng c� n&#7857;m tr�n &#273;�y &#273;&#432;&#7907;c m� ph&#7843;i n&#7857;m &#7903; &#273;�y &#273;�ng kh�ng &#7841;? th�
+24:27 n� ph&#7843;i n&#7857;m &#7903; &#273;�y c� th� b�y gi&#7901; c�c b&#7841;n kh� &#273;&#7875; m� b&#7843;o v&#7879; &#273;&#432;&#7907;c c�i con n�y l&#7855;m,
+24:31 kh� &#273;&#7875; m� che &#273;&#432;&#7907;c c�i IPY n�y. Th� ch�nh v� nh&#432; th&#7871; � t&#7899;i &#273;�y � th� ch�ng
+24:37 ta s&#7869; c&#7847;n m&#7897;t c�i protocol t&#7913;c l� m&#7897;t c�i
+24:41 t&#7841;m g&#7885;i l� m&#7897;t c�i giao th&#7913;c protocol c� hay l� m&#7897;t c�i giao th&#7913;c &#273;&#7875; cho Asian �
+24:47 n� c� th&#7875; x�i &#273;&#432;&#7907;c nh&#7919;ng c�i IPI n�y m&#7897;t c�ch d&#7877; d�ng h&#417;n, th�n thi&#7879;n h&#417;n v�
+24:53 kh�ng b&#7883; gi&#7899;i h&#7841;n. T&#7913;c l� v� d&#7909; nh&#432; l� &#273;&#7889;i v&#7899;i tr&#432;&#7901;ng h&#7907;p m� nh&#7919;ng c�i b&#7841;n m�
+24:57 &#273;ang x�i chatbot &#273;i, v� d&#7909; chatbot &#273;&#7901;i &#273;&#7847;u � l� m&#7845;y con nh&#432; v&#7853;y n�, m&#7845;y c�i con
+25:02 nh&#432; con n�y n� l� m&#7897;t, r&#7891;i con n�y l� hai clot r&#7891;i chat CBT l� 3. &#272;� g&#7885;i l�
+25:06 con open chat c�c b&#7841;n. Th�
+25:11 l�m sao &#273;&#7875; c� th&#7875; c�i &#273;&#432;&#7907;c nh&#432; th&#7871; &#273;�ng kh�ng? T&#7841;i v� &#273;� &#273;� &#273;�u &#273;�u ph&#7843;i l�
+25:14 nh&#7919;ng c�i m�i tr&#432;&#7901;ng m� &#273;&#7875; &#273;&#7875; l&#7853;p tr�nh &#273;�u. Th� t&#7915; &#273;� ha n� s&#7869; &#273;&#7893;i l&#7841;i nh&#432; th&#7871;
+25:18 n�y. R&#7891;i
+25:21 th� ch�ng ta thay v� l� &#7901; ABI nh&#432; v&#7853;y th� ok n� c&#7913; &#7903; &#273;� &#273;i, kh�ng
+25:30 v&#7845;n &#273;&#7873; g� c&#7843;. Nh&#432;ng m� ch�ng ta s&#7869; c� m&#7897;t c�i l&#7899;p,
+25:33 m&#7897;t c�i l&#7899;p ngay &#273;&#7863;t v� ngay tr&#432;&#7899;c n�. Ok kh�ng &#7841;? th� m�nh s&#7869; t&#7841;m g&#7885;i l� m&#7897;t
+25:40 c�i con MCB server.
+25:45 R&#7891;i n� l� nh&#432; v&#7853;y. Nhi&#7879;m v&#7909; c&#7911;a con MCB server n�y n� c�
+25:49 th&#7875; l� m&#7897;t v�i th&#7913; nh&#432;ng m� &#273;&#7875; ch&#7855;c ch&#7855;c m�nh th�m m&#7897;t s&#7889; c�i IPI &#7903; &#273;�y &#273;i ha. V�
+25:54 d&#7909; nh&#432; &#7903; &#273;�y c� hai BI, m&#7897;t IP l&#7845;y, m&#7897;t IBI l&#7845;y
+25:59 c�i g� � ta, l&#7845;y order g� &#273;� &#273;i. M�nh c&#361;ng ch&#7843; bi&#7871;t l&#7845;y c�i g� n&#7919;a. R&#7891;i th�
+26:03 c�i nhi&#7879;m v&#7909; con server n�y n�, n� s&#7869; m&#7897;t ph&#7847;n � l� n� s&#7869; b&#7843;o v&#7879; &#273;&#432;&#7907;c cho m&#7897;t
+26:10 s&#7889; c�i IPI &#7903; &#273;�y l� m&#7897;t. V� th&#7913; hai � l� n� s&#7869; thi&#7871;t l&#7853;p &#273;&#432;&#7907;c m&#7897;t c�i connection
+26:15 gi&#7919;a n� v&#7899;i v� d&#7909; nh&#432; &#273;�y l� MCB client. V� &#273;�y l� m&#7897;t c�i connection g&#7885;i l�
+26:23 staful c�c b&#7841;n. T&#7913;c l� n� khi lu�n. Khi m� &#273;&#432;&#7907;c thi&#7871;t l&#7853;p � th� con n�y gi&#7919;
+26:27 nguy�n kh�ng kh�ng ng&#7855;t. C�n n&#7871;u nh&#432; c�c b&#7841;n &#273;ang ch&#417;i theo &#273;&#432;&#7901;ng ABI CL � th�
+26:31 c�i tool n�y n� th� c&#7913; m&#7895;i l&#7847;n ch&#7841;y xong n� ng&#7855;t ch&#7841;y xong n� ng&#7855;t. T&#7841;i v� ABI
+26:35 n�y l� sty c�c b&#7841;n bi&#7871;t l� g&#7885;i HTDP th� HDP request m� th� c�i ch&#7895; n� b&#7883;
+26:42 stylist. Th� nh&#432; v&#7853;y th� ch�ng ta s&#7869; c� kh�i ni&#7879;m l� MCB server v� MCB
+26:48 client. Th� MCB client n� c&#361;ng kh�ng kh�c g� m&#7845;y v&#7899;i c�i HTDP request c�c
+26:53 b&#7841;n. Nh&#432;ng m� n� ch&#7881; c� m&#7897;t c�i &#273;i&#7875;m m� c�c b&#7841;n th&#7845;y l� &#7903; &#273;�y n� s&#7869; c� m&#7897;t c�i
+26:57 connection gi&#7919; th� n� s&#7869; gi�p cho c�i con MCV server n�y n� c� th&#7875; ho&#7841;t &#273;&#7897;ng
+27:02 gi&#7889;ng nh&#432; c�i c�ch m� c�c con LM model ho&#7841;t &#273;&#7897;ng. C� ngh&#297;a l� n� s&#7869; &#273;i stream
+27:06 token, tr&#7843; token theo ki&#7875;u l� SSI � l� send server server send event &#273;� c�c
+27:12 b&#7841;n. &#272;� th� n� s&#7869; ok. V� d&#7909; nh&#432; c�i &#273;&#432;&#7901;ng n�y n� &#273;� l� &#273;&#432;&#7901;ng SSI vi&#7871;t t&#7855;c
+27:17 c&#7911;a ch&#7919; server S. Sorry c�c b&#7841;n, m�nh kh�ng nh&#7899; c�i ch&#7919;
+27:23 sen n�y l� ch&#7919; T hay ch&#7919; D n&#7919;a. &#272;�, nh&#432;ng m� n� s&#7869; l� nh&#432; n�y. R&#7891;i. &#7900; d&#7841;ng
+27:29 th&#7913; hai � l� c�i d&#7841;ng STD &#7901; STD IO.
+27:34 Ok c�c b&#7841;n ha. L� standard IO th� c�i standard IO n� v&#7873; b�nh th&#432;&#7901;ng nh&#432;ng m�
+27:38 c�i &#273;&#432;&#7901;ng n�y th� n� s&#7869; v&#7873; stream token v&#7873;. Th� nh&#432; v&#7853;y th� l�c &#273;� n� m&#7899;i
+27:44 n� s&#7869; ph&#7909;c v&#7909; cho m&#7897;t s&#7889; ho&#7841;t &#273;&#7897;ng m� theo ki&#7875;u c&#7911;a Aion n� c&#7847;n. &#272;�i &#273;�i khi
+27:48 c�c b&#7841;n m� ch&#7901; h&#7871;t c�i &#273;&#7889;ng n�y d&#7877; � n� l�u l&#7855;m c�c b&#7841;n c&#361;ng &#273;ang mu&#7889;n l� ok n�
+27:52 d&#7877; g� c�c b&#7841;n &#273;ang mu&#7889;n stream l�n cho you s th&#7845;y n&#7919;a &#273;� th� n� m&#7899;i ho&#7841;t &#273;&#7897;ng
+27:57 &#273;&#432;&#7907;c v� c�i &#273;&#432;&#7901;ng n�y n� m&#7903; th� n� gi&#7919; th� n� c&#361;ng s&#7869;
+28:01 &#7901; n� s&#7869; t&#7841;o m&#7897;t m&#7897;t c�i g&#7885;i l� k&#7871;t n&#7889;i n� stable m&#7897;t khi m� ng&#7855;t th� n� kh�ng
+28:06 x�i &#273;&#432;&#7907;c nh&#432;ng m&#7897;t khi m� c�n th� n� s&#7869; d&#7919; li&#7879;u n� s&#7869; n� s&#7869; c&#361;ng s&#7869; ok h&#417;n m&#7897;t
+28:12 ch�t. Th� t�m l&#7841;i l� MCB � n� ch�nh l� m&#7897;t c�i t�n &#273;&#7847;y &#273;&#7911; lu�n cho c�c b&#7841;n ha.
+28:19 &#272;� ch�nh l� model contact protocol. Th� c�c b&#7841;n nghe t&#7899;i ch&#7919; model contact th�
+28:25 c�c b&#7841;n hi&#7875;u r&#7891;i. C�i ch&#7919; protocol l� giao th&#7913;c. C�n model contact th� &#273;�y
+28:28 ch�nh l� m&#7897;t c�i giao th&#7913;c c&#7911;a &#273;&#7875; m� cung c&#7845;p c�i contaxt cho model. Th� c�c
+28:34 b&#7841;n c� th&#7875; c� th&#7875; hi&#7875;u n�m nay nh&#432; th&#7871; c� th&#7875; m�nh d&#7883;ch h&#417;i d&#7903; �. Nh&#432;ng m� &#273;�
+28:38 th� &#273;&#7841;i kh� l� nh&#432; v&#7853;y v� &#273;�y l� l� do t&#7841;i sao m� ch�ng ta l&#7841;i c&#7847;n t&#7899;i MCB. C�n
+28:43 n&#7871;u th�ng th&#432;&#7901;ng th� c�c b&#7841;n &#273;� c� th&#7875; g&#7885;i API b�nh th&#432;&#7901;ng qua kh�ng c&#7847;n v&#7899;i
+28:46 MCP &#273;�u. Th� b�y gi&#7901; c�i API key n� n&#7857;m &#7903; &#273;�u c�c b&#7841;n? API key � n� s&#7869; n&#7857;m v�
+28:51 trong c�i con MCB client n�y. Ok kh�ng &#7841;? V� n� l� c�i v�ng thi&#7871;t l&#7853;p n�o &#273;�
+28:57 ri�ng. C� m&#7897;t c�i file chason n�o &#273;� ri�ng &#7903; ngo�i. V� t&#7915; khi m� c� &#273;&#432;&#7907;c c�i
+29:00 MCB n�y r&#7891;i &#7845;y th� b�y gi&#7901; n� s&#7869; m&#7903; ra m&#7897;t c�i ph&#432;&#417;ng th&#7913;c. T&#7841;i v� &#273;�y l� m&#7897;t
+29:06 c�i protocol m� n� m&#7903; c�i ph&#432;&#417;ng th&#7913;c cho t&#7845;t c&#7843; c�c th&#7875; lo&#7841;i &#7901; AI lu�n. V� d&#7909;
+29:10 nh&#432; l� con chatpot h&#7891;i x&#432;a kh�ng c�. Th� b�y gi&#7901; v� &#273;�y l� m&#7897;t c�i giao th&#7913;c r&#7891;i
+29:15 th� n� &#273;� chu&#7849;n h�a r&#7891;i. Th� b�y gi&#7901; t&#7909;i n� c� th&#7875; sao &#7841;? C� th&#7875; x�i &#273;&#432;&#7907;c r&#7845;t l�
+29:18 d&#7877; d�ng. Ch&#7881; c&#7847;n l� khai b�o m&#7897;t c�i file y chang ch�ng ta &#273;ang l�m th�i. L�
+29:22 c�i file n�y n� c�c b&#7841;n. C�i file n�y &#273;�. Sorry c�c b&#7841;n l� m�nh hay m&#7903; nh&#7847;m
+29:28 win sub qu�. &#7900; h�m nay t�nh n�i ti&#7871;p m&#7897;t c�i workflow &#273;&#7875; ch&#7841;y tas m� th�i &#273;&#7875; t&#7915;
+29:33 t&#7915; cho c�c b&#7841;n nha. Ch&#7855;c &#273;&#7875; cho &#273;&#7905; r&#7889;i m�nh s&#7869; &#273;&#432;&#7907;c off c�i n�y &#273;i.
+29:38 &#272;� th� n� c&#361;ng gi&#7889;ng y chang nh&#432; l� c�i file c�i file n�y &#273;�y. Th� c�c b&#7841;n th&#7845;y
+29:43 l� b�y gi&#7901; c�c b&#7841;n khai b�o n�y n� d&#7877; kh�ng? &#272;�y ch�nh l� ph�a &#273;�. V� &#273;�y c�i
+29:48 client n�y n� s&#7869; k&#7871;t n&#7889;i v&#7899;i m&#7897;t c�i con m&#7897;t c�i con server n�o &#273;�. Ok c�c b&#7841;n.
+29:55 Th� n� s&#7869; ch&#7841;y gi&#7889;ng nh&#432; th&#7871; n�y n�. Ok ha. &#272;�. R&#7891;i th� b�y gi&#7901; ti&#7871;p t&#7909;c.
+30:02 &#7900; t&#7841;i sao th� ch�ng ta l&#7841;i g&#7885;i &#273;�y l� m&#7897;t c�i
+30:07 m&#7897;t c�i model context nh&#432; th&#7871; n�y. Th� h&#7891;i x&#432;a khi m� ch&#432;a c� c�i con n�y th�
+30:11 b�y gi&#7901; c�i &#273;&#7889;ng IPI n�y th� c�c b&#7841;n c�c b&#7841;n x�i c�c b&#7841;n t&#432;&#7903;ng t&#432;&#7907;ng
+30:17 l� n&#7871;u m� ch&#432;a c� c�i &#273;&#7889;ng n�y th� c�c b&#7841;n x�i c�i n�y th� c�c b&#7841;n ph&#7843;i l�m g�
+30:20 &#7841;? L� c�c b&#7841;n ph&#7843;i ghi &#7903; trong prom � &#273;�ng kh�ng &#7841;? l� ok l� b�y gi&#7901; n&#7871;u nh&#432;
+30:25 m� mu&#7889;n l&#7845;y th�ng tin th&#7901;i ti&#7871;t � th� ph&#7843;i g&#7885;i qua c�i URL g� &#273;� &#273;�y r&#7891;i d�ng
+30:31 method l� get r&#7891;i c�i body n� l� location r&#7891;i g� g� &#273;� th� c�c b&#7841;n ph&#7843;i
+30:37 ghi nh&#7919;ng c�i &#273;� ra th� nh&#7919;ng c�i ph&#7847;n n� c&#361;ng l&#7841;i m&#7897;t l&#7847;n n&#7919;a c�c b&#7841;n th&#7845;y l�
+30:41 ai mu&#7889;n ghi sao ghi v&#7853; kh�ng c� chu&#7849;n c�c b&#7841;n n� s&#7869; thi&#7871;u c�i ph&#7847;n
+30:45 c�i ph&#7847;n ti�u chu&#7849;n c&#7911;a n� th� b�y gi&#7901; ch�ng ta s&#7869; qua coi th&#7917; c�i MCV c&#7911;a c�i
+30:50 con n�y &#273;i ha b�y gi&#7901; m�nh g&#7841;t l�n l&#7841;i cho c�c c�c b&#7841;n &#273;�y ha. M�nh
+30:56 enable l�n ha cho lot tool n�y. R&#7891;i b�y gi&#7901; m�nh ch&#7881; lu� c�c b&#7841;n c�i ch&#7895; n&#7857;m &#7903;
+31:00 &#273;�u n� ch�nh l� c�i ch&#7895; n�y. &#272;�y l� s&#7921; code c&#7911;a con contact 7 th� c�c
+31:06 b&#7841;n c� th&#7875; v� n� check ha. &#272;�y index n� c�c b&#7841;n.
+31:13 R&#7891;i th� c�c b&#7841;n c� &#273;&#7875; � � l� &#7903; trong &#273;�y n� s&#7869; c� m&#7897;t c�i &#273;�y n�. Server resist
+31:20 toum. &#272;�y l� c�ch &#273;&#259;ng k� �. Th� &#7903; &#273;�y n� &#273;ang &#273;&#259;ng k� m&#7897;t c�i c�ng c&#7909; t�n l�
+31:24 reser library ID. Sau &#273;� th� n� s&#7869; c� m&#7897;t c�i title l� g� &#273;�. R&#7891;i n� s&#7869; c�
+31:29 description nguy�n m&#7897;t c�i c&#7909;c v&#7853;y lu�n c�c b&#7841;n. D�i n�. &#272;�. Th&#7853;m ch� l� k�o
+31:34 xu&#7889;ng t&#7899;i &#273;�y lu�n nha. Th� c�i c&#7909;c n�y � ch�nh l� c�i system prom &#273;� c�c b&#7841;n &#273;&#7875;
+31:39 m� n� gi&#7843;i th�ch &#273;�y l� c�ng c&#7909; l�m g� v� c�ch x�i l� nh&#432; th&#7871; n�o. &#272;�y c�c b&#7841;n
+31:44 &#273;�y c�c b&#7841;n th&#7845;y c�i g� kh�ng &#7841;? &#7902; &#273;�y ch�nh l� g� &#7841;? &#272;�y ch�nh l� ru n�. Ru v�
+31:47 instruction n�. &#272;�ng kh�ng? &#272;�y l� selection process n�. N� ph&#7843;i b&#432;&#7899;c m&#7897;t.
+31:50 B&#432;&#7899;c hai, b&#432;&#7899;c hai n�y n� c� nh&#7919;ng c�i g�? R&#7891;i n� n�i lu�n l� c�i ph&#7847;n format
+31:55 tr&#7843; v&#7873; l� g� n� c�c b&#7841;n? &#272;�y ch�nh l� ngu t&#7921; nhi�n. Th� c�i ch&#7895; n�y l� d�nh
+31:59 cho ai n� hi&#7875;u. R&#7891;i sau &#273;� th� n� c&#361;ng n�i lu�n l� b�y gi&#7901; c�i input scammer
+32:05 nh&#7853;p v� � th� n� s&#7869; bao g&#7891;m l� library name. &#272;�y l� m&#7897;t c�i string c�i n�y n�
+32:09 x�i th&#432; vi&#7879;n Zot ha. Th� th&#432; vi&#7879;n n�y c&#361;ng s&#7869; out &#273;&#432;&#7907;c c�i ph&#7847;n m� t&#7843; n�y c�c
+32:12 b&#7841;n. &#272;�y l� name g� search g� c�c b&#7841;n. &#272;�&#7903; &#273;�y n�. R&#7891;i nguy�n c�i c&#7909;c n�y th�
+32:17 n� ch�nh l� c�i ch&#7895; n�y c�c b&#7841;n &#273;&#7875; &#273;�y. &#272;�y. Ok kh�ng &#7841;? &#272;� n� &#273;�. C�c b&#7841;n &#273;&#7875; �
+32:27 v� c�i d�ng parameter cu&#7889;i c�ng g&#7847;n cu&#7889;i c�ng c�c b&#7841;n th&#7845;y parameter 2 ch&#7845;m ra
+32:32 library name vi&#7871;t hoa &#273;&#7853;m l�n xong hai ch&#7845;m r name g� &#273;�ng kh�ng? &#272;� l� c&#7911;a c�c
+32:36 b&#7841;n c&#7911;a th&#432; vi&#7879;n zot n� m� t&#7843; ra &#273;�. &#272;&#7845;y l� xong r&#7891;i. T&#432;&#417;ng t&#7921; c�i c�ng t&#7917; th&#7913;
+32:43 hai n&#7857;m b�n &#273;�y th� n� c&#361;ng c� trong s code th�i. &#272;� th� c&#361;ng kh� l� c&#417; b&#7843;n.
+32:48 &#272;�y n� c�c b&#7841;n. &#272;� ch�nh l� c�i c�ng c&#7909; kh�ng ph&#7843;i ch&#7895; n�y nha. C�ng c&#7909; &#273;�y n�.
+32:54 &#272;� th� &#273;�y ch�nh l� c�i get library doc n�.
+32:57 Ok ha. R&#7891;i ch&#7895; n�y c�c b&#7841;n nghe hi&#7875;u kh�ng &#7841;?
+33:08 &#7914;. Ok ha. Nh&#432; v&#7853;y c�c b&#7841;n c&#361;ng s&#7869; hi&#7875;u &#273;&#432;&#7907;c l� ok v&#7853;y th� MCB th� n� l� c�i g�
+33:13 r&#7891;i &#273;�ng kh�ng? Th� &#273;&#432;&#417;ng nhi�n n� s&#7869; c� m&#7897;t v�i tr&#432;&#7901;ng h&#7907;p kh�c th� c�c b&#7841;n c&#7913;
+33:15 coi c�i t�i li&#7879;u g�c c&#7911;a MCB th�i. C�n h�m nay th� m�nh mu&#7889;n cho c�c b&#7841;n hi&#7875;u
+33:22 m&#7897;t c�ch g&#7885;i l� &#7913;ng d&#7909;ng c&#7911;a MCP v� l� do t&#7841;i sao n� l&#7841;i ph&#7843;i ra &#273;&#7901;i. R&#7891;i b�y
+33:29 gi&#7901; th� m�nh x�a c�i n�y &#273;i ha. T&#7841;i v� n� kh�ng &#273;�ng r&#7891;i. M�nh ch�m cho n� &#273;i
+33:33 b&#7909;i lu�n. M�nh x�a c�i n�y &#273;i. &#7900; v� m&#7897;t l&#7847;n n&#7919;a
+33:38 th� c�c b&#7841;n v&#7851;n c�n nh&#7899; c�i c�u chuy&#7879;n khi m� x�a nh&#432; v&#7853;y th� c� m&#7897;t ch&#7895; c�c
+33:42 b&#7841;n c&#7847;n ph&#7843;i &#273;&#7843;m b&#7843;o &#273;� l� c�i sing index n�y n� c�c b&#7841;n. C�c b&#7841;n ph&#7843;i b&#7845;m
+33:46 b&#7857;ng tay nh�. &#272;� n� s&#7869; xin l&#7841;i n�. N� c�n 20 file th�i. Ok kh�ng &#7841;? &#272;� &#273;&#7875; cho
+33:50 n� bi&#7871;t l� &#273;� x�a ra r&#7891;i. &#7844;y v&#7853;y MCB s&#7869; c� ch&#7845;t l&#432;&#7907;ng kh�c nhau d&#7921;a
+33:59 v�o system from. Th&#432;&#7901;ng th� m&#7845;y system from � h&#7885; l�m k&#7929; m� c�c b&#7841;n. T&#7913;c l� S
+34:03 from h&#7885; l�m kh� l� k&#7929; &#273;&#7875; m� AI n� &#273;&#7911; s&#7913;c &#273;&#7875; hi&#7875;u � n� hi&#7875;u l� khi n�o n� n� c&#7847;n
+34:10 d�ng v� d�ng nh&#432; th&#7871; n�o � th� n� n� n� s&#7869; bi&#7871;t nha. Tr&#7915; khi AI n� tr&#7915; khi c�i
+34:15 model &#273;� m&#7897;t l� kh�ng c� ch&#7913;c n&#259;ng Bing tool, hai � l� qu� d&#7845;u h�t t&#7913;c l� n�
+34:21 ho�n to�n kh�ng hi&#7875;u m&#7845;y c�i &#273;� th�i ch&#7913; c�n l&#7841;i l� t&#7845;t c&#7843; c�c A model &#273;&#7873;u &#273;&#7873;u
+34:25 hi&#7875;u �. R&#7891;i ok b�y gi&#7901; m�nh s&#7869; th&#7917; x�i contex 7 cho c�c b&#7841;n xem nha.
+34:32 M�nh s&#7869; m&#7903; l&#7841;i c&#417; s&#7903; m�nh s&#7869; l&#7845;y l&#7841;i c�i &#273;o&#7841;n n�y. Ok ha. V�
+34:38 m�nh s&#7869; m&#7903; c�i tab m&#7899;i. M�nh s&#7869; kh�ng c� c� d&#7909;ng
+34:43 c�i n�y &#273;�u &#7841;. M�nh l h&#7871;t contact lu�n. M&#7903; tab m&#7899;i. M�nh paste l&#7841;i c�i n�y
+34:48 &#273;�y. M�nh s&#7869; kh�ng c� follow g� h&#7871;t tr&#417;n � m� m�nh s&#7869; n�i n� l� view contact 7.
+34:57 Contact 7 mcv. C�c b&#7841;n c� th&#7875; &#273;&#7843;o c�u l&#7841;i l� view contact 7 to c�i g� &#273;� c&#361;ng
+35:04 &#273;&#432;&#7907;c ha. &#272;� cho n� &#273;&#7865;p. � m�nh l� v&#7853;y n� c�c b&#7841;n. R&#7891;i b�y gi&#7901;
+35:12 m�nh s&#7869; th&#7917; coi l� c�i con n�y n� n� hi&#7875;u kh�ng nha.
+35:17 R&#7891;i &#273;�y c�c b&#7841;n th&#7845;y l� n� s&#7869; g&#7885;i th&#7853;t ra l�
+35:26 do m�nh &#273;ang except lu�n r&#7891;i n� n� g&#7885;i g&#7885;i lu�n ch&#7913; kh�ng ph&#7843;i n� s&#7869; h&#7887;i c�c
+35:30 b&#7841;n � n� s&#7869; sinh quy&#7873;n th� th&#7913; nh&#7845;t � n� s&#7869; ch&#7841;y g� c�c b&#7841;n n� s&#7869; g&#7885;i m&#7897;t c�i g&#7885;i
+35:35 l� library name react ok kh�ng &#7841; t&#7841;i v� trong c�i c�u n�y c&#7911;a m�nh n� bao g&#7891;m
+35:40 ch&#7919; react th� n� s&#7869; g&#7885;i react r&#7891;i n� s&#7869; ra m&#7897;t m&#7899; nh&#432; v&#7853;y nh&#432;ng m� c�i text n�y
+35:46 n�y � sorry c�c b&#7841;n l� n� &#273;ang ch&#7841;y n� h&#417;i gi&#7853;t gi&#7853;t x�u ha. Nh&#432;ng m� c�i T n�y
+35:50 � c�c b&#7841;n th� n� s&#7869; h n� ch&#7881; l� ma out th�i, n� kh�ng ph&#7843;i l� html cho n�n n�
+35:55 s&#7869; ok nha. Sorry c�c b&#7841;n l� n� &#273;ang v&#7851;n &#273;ang ch&#7841;y
+36:00 l&#7879;nh NBM m�nh m� k&#7875; &#273;i m�nh do m�nh n�i c�i n�y th�i. Da n� c&#7913; gi&#7853;t xu&#7889;ng ho�i
+36:06 kh� ch&#7883;u qu�. &#7914; ch&#7855;c cho n� ch&#7841;y xong lu�n &#273;i r&#7891;i m�nh
+36:11 s&#7869; n�i sau nha. Sorry m&#7885;i ng&#432;&#7901;i. &#7900; do l� m�nh mu&#7889;n n�
+36:23 follow &#273;�ng lu�n cho n�n m�nh s&#7869; l�m l&#7841;i m&#7897;t t� nha.
+36:28 &#7900; &#7901; c�i context
+36:40 r&#7891;i. Ok m�nh x�a h&#7871;t m&#7845;y l&#7841;i m&#7845;y c�i &#273;� nha c�c b&#7841;n.
+36:44 &#7900; m�nh s&#7869; k�u n� l� BMBM.
+36:57 Ok h&#7843;? &#272;&#7875; cho n� &#273;&#7875; cho n� ok h&#417;n th�i. Kh�ng g� h&#7871;t tr&#417;n �. R&#7891;i
+37:12 &#273;&#7845;y th� n� s&#7869; g&#7885;i ba c�u li�n quan t&#7899;i resolve library.
+37:17 Sau khi m� c� &#273;&#432;&#7907;c c�i n�y t&#7913;c l� n� n� c&#7847;n bi&#7871;t &#273;&#432;&#7907;c l� c�i prary ID l� g�. Sau
+37:22 &#273;� n� s&#7869; &#273;i c&#7847;m ba c�i ID &#273;� n� s&#7869; cip v� c�i get library doc. Ok c�c b&#7841;n. R&#7891;i
+37:28 ba c�i n�y r&#7891;i sau khi &#273;� c� &#273;&#432;&#7907;c c�i &#273;&#7845;y � th� n� s&#7869; l�m &#273;&#432;&#7907;c c�i n�y. &#272;�y n�
+37:32 n� x�i &#273;�ng l&#7879;nh l&#7841;i th� n� s&#7869; ok th�i. Do m�y m�nh l&#7879;nh MVM n� &#273;ang l&#7895;i
+37:43 r&#7891;i. Gi&#7901; mu&#7889;n &#273;&#7885;c m&#7845;y c�i n�y th� n� h&#417;i gi&#7853;t gi&#7853;t cho n�n kh�ng k�o an &#273;&#7885;c &#273;&#432;&#7907;c.
+37:55 R&#7891;i ch&#7895; n�y c�c b&#7841;n hi&#7875;u kh�ng &#7841;?
+38:00 H&#7891;i tr&#432;&#7899;c em d�ng MCB Figma Figma Cer t&#7921; n� bi&#7871;t &#273;&#7875; &#273;&#7885;c v�o download
+38:07 image sau n�y l&#7841;i kh�ng ch&#7883;u. Cu&#7889;i c�ng � &#273;�ng r&#7891;i. C�i n�y l� do con c&#417; s&#7903; c�c
+38:11 b&#7841;n. Do con c&#417; s&#7903; v&#7899;i l&#7841;i l� do m&#7897;t ph&#7847;n l� t�nh tr&#7841;ng m�y n&#7919;a c�c b&#7841;n s&#7869; th&#7845;y l�
+38:15 m�y m�nh � n� &#273;ang b&#7883; n� &#273;ang b&#7883; m&#7897;t s&#7889; v&#7845;n &#273;&#7873; v&#7899;i c�i l&#7879;nh
+38:22 c�i l&#7879;nh NBM cho n�n l� d&#7851;n t&#7899;i m&#7897;t c�i c&#361;ng kh� l� phi&#7873;n � khi m� n� ch&#7841;y NBM
+38:27 kh�ng &#273;&#432;&#7907;c �. c�i n� &#273;i c&#7889; fix c�i &#273;� v� n� b&#7883; lo�ng contact lu�n. C� ngh&#297;a l�
+38:31 trong c�i qu� tr�nh n� fix nh&#432; v&#7853;y c�c b&#7841;n th� n� pha lo�ng contact r&#7845;t l�
+38:35 nhanh th� n� c&#361;ng &#7843;nh h&#432;&#7903;ng v� c�i ch&#7845;t l&#432;&#7907;ng gen s ha.
+38:44 B�y gi&#7901; m�nh c&#361;ng mu&#7889;n k�o l�n &#273;&#7875; cho c�c b&#7841;n coi m� gi&#7901; k�o l�n n� kh�ng cho.
+38:52 Ch&#7855;c ch&#7855;c ch&#417;i ch&#7913;c n� m&#7897;t x�u &#273;&#7875; m�nh m&#7903; l&#7841;i
+38:56 c�i pass &#273;i. &#272;�y &#273;i. T&#7841;i v� c�i tab b�n kia th�
+39:04 &#7911;a sao m&#7903; l&#7841;i c�i bass m&#7903; kh�ng &#273;&#432;&#7907;c ta? &#273;ang t�nh m&#7903; &#273;ang t�nh m&#7903; c�i a c�i pass
+39:14 kia &#273;&#432;&#417;ng nhi�n l� kh�ng &#273;&#432;&#7907;c m&#7903; b� &#273;&#7875; coi &#273;&#7875; ng&#7891;i coi c�i n�y ha c�c b&#7841;n ha
+39:20 &#273;� th� &#7903; &#273;�y l� n� &#273;ang &#273;i l&#7845;y resource g� &#273;� &#7903; &#273;�y n� m&#7899;i c &#273;&#432;&#7907;c c�i n�y n� c�c
+39:27 b&#7841;n &#273;�y k�o l�n l&#7841;i &#273;&#7845;y &#273;�y ch&#7881; &#273;&#432;&#7907;c c�i l&#7879;nh g&#7885;i c&#7911;a n� n�
+39:34 &#7901; n� &#273; n� n� &#273;ang si&#7871;t l&#7841;i &#7903; gi&#7899;i h&#7841;n l� 2000 ha 2000 token th�i v� c�i topic l�
+39:39 hook use stay g� effect n� l&#7845;y c�i n�y &#273;� v� t&#432;&#417;ng t&#7921; v&#7899;i con n�y th� n� c&#361;ng
+39:46 &#273;ang &#273;� th� &#273;�y l� con vai l� react setup config v� gi&#7899;i h&#7841;n &#7903; c�c b&#7841;n ho�n
+39:53 to�n c� th&#7875; c� m&#7897;t c�i ru � l� l&#7845;y gi&#7899;i h&#7841;n trong
+39:57 500 token th�i c&#361;ng &#273;&#432;&#7907;c t&#7841;i v� m&#7845;y c�i ph&#7847;n n�y n� kh�ng nhi&#7873;u nh&#432; th&#7871; &#273;�u
+40:00 nh&#432;ng m� n&#7871;u c�c b&#7841;n s&#7907; �t qu� th� c�c b&#7841;n t&#259;ng l�n ng000n ng�n g� &#273;� nh&#432;ng m�
+40:04 th&#432;&#7901;ng th� c&#7905; c&#7905; n�y l� ok c&#7913; m&#7897;t th&#432; vi&#7879;n &#273;� n� &#259;n c�c b&#7841;n kho&#7843;ng &#273;�u &#273;� m&#7897;t
+40:08 1000 m&#7845;y c�i token � th� n� s&#7869; nh&#432; th&#7871;.
+40:15 Ok c�c b&#7841;n ha. R&#7891;i &#273;� th� &#273;� v&#7853;y cho c�c b&#7841;n hi&#7875;u l� n�
+40:20 &#273;ang n� &#273;ang l�m c�i g�. � m�nh m&#7899;i ph�t hi&#7879;n l� c&#417; s&#7903; c� c�i b&#7845;t
+40:25 qu&#7843;n l� state nha. T&#7841;i v� l�c n�y m�nh m&#7903; b�n kia m�nh b&#7845;m m�nh m�nh coi m&#7897;t
+40:29 c�i box g&#7885;i m�nh b&#7845;m v�o &#273;�y n� c&#361;ng c�n c�i n� m&#7903; m&#7897;t c�i box tr�n l� c� ngh&#297;a
+40:33 l� b&#7883; stay &#273;� c�c b&#7841;n. R&#7891;i b�y gi&#7901; n� k�u l� n� &#273;� ok r&#7891;i v� &#7911;a sao ch&#7841;y lu�n
+40:40 cho m�nh v&#7853;y? &#7914; th� m�nh th&#7917; m&#7903; c�i n�y l�n coi &#273;&#432;&#7907;c
+40:46 kh�ng nha. Tr&#7901;i c� th&#7845;y g� &#273;�u. Nh&#432;ng m� �t ra th� n� c&#361;ng kh�ng c� l&#7895;i c�i kia
+40:51 ha c�c b&#7841;n h&#7843;? C�i n�y l� c�i g� tr&#7901;i? R&#7891;i &#273;&#7875; m�nh y�u c&#7847;u n� check l&#7841;i th&#7917;
+40:56 coi. &#7914;.
+41:16 &#272;�y l� c�i &#273;i&#7873;u m� m�nh c&#361;ng b&#7855;t &#273;&#7847;u ch�n x�i c&#417; s&#7901; l&#7855;m r&#7891;i c�c b&#7841;n &#7841;.
+41:37 � c�i n� &#273;ang kh�ng sao c�i n�y tr&#7843; l&#7841;i th�i.
+41:49 4173 4173 &#7911;a nh&#432; c&#361; m�. &#272;�y. &#272;� th� l�c m� n�
+41:55 m&#7899;i &#259;n v� n�. &#272;�. Ok. Th� th&#7853;t ra n� s&#7917;a nhanh &#273;&#432;&#7907;c c�i ph&#7847;n &#273;&#7845;y � l� do m&#7897;t ph&#7847;n
+42:02 n� &#273;� c� c�i th�ng tin trong contact v&#7873; r&#7891;i nh&#432;ng m� n� v&#7851;n &#273;ang b&#7883; c�i ph&#7847;n
+42:07 pren c&#7911;a n� l�n cao h&#417;n. &#272;� th� c�c b&#7841;n y�u c&#7847;u n� fix l&#7841;i. C�c b&#7841;n n�i � l�
+42:13 ph&#7843;i fix l&#7841;i theo &#273;�ng nh&#432; trong c�i t�i li&#7879;u c&#7911;a contact s &#7845;y th� n� s&#7869; ok.
+42:19 &#272;� c�c b&#7841;n ha. &#272;� th� b�y gi&#7901; n� &#273;ang c�i ph&#7847;n n�y l� do n� &#273;ang gi&#7843;i th�ch
+42:23 l&#7841;i nh&#7919;ng c�i n� v&#7915;a l�m th�i. C�c b&#7841;n c&#7913; k&#7875; n�.
+42:26 R&#7891;i &#273;� th� c� c�i th&#7857;ng con s v� � th� m&#7909;c ti�u � l� n� s&#7869;
+42:33 &#7901; gi�p m�nh g&#7885;i l� defect l&#7841;i m&#7845;y c�i doc m&#7899;i nh&#7845;t. M� n&#7871;u c�c b&#7841;n &#273;ang mu&#7889;n
+42:38 implement m�nh theo gi&#7889;ng nh&#432; v&#7853;y &#7845;y th� c�c b&#7841;n d�ng contact s n� s&#7869; ok h&#417;n ha.
+42:42 &#272;&#7845;y th� cu&#7889;i c�ng s&#7869; ra &#273;&#432;&#7907;c ra m&#7897;t c�i to nh&#432; th&#7871; n�y. Ok k&#7875; n� nha c�c b&#7841;n.
+42:48 R&#7891;i th� &#273;� l� c�i ph&#7847;n cont
+42:54 r&#7891;i. Ok c�c b&#7841;n. Ch&#7895; n�y c�c b&#7841;n hi&#7875;u kh�ng &#7841;?
+43:04 R&#7891;i b�y gi&#7901; ch&#7855;c l� m�nh s&#7869; th&#7917; a &#7901;
+43:09 l�m m&#7897;t con MCB t&#7921; code c�i &#273;� ha. T&#7913;c l� genre ch&#7913; ph&#7843;i
+43:15 t&#7921; code nha. &#272;&#7875; m�nh m&#7903; c�i con database l�n c�i &#273;�. M�nh &#273;ang c� s&#7861;n m&#7897;t con
+43:22 Myle. R&#7891;i ok ha. Th� m�nh s&#7869; ch&#7855;c l� trong th&#432;
+43:29 m&#7909;c n�y lu�n &#273;i. &#7900; ok. Keep on. R&#7891;i m�nh off. M�nh th&#7845;y n�y ok m�nh off n� lu�n
+43:37 nha c�c b&#7841;n. R&#7891;i ok m�nh s&#7869; t&#7841;o ra m&#7897;t c�i
+43:54 ch&#7855;c c�i prom c�i prom n�y n� h&#417;i n� h&#417;i d�i d�ng m&#7897;t x�u nha c�c b&#7841;n. Cho n�n
+43:57 m�nh s&#7869; t&#7841;o ra m&#7897;t c�i g&#7885;i l� MCB &#7901; MySQL nh�. Myvl
+44:09 &#273;i ha. &#7914;. R&#7891;i n&#7871;u c�c b&#7841;n l&#432;&#7901;i � th� c�c b&#7841;n c�
+44:18 th&#7875; nh&#7901; AI &#273;&#7875; m� n� gen lu�n cho c�c b&#7841;n ha. Th� &#7903; &#273;�y ch�nh l� generate
+44:28 &#7901; myl
+44:34 server. Ok ha. v�
+44:39 has following or tool
+44:44 m�nh l�m c&#417; b&#7843;n th�i. Th&#7913; nh&#7845;t l� s&#7869; c� m&#7897;t c�i g&#7885;i l� list
+44:50 &#7915; list table in database
+44:55 &#7901; show table scheme
+45:04 r&#7891;i query query
+45:12 table V�
+45:16 &#7901; th&#7853;t l� cho n� execute m&#7897;t c�i SVL &#273;&#432;&#7907;c r&#7891;i kh&#7887;i c&#7847;n m&#7845;y c�i qu�i qu&#7927; l�m
+45:20 g� th� &#273;&#7875; coi. R&#7891;i ok. V� d&#7909; nh&#432; v&#7899;i ba c�i c�ng c&#7909; c&#417; b&#7843;n nh&#432; th&#7871; n�y th� b�y
+45:28 gi&#7901; m�nh s&#7869; m&#7903; m&#7897;t c�i tab m&#7899;i ha v� d�ng clot 4
+45:32 lu�n. Th� m�nh s&#7869; n�i n� l� you contact se
+45:39 to impement.
+45:47 T�i cho l�n m�nh c�i n�y. &#272;� th� m�nh qu&#259;ng c�i n�y v�. Ok c�c b&#7841;n
+45:53 ha. Th� m�nh th&#7917; coi n� l�m &#273;&#432;&#7907;c kh�ng nha.
+46:00 � m�nh qu�n th�o c�i &#273;&#7889;c c&#7911;a m�nh MCB c&#7911;a m�nh ra r&#7891;i c�c b&#7841;n.
+46:08 &#272;� th� b&#432;&#7899;c m&#7897;t th� n� v&#7851;n &#273;i l&#7845;y &#7903; trong &#273;�y.
+46:12 � sorry c�c b&#7841;n l� m�nh ch&#432;a c� cho n� bi&#7871;t c�i stack
+46:17 &#7901; in styp nha. T&#7841;i m�nh kh�ng mu&#7889;n n� d�ng
+46:22 m&#7845;y c�i stack kh�c � n�n l� m�nh s&#7869; s&#7917; d&#7909;ng c�i n�y. R&#7891;i MCB server
+46:32 name &#273;� l� Myle. &#7900; m�nh &#273;&#7875; th�m c�i 200 l�p &#273;i ha cho n�
+46:39 d&#7877; ph�n bi&#7879;t. Do m�nh c&#361;ng c� c�i con n�y s&#7861;n r&#7891;i &#273;�. R&#7891;i
+46:44 ok th� m�nh l&#7841;i m&#7903; v�o c�i m&#7899;i &#273;i.
+46:56 R&#7891;i ok. &#7910;a &#273;� b&#432;&#7899;c m&#7897;t th� n� s&#7869; &#273;i l&#7845;y MCB model
+47:10 contact protocol. &#272;�y n� ra c�i m&#7899; n�y. Xong r&#7891;i n� s&#7869; &#273;i pry c�i doc ra.
+47:19 &#272;&#7875; m�nh coi c�i th�ng s&#7889; nha c�c b&#7841;n. H&#417;i d�i. &#7910;a sao n� ch&#7841;y qua lu�n v&#7853;y?
+47:31 &#272;�y c�c b&#7841;n n� s&#7869; l� script c�c b&#7841;n. &#272;� token l� 4000.
+47:38 Ok c�c b&#7841;n &#273;&#7875; � m&#7845;y c�i token nha t&#7841;i v� n� quan tr&#7885;ng n� s&#7869; ch&#7843;y n� ch&#7841;y n� nh&#7843;y
+47:42 c�i n�y nhanh l&#7855;m r&#7891;i c�c b&#7841;n. T&#7841;i v� c&#7913; m&#7895;i l&#7847;n n� &#273;&#7893; c�i &#273;&#7889;ng n�y v&#7873; th� &#273;&#432;&#417;ng
+47:47 nhi�n l� t�i c&#7847;n c�c b&#7841;n t�i t&#7889;n r&#7845;t l� nhanh
+47:50 r&#7891;i. N� &#273;ang n� &#273;ang t&#7841;o ra r&#7891;i. &#7912; r&#7891;i. Ok. &#272;&#7875; coi n� l�m &#273;�ng kh�ng? N�
+48:02 l�m &#273;&#432;&#7907;c kh�ng nha c�c b&#7841;n. C� nhi&#7873;u c�ch &#273;&#7875; l�m &#273;&#432;&#7907;c c�i chuy&#7879;n n�y
+48:13 l&#7855;m. &#7914;. N&#7871;u nh&#432; m� c�c b&#7841;n th&#7845;y c�i &#273;&#432;&#7901;ng n�y n� n� kh�ng &#7893;n � ho&#7863;c l� c�i
+48:18 &#273;&#432;&#7901;ng l�c n�y m� c�c b&#7841;n th&#7845;y c&#361;ng kh�ng &#7893;n lu�n � th� c�c b&#7841;n c&#7913; n�m v� cho n�
+48:22 m&#7897;t c�i repository vi&#7871;t b&#7857;ng 4 &#273;i. Sau &#273;� th� c�c b&#7841;n d�ng m&#7897;t c�i
+48:29 c�ng c&#7909; n�y n�. M�nh hay d�ng th&#7857;ng repo mix.
+48:38 Th&#7857;ng n�y n�. &#272;� c�c b&#7841;n bass c�i n�y v�. V� d&#7909; nh&#432; m�nh l&#7845;y c�i con n�y &#273;i
+48:43 nh�. L&#7845;y c�i con n�y b v� &#7901; t&#7899;i &#273;�y th�i.
+48:54 Th� c�c b&#7841;n out n� m down n�. Code kh&#7887;i &#273;i ha. M&#7903; m&#7845;y c�i comment
+49:01 th�i. R&#7891;i c�c b&#7841;n n� m&#7897;t c�i
+49:08 r&#7891;i th� n� s&#7869; ra c�c b&#7841;n m&#7897;t c�i file ta &#273;&#7909;ng. M� file n�y b&#7921; l&#7855;m nha c�c b&#7841;n.
+49:12 File n�y t&#7899;i 117.000 token l&#7853;n �. Nh&#432;ng m� th&#7853;t ra c�i tr&#432;&#7901;ng
+49:17 h&#7907;p n� to � ch&#7913; tr&#432;&#7901;ng h&#7907;p m� c�c b&#7841;n &#273;ang mu&#7889;n c� m&#7897;t c�i MCP m� c�c b&#7841;n mu&#7889;n
+49:23 l&#7845;y l�m m&#7851;u � m� c�c b&#7841;n mu&#7889;n ch&#417;i MDO � th� c�c b&#7841;n ch&#417;i con n�y n�.
+49:28 n�&#7845;y l&#7841;i nh&#432;ng m� &#273;&#7875; m�nh t�ch v� l&#7841;i c�i d&#7845;u n�y &#273;i nh� &#273;&#7875; cho n� g&#7885;n h&#417;n
+49:32 th�i. Ho&#7863;c l� c�c b&#7841;n mu&#7889;n ignore hay l� exue &#7911;a sao n� ph� m&#7845;t
+49:38 ti�u r&#7891;i &#7901; ignore hay l� exclude th�m c�i g� � th� c�c b&#7841;n &#273;&#7875; n� &#7903; &#273;�y. V� d&#7909;
+49:43 c�c b&#7841;n kh�ng mu&#7889;n l&#7845;y Redmi &#273;� th� c�c b&#7841;n b&#7887; n� ra ha. R&#7891;i &#7903; &#273;�y l� m&#7845;y c�i
+49:49 c�c b&#7841;n mu&#7889;n b&#7887; v� th�m. &#272;� th� &#273;� th� &#273;&#7841;i kh�i n� s&#7869; ra c�c b&#7841;n m&#7897;t c�i
+49:55 file th&#7871; c�c b&#7841;n d�ng c�i file &#273;� &#273;&#7875; c�c b&#7841;n b&#7887; v� trong
+49:59 contact � n� s&#7869; n� s&#7869; n� s&#7869; m&#7873;m h&#417;n m&#7897;t ch�t so v&#7899;i c�i vi&#7879;c l� c�c b&#7841;n qu&#259;ng
+50:03 nguy�n c�i link n�y b&#7887; v�. X&#432;a m�nh c&#361;ng c� hay x�i c�i n�y l&#7855;m. X&#432;a m�nh c&#361;ng c�
+50:07 hay d�ng m&#7845;y c�i c�ng c&#7909; nh&#432; v&#7853;y &#273;&#7875; m�nh l�m. Nh&#432;ng m� sau khi c� contact server
+50:12 th� m�nh kh�ng l�m n&#7919;a. C�c b&#7841;n th&#7845;y n� ra ti&#7871;ng Th�i lu�n n�. n� ra m&#7845;y c�i g&#7885;i
+50:16 l� m&#7845;y c�i g� ta? M&#7845;y c�i
+50:22 m&#7845;y c�i &#273;&#7889;c hay m&#7845;y c�i g� �. &#272;� tr�n &#273;�. &#272;� c�i n�y l� c�i Redmi c�c b&#7841;n. N�y
+50:28 m�nh qu�n b&#7887; c�i th&#7857;ng Redmi ra t&#7841;i Redmi l� m&#7897;t trong nh&#7919;ng c�i m�
+50:34 &#7901; nhi&#7873;u nh&#7845;t. B&#7887; lu�n m&#7845;y c�i ch.mda lu�n &#273;i &#273;&#7875; coi n� hi&#7875;u kh�ng.
+50:41 Th�o &#273;� ra ch&#7855;c c&#361;ng th�o &#273;&#432;&#7907;c m&#7899; th&#7913;. Ok
+50:46 ha. R&#7891;i trong th&#7901;i gian con n�y n� &#273;ang ng&#7911; n� l�m xong lu�n r&#7891;i anh em.
+50:53 &#272;� th� ch�ng ta s&#7869; c� m&#7897;t c�i c&#7909;c my circle 200 MCB. Th� trong s&#7889; code m�nh
+51:00 v� m�nh coi n� l�m c�i g� ha. Th&#7913; nh&#7845;t l� n� s&#7869; &#273;i import m&#7845;y c�i trong th&#432;
+51:05 vi&#7879;n Mod Context Protocol. Ch&#7855;c ch&#7855;n r&#7891;i. M&#7845;y c�i n�y th� th&#432;&#7901;ng th� c�c b&#7841;n
+51:09 c&#7913; cho n� import v� ha. V� n� s&#7869; c� c�i resistor tool. &#272;�y tool n&#7857;m &#7903; &#273;�y th�
+51:14 &#273;�y ch�nh l� tool list table. &#272;�y ch�nh l� title l� list database table th� &#273;�y
+51:19 l� list on database table in my circle databas h. C�i n�y n� d&#7877; qu� c�c b&#7841;n cho
+51:23 n�n l� n� c&#361;ng kh�ng c� c&#7847;n ph&#7843;i l�m &#7901; c�i g� �. Th� &#7903; &#273;�y c�c b&#7841;n c&#361;ng th&#7845;y l�
+51:27 n� kh�ng c� tham s&#7889; m� n� ch&#7881; g&#7885;i c�i l&#7879;nh l� DB
+51:32 L table th�i c�c b&#7841;n ha. Th� &#273;�y n� c� m&#7897;t c�i database connection chuy&#7875;n v�
+51:37 m�nh &#273;o�n l� n� l&#7845;y t&#7915; b�n &#273;�y &#273;ang x�i th&#432; vi&#7879;n g&#7885;i l� MyCle 2 Promise g� &#273;�
+51:42 ha. &#272;� th� n� s&#7869; l&#7845;y c�i n�y &#7903; &#273;�y d&#7895;i. Ok c�c b&#7841;n. V� &#273;�y l� nh&#7919;ng c�i l&#7879;nh nh&#432;
+51:48 l� listable n� ch&#7841;y c�i n�y. &#272;�y l� selectable name g� &#273;�. &#272;�y l� get m&#7897;t
+51:53 c�i table skemmer ra. C�n &#273;�y l� m&#7897;t c�i l&#7879;nh m� &#273;&#7875; n� execute b&#7845;t k&#7923; m&#7897;t c�i c
+52:01 n�o th� n� s&#7869; &#273;&#259;ng k� h&#7871;t &#7903; trong &#273;�y nh� c�c b&#7841;n nha. &#272;�y n�.
+52:05 &#272;�y l� show table n�. R&#7891;i &#273;�y l� l&#7879;nh execute m&#7897;t c�i SL statement. V&#7853;y th�
+52:13 con th&#7853;t ra l� SL statement th� c�i SL n�y n� &#273;&#432;&#7907;c nh&#432; th&#7871; n�o th� c�i n�y do
+52:17 con model n� s&#7869; suy lu&#7853;n c�c b&#7841;n. T&#7913;c l� n� s&#7869; t&#7921; bi&#7871;t &#273;&#432;&#7907;c � l� SVL n�y vi&#7871;t nh&#432;
+52:22 th&#7871; n�o m&#7899;i n� qu&#259;ng v� n� ch&#7841;y th�i nha. C�n n&#7871;u nh&#432; m&#7897;t s&#7889; tr&#432;&#7901;ng h&#7907;p kh�c
+52:25 � v� d&#7909; nh&#432; nh&#432; c�i con C7 n� &#273;�u bi&#7871;t g&#7885;i g� &#273;�u c�c b&#7841;n th� c�c b&#7841;n ph&#7843;i m�
+52:29 t&#7843; r&#7845;t l� k&#7929;. N� v� d&#7909; nh&#432; n� c� t&#7915;ng t&#7915;ng b&#432;&#7899;c t&#7915;ng b&#432;&#7899;c t&#7915;ng b&#432;&#7899;c m&#7897;t � th�
+52:33 m&#7899;i n� m&#7899;i l�m &#273;&#432;&#7907;c. Ok ha. &#272;� th� b�y gi&#7901; ch�ng ta s&#7869; c� &#273;&#432;&#7907;c m&#7897;t c�i con v&#7853;y
+52:38 v� c�ch s&#7917; d&#7909;ng � th� ch�ng ta s&#7869; c� c�i file INV &#7903; &#273;�y n�.
+52:43 &#272;�y ENV n�. Th� c�c b&#7841;n c� th&#7875; l� l� &#273;&#7893;i c�i n�y th�nh ch&#7845;m invv r&#7891;i c�c b&#7841;n
+52:50 ch&#7841;y n�. &#7900; ho&#7863;c l� c�c b&#7841;n s&#7869; c&#7845;u h�nh v� b&#7857;ng c�i c�ch gi&#7889;ng nh&#432; m�nh l� c&#7845;u
+52:55 h�nh b&#7857;ng c�i n�y n� c�c b&#7841;n. &#7900; c&#7845;u h�nh b&#7857;ng c�i c�i ki&#7875;u nh&#432; v&#7853;y. &#7910;a
+53:02 kh�ng ph&#7843;i sorry c�c b&#7841;n n� c� m&#7897;t c�i ENV n&#7919;a th&#7857;ng n�y n� kh�ng c�. R&#7891;i &#273;&#7875;
+53:07 m�nh l�m c�i ENV cho c�c b&#7841;n xem lu�n nha.
+53:12 &#7914; gi&#7901; ok n�y ch&#7855;c &#273;&#7907;i k&#7879; n� &#273;i ha. R&#7891;i NBM build to combine start to t server
+53:20 v� config g� &#273;�. R&#7891;i c�c b&#7841;n c� th&#7875; n�i &#273;� l�
+53:28 WR MCB
+53:31 configation for it.
+53:36 &#272;�y c�c b&#7841;n c� th&#7875; n�i n� l�m nh&#432; v&#7853;y n coi n� hi&#7875;u kh�ng nh�.
+53:45 �y da. R&#7891;i ok n� n� t&#7841;o lu�n m&#7897;t c�i vai MCB
+53:52 chaser &#7903; &#273;�y r&#7891;i c�c b&#7841;n. &#272;� th� n� s&#7869; l� nh&#432; v&#7853;y &#273;�y Myical g� &#273;&#7845;y &#273;�ng kh�ng?
+53:56 V� n� s&#7869; ch&#7841;y l� &#273;�y n� ch&#7841;y theo ki&#7875;u l� stdio c�c b&#7841;n ha. Trong tr&#432;&#7901;ng h&#7907;p
+54:00 n�y m�nh ngh&#297; l� c�c b&#7841;n c&#361;ng n�n x�i STD ch&#7913; c&#361;ng kh�ng c� c&#7847;n ph&#7843;i stream
+54:03 token g� &#273;�u. &#7900; v� comment ch&#7841;y l� note. Comment c� ngh&#297;a l� c�i l&#7879;nh m� &#273;&#7875; m�
+54:07 c�c b&#7841;n ch&#7841;y t&#7841;i v� &#273;�y l� ST SCP m� th� c�c b&#7841;n ch&#7841;y l&#7879;nh note v� n� s&#7869; xy&#7879;t v�
+54:13 &#273;�y n�. &#272;�y l� nguy�n c�i &#273;&#432;&#7901;ng &#7845;n tuy&#7879;t &#273;&#7889;i lu�n &#273;�y l� c�i local m� th� n� s&#7869;
+54:17 v� t&#7899;i ch&#7895; n�y v� n� s&#7869; ch&#7841;y v� c�i file index.
+54:22 Ok &#273;&#7875; m�nh confirm cho n� c�i n�y n&#7919; coip
+54:26 c�i n�y &#273;i h&#417;n &#273;�. Ok c�c b&#7841;n th� &#273;�y ch�nh l� c�i c�i
+54:34 inv�i c�i n�y. R&#7891;i trong &#273;�y th� ch�ng ta c�
+54:39 th&#7875; l� &#273;&#7875; m�nh cho m�nh build n� m&#7897;t c�i nha c�c b&#7841;n.
+54:44 CD v� m�nh build th�i. CD v� my SVL 2.5 MCP v� m�nh s&#7869; BNBM
+54:52 build n� m&#7897;t c�i th�i. &#272;� build th� n� s&#7869; c� c�i th&#432; m&#7909;c &#273;�ch
+54:58 n�y. R&#7891;i xong. B�y gi&#7901; m�nh s&#7869; &#273;i&#7873;n lu�n m&#7845;y n�y &#273;i ha.
+55:06 Local host b&#7885;t l� 3306. &#7910;a &#273;�ng kh�ng ta?
+55:13 3306 &#273;�ng r&#7891;i. &#7914; n�y l� root. C�i n�y l� t&#7841;i n�y l� c� s&#7889; m�nh n�n m�nh nh&#7899; th�i.
+55:20 My root pass th� ph&#7843;i n&#7871;u m� nh&#7899; kh�ng l&#7847;m.
+55:30 T&#7899;i &#273;�y. Sorry m&#7885;i ng&#432;&#7901;i qu�n r&#7891;i. &#272;&#7875; m�nh m&#7903;
+55:35 &#273;&#7841;iy c�i m�nh m&#7903; l&#7841;i c�i &#273;� l�n r&#7891;i m�nh l&#7845;y
+55:39 my local host. &#272;�y m�nh c� c�i g� &#7903; &#273;�y ta?
+55:46 C� &#273;&#7875; l&#7845;y con n�o b�y gi&#7901;? Ch&#7855;c l&#7845;y con ghost &#273;i c�c b&#7841;n ha. &#7910;a con
+55:52 g� th&#7859;ng tr&#417;n v&#7853;y. &#7914;. L&#7845;y con
+56:07 Saki. &#7910;a sao kh�ng c� con n�o h&#7871;t tr&#417;n v&#7853;y ta?
+56:21 &#7917; &#7911;a th&#7853;t l� v� l� b&#7843;n c&#7911;a m�nh &#273;�u h&#7871;t
+56:26 r&#7891;i r� r�ng l� c� m�
+56:37 &#7911; sao ch&#7881; c�n con n�y v&#7853;y ta � ch&#7855;c l� m�nh &#273;ang h�m tr&#432;&#7899;c m�nh clear n� nh&#432;
+56:43 th&#7871; n�o r&#7891;i ok th� Th�i ch&#7855;c m�nh s&#7869; d�ng c�i b&#7843;ng g&#7885;i l� 200 l�p g&#7841;ch ngang
+56:47 block &#273;i nh�. 200 l�p g&#7841;ch ngang
+56:53 block. R&#7891;i ok. V� b�y gi&#7901; m�nh s&#7869; n�m c�i c&#7909;c n�y. C�c b&#7841;n l&#432;u � nha. C�i n�y
+56:59 l� m�nh l�m do c�i n�y l� local host c&#7911;a m�nh nha c�c b&#7841;n. Th� m�nh t&#7921; tin &#273;&#7875;
+57:02 m�nh ghi c�i n�y ra v� c�c b&#7841;n m�nh c&#361;ng &#273;ang stream cho c�c b&#7841;n th� c�c b&#7841;n th&#7845;y
+57:05 kh�ng sao. Ch&#7913; n&#7871;u nh&#432; m� trong tr&#432;&#7901;ng h&#7907;p b�nh th&#432;&#7901;ng � l� m&#7845;y
+57:10 c�i n�y kh�ng l�m kh�ng n�n l�m gi&#7889;ng nh&#432; m�nh nh�. &#7910;a sao n� qu&#259;ng &#7903; &#273;�y lu�n
+57:14 r&#7891;i ta? C�i qu&#7927; n�y &#7901; n� qu&#259;ng ra c&#361;ng &#273;�u c�
+57:18 &#273;�ng &#273;�u. M�nh &#273;�ng c�i n�y l&#7841;i. �y da. L&#7905; tay
+57:26 &#7901; &#273;� &#273;i. &#272;�. R&#7891;i th� c�c b&#7841;n s&#7869; &#273;&#7875; � l�
+57:32 &#273;�y l� m&#7897;t c�i object th� n� c�c b&#7841;n n� l� key value th�i. C�c b&#7841;n enter &#7903; ch&#7895;
+57:36 n�y n�. C�c b&#7841;n th�m m�nh k�o n�y xu&#7889;ng ch�t
+57:41 &#273;�. Th� n� n� l� key value c�c b&#7841;n. &#272;�y ch�nh l� Myical 200. V� &#273;�y n� s&#7869; ch&#7841;y
+57:46 nh&#432; th&#7871; n�y. C�c b&#7841;n xem l&#7841;i c�i th� n� h&#7887;i c�c b&#7841;n mu&#7889;n &#7845;y hay kh�ng th� m�nh
+57:51 th�ch b&#7853;t b&#7857;ng tay h&#417;n. Th� qua &#273;�y cho c�c b&#7841;n coi th�i.
+57:56 &#272;�y l� MCB b�n &#273;�y. &#272;�y m�nh g&#7865;t c�i n�y l�n.
+58:02 &#272;&#7845;y th� n&#7871;u xanh l� &#273;�ng r&#7891;i c�c b&#7841;n. Nh&#432; v&#7853;y l� to�n b&#7897; qu� tr�nh gencode c�i
+58:06 n�y l� m&#7897;t ph�t &#259;n lu�n r&#7891;i c�c b&#7841;n &#417;i. L� xong r&#7891;i &#273;�. Ch&#7913; b�nh th&#432;&#7901;ng n&#7871;u m�
+58:09 l&#7895;i � th� n� s&#7869; b�o fail f&#7871;t v&#7853; &#273;�y n�. Th� c�c b&#7841;n fix ho&#7863;c l� c�c b&#7841;n nh&#7901; a
+58:15 fix ho&#7863;c l� c�c b&#7841;n run c�i con n�y l�n &#273;&#7875; coi coi n� gen code &#273;�ng kh�ng nha.
+58:19 Nhi&#7873;u khi c� l&#7895;i �. &#272;� th� &#273;�y &#273;�y ch�nh l� ba c b&#7841;n th&#7845;y l� ng&#7855;n ng&#7911;ng � th&#7845;y
+58:24 kh�ng? &#272;� n� ng&#7855;n ng&#7855;n tu&#7893;i &#273;� c�c b&#7841;n n� kh�ng c� g� h&#7871;t tr&#417;n �. R&#7891;i ok v� b�y
+58:30 gi&#7901; m�nh th&#7917; nh�. &#272;� ch�nh l� use myle 200
+58:38 mcb r&#7891;i to list table in database. Ok th&#7917; c�c b&#7841;n ha coi n� ok kh�ng n�.
+58:50 C�i l&#7879;nh n�y c�c b&#7841;n n�n n�n ch&#7841;y c�i tab m&#7899;i nha. Ch&#7855;c c&#361;ng ng&#7855;n g&#7885;n qu� n�n
+58:54 th�i m�nh &#273;&#7875; &#273;�y lu�n. � m�nh ch&#7841;y con lot 4 h&#417;i u&#7893;ng t&#7841;i c�u n�y d&#7877; qu� c�c
+58:58 b&#7841;n ch&#7841;y con kh�c c&#361;ng &#273;&#432;&#7907;c nha. &#272;�y th� c�ng &#273;&#7907;i x�u.
+59:09 &#7900; &#7911;a sao MT &#273;&#432;&#7907;c ta? � &#273;�y n�. &#272;� n� n� c�c b&#7841;n.
+59:19 &#7910;a n� ch&#7841;y c�i g� m� n� ra MT v&#7853;y tr&#7901;i? No parameter.
+59:28 &#7910;a nh c�i n�y nh&#432; c� l&#7895;i c�c b&#7841;n. H�nh nh&#432; l� c�i l&#7879;nh list table &#273;ang c� l&#7895;i
+59:33 r&#7891;i &#273;&#7845;y. &#272;� th� ch&#7895; &#273;� ch&#7855;c c�c b&#7841;n c&#7847;n ph&#7843;i xem l&#7841;i.
+59:40 Tr&#7901;i &#417;i n� &#273;i th&#7921;c thi l&#7879;nh SAB lu�n c�c b&#7841;n. Do m�nh cho n� quy&#7873;n root � c�i n�
+59:44 th&#7853;c thi &#273;&#432;&#7907;c c�i l&#7879;nh n�y lu�n. R&#7891;i sau &#273;� n� m&#7899;i &#273;i show v� c�i con con
+59:50 n�y c&#7911;a m�nh &#273;�y ha. &#272;� th� ra
+59:56 r&#7891;i v� cu&#7889;i c�ng th� tr&#7843; l&#7901;i ra n� c�c b&#7841;n.
+1:00:01 &#272;�y trong &#273;�y c� 28 b&#7843;n th&#7853;m ch� n� ph�n lo&#7841;i cho m�nh lu�n l� c� trong &#273;� c� m&#7897;t
+1:00:05 v�i b&#7843;ng c&#7911;a m&#7897;t v�i b&#7843;n c&#7911;a th&#7857;ng post r&#7891;i g� &#273;� lu�n. Nhi&#7873;u chuy&#7879;n gh� &#273;�. Ok
+1:00:11 c�c b&#7841;n ha. Th� &#273;� l� c�i ki&#7875;u m� ch�ng ta c� th&#7875; vi&#7871;t MTP &#273;&#7875; m� ch&#7841;y. Nh&#432;ng m�
+1:00:17 c�i n�y n� h&#417;i nguy hi&#7875;m m&#7897;t ch�t l� m�nh &#273;ang cho n� c� c�i tool execute
+1:00:22 xe c&#7917;a m� l&#7905; m� n� ch&#7841;y m&#7845;y c�i l&#7879;nh m� x�a hay l� g� &#273;� l� gh� l&#7855;m nha c�c b&#7841;n.
+1:00:27 Cho n�n l� c�c b&#7841;n kh�ng c� n�n zen c�i n�y ho&#7863;c l� kh�ng c� n�n &#273;&#7875; set
+1:00:33 full nh&#432; m�nh nha. Do m�nh &#273;ang cho n� &#273;&#7841;i nhanh m�nh set full l&#7841;i c�i database
+1:00:36 n�y. Database l�m ch&#417;i th�i n� c&#361;ng kh�ng v&#7845;n &#273;&#7873; g� h&#7871;t.
+1:00:40 R&#7891;i ch&#7895; n�y m&#7885;i ng&#432;&#7901;i hi&#7875;u kh�ng &#7841;? Xanh &#273;&#7887; th&#7845;t th&#432;&#7901;ng �. Xanh &#273;&#7887; th&#7845;t
+1:00:45 th&#432;&#7901;ng � l� th&#432;&#7901;ng l� m&#7845;y c�i con m&#7845;y c�i con x�i SSI � l� n� hay b&#7883; nh&#7845;t. T&#7841;i
+1:00:51 v� l�c &#273;� n� s&#7869; n� gi&#7919; k&#7871;t n&#7889;i v� n� c&#7913; test ho�i � n� c&#7913; ping � n� s&#7869; g&#7917;i c�i
+1:00:56 l&#7879;nh ping l�n th� &#273;�i khi n� b&#7883; sao � c�i n� n� &#273;&#7863;c bi&#7879;t l� m&#7845;y c�i &#273;� ch&#7841;y
+1:01:02 m&#7841;ng m� n� c�i n� t&#7915; xa n&#7919;a cho n�n n� hay xanh l� hay &#273;&#7887; v&#7853;y c&#7913; k&#7879; n� nha.
+1:01:08 &#272;�ng r&#7891;i. SSI n�y n�. &#272;�. th� n� hay xanh &#273;&#7887; k&#7879; n�. Mi&#7877;n l� l�c m�
+1:01:14 m�nh c�n � th� n� xanh l� &#273;&#432;&#7907;c. R&#7891;i ch&#7895; n�y m&#7885;i ng&#432;&#7901;i hi&#7875;u kh�ng &#7841;? Th�
+1:01:22 h�m nay demo c�i &#273;&#417;n gi&#7843;n cho c�c b&#7841;n. MCP � th� ch�ng ta th&#7853;t s&#7921; c� r&#7845;t l�
+1:01:36 nhi&#7873;u cho n�n l� c�c b&#7841;n c&#7913; xem. H�nh nh&#432; l� B &#273;&#7907;t Ghup c&#361;ng b&#7855;t &#273;&#7847;u host MCB
+1:01:41 r&#7891;i ho&#7863;c l� c�c b&#7841;n v� c�i trang h�nh nh&#432; m�nh nh&#7899; c� m&#7897;t c�i MCB
+1:01:45 Marketplay &#273;&#7875; coi c�n kh�ng nh�. &#7900;
+1:01:50 &#273;�y n� c�c b&#7841;n. MCB S r&#7891;i MCB Marketplace r&#7891;i
+1:01:55 m&#7845;y c�i n�y l� nhi&#7873;u l&#7855;m c�c b&#7841;n &#7841;. &#272;� c&#7921;c k&#7923; nhi&#7873;u. &#7900; th&#7853;t ra th� d&#7841;o n�y m�nh
+1:02:00 c&#361;ng �t x�i MCP l&#7855;m. M�nh ch&#7881; x�i m&#7897;t s&#7889; MCP m� b&#7855;t bu&#7897;c cho c�ng vi&#7879;c c&#7911;a m�nh
+1:02:05 &#273;&#7875; m� ch�i nhanh �. Th&#7913; nh&#7845;t l� contact S.
+1:02:08 Th&#7913; hai l� m&#7845;y con k&#7871;t n&#7889;i database. Ghup th� kh&#7887;i c&#7847;n c�c b&#7841;n. Gitup l� t&#7841;i
+1:02:13 v� n� ch&#7881; l� c�u l&#7879;nh th�i. C�c b&#7841;n kh�ng c&#7847;n ph&#7843;i x�i n�. X&#432;a m�nh c� con
+1:02:17 c� x�i con n�y lu�n con drive nh&#432;ng m� sau n�y m�nh c&#361;ng kh�ng c� c&#7847;n
+1:02:20 automation testing m&#7845;y c�i ch&#432;&#417;ng tr�nh duy&#7879;t m�nh kh�ng c� d�ng. Th� con T
+1:02:26 Master n�y c&#361;ng l� m&#7897;t con hay ra l� n� n&#7857;m trong ch&#432;&#417;ng tr�nh h&#7885;c c&#7911;a ch�ng ta
+1:02:32 lu�n �. N� n&#7857;m &#7903; c�i bu&#7893;i m&#7845;y kh�a tr&#432;&#7899;c � th� th�ng th&#432;&#7901;ng n� hay n&#7857;m &#7903; bu&#7893;i n�y
+1:02:36 &#273;�y n� c�c b&#7841;n. M&#7845;y c�i bu&#7893;i t�m n� n�. T&#7899;i t&#7899;i t&#7899;i bu&#7893;i bu&#7893;i n�y b&#7841;n m&#7899;i th&#7845;y
+1:02:40 l� MCB F code r&#7891;i L C Master n&#7857;m &#7903; &#273;�y bu&#7893;i b&#7843;y th� m&#7899;i l�
+1:02:46 MCP hay kh�a n�y m�nh do m&#7897;t s&#7889; n&#7897;i dung ph�a tr�n m�nh c&#361;ng th&#7845;y n� kh�ng ok �
+1:02:51 c�i m�nh &#273;� l�n lu�n. &#7900; &#7903; trang Cor
+1:02:58 g� qu�n ta directory &#7845; th� c&#361;ng c� lu�n. &#272;&#7845;y, n&#7871;u m�nh nh&#7899; kh�ng l&#7847;m ng &#273;�y n�
+1:03:04 c&#361;ng c� m&#7897;t c�i ch&#7895; MCP &#273;�. Th&#7853;m ra n�y c�c b&#7841;n c&#361;ng kh�ng c&#7847;n
+1:03:10 ph&#7843;i lo l&#7855;ng l� c�i bao nhi�u c�i cho &#273;&#7911; hay l� ph&#7843;i nh&#432; th&#7871; n�o &#273;�u. C�i n�o m�
+1:03:15 ch�ng ta d�ng � th� ch�ng ta ch�ng ta th&#7853;t s&#7921; m&#7899;i c�i. C�n m&#7845;y c�i n�o m� n�
+1:03:20 n� kh�ng c&#7847;n thi&#7871;t � th� m�nh khuy�n c�c
+1:03:23 b&#7841;n &#273;&#7915;ng c� k�nh c�i v�. T&#7841;i v� nh&#432; c�c b&#7841;n th&#7845;y � l� m&#7895;i c�i MCP � n� c� c�i
+1:03:27 ph&#7847;n n�y n�. N� c� m&#7845;y c�i &#273;� m&#7845;y c�i &#273;o&#7841;n contact n�y � c� m&#7845;y con d�i kinh
+1:03:34 kh&#7911;ng lu�n c�c b&#7841;n. M&#7845;y con MCB v� d&#7909; nh&#432; &#273;&#7875; m�nh nh&#7899; coi.
+1:03:41 &#7914; t&#7921; nhi�n c�i qu�n m&#7845;t ti�u c&#7911;a con &#273;�.
+1:03:46 R&#7891;i Dex Desktop MCB
+1:03:51 de h�nh nh&#432; l� Deck Asian th� ph&#7843;i. Con n�y n�. Browser to NCP. &#272;�ng r&#7891;i.
+1:04:02 T&#7913;c l� h&#7891;i x&#432;a �, tr&#432;&#7899;c khi c� con Play Brive v� tr&#432;&#7899;c khi c� con b�y gi&#7901; ch�ng
+1:04:07 ta &#273;� c� con Chrome Attention lu�n r&#7891;i c�c b&#7841;n. Th� con n�y m�nh kh�ng c� d�ng
+1:04:14 n&#7919;a nh&#432;ng m� tr&#432;&#7899;c &#273;� th� m�nh ph&#7843;i d�ng c�i con n�y. &#7914;. &#7910;a k� kh�p &#7903; &#273;�u r&#7891;i ta?
+1:04:24 &#272; th� con n�y &#273;&#7875; l�m c�i g� c�c b&#7841;n? Con
+1:04:29 n�y th� n� ch�nh l� c�i con m� &#273;&#7875; khi m� c�c b&#7841;n mu&#7889;n run c�i tr�nh duy&#7879;t l�n n�,
+1:04:33 c�c b&#7841;n th&#7845;y l&#7895;i d&#7909; c�c b&#7841;n th&#7845;y c�i ch&#7895; l&#7895;i n�. C�c b&#7841;n s&#7869; c� c�i con &#273;&#7875; m� c�c
+1:04:37 b&#7841;n pass v� trong &#273;�y n�, auto pass v� trong c&#417; s&#7903; v&#7853;y &#273;� th� n� s&#7869; ok ho&#7863;c l�
+1:04:42 ch&#7909;p h�nh. V� d&#7909; t&#7899;i ch&#7895; n�y c�c b&#7841;n s&#7869; prom v� kia c�c b&#7841;n n�i l� ok c�i giao
+1:04:46 di&#7879;n n�y n� &#273;ang c�c b&#7841;n kh�ng di&#7877;n t&#7843; b&#7857;ng ch&#7919; b&#7857;ng l&#7901;i &#273;&#432;&#7907;c �. Nh&#432; v&#7853;y c�c
+1:04:49 b&#7841;n th&#7845;y l� n� &#273;ang b&#7883; l&#7879;ch khung bl �. &#273;� th� c�c b&#7841;n c� th&#7875; cho n� auto ch&#7909;p
+1:04:54 h�nh c�i r&#7891;i n� v� n� n� s&#7917;a th� c�i con &#273;&#7875; l�m chuy&#7879;n &#273;� th� c�c b&#7841;n c� th&#7875; c�i
+1:04:58 ha. Th� c�i con n�y n� b&#7883; m&#7897;t c�i &#273;o c�i � l� n� n&#7871;u m� gi&#7843; kh�ng l&#7847;m l� n� h&#417;i
+1:05:05 n&#7863;ng c�i ph&#7847;n &#273;&#7883;nh ngh&#297;a m&#7845;y c�i c�ng c&#7909; n�
+1:05:12 &#7857;n qu� c�c b&#7841;n &#7841;. &#7914; n� l� file n�o qu�n kh�ng ta.
+1:05:20 Gi&#7901; c&#361;ng ch&#7843; nh&#7899; n� l� &#7903; &#273;�u &#273;� th� c�c b&#7841;n &#273;� c�c b&#7841;n c&#7847;n ph&#7843;i l&#432;u �
+1:05:28 m&#7845;y c�i n�y. C�i th&#7913; hai l� m&#7897;t c�i con c&#361;ng kh� l� huy&#7873;n tho&#7841;i &#273;� l� con
+1:05:34 sequent thinking MCB �. Sequenal &#273;�y n�. Con n�y n�.
+1:05:41 Th� con n�y l� m&#7897;t trong nh&#7919;ng con MCB m� c� m&#7863;t trong c�i example lu�n c�c
+1:05:45 b&#7841;n. example c&#7911;a Model Contact Protocol lu�n &#7845;y v� n� xu&#7845;t hi&#7879;n kh� l� s&#7899;m. C�i
+1:05:50 con n�y hi&#7879;n t&#7841;i c&#361;ng c� m&#7897;t s&#7889; b&#7841;n ch&#7855;c m�nh &#273;o�n l� c&#361;ng th�ch th�ch d�ng n&#7871;u
+1:05:55 m� c�c b&#7841;n th�ch d�ng c�i thinking mode c&#7911;a m&#7897;t s&#7889; AI � m� c�c b&#7841;n mu&#7889;n n� thin
+1:05:59 theo ki&#7875;u n� n� theo m&#7897;t c�i tr&#7853;t t&#7921; m&#7897;t c�i
+1:06:06 gi&#7889;ng gi&#7889;ng nh&#432; l� n� theo ki&#7875;u nh&#432; l� n� ph&#7843;i break v&#7845;n &#273;&#7873; ra r&#7891;i n� ph&#7843;i
+1:06:10 thi�n m&#7845;y v�ng &#7903; trong &#273;� m&#7897;t c�ch chi ti&#7871;t v� ch&#7881;nh chu �. &#272;�y n�, n� s&#7869; break
+1:06:14 down v&#7845;n &#273;&#7873; ra r&#7891;i n� s&#7869; revive r&#7891;i n� s&#7869; l�m t&#7889;t l&#7841;i nh&#7919;ng c�i suy ngh&#297;. T&#7913;c
+1:06:20 l� c&#7913; l&#7841;i nh&#432; th&#7871; n� s&#7869; hi&#7875;u s�u hi&#7875;u s�u s�u h&#417;n. Th� n� l� d&#7841;ng nh&#432; v&#7853;y. Th�
+1:06:24 c�i con n�y l� m&#7897;t trong nh&#7919;ng con m� m�nh th&#7845;y n� n� r&#7845;t l� to v� t&#7889;n token
+1:06:30 &#273;� c�c b&#7841;n. File code n� ch&#7881; c� m&#7897;t file m&#7897;t. � &#273;�y
+1:06:35 &#273;�y c�i &#273;�y &#273;�y c�c b&#7841;n c� th&#7845;y c�i system from n� kh�ng? Th&#7853;t ra th� n&#7871;u
+1:06:38 c�c b&#7841;n bi&#7871;t from � th� c�c b&#7841;n l�m c&#361;ng &#273;&#432;&#7907;c th�i. C�c b&#7841;n kh�ng c&#7847;n c� th&#7875; con
+1:06:41 n�y. &#272;�. Th&#7853;t b&#7843;n ch&#7845;t l� con n�y l� m con m� cung c&#7845;p prom m� &#273;�y n� n� th�
+1:06:47 khi b&#7841;n c v� &#273;�y � th� n� s&#7869; up c�i c&#7909;c n�y th kh�ng ph&#7843;i kh�ng ph&#7843;i l� c v� m&#7899;i
+1:06:51 app m� ngay t&#7915; &#273;&#7847;u lu�n l� n� c� c�i c&#7909;c n�y &#7883;nh v� trong c�i con t&#7855;c c&#7911;a c�c b&#7841;n
+1:06:55 r&#7891;i &#273;� b&#7841;n th&#7845;y n� d�i kinh kh&#7911;ng kh�ng &#273;�y
+1:06:58 l� ch�nh l� c�i th�ng s&#7889; c&#7911;a n� n� n� c&#361;ng th�m m&#7899; n&#7919;a v� c�i ph&#7847;n tr&#7843; v&#7873; n�
+1:07:03 c&#361;ng n� c&#361;ng kh� l� &#7845;y n&#7919;a c�c b&#7841;n &#273;� &#273;�y l� c�i ph&#7847;n m� n�
+1:07:08 khuy�n con con ai n� l�n l�m g� n� &#273;� 11 b&#432;&#7899;c
+1:07:13 11 &#273;i&#7873;u ch&#7913;. &#7914;. &#272;� 10 11 b&#432;&#7899;c &#273;&#7845;y.
+1:07:19 Ok b&#7841;n ha. R&#7891;i ok &#273;&#432;&#7907;c kh�ng &#7841;? Theo kinh nghi&#7879;m c&#7911;a anh vi&#7879;c hi&#7879;n t&#7841;i d�ng
+1:07:24 MCB Figmat code c� ISU g� kh�ng h&#7843;? Th&#7853;t ra th� m�nh th&#7845;y n� kh�ng &#273;&#432;&#7907;c vi&#7879;c th�i
+1:07:31 ch&#7913; kh�ng &#273;�u ISU g�. T&#7913;c l� n� d&#7921;ng &#273;&#432;&#7907;c kho&#7843;ng
+1:07:38 &#7915; 70% tr&#7903; l�n. � sorry c�c b&#7841;n ph&#7843;i l� 70% tr&#7903; xu&#7889;ng � � m�nh nh&#432; th&#7871; th� n�
+1:07:44 ch&#7881; c� nh&#432; v&#7853;y th�i � ch&#7913; c&#361;ng isu th� kh�ng c� v&#7845;n &#273;&#7873; &#273;�u. Th� c�c b&#7841;n mu&#7889;n &#273;&#7875;
+1:07:51 coi b&#7919;a nay m� n�i c�i n�y th� h&#417;i x&#7845;u m� b�y gi&#7901; m� n�i lu�n � th� t&#7899;i bu&#7893;i
+1:07:55 pigma � th� m�nh l&#7841;i kh�ng bi&#7871;t l� c� c�i g� &#273;&#7875; n�i cho n�n
+1:08:02 l� d&#7841;y &#273;�n th� n� c&#361;ng h&#417;i kh� cho m�nh c�c b&#7841;n th�ng c&#7843;m nha. R&#7891;i th� &#273;� l� v&#7873;
+1:08:08 MCP ha. &#272;� cho n�n m�nh s&#7869; &#273;&#7845;y m�nh s&#7869; g&#7841;t off &#273;i hai n�y cho &#273;&#7905; t&#7889;n contex m&#7897;t
+1:08:13 ch�t. R&#7891;i th� h�m nay m�nh ch&#7855;c l� m�nh xin &#273;&#432;&#7907;c n�i ti&#7871;p c�i ph&#7847;n qu&#7843;n l�
+1:08:20 context &#273;i. &#7900; l�n th�m m&#7897;t s&#7889; c�i n&#7919;a cho c�c b&#7841;n c�ng hi&#7875;u v� n&#7855;m h&#417;n.
+1:08:27 H�m tr&#432;&#7899;c th� ch�ng ta &#273;� t&#7899;i c�i ph&#7847;n g&#7885;i l� ok ha. &#272;� ch�ng ta s&#7869; c� m&#7897;t v�i
+1:08:33 c�i step. � t&#7899;i &#273;�y c�c b&#7841;n n&#7871;u nh&#432; b&#7841;n &#273;� bi&#7871;t MCB r&#7891;i th� ch�ng ta l&#7841;i c� th&#7875;
+1:08:38 ch&#417;i m&#7897;t con m� m�nh th&#7845;y n� c&#361;ng good �. &#272;� ch�nh l� con Close T Mas Butter.
+1:08:44 Th� &#273;&#7875; n� l�m ra c�i TAS m&#7845;y c�i TAS n�y n� c�c b&#7841;n th� n� s&#7869; c� ph&#7847;n ch&#7881;nh chu
+1:08:49 v� n� x&#7883;n h&#417;n c�i c�ch c&#7911;a m�nh. C�ch c&#7911;a m�nh th� mi&#7877;n ph� t&#7913;c l� ch&#7881; c� x�i
+1:08:53 AI th�i. Nh&#432;ng m� c�i con R Master � th� n� s&#7869; gen ra cho c�c b&#7841;n c�i b&#7897; TAS m�
+1:08:59 n� c� chi&#7873;u s�u v� n� c� &#273;�nh &#273;&#432;&#7907;c m&#7845;y c�i dependency v� nh&#7919;ng c�i TAS n� t&#7889;t
+1:09:03 h&#417;n. Th� ph&#7847;n n�o &#273;� th� c�c b&#7841;n c&#361;ng s&#7869;
+1:09:09 x�i n� m�nh ngh&#297; l� ok la h&#417;n nhi&#7873;u &#273;&#7875; m�nh gi&#7899;i thi&#7879;u lu�n ha. T&#7841;i h�m nay t&#7899;i
+1:09:13 MCP lu�n r&#7891;i th� ch&#7855;c m�nh n�i lu�n c�i con &#273;� &#273;i. Con
+1:09:19 master Lotan Master. Sorry c�c b&#7841;n. Lotan
+1:09:26 Master. &#272;�y con n�y n� c�c b&#7841;n. H&#7891;i con n�y ra c&#361;ng t&#7841;o &#273;&#432;&#7907;c ti&#7871;ng vang l&#7899;n l&#7855;m
+1:09:31 c�c b&#7841;n. l� n� l� m&#7897;t trong nh&#7919;ng con m� gi�p cho ai c� th&#7875; b�m s�t y�u c&#7847;u v�
+1:09:37 l�m ch�nh x�c h&#417;n l� nh&#7901; n� break down &#7901; nh&#7887; nh&#7887; nh&#7887; ra �. &#272;�y c� c�i n�t b&#7845;m
+1:09:43 c�c b&#7841;n c� th&#7875; b&#7845;m lu�n &#273;�y n� s&#7869; &#7883; nguy�n &#7911;a sao ch&#432;a k&#7883;p &#7845;y l� n� bay &#273;i
+1:09:49 &#273;�u m&#7845;t ti�u r&#7891;i th� n� s&#7869; &#7911;a x� nha &#273;i h&#417;i nhanh r&#7891;i
+1:09:57 m�nh l�t b&#7899;t m&#7845;y c�i n�y &#273;i cho n� b&#7899;t n&#7863;ng nha c�c b&#7841;n
+1:10:02 &#7911;a c�i l &#273;�u r&#7891;i ta &#7901; l&#7841;ii l&#7841;i l&#7841;i c�c b&#7841;n ph&#7843;i
+1:10:11 Master n�y.
+1:10:18 &#7910;a sao b&#7845;m m&#7897;t c�i n� n� &#273;i b&#7909;i lu�n v&#7853;y tr&#7901;i. Alo.
+1:10:26 &#7890; th� ra l� v&#7853;y. N� s&#7869; qu&#259;ng v� trong &#273;�y.
+1:10:32 T&#7841;i v� sorry c�c b&#7841;n l� b�nh th&#432;&#7901;ng x�i tay kh�ng m� kh�ng c� ch&#417;i m&#7845;y c�ch n�y
+1:10:36 kh�ng bi&#7871;t. &#7900; &#273;�y l� comment. &#7912;
+1:10:41 ch�nh l� m&#7845;y c�i aby. &#7910;a r&#7891;i gi&#7901; x�a l� sao?
+1:10:47 �i install th&#7917; nha.
+1:10:51 R&#7891;i ok do &#273;ang kh�ng c� c�i m�nh &#273;o�n l� kh�ng c� c�i &#7845;y. &#416; v&#7853;y l� n� install
+1:11:00 tr�n c�i con &#7845;y lu�n r&#7891;i c�c b&#7841;n �. N� n� qu&#259;ng l�n tr�n c�i con MCB t&#7893;ng r&#7891;i
+1:11:06 &#273;&#7845;y. &#272;�y l� c�i &#273;i&#7873;u m� m�nh kh�ng th�ch.
+1:11:13 Edit &#273;�y. &#272;�ng r&#7891;i. N� qu&#259;ng l�n t�ch c�i con n�y lu�n n� c�c b&#7841;n. Th� &#273;�y l�
+1:11:17 c�u l&#7879;nh NBX g� &#273;�. R&#7891;i nguy�n c�i &#273;&#7889;ng n�y m�nh th&#7853;t ra l� to�n b&#7897; c�i &#273;&#7889;ng n�y
+1:11:25 l� optional h&#7871;t ch&#7913; c�c b&#7841;n c� th&#7875; kh�ng c&#7847;n qu&#259;ng v�. C�c b&#7841;n c&#7913; qu&#7843;n n� &#273;i.
+1:11:32 C�i th&#7913; m� c�c b&#7841;n c&#7847;n &#273;&#432;a v� &#7903; &#273;�y � ch�nh l� atomic coin l� xong. Tuy nhi�n
+1:11:37 con n�y &#273;� nh&#432; m�nh n�i l� con n�y th� t&#7889;n ti&#7873;n. C�c b&#7841;n th�ch ch&#417;i th� c�c b&#7841;n
+1:11:42 c� th&#7875; ch&#417;i th&#7917; ha. &#272;&#7875; m�nh qu&#259;ng cho n� c�i anom key nha c�c b&#7841;n. Nh&#432;ng m� &#7903; &#273;�y
+1:11:46 n&#7871;u m�nh nh&#7899; kh�ng l�ng l� ph&#7843;i l� key c&#7911;a b�n Antonic lu�n � ch&#7913; kh�ng ph&#7843;i l�
+1:11:50 an c&#7911;a b�n Open AI g� &#273;�u. H�nh nh&#432; m�nh c�n d&#432; ch�t ti&#7873;n &#7903; b�n &#273;�. M�nh ch&#7841;y qua
+1:11:55 m�nh coi th&#7917;. Consopic log in.
+1:12:08 &#7914;. Log in v&#7899;i con ch&#7871;t r&#7891;i kh�ng kh�ng nh&#7899; l� t�i kho&#7843;n
+1:12:12 n�o c� ti&#7873;n. H�nh nh&#432; m�nh c�n d&#432; v�i &#273;� hay sao &#7845;y.
+1:12:27 &#272;�ng kh�ng? &#272;�ng r&#7891;i. Gi&#7919; Nguy�n 5 &#273;� n�. Nh&#7899; m�nh
+1:12:34 c&#361;ng nh&#7899; l� c� top x v� m&#7897;t l&#7847;n n�o &#273;� m� ch&#432;a c� x�i.
+1:12:39 Ok ha. &#272;&#7875; m�nh t&#7841;o cho c�c b&#7841;n m&#7897;t c�i key. &#272;�y l� test &#7901; test l code
+1:12:47 lot master &#273;i ha. L master r&#7891;i s&#7869; ra l� l&#7845;y c�i ky n�y.
+1:12:58 C�i ky b�n &#273;�y h�nh nh&#432; n� c� c�i &#273;i&#7875;m d&#7903; l� kh�ng c� kh�ng c� add chi ph� &#273;&#432;&#7907;c
+1:13:02 c�c b&#7841;n &#7841;. R&#7891;i b�y gi&#7901; m�nh s&#7869; qu&#259;ng v� &#273;�y lu�n.
+1:13:08 &#7900; v� &#273;�y ha. &#272;�y key. &#272;�. &#272;� th� &#273;�y c�i key c&#7911;a m�nh lu�n �. R&#7891;i b�y gi&#7901; m�nh s&#7869;
+1:13:18 x�i th&#7917; c�i con n�y l&#7841;i.
+1:13:24 &#7910;a th&#7845;y g� &#273;�u.
+1:13:31 &#7914;m. Th&#7917; c�u kh�c bn PS do c�i c�u kia c&#7911;a
+1:13:36 m�nh c� th&#7875; n� l&#7895;i c�c b&#7841;n &#7841;. &#7910;a
+1:13:43 c�i c�ch c�i c�ch c�i &#273;&#7863;t c b&#7855;p v&#7853;y &#7901;
+1:13:52 c�i c�ch c�i &#273;&#7863;t k&#7923; l&#7841; &#273;&#7875; m�nh check l&#7841;i ha.
+1:14:02 NBX &#7910;a tr&#7901;i &#417;i n� ch&#7871; &#273;�u ra v&#7853;y? NBX t&#7899;i &#273;�y th�i. H&#7865;n g� m�nh h&#7871;t c&#361;ng k&#7923; k&#7923;
+1:14:10 r&#7891;i. Ok. &#7890; c�i file &#7903; &#273;�u r&#7891;i ta?
+1:14:21 &#7890; &#7901; ok. C�i n�y kh�ng ph&#7843;i ch&#7841;y nh&#432; th&#7871; &#273;�u b&#7841;n &#417;i. N� ch&#7881; l� nh&#432; th&#7871; n�y th�i.
+1:14:28 Tr&#7915; Y t&#7899;i &#273;�y th�i. G� &#273;� kh�ng c&#7847;n
+1:14:39 comment. Ok. Argument m�nh �
+1:14:46 n� ph�t sinh sai l&#7879;nh r&#7891;i.
+1:14:50 &#272;�y c�c b&#7841;n th&#7845;y tr&#7901;i c�i con n�y. �y da.
+1:14:53 31 c�i c�ng c&#7909; &#273;� c�c b&#7841;n th&#7845;y l� n� r&#7845;t l� nhi&#7873;u nh&#432;ng
+1:14:59 m� &#273;&#432;&#7907;c c�i l� m&#7895;i c�i nh&#7887; nh&#7887; ch&#7913; kh�ng sao ha nh&#432;ng m� nhi&#7873;u qu� c�c b&#7841;n &#417;i. �
+1:15:03 n&#7871;u m�nh nh&#7899; kh�ng l&#7847;m l� n� c� c�i s&#7889; l&#432;&#7907;ng gi&#7899;i h&#7841;n t&#7893;ng c�ng c&#7909; m� c�c b&#7841;n
+1:15:09 &#7901; m� c�i con n�y n� ph&#7843;i ch&#7883;u &#273;&#432;&#7907;c � h�nh
+1:15:12 nh&#432; l� 50 hay sao c�c b&#7841;n. T&#7913;c l� c�c b&#7841;n &#7903; &#273;�y l� 36 b&#7841;n c�n c� 14 m&#7845;y con
+1:15:17 n�y m� l&#7845;y th�m t&#7899;i &#273;� l� t&#7899;i ng&#432;&#7905;ng l� c�i con n�y n� b�o l&#7895;i nha. N� ch&#7881; n�
+1:15:21 b�o h�nh nh&#432; l� t&#7889;i &#273;a bao nhi�u �. Ok ha. R&#7891;i sau khi c� task master r&#7891;i
+1:15:28 th� c�c b&#7841;n c� th&#7875; l� v� &#273;�y l� m�nh c�i &#273;ang theo &#273;&#432;&#7901;ng c&#7911;a b�n MCB th� cho n�n
+1:15:35 l� ch�ng ta c� th&#7875; d�ng theo &#273;&#432;&#7901;ng MCP th�i. &#272;�y ha. &#272;&#7875;
+1:15:42 m�nh &#273;&#7875; m�nh check l&#7841;i c�i &#273;&#432;&#7901;ng MCP coi.
+1:15:47 Ok. R&#7891;i th� &#273;�y l� trong c�i
+1:15:53 c�ch x�i th� ch�ng ta prom th�i ch&#7913; kh�ng g� h&#7871;t tr&#417;n �. &#272;�.
+1:15:59 R&#7891;i &#7903; &#273;�y l&#7879;nh &#273;&#7847;u ti�n l� n� s&#7869; l� l&#7879;nh init
+1:16:06 t butter AI in my project. T&#432;&#417;ng &#273;&#432;&#417;ng l� s&#7869; l� n� ch&#7841;y m&#7897;t c�i l&#7879;nh l�
+1:16:13 &#7901; T master init &#273;� c�c b&#7841;n ch&#7913; kh�ng g� h&#7871;t tr&#417;n �. Tr&#432;&#7899;c gi&#7901; m�nh x� l&#7879;nh &#273;�y
+1:16:18 n�. C�i th&#432;&#7901;ng m�nh s&#7869; c�i &#273;&#432;&#7901;ng n�y sau &#273;�y n� c�c b&#7841;n. L&#7879;nh &#273;�y n� &#273;&#7875; l�n. C�n
+1:16:24 n&#7871;u m� ch&#417;i qua con n�y th� c�c b&#7841;n c� th&#7875; x�i b�nh th&#432;&#7901;ng c� th&#7875; ch&#417;i prom
+1:16:30 lu�n. &#7910;a sao &#273;&#7887; &#273;�y l� &#273;&#7887; n� c�c b&#7841;n? &#272;� n� n� c&#7913; xanh &#273;&#7887; v&#7853;y �. K&#7879; n� nha. R&#7891;i &#7901;
+1:16:38 c�i ch&#7895; n�y ch&#417;i lot 4 u&#7893;ng l&#7855;m t&#7841;i v� m�nh &#273;� g&#7855;n abak r&#7891;i. C�c b&#7841;n c&#7913; qu&#259;ng
+1:16:42 &#273;&#7841;i m&#7895;i c�i con lot m&#7845;y con &#273;�n n�o &#273;� y&#7871;u y&#7871;u m&#7897;t x�u nha. Coi c� con free n�o
+1:16:47 &#7903; &#273;�y kh�ng c�c b&#7841;n. &#7900;. &#7910;a
+1:16:51 g� ch�n &#273;&#432;&#7901; v&#7853;y ta? Kh�ng c� con free n�o h&#7871;t c�c b&#7841;n &#7841;.
+1:16:56 &#7914;. Th&#7917; t&#7899;i con n�y. Con n�y l� con r&#7845;t l�
+1:17:01 y&#7871;u n�. Con khai c&#432; l�u l&#7855;m r&#7891;i n� c�c b&#7841;n. &#272;�y. In my project th&#7917; coi n� &#259;n
+1:17:08 kh�ng nh�. Ok. &#272;� c�c b&#7841;n th&#7845;y kh�ng? N� x�i m&#7845;y
+1:17:18 c�i y&#7871;u l� &#273;&#432;&#7907;c r&#7891;i, kh�ng c&#7847;n ph&#7843;i x�i t&#7899;i nhi&#7873;u &#273;�u.
+1:17:24 &#7914;. &#7900; n� t�i k�u n� c�o t&#7841;o ra m&#7897;t c�i BRD
+1:17:29 g� &#273;�. &#272;�y n� t&#7841;o ra m&#7897;t c�i BRD &#273;�y. N� &#273;i &#273;&#7885;c trong c�i th&#7857;ng &#7845;y c&#7911;a m�nh ra
+1:17:35 t&#7841;o BRD r&#7891;i c�c b&#7841;n. &#272;�. R&#7891;i n� s&#7869; g&#7885;i c�i c�ng c&#7909; P BD lu�n. &#7910;a n� t&#7921; &#273;&#7897;ng
+1:17:41 lu�n r&#7891;i ta. &#272;�y n� s&#7869; b&#7841;c c�i file n�y. Nh&#432;ng m� t&#7915;
+1:17:47 t&#7915; ha. C�c b&#7841;n th&#7845;y l� khi m� c�c b&#7841;n g&#7885;i c�i l&#7879;nh init � th� n� s&#7869; ra m&#7897;t c�i
+1:17:53 th&#432; m&#7909;c cho c�c b&#7841;n l� chest master n� c�c b&#7841;n. &#272;� trong &#273;�y n� s&#7869; c� m&#7897;t c�i
+1:18:00 file g� &#273;�. C�i file n�y � l� do h�nh nh&#432; l�
+1:18:05 do c�i con &#7845;y n� gen lu�n. N� n� &#273;&#7885;c trong c�i file m�nh � n� gen lu�n c�c
+1:18:09 b&#7841;n. N� &#273;ang g&#7885;i l�nopic � c�c b&#7841;n. C�i l&#7879;nh
+1:18:16 n�y n� l� b&#7843;n ch&#7845;t l� &#273;&#7875; m�nh m&#7903; qua b�n con kia cho c�c b&#7841;n xem kip &#273;i cho m�nh
+1:18:21 enable r&#7891;i &#273;&#7845;y. Kh�ng th� khi x�i l&#7879;nh � th� n� s&#7869;
+1:18:26 l� c�i n�y. Sau &#273;� c�c b&#7841;n c� th&#7875; l� init theo ki&#7875;u c&#7911;a c&#417; sode.
+1:18:31 Th� n&#7871;u m� c&#417; s&#7901; n� s&#7869; l� l&#7879;nh n�y n� c�c b&#7841;n. Cho n�n t&#7915; &#273;� suy ra n� &#273;ang
+1:18:35 ch&#7841;y l&#7879;nh n�y &#273;&#7875; m� n� kh�ng c� m&#7845;y c�i file c&#7911;a m&#7845;y th&#7857;ng n�y ha.
+1:18:39 R&#7891;i c�i l&#7879;nh PD l� l&#7879;nh n�y n� c�c b&#7841;n. &#272;�y l� TAS master PD th� b&#7843;n ch&#7845;t l� n�
+1:18:44 s&#7869; d�ng AI n� kh� l&#7879;nh th�i ch&#7913; kh�ng g� h&#7871;t tr&#417;n �. Ok ha. V� sau &#273;� th� c�c b&#7841;n
+1:18:49 c� th&#7875; l� g&#7885;i l&#7879;nh &#273;&#7875; list ra ho&#7863;c l� &#273;i&#7873;u ch&#7881;nh hay sao &#273;�. &#272;�y n� m&#7897;t s&#7889; c�i
+1:18:54 l&#7879;nh kh�c. Th� d&#7909; nh&#432; c�c b&#7841;n mu&#7889;n l� resarch
+1:18:59 &#7901; c�i g&#7885;i l� c�i c&#7911;a chity th� n� s&#7869; &#273;i research c�i n�y v� sau &#273;�
+1:19:07 th� c� th&#7875; l� n� s&#7869; update m&#7897;t s&#7889; tas n&#7871;u c� li�n quan. R&#7891;i sau &#273;� c�c b&#7841;n
+1:19:13 mu&#7889;n n� l�m nh&#7919;ng tab n�o, update nh&#7919;ng tab n�o
+1:19:17 � th� n� c� nh&#7919;ng c�i l&#7879;nh mua n�y th� n� l�m r&#7891;i. V� &#273;&#432;&#417;ng nhi�n n� s&#7869; c�
+1:19:21 nh&#7919;ng c�i l&#7879;nh nh&#432; l� generate task n�. &#272;�. Ok b&#7841;n ha.
+1:19:28 R&#7891;i &#273;�y l� m&#7897;t s&#7889; c�i ru do bu&#7893;i n�y ch&#432;a n�i t&#7899;i ru cho n�n b�y gi&#7901; n�i m&#7845;y
+1:19:33 c�i n�y h&#417;i s&#7899;m th� nh&#432;ng m� &#273;�y l� m&#7897;t c�i l&#7879;nh &#273;&#7875; m� n� n� t&#7921; &#273;&#7897;ng t&#7841;o lu�n
+1:19:37 c�c b&#7841;n l� ru cho wins sub ru cho th&#7857;ng ru code v� cho visual code g� &#273;&#7845;y th� n�
+1:19:41 s&#7869; l�m &#273;&#432;&#7907;c h&#7871;t r&#7891;i. &#272;� th� b&#7843;n ch&#7855;c n� ch&#7841;y nh&#432; th&#7871; c�c
+1:19:45 b&#7841;n ha. Th� b�y gi&#7901; m�nh s&#7869; quay l&#7841;i c�i con n�y &#273;i. &#272;� th� do l� c�i con n�y �
+1:19:52 n� s&#7869; coli model v&#7873; atopic cho n�n l� m�nh s&#7869; kh�ng c&#7847;n d�ng m&#7897;t
+1:19:58 c�i con qu� l� m&#7841;nh &#273;&#7875; m� c�c b&#7841;n l�m n�. C�c b&#7841;n d�ng con y&#7871;u
+1:20:03 th�i. T&#7841;i v� b&#7887; &#273;�y l� c�i con c�i atomic key m� n� ch&#7841;y r&#7891;i � c�c b&#7841;n. C�c
+1:20:08 b&#7841;n kh�ng c&#7847;n ph&#7843;i &#273;&#7875; v� &#273;� ha. &#7900; th� b�y gi&#7901; trong c�i c&#432; m&#7909;c n�y n� b&#7921; ha
+1:20:12 c�c b&#7841;n ha. Th� &#273;�y l� T Master n�y n� c� c�i th&#7857;ng PLD th�i &#273;�ng kh�ng? N� n�
+1:20:16 gen c�d th�i n�. Nh&#432;ng m� b�y gi&#7901; ch�ng ta s&#7869; c� m&#7897;t m&#7899; TAS &#273;�y n�. &#272;� n� s&#7869; cho
+1:20:22 c�c b&#7841;n l� T 1, T 2, T 3, T 4. &#272;� th� cho t&#7899;i l� T 10 l� t&#7893;ng c&#7897;ng &#7903; &#273;�y
+1:20:30 ch�ng ta &#273;ang c� 10 TAS. Ok c�c b&#7841;n ha. &#272;� th� n� &#273;ang col m&#7845;y c�i n�y n�.
+1:20:37 Ok c�c b&#7841;n. &#272;� &#273;�y n� truy&#7873;n tham s&#7889; v� cho c�i th&#7857;ng T n� ch&#7841;y &#7845;y. &#272;� s&#7869; th&#7871;
+1:20:44 n�y. M�nh kh�ng bi&#7871;t l� m�y m�nh c� c�i th&#7857;ng c�i m�y n�y c� c�i lot master ch&#432;a
+1:20:49 n&#7919;a. M�nh th&#7917; c�i l&#7879;nh show c�c b&#7841;n xem coi c� kh�ng nha.
+1:20:55 &#7900; � l� list you sorry c�c b&#7841;n.
+1:21:14 &#272;�y. &#7900; ch&#7855;c coi tr�n terminal ngo&#7841;i cho n�
+1:21:19 &#273;&#7865;p c�c b&#7841;n ha. N�y m�nh c&#361;ng &#273;ang t�nh &#273;�.
+1:21:24 &#7900; ch&#7881; copy &#273;�. M�nh s&#7869; CD &#273;&#7913;ng &#273;�y. CD v� &#273;�y.
+1:21:34 R&#7891;i ok. Gi&#7901; m�nh s&#7869; g� ta? Task master list n�.
+1:21:42 C� qu cho n� &#273;&#7865;p. &#272;� th� &#273;�y ch�nh l� c�i giao di&#7879;n m� h&#7891;i
+1:21:47 x&#432;a m�nh r&#7845;t l� th�ch. &#272;� m�nh m�nh &#7901; m�nh list th� c�i n�y list &#7903; &#273;�u &#7841;? N�
+1:21:52 list trong c�i th&#7857;ng ch&#7845;m test master ra c�c b&#7841;n. &#272;� th� n� s&#7869; ra c�i &#273;&#7889;ng n�y.
+1:21:56 &#272;� th� n� s&#7869; ra nh&#432; th&#7871; n�y ha. &#272;�y setup g� g� &#273;� &#273;�ng kh�ng? &#272;&#7875; coi m�nh
+1:22:00 coi l&#7841;i coi. R&#7891;i implement post r&#7891;i. R&#7891;i th� &#273;� l� nh&#7919;ng &#273;�y l� 10
+1:22:07 c�i T. V� c�c b&#7841;n &#273;&#7875; � l� trong &#273;�y n� s&#7869; c� c�i &#273;�nh gi� c�i &#273;&#7897; &#432;u ti�n
+1:22:13 priority r&#7891;i dependency c� ngh&#297;a l� c�i T 2 n� n� depend 1 th� T 1 m&#7899;i xong th�
+1:22:19 T 2 n� m&#7899;i xong. Ok c�c b&#7841;n. &#272;� th� &#273;&#7841;i kh�i l� nh&#432; th&#7871;.
+1:22:23 R&#7891;i c�c b&#7841;n c� th&#7875; l� coi &#273;&#432;&#7907;c c�i &#273;�y setatus n�y n� c&#361;ng &#273;ang g&#7917;i � c�i l&#7879;nh
+1:22:28 lu�n r&#7891;i th� c�c b&#7841;n c� th&#7875; c�c b&#7841;n c� th&#7875; show &#273;&#432;&#7907;c c�i t &#273;&#7875; m�nh
+1:22:33 show l&#7841;i c�i t 1 &#273;i nh�. &#272;�y t 1 n�.
+1:22:39 Th� c�i TAS 1 c&#7911;a ch�ng ta � n� s&#7869; t&#7841;o react r&#7891;i n� v�t c�i g� &#273;� &#7903; &#273;�y r&#7891;i n�
+1:22:46 s&#7869; c�i c�i &#273;&#7889;ng n�y v� &#273;�y v� n� s&#7869; l�m &#7903; &#273;�y. Th� &#273;�y l� tas 1 � c�c b&#7841;n. Th�
+1:22:53 b�y gi&#7901; m�nh l&#7845;y th� d&#7909; nh&#432; l� m�nh mu&#7889;n &#273;&#7893;i c�i n�y,
+1:22:57 m�nh mu&#7889;n &#273;&#7893;i c�i T 1 th�nh � m�nh kh�ng bi&#7871;t c�i COI c&#7911;a m�nh n� c�
+1:23:05 n� c� g&#7855;n key ch&#432;a n&#7919;a. Nh&#432;ng m� &#273;&#7875; m�nh check l&#7841;i.
+1:23:18 Ok &#273;&#7875; ch&#7841;y l�n from x�u nha c�c b&#7841;n. &#272;�y &#273;�y l� P.
+1:23:24 &#272;�y c�i n�y l� implement n�. Element task n�.
+1:23:28 &#7900; m�nh &#273;ang mu&#7889;n update m&#7897;t c�i tas n� n&#7857;m &#7903; &#273;�u ta? &#272;�y l� pen n�y l� m&#7903; r&#7897;ng
+1:23:37 l�m s�u h&#417;n. &#7900;
+1:23:44 master. Ok &#273;&#7875; m�nh prom th�i r&#7891;i. &#7900; m�nh s&#7869;
+1:23:52 n� &#273;ang n� &#273;ang add lu�n n� &#273;ang c� ru r&#7891;i c�c b&#7841;n �. &#272;�y n� gen ru n� c�c b&#7841;n.
+1:23:59 &#272;� ta &#7911;a kh�ng ph&#7843;i c�i n�y &#273;�y n� qu&#259;ng ru v� n�.
+1:24:04 Ok ha. &#272;� th� nh&#7919;ng c�i nh&#7919;ng c�i ru n�y ch&#7855;c l� &#273;&#7875; b&#7919;a sau m�nh s&#7869; c� th&#7901;i gian
+1:24:09 r&#7891;i m�nh m�nh n�i c�c b&#7841;n sau m� th�i k&#7879; n� n� qu&#259;ng v� th� c&#7913; k&#7879; n�. R&#7891;i b�y gi&#7901;
+1:24:14 m�nh s&#7869; n�i l� you tas master to update top 1
+1:24:26 &#7901; g� tau
+1:24:31 m&#7897;t c�i t n�y m�nh &#7915; ok n� update c�i
+1:24:43 R&#7891;i &#273;&#7875; m�nh view CSSV4 &#273;i.
+1:24:53 Th&#7853;t ra th� m�nh &#273;ang mu&#7889;n update m&#7897;t c�i TAS m�
+1:24:58 l�m T update T 2 ha. R&#7891;i m�nh c&#7889; t�nh l� &#273;&#7893;i l&#7841;i
+1:25:06 s&#7889; 2 n�y n� l�m c�i g� ta? c� ch kh�ng? &#272;�y l� implement
+1:25:16 red. Ok. LBAC unit test control g� &#273;�. Ok
+1:25:26 m�nh test th&#7917; cho c�c b&#7841;n coi nha. T&#7841;i v� bi&#7871;t &#273;&#7893;i tab n�o �. Close allation
+1:25:36 &#7911; n� m&#7899;i ch&#7919;. R&#7891;i
+1:25:48 th� n� s&#7869; update c�i t�ch hai n�y l&#7841;i v� c�c b&#7841;n s&#7869; th&#7845;y l� n� s&#7869; n&#7871;u nh&#432; m&#7897;t s&#7889;
+1:25:55 c�i t�ch kh�c � m� n� c� li�n quan � th� n� ch&#7841;y l�n h&#7871;t lu�n. T&#7913;c l� n� ch&#7841;y
+1:26:00 h&#7871;t. V� d&#7909; nh&#432; do trong tr&#432;&#7901;ng h&#7907;p n�y m�nh &#273;ang n�y gi&#7901; m�nh &#273;&#7885;c m�nh ch&#432;a
+1:26:04 th&#7845;y c�i n�o m� c� c�i chance t&#7913;c l� c�i li�n quan c�c b&#7841;n.
+1:26:08 D&#7909; trong tr&#432;&#7901;ng h&#7907;p n�y c� bin V3 n�. B�n back end th� m&#7845;y c�i n�y c� th&#7875; th&#7917;
+1:26:13 l� c�c b&#7841;n &#273;ang th&#7845;y n� x�i &#273;�y n�. V� d&#7909; &#273;�y l� x�i con Myle nh&#432;ng m� m&#7845;y c�i
+1:26:18 ph�a sau � n&#7871;u m� n� c�c b&#7841;n mu&#7889;n &#273;&#7893;i � th� c�c b&#7841;n &#273;&#7893;i v� d&#7909; c�c b&#7841;n x�i con
+1:26:25 postery &#273;i ha. B&#7841;n update c�i postery th� t&#7845;t c&#7843; nh&#7919;ng c�i t sau � n&#7871;u m� n�
+1:26:29 c&#7847;n t&#7841;o b&#7843;ng � th� n� ph&#7843;i follow c�i c&#7911;a b&#7841;n lu�n. Coi c� c�i n�o gi&#7889;ng v&#7853;y
+1:26:34 kh�ng. T 7 n�y t�n r&#7891;i &#273;�y t 8
+1:26:42 &#273;� t
+1:26:43 >> anh &#273;� l� c�i c�i tas d�ng &#273;&#7875; m�nh t&#7841;o t&#7841;o gi&#7889;ng nh&#432; t&#7915;ng b&#432;&#7899;c t&#7915;ng b&#432;&#7899;c &#273;&#7875;
+1:26:50 m�nh l�m m&#7897;t c�i c�i c�ng vi&#7879;c v&#7853;y &#273;� anh h&#7843;? &#7900; n� gi&#7889;ng th&#7871; &#273;�ng r&#7891;i
+1:26:55 >> ch&#7913; ch&#7913; n� &#273;�u c� n� c� ph&#7909;c v&#7909; cho vi&#7879;c v� d&#7909; nh&#432; m�nh th&#7845;y m&#7897;t c�i l&#7895;i ho&#7863;c m&#7897;t
+1:26:59 c�i feature nh&#7887; nh&#7887; g� &#273;� m�nh ghi v� th� n� c� bi&#7871;t n� n� l�m theo trong n�
+1:27:05 t&#7921; n� bi&#7871;t n� validate theo m&#7897;t &#273;&#7889;ng tas m�nh &#273;� &#273;&#7873; ra kh�ng ta?
+1:27:10 &#7914; th&#7853;t d�ng v&#7853;y c&#361;ng &#273;&#432;&#7907;c th�i m� c�i con n�y th� n� l&#7841;i thi�n v&#7873; c�i ph�n
+1:27:13 t�ch c�i n�y h&#417;n ph�n t�ch m&#7897;t c�i BRD &#273;u&#7893;i ra TAS h&#417;n r&#7891;i n� iment theo TAS
+1:27:20 >> � ch&#7911; y&#7871;u l� nh&#432; th&#7871; th� &#273;&#432;&#417;ng &#273;&#432;&#417;ng nhi�n l� m�nh c� th&#7875; y�u c&#7847;u n� l�
+1:27:24 create m&#7897;t c�i test &#273;&#7875; m� fix m&#7897;t c�i l&#7895;i g� &#273;� th� n� s&#7869; ch�n v� trong c�i
+1:27:27 test n�y n� th� n� s&#7869; fix c�i &#273;� &#273;&#7875; m&#7903; chi ph� cho m&#7885;i ng&#432;&#7901;i xem nh�.
+1:27:35 C�i con &#7911;a c�i c�i trang consol c&#7911;a m�nh &#273;�u ta?
+1:27:40 � &#273;�y. &#7914; nh�n refres n�y cho m&#7885;i ng&#432;&#7901;i th&#7845;y c�i
+1:27:45 code &#273;� 0,16 &#273;� r&#7891;i n� c�c b&#7841;n.
+1:27:52 H&#7891;i n�y gi&#7901; C l� kh&#7889;i 16 &#273;�. R&#7891;i b�y gi&#7901; n� &#273;� update l&#7841;i c�i T s&#7889; 2
+1:28:06 l� n� x�i m�nh check l&#7841;i coi. N� x�i close.
+1:28:15 &#7910;a n� &#273;i &#273;�u v&#7853;y ta? &#272;&#7847;u ti�n s&#7869; resarch. resarch tr&#432;&#7899;c sau
+1:28:22 n� s&#7869; update tas id 2
+1:28:30 r&#7891;i ok sau &#273;� th� n� s&#7869; expand c�i t 2 n�y ra
+1:28:36 &#7911; m� c�i ph&#7847;n expand m�nh &#273;� kh�ng th&#7845;y. 2.1 2.2 2.3 h&#7843;?
+1:28:45 &#7910;a n�y span &#273;i &#273;�u v&#7853;y ta? 1 2 dependency � &#273;�y &#273;�y c�c b&#7841;n. &#272;� th�
+1:28:52 n� n&#7857;m &#7903; trong c�i c&#7909;c n�y th� n� s&#7869; m&#7903; r&#7897;ng c�i TAS &#273;&#7875; m�nh &#273;�ng c�i c&#7909;c n�y
+1:28:58 xu&#7889;ng ha. &#272;� th� &#273;&#7841;i kh�i th� n� s&#7869; l�m nh&#432; v&#7853;y.
+1:29:01 N� s&#7869; m&#7903; r&#7897;ng c�i c�i taster ch&#7895; n�y ra. N� c� subtast
+1:29:07 n� c� c�i ph&#7847;n th�m v� c�i ph&#7847;n subst n�y &#273;&#7875; n� expand c�i t n�y ra l�m &#273;�ng
+1:29:12 theo th&#7857;ng clot n� s&#7869; t&#7913;c l� n� s&#7869; c�i c�ch qu&#7843;n l� n� s&#7869; l� nh&#432; th&#7871; ha. Ch&#7913; n�
+1:29:16 kh�ng up v� &#273;�y m� n� s&#7869; up v� c�i ph&#7847;n c�i c�i n�y m&#7899;i l� c�i qu&#7843;n l� ch�nh c&#7911;a
+1:29:20 n� n� c�c b&#7841;n. R&#7891;i &#273;&#7875; m�nh ch&#7841;y l&#7841;i c�i l&#7879;nh
+1:29:26 list &#273;. Ok ha. &#272;&#7875; coi l&#7879;nh list implement c�i
+1:29:34 n�y. &#7910;a l�c tr&#432;&#7899;c m�nh nh&#7899; l� c� ra lu�n c�i substart &#7903; &#273;�y c�c b&#7841;n. &#272;&#7875; m�nh show
+1:29:39 l&#7841;i show 2
+1:29:44 &#273;�y. C�i n�. Nh&#432;ng m� ph&#7843;i v� detail T c�c b&#7841;n m&#7899;i th&#7845;y n� s&#7869; c� t&#7915; 2.1 &#273;&#7871;n 2.5
+1:29:50 &#273;� th� b&#7841;n th&#7845;y l� n� s&#7869; m&#7903; r&#7897;ng ra v� n�
+1:29:53 s&#7869; l�m element t&#7915;ng c�i t&#7915;ng c�i t&#7915;ng c�i m&#7897;t. Th&#7853;t ra c�i th&#7857;ng loot code n�y
+1:29:57 � h&#7891;i x&#432;a � khi m� c�i con clot n� ch&#432;a c�
+1:30:02 sao ta l�c m� n� ch&#432;a ra c�i to � l�c m� con lot n� ch&#432;a c� t&#7921; thi ra &#273;&#432;&#7907;c c�i to
+1:30:08 � c�c b&#7841;n n� l�m lu�n � th� con T Master n�y n� r&#7845;t l� ok. M�nh th&#7845;y n� ngon l&#7855;m.
+1:30:14 ra h&#7891;i m&#7899;i � n� r&#7845;t l� ok nh&#432;ng m� b�y gi&#7901; m� c�c b&#7841;n x�i ch&#7881; c� t&#7889;n th&#432;&#417;ng
+1:30:18 ti&#7879;n th�i ch&#7913; n� c&#361;ng ch&#7843; gi� bi&#7871;t &#273;&#432;&#7907;c g� &#273;�u. C�c b&#7841;n c&#361;ng c� th&#7875; l� x�i prom
+1:30:22 &#273;&#7875; cho n� th r&#7891;i c�i n� s&#7869; break &#273;&#432;&#7907;c c�i tas ra b�nh th&#432;&#7901;ng nh�. Kh�ng kh�ng
+1:30:27 c&#7847;n c�i con c�i con n�y &#273;�u c�c b&#7841;n. &#272;� nh&#432;ng m�
+1:30:31 demo th� cho c�c b&#7841;n bi&#7871;t l� &#7901; c� c�i con n�y n� t&#7891;n t&#7841;i nh&#432; v&#7853;y th�i.
+1:30:38 Ok nha. R&#7891;i th� &#273;� l� m�nh c&#361;ng h&#7911;y c�i c�y lu�n.
+1:30:46 disable &#273;i. &#7900; theo em test m&#7845;y con v&#7873;ma to code th�
+1:30:57 con gemina � &#273;�ng r&#7891;i t&#7841;i v� con gemini l� c�i con m� c�c b&#7841;n c� c�i context t&#7899;i
+1:31:03 1 tri&#7879;u l&#7853;n m� b&#7843;n ch&#7845;t c&#7911;a c�i th&#7857;ng n�y � pigman to code � l� n� &#273;&#7893; ra c�i
+1:31:09 file cha to l&#7855;m c�c b&#7841;n. C�c b&#7841;n ch&#7885;n c�i section &#273;&#417;n gi&#7843;n th� n� c&#361;ng l�n t&#7899;i
+1:31:14 17 cho t&#7899;i hai m&#432;&#417;i m&#7845;y k token r&#7891;i. R&#7891;i ch&#432;a k&#7875; l� n� c�n gen n�y gen kia n&#7919;a
+1:31:22 &#273;�. R&#7891;i ch&#432;a k&#7875; n� research library n&#7919;a. Th� nh&#432; v&#7853;y th� n� c&#7847;n m&#7897;t c�i context
+1:31:27 kh� l� d�i. Th� con semina 1 tri&#7879;u contact l� &#273;ang l� con ok.
+1:31:32 Nh&#432;ng m� ok &#7903; &#273;�y � m�nh l� n� ok theo ki&#7875;u l� n� s&#7869; hi&#7875;u h&#7871;t &#273;&#432;&#7907;c c�i con c�i
+1:31:36 giao di&#7879;n th�i v&#7873; layout th�i. Nh&#432;ng m� n� b&#7883; m&#7897;t c�i v&#432;&#7899;ng � l� c�i
+1:31:41 con Fitmato code n�y b&#7919;a sau m�nh demo c�c b&#7841;n coi c�c b&#7841;n hi&#7875;u li&#7873;n � l� n�
+1:31:46 b&#7883; &#7843;nh h&#432;&#7903;ng r&#7845;t l&#7899;n. Th&#7913; nh&#7845;t l� c�i ng&#432;&#7901;i l�m Figma l� m&#7897;t. C�i th&#7913; hai � l�
+1:31:50 m&#7897;t s&#7889; th&#7913; t&#7841;i v� n� c&#361;ng c qua con Figma ABI m� th� n� s&#7869; ra m&#7897;t s&#7889; c�i
+1:31:56 token kh�ng c� chu&#7849;n th� d&#7851;n &#273;&#7871;n l� con AI n� c&#361;ng kh�ng hi&#7875;u c�c b&#7841;n &#7841;. N�
+1:32:01 kh�ng hi&#7875;u l� g� lu�n �. Th� n� gen c&#361;ng kh�ng c� kh�ng c� &#273;�ng. Cho n�n l� Figma
+1:32:08 to code th� m�nh &#273;&#7907;t m&#7845;y &#273;&#7907;t m�nh th&#7917; � th� c&#361;ng ch&#7881; c� &#273;&#7841;t d&#7877; qu� kh�ng n�i nha
+1:32:14 c�c b&#7841;n nha. D&#7877; qu� th� 100% th� kh�ng n�i nh&#432;ng m� th&#432;&#7901;ng m&#7845;y giao d&#7879; ph&#7913;c t&#7841;p
+1:32:17 th� m�nh ngh&#297; l� n� &#273;&#7841;t &#273;&#432;&#7907;c kho&#7843;ng 70% th�i � l� h&#7871;t c&#7905; r&#7891;i. &#272;&#7863;c bi&#7879;t nh&#7919;ng c�i
+1:32:23 giao di&#7879;n m� c�c b&#7841;n c�n ph&#7843;i &#273;i responsif r&#7891;i perfect pixel � c�ng b
+1:32:28 &#273;&#432;&#417;ng nhi�n l� con da n� l�m kh�ng &#273;&#432;&#7907;c n�
+1:32:31 repit m&#7897;t h&#7891;i l� n� n� gi&#259;ng h&#7871;t lu�n t&#7913;c l� n� out n� out h&#7871;t t&#7845;t c&#7843; c�c
+1:32:35 break point lu�n &#7845;y cho n�n kh� l� &#273;u&#7889;i. Con n�y &#273;&#7907;t m�nh c&#361;ng m&#7845;t r&#7845;t nhi&#7873;u th&#7901;i
+1:32:40 gian &#273;&#7875; m�nh t&#7889;i &#432;u cho n�. T&#7889;i &#432;u contact r&#7891;i t&#7889;i &#432;u t&#7915;ng step r&#7891;i y�u c&#7847;u
+1:32:45 n� gi&#7843;i quy&#7871;t section b nh&#432; th&#7871; n�o � th� l�m k&#7929; l&#7855;m th� c&#361;ng l�n &#273;&#432;&#7907;c t&#7899;i 80%
+1:32:50 l� h&#7871;t r&#7891;i c�c b&#7841;n. T&#7899;i bu&#7893;i n�y th� m�nh s&#7869; n�i chi ti&#7871;t
+1:32:56 cho c�c b&#7841;n sau ha. &#7900; v� n&#7871;u nh&#432; c�c b&#7841;n &#273;ang x�i con n�y v�
+1:33:00 Zemini m�nh khuy�n c�c b&#7841;n l� n�n x�i con Gemini CLI � th� l� ngon nh&#7845;t ho&#7863;c
+1:33:05 l� Gemini tr�n AI Studio &#7845;y c�c b&#7841;n ch&#7913; c�c b&#7841;n &#273;&#7915;ng c� m&#7903; &#273;&#7915;ng d&#7841; d&#7909;c m&#7903; con
+1:33:12 seminar &#7903; &#273;�y nh�. M�nh &#273;ang kh�ng c� n�i con seminar &#7903; &#273;�y &#273;�u � n� s&#7869; y&#7871;u
+1:33:17 h&#417;n nhi&#7873;u &#7845;y. R&#7891;i ok nha. &#272;&#7845;y. Ch&#7855;c c�i &#273;&#7889;ng n�y m�nh
+1:33:23 xin &#273;&#432;&#7907;c x�a ra n� h&#417;i nhi&#7873;u
+1:33:29 v� ru &#273;�y ru ha r&#7845;t l� nhi&#7873;u ru. &#272;� th� m�nh c&#361;ng x�a c�i &#273;&#7889;ng n�y ra lu�n t&#7841;i
+1:33:36 v� ch�ng ta ch&#432;a h&#7885;c t&#7899;i ru. R&#7891;i sau &#273;� th� m�nh s&#7869; &#273;i &#273;�nh deck l&#7841;i.
+1:33:49 R&#7891;i xong. M&#7845;y c�i n�y th� c&#361;ng c&#7913; b&#7887; th�i. &#272;�.
+1:33:57 &#272;�y l� cu&#7889; con n�. B&#7887; lu�n. &#272;�. Th� nay m�nh c&#361;ng demo
+1:34:05 s&#417; s&#417; m&#7845;y c�i MCP g� cho c�c b&#7841;n &#7845;y. C� c�u h&#7887;i g� th�m &#7903; &#273;�y kh�ng c�c b&#7841;n?
+1:34:12 N&#7897;i dung ch�nh l� ch�ng ta xong r&#7891;i &#273;�. n�i MCP &#273;&#417;n gi&#7843;n th�i.
+1:34:34 &#7900; th&#7921;c ra th� sau khi m� c� MCB r&#7891;i &#7845;y &#273;&#7875; m�nh t&#7841;o m&#7897;t c�i demo C03 &#273;i ha.
+1:34:49 &#7914; r&#7891;i ok gi&#7901; m�nh &#273;ang &#7903; quy&#7873;n root m� m�nh c� &#273;&#7847;y &#273;&#7911; h&#7871;t r&#7891;i
+1:35:00 m�nh b&#7887; n�y lu�n c�c b&#7841;n nha.
+1:35:06 Ok c&#7913; &#273;&#7875; &#273;� l�n &#273;i. R&#7891;i
+1:35:13 con n�y l� demo ca ph 3. R&#7891;i ok ha. R&#7891;i m�nh s&#7869;
+1:35:20 enable c�i n�y l�n. C�i con MCB m� li�n quan &#273;&#7871;n database �
+1:35:27 l� m&#7897;t trong nh&#7919;ng con m� m�nh x�i nhi&#7873;u nh&#7845;t c�c b&#7841;n &#7841;. Th&#7853;t c�c b&#7841;n l� nh&#432; th&#7871;.
+1:35:31 V� &#273;&#7875; m�nh coi c� c�i g� &#273;&#7875;
+1:35:39 m�nh nh&#7899; &#273;&#432;&#7907;c kh�ng? M&#7845;y c�i tas li�n quan t&#7899;i post system h�nh nh&#432; c� b&#7843;ng
+1:35:43 lu�n hay sao �. Gi&#7901; v� ra bay tr&#7889;ng � kh�ng bi&#7871;t c�i
+1:35:52 demo c�i g� cho n� vui &#7903; &#273;�y. &#7900; ok. Th�i b�y gi&#7901; m�nh s&#7869;
+1:36:03 cho n� &#273;�y. M&#7903; l&#7841;i close 4 nh�. Close 4 r&#7891;i. X�a h&#7871;t contact ra.
+1:36:13 &#7900;. Ok. &#272;&#7875; m�nh b&#7887; h&#7871;t c�i n�y &#273;i. &#7914;.
+1:36:22 Ok. V� d&#7909; nh&#432; l� m�nh s&#7869; &#7901; y�u c&#7847;u n�� v� d&#7909; nh&#432; m�nh s&#7869; vi&#7871;t m&#7897;t
+1:36:29 c�i ch&#432;&#417;ng tr�nh coi create symbol
+1:36:35 symbol in go for to do.
+1:36:43 List r&#7891;i m�nh s&#7869; n�i
+1:36:55 c�i ml
+1:37:01 to create table
+1:37:09 table th�i. &#7914;.
+1:37:27 &#272;&#432;&#7907;c nh&#432; th&#7871; n�y c�c b&#7841;n th&#7845;y kh�ng? Th� h&#7891;i x&#432;a c�i g�n n�y n� kh�ng c� c�i
+1:37:38 m&#7845;y c�i n�y &#273;�u c�c b&#7841;n th&#7845;y &#273;�. N� s&#7869; &#273;�y n� s&#7869; execute n�.
+1:37:48 N� m&#7899;i t&#7841;o ra m&#7897;t c�i b&#7843;ng c�c b&#7841;n coi n� t&#7841;o
+1:37:52 n� t&#7841;o ra c�i b&#7843;n to do ha. C� m&#7897;t v�i c�i n�y n� kh�ng c� d&#7877; th&#7845;y th� m�nh l&#7841;i
+1:37:59 chuy&#7875;n qua &#7901;
+1:38:04 b&#7845;m b&#7899;t t&#7841;i v� m�nh kh�ng c� mua c�i n�y m&#7903; &#273;&#432;&#7907;c c� hai tab c�c b&#7841;n
+1:38:09 n� s&#7869; c� c�i b&#7843;n tho n�y ha. &#272;&#7845;y th� n� &#273;ang cho m�nh c�i b&#7843;n c&#417; b&#7843;n n�. N� ch&#7881;
+1:38:15 c� m&#7845;y c�i c&#7897;t v&#7853;y th�i. &#272;�. R&#7891;i &#273;ang ph�t sinh code trong &#273;�y.
+1:38:24 &#272;�. &#272;�. Th� th&#7853;t ra l�m cho c�c b&#7841;n hi&#7875;u l�
+1:38:31 &#273;&#7845;y th� n� s&#7869; m�nh hay d�ng m&#7845;y c�i MCP &#273;&#7875; th&#7913; nh&#7845;t l�
+1:38:36 n� t&#7841;o b&#7843;n, th&#7913; hai l� n� h&#7895; tr&#7907; m�nh cho m&#7845;y c�i vi&#7879;c nh&#432; l� Mar d&#7919; li&#7879;u. �
+1:38:41 c�c b&#7841;n v&#7915;a r&#7891;i m�nh c&#361;ng c� m&#7845;y c�i tas mar d&#7919; li&#7879;u t&#7915; Wordfress qua m&#7845;y c�i h&#7879;
+1:38:45 th&#7889;ng m&#7899;i. &#7900; th� b�y gi&#7901; nhi&#7873;u khi m�nh l&#432;&#7901;i � m�nh k�u n� l� &#7901; gi&#7901; &#273;� gi&#7901; c�
+1:38:51 MCP k&#7871;t n&#7889;i v� con Word n�y. Gi&#7901; ch&#7881; c&#7847;n coi m&#7897;t s&#7889; c�i b&#7843;ng g� g� &#273;� th� m�nh
+1:38:58 form ra r&#7891;i n� s&#7869; &#273;i query n� &#273;i coi t&#7913;c l� n� kh�ng c� &#273;i query d&#7919; li&#7879;u m� n� &#273;i
+1:39:02 coi c�i schema c&#7911;a b&#7843;n c�c b&#7841;n. V� m�nh cho n� bi&#7871;t l� c�i b&#7843;n &#273;�ch &#273;&#7871;n
+1:39:06 c&#7911;a m�nh l� g� th� n� s&#7869; vi&#7871;t c�i script &#273;&#7875; m� chuy&#7875;n d&#7919; li&#7879;u cho m�nh. R&#7891;i m�nh
+1:39:13 y�u c&#7847;u n� ph&#7843;i &#273;&#7843;m b&#7843;o l� c� x&#7917; l� theo page processing hay g� &#273;&#7845;y &#273;&#7875; cho n�
+1:39:18 t&#259;ng performance v� ch&#7889;ng lock hai c�i database &#273;� th� n� c&#361;ng ok h&#7871;t th�i.
+1:39:24 &#272;� th� c�i m� m�nh l�m nhi&#7873;u nh&#7845;t &#7911; c�i g� m� l�n t&#7899;i &#273;�y c�i m&#7845;y con n�y l�c
+1:39:32 th� n� l�m r&#7845;t l� k&#7929; c�c b&#7841;n l�c th� n� l&#7841;i l�m s&#417; x�i
+1:39:43 n� gen lu�n cho m�nh m&#7897;t c�i file do compos th� c�c b&#7841;n nh�n v� file do
+1:39:49 compose th� c�c b&#7841;n c&#361;ng s&#7869; bi&#7871;t &#273;&#432;&#7907;c l� n� kh�ng h&#7873; c� th�ng tin k&#7871;t n&#7889;i c&#7911;a
+1:39:53 ch�ng ta. C�c b&#7841;n th&#7845;y kh�ng? N� &#273;&#7841;i n�. T&#7841;i v� n� kh�ng c� &#273;&#7885;c &#273;&#432;&#7907;c c�i file
+1:39:56 n�y. &#272;�, n�y m�nh th&#7843; ra r&#7891;i � nh&#432;ng m� n� kh�ng c� &#273;&#7885;c v�. C�c b&#7841;n th&#7845;y n� v&#7853;y
+1:40:02 &#273;�. Ch&#7913; c�n n&#7871;u m� n� m� gen ra &#273;&#432;&#7907;c c�i con do n�y m� c� environment &#273;�ng l� gh�
+1:40:10 l&#7855;m nha c�c b&#7841;n. C�c b&#7841;n c&#361;ng n�n c&#7849;n th&#7853;n v&#7899;i m&#7845;y tr&#432;&#7901;ng h&#7907;p &#273;�.
+1:40:17 R&#7891;i ok. &#273;� th�
+1:40:23 m�nh s&#7869; x�i m&#7845;y c�i MCP theo ki&#7875;u nh&#432; th&#7871; n�y nhi&#7873;u h&#417;n. M&#7897;t s&#7889; MCP nh&#432; l�
+1:40:29 Cubnet ho&#7863;c l� k&#7871;t n&#7889;i l�n m&#7897;t s&#7889; c�i cloud th� c�c b&#7841;n c&#361;ng c� th&#7875; x�i &#273;&#432;&#7907;c.
+1:40:35 Nh&#432;ng m� c�c b&#7841;n c&#361;ng n�n l&#432;u � l� n� c� th&#7875; d�nh RC c&#7911;a c�ng ty nha. Cho n�n
+1:40:43 c�c b&#7841;n c&#361;ng x�i v� c�n nh&#7855;c.
+1:40:47 V� c�i m�i tr&#432;&#7901;ng MCB n�y � m�nh th&#7845;y l� hi&#7879;u qu&#7843; nh&#7845;t th� v&#7851;n n�n x�i tr�n c�c
+1:40:51 con CLI l� m&#7845;y c�i con terminal �. Ch&#7913; c�n c�i &#273;�m
+1:40:57 m&#7845;y c�i &#273;�m editor n�y n�i thi&#7879;t v&#7899;i c�c b&#7841;n l� d&#7841;o g&#7847;n &#273;�y th� do kh�a h&#7885;c m�nh
+1:41:02 ph&#7843;i demo th�i ch&#7913; m�nh c&#361;ng ch&#7843; mu&#7889;n x�i t&#7841;i v� n� d&#7903; qu� n� n� h&#417;i y&#7871;u.
+1:41:09 Zen xong r&#7891;i ch&#7841;y th&#7917; &#273;&#432;&#7907;c kh�ng nha. &#272;&#7893;i c�i n�y
+1:41:15 th�nh ENV. Local hot root password l� my root pass
+1:41:28 database l� demo c03
+1:41:35 ok c�i n�y b&#7885;t &#273;&#7875; ch&#7841;y back end &#7911;a kh�ng &#7901; &#273;�ng r&#7891;i n�y b&#7885;t &#273;&#7875; ch&#7841;y bend r&#7891;i
+1:41:42 l�n th&#7917; l�n &#7901; gobill l&#7841;i c�i ha cho &#273;&#7843;m b&#7843;o &#273;i.
+1:41:48 Goobill tr&#7915; app � c�c b&#7841;n cd v� con simple.
+1:42:06 Ok c�c b&#7841;n ha. Th� n� s&#7869; k&#7871;t n&#7889;i v� c�i &#273;&#7889;ng n�y &#273;�. V� &#273;� th� b�y gi&#7901; c�c b&#7841;n
+1:42:13 c� th&#7875; g&#7885;i API th�i. XT&#7879;t API. Ch&#7855;c m�nh th&#7917; con n�y &#273;i h&#7843;?
+1:42:19 &#7900; &#273;ang ch&#7841;y &#7903; b&#7885; 8080. &#272;�ng r&#7891;i. B 8080.
+1:42:30 &#7900; local host &#273;�. Th� n� c&#361;ng &#273;ang c� m&#7897;t s&#7889; c�i s&#7861;n
+1:42:40 cho c�c b&#7841;n lu�n n�. &#7910;a n�y n� gen lu�n h&#7843; ta? Hay v&#7853;y? N� n� gen m&#7897;t s&#7889; &#273; m&#7851;u
+1:42:45 v� &#273;�y. &#272;�ng r&#7891;i. C� ba c�i n&#7919;a c�c b&#7841;n. &#272;�.
+1:42:50 Description g� &#273;�. &#272;&#7875; m�nh ch&#7841;y b�n
+1:42:56 &#273;�y &#273;i cho n� c� c�i format Jason nh�n cho n� &#273;&#7865;p &#273;&#7865;p ch�t. &#272;� v&#7873;.
+1:43:03 &#272;�. Th� nh&#432; v&#7853;y c� MCP th� n� s&#7869; nhanh h&#417;n. &#272;� &#273;&#7849;y nhanh m&#7845;y c�i ph&#7847;n m� h&#7895; tr&#7907;
+1:43:08 c�c b&#7841;n t&#7841;o b&#7843;n, th�m b&#7843;n r&#7891;i c�c ki&#7875;u &#7845;y.
+1:43:13 &#7900; th� full lu&#7891;ng lu�n �. Th� m�nh hay ch&#7841;y t&#7915; m&#7897;t c�i con n�y ho&#7863;c l� con n�y.
+1:43:20 Hai con n�y l� hai c�i con tr&#7907; th&#7911; &#273;&#7845;t l&#7921;c c&#7911;a m�nh trong c�i vi&#7879;c ph�n t�ch
+1:43:23 b&#7843;n &#273;�. &#272;&#7875; coi c� c�i g� &#273;&#7875; demo lu�. T&#7841;i b�y gi&#7901; m�nh n�i ti&#7871;p m&#7845;y con kia n�
+1:43:30 h&#417;i ch�n c�c b&#7841;n. &#272;&#7875; xem con n�y m�nh &#273;ang x�i b&#7843;n Mode r&#7891;i cho
+1:43:36 n�n l� m�nh c� th&#7875; m&#7903; Opus 4.1 l�n c&#361;ng &#273;&#432;&#7907;c m�
+1:43:41 b�nh th&#432;&#7901;ng th� &#273;&#7875; xem c� m&#7897;t c�i tr&#432;&#7901;ng h&#7907;p n�o
+1:43:47 &#273;&#7875; demo kh�ng. &#7914;m.
+1:43:53 �y da th� th� d&#7909; nh&#432; c�i tr&#432;&#7901;ng h&#7907;p � nh&#432; v&#7853;y
+1:43:59 ha. &#272;� l� &#7915;
+1:44:04 ok design th�i d�ng d&#7909;ng ti&#7871;ng Vi&#7879;t lu�n nha. thi&#7871;t k&#7871;
+1:44:09 thi&#7871;t k&#7871; c�c table
+1:44:14 posty cho h&#7879; th&#7889;ng
+1:44:23 promotion. &#7900; tuy nhi�n c�i c�u ghi v&#7853;y th� n� h&#417;i
+1:44:31 y&#7871;u cho n�n l� th&#432;&#7901;ng th� m�nh hay &#273;i t&#7915; ch&#7895; n�y. Ok. &#272;� l�
+1:44:37 &#7901; c�c ch&#7913;c n&#259;ng ch�nh c&#7911;a h&#7879; th&#7889;ng sale
+1:44:46 promotion l� g�? V� d&#7909; v&#7853;y nha c�c b&#7841;n nha.
+1:44:51 T&#7841;i sao m�nh kh�ng prom b�n &#273;�y m� ph&#7843;i ch&#7841;y qua &#273;�y l� v� m�nh mu&#7889;n gi&#7919; h&#7871;t t&#7845;t
+1:44:56 c&#7843; nh&#7919;ng c�i cota t&#7889;t nh&#7845;t cho c�i con c�i con &#7845;y. M�nh s&#7869;
+1:45:01 kh�ng bom g� b�n &#273;&#7845;y. M�nh s&#7869; d�ng c�i con pro b�n &#273;�y v&#7899;i l&#7841;i con pro b�n &#273;�y
+1:45:05 n� s&#7869; &#273;i search. Th� d&#7909; nh&#432; c�c b&#7841;n mu&#7889;n t�n &#273; first n� s&#7869; ra &#273;&#432;&#7907;c nh&#7919;ng c�i n�y
+1:45:09 l� &#7845;y. &#272;� &#273;&#7875; m�nh ph�ng to l�n th� n� s&#7869; &#273;�ng tin c&#7853;y h&#417;n. Con kia m� search m&#7845;y
+1:45:15 n�y n� h&#417;i n� h&#417;i ng&#7889;n token th� n� mau h&#7871;t c�i cota h&#417;n. Cho n�n l� th�nh ra l�
+1:45:19 m�nh x�i b�n &#273;�y. &#7900; ch&#7913;c n&#259;ng ch�nh. Ok. Ch&#432;&#417;ng tr�nh
+1:45:25 ch&#432;&#417;ng tr�nh r&#7891;i c�c h�nh th&#7913;c ho&#7841;t &#273;&#7897;ng ph&#7893; bi&#7871;n gi&#7843;m gi� &#273;&#7883;nh k&#7923; plus sale.
+1:45:33 R&#7891;i ok ha. V� d&#7909; nh&#432; l� m�nh s&#7869; n�i l� &#7915; &#7901; c�c b&#7843;ng ch�nh c&#7911;a h&#7879; th&#7889;ng n�y g&#7891;m
+1:45:47 nh&#7919;ng c�i n�o &#7901; v&#7869;
+1:45:52 &#273;i lu�n &#273;�y.
+1:46:08 C�i phi&#7871;u mua h�ng carbon t�ch &#273;i&#7875;m &#273;y th� n� h&#417;i c�i n�y h&#417;i nhi&#7873;u h&#417;i l&#7845;n qua
+1:46:14 b�n loy m&#7897;t ch�t nh&#432;ng m� th&#7853;t ra sale promotion l� m&#7897;t c�i domain m� kh� l�
+1:46:18 to. &#7900; nh&#432; v&#7853;y th� n� s&#7869; c� promotion
+1:46:25 s&#7869; c� promotion type. B&#7843;n product th� &#273;&#432;&#417;ng nhi�n l� m�nh ph&#7843;i c� r&#7891;i. B&#7843;n
+1:46:30 customer th� th&#432;&#7901;ng l� m�nh s&#7869; c� r&#7891;i. Promotion party participation l&#7883;ch s&#7917;
+1:46:35 kh�ch h�ng g� &#273;� r&#7891;i promotion condition &#273;i&#7873;u ki&#7879;n g� &#273;� c�c b&#7841;n ha. &#272;�y th� n�
+1:46:41 s&#7869; ra m&#7897;t c�i c&#7909;c y d�y ok ha. V� khi m� c�c b&#7841;n t&#7841;i v� b�y gi&#7901;
+1:46:47 th&#7853;t form ti&#7871;p c&#361;ng &#273;&#432;&#7907;c nh&#432;ng m� n&#7871;u nh&#432; b&#7841;n th&#7845;y l� c�i n�y ok &#7845;y th� c�c
+1:46:54 b&#7841;n c� th&#7875; l� click c�i n�y n�. &#272;� c�c b&#7841;n qua &#273;�y
+1:47:00 r&#7891;i thi&#7871;t k&#7871; c�c table
+1:47:05 postery ha. V� m�nh s&#7869; d�ng c�i postery cho h&#7879; th&#7889;ng promotion bao g&#7891;m nh&#432; v&#7853;y.
+1:47:13 M�nh s&#7869; pass c�i n�y v�. C�c b&#7841;n c� th&#7875; d�ng con opus &#273;&#7875; m� c�
+1:47:19 &#273;&#432;&#7907;c c�i s&#7913;c m&#7841;nh m&#7841;nh nh&#7845;t c&#7911;a n�. Ok ha. M�nh kh�ng bi&#7871;t h�m nay m�nh x�i h&#7871;t
+1:47:22 c�i con n�y ch&#432;a. &#272; m�nh th&#7917; cho c�c b&#7841;n coi nha.
+1:47:27 M� &#7903; &#273;�y m� c�c b&#7841;n c�n &#273;i g&#7855;n MCP n&#7919;a th� n� s&#7869; c� xu&#7889;ng c�i con MCP local c�c
+1:47:32 b&#7841;n n� t&#7841;o lu�n &#7845;y. C�n do kh�ng g&#7855;n th� n� s&#7869; ra c�i n�y.
+1:47:41 &#272;� th� n� s&#7869; ra c�i &#273;�i nha c�c b&#7841;n ha. &#272;� th� &#273;�y l� promotion typ n�. &#272;�y l�
+1:47:45 category. &#272;�y l� product &#273;�y l� customer group b&#7843;n nh�m kh�ch h�ng. C�i n�y li�n
+1:47:52 quan t&#7899;i segment r&#7891;i. N�y l� customer. &#272;�y l� t�n ch&#432;&#417;ng tr�nh khuy&#7871;n m�i.
+1:48:03 &#7914;. Gotion code g� &#273;� ha. C�i n�y th� gi&#7889;ng h&#7879; th&#7889;ng v� vou ch&#7901;.
+1:48:09 V� &#7903; &#273;�y l� quy t �p d&#7909;ng. &#272;�. Th� &#273;� c�c b&#7841;n th&#7845;y l� n� s&#7869; r&#7845;t l�
+1:48:15 nhi&#7873;u. &#7914; c�i b&#7843;n kia n� ch&#7881; n� ch&#7881; l� c�i ph&#7847;n
+1:48:28 khung th�i. V� khi m� gen ra th� con n�y n� bi&#7871;t lu�n l� n� c&#7847;n gen lu�n m&#7845;y c�i
+1:48:32 b&#7843;ng chi ti&#7871;t nh&#432; th&#7871; n�o �. C�i &#273;� ra nhi&#7873;u h&#417;n � c�c b&#7841;n.
+1:48:36 C�i RD diagram th� c�c b&#7841;n c� th&#7875; v� Mil coi
+1:48:41 ha. &#272;�y m�nh copy c&#7911;a Mil &#273;i. &#7914;. Mil
+1:48:52 qua &#273;�y &#273;i. C b�n b�n kia m&#7903; m�u mail n� h&#417;i n� hay
+1:49:04 l&#7895;i l&#7855;m cho n�n m�nh m�nh th&#432;&#7901;ng m&#7903; con n�y
+1:49:10 r. Code
+1:49:18 &#273;� th� n� s&#7869; ra c�i n�y v� &#273;&#7915;ng c� c�c b&#7841;n m&#7903; trong m&#7855;t down th�
+1:49:23 c�c b&#7841;n ch&#7881; c&#7847;n &#273;&#7875; m th�i. &#272;� th� n� s&#7869; &#273;�y l� c�i m&#7889;i quan
+1:49:28 h&#7879; ch�nh c&#7911;a 1 2 3 4 5 6 b&#7843;n nh&#432;ng m� s&#7869; c� m&#7897;t s&#7889; b&#7843;ng n� g&#7885;i l� many to many
+1:49:35 c�c b&#7841;n cho n�n l� n� s&#7869; gen ra nhi&#7873;u b&#7843;n h&#417;n.
+1:49:40 C�n m&#7897;t s&#7889; c�c b&#7843;ng &#273;&#7875; h&#7895; tr&#7907; tr&#432;&#7901;ng h&#7907;p cho n� n&#7919;a th� n� s&#7869; ra r&#7845;t l� nhi&#7873;u
+1:49:45 b&#7843;ng v� index lu�n. &#272;� v� n� s&#7869; gi&#7843;i th�ch cho c�c b&#7841;n h&#7871;t.
+1:49:51 &#272;�. &#272;&#7845;y th� &#273;�y l� c�i c�ch m� m�nh hay d�ng
+1:49:56 v&#7899;i m&#7845;y con n�y. Th� &#273;&#432;&#417;ng nhi�n l� nh&#7919;ng c�i step n�y c�c b&#7841;n c� th&#7875; ch&#417;i
+1:50:00 subent &#273;&#7875; m� n� suy ngh&#297; ph�n t�ch cho c�c b&#7841;n v� n� s&#7869; ra. Nh&#432;ng m� n�i th�
+1:50:07 n�i v&#7853;y th�i ch&#7913; m�nh c&#361;ng ng&#7891;i m�nh review l&#7841;i r&#7845;t l� k&#7929; nha c�c b&#7841;n. T&#7913;c l�
+1:50:11 nh&#7919;ng c�i tr&#432;&#7901;ng h&#7907;p &#7901; s&#7917; d&#7909;ng n�y n&#7885; th� m�nh s&#7869; hay
+1:50:18 challeng n� v� b&#7855;t n� l�m &#273;�ng. &#272;&#7875; m�nh h&#7887;i l&#7841;i n� nh�. &#7900; &#7915; n&#7871;u c&#7847;n
+1:50:27 tri&#7875;n khai ch&#432;&#417;ng tr�nh sale
+1:50:34 c� khung gi&#7901; c&#7909; th&#7875; th� c�c table n�y &#273; b�nh th&#432;&#7901;ng m�nh x�i ti&#7871;ng Anh nha c�c
+1:50:45 b&#7841;n m x�i ti&#7871;ng Vi&#7879;t nh&#432;ng m� ch&#7855;c c&#361;ng kh�ng sao t&#7841;i m&#7845;y c�i
+1:50:50 domain n�y n� c&#361;ng m&#7899;i l&#7855;m r&#7891;i Nguy&#7879;n c�c b&#7841;n s&#7869; th&#7845;y l� n� s&#7869; &#273;&#7893;i n�. N� s&#7869;
+1:50:57 &#273;&#7893;i l&#7841;i m&#7897;t ch�t &#273;&#7875; m� n� c� b&#7843;n block v� n� s&#7869; c� b&#7843;n khung gi&#7901; plus sale. &#272;&#7845;y
+1:51:03 c�c b&#7841;n th&#7845;y l� a n� s&#7869; kh� l� l&#432;&#417;ng l&#7865;o v&#7899;i c�c b&#7841;n m&#7897;t s&#7889; th&#7913; nh&#432; v&#7853;y �. Th� v�
+1:51:08 ch&#432;a ch&#7855;c l� c�i n�y &#273;�ng nha c�c b&#7841;n. Ch&#432;a ch&#7855;c c�i n�y &#273;�ng &#273;�u &#7841;. T&#7841;i v� c�i
+1:51:12 ch&#432;&#417;ng tr�nh � m�nh ph&#7843;i ghi ra c�i m&#7897;t s&#7889; c�i ru business ru ch&#432;&#417;ng tr�nh n&#7919;a.
+1:51:19 &#272;� th� &#273;&#7875; quy&#7871;t &#273;&#7883;nh &#273;&#432;&#7907;c l� nh�m s&#7843;n ph&#7849;m n�o plus sale v� s&#7843;n ph&#7849;m tr&#7921;c ti&#7871;p
+1:51:23 n�o plus sale &#7845;y th� n� m&#7899;i ch&#7841;y &#273;&#432;&#7907;c. C�n con n�y th� n� ch&#7881; &#273;ang
+1:51:30 g&#7885;i l� c&#7889; g&#7855;ng &#273;&#7875; m� n� gi&#7843;i quy&#7871;t th�i. Cho n�n � l� c�c b&#7841;n m&#7897;t l� ph&#7843;i b&#7853;t l&#7841;i
+1:51:37 c�i tool website search v� y�u c&#7847;u n� l� ph&#7843;i
+1:51:42 &#7901; l�m theo nh&#7919;ng c�i m� m&#7897;t s&#7889; c�i pack ho&#7863;c l� m&#7897;t s&#7889; c�i trang web m� c�c b&#7841;n
+1:51:48 &#273;� bi&#7871;t � th� c�c b&#7841;n k�u n� nghi�n c&#7913;u. Nh&#432;ng m� n&#7871;u m� l�m nh&#432; v&#7853;y th� r� r�ng
+1:51:53 c�c b&#7841;n th&#7845;y con n�y l&#7841;i ngon h&#417;n &#273;�ng kh�ng? &#272;� c�u n�y n�. Th� c�u n�y n� l&#7841;i
+1:51:57 thu&#7847;n v&#7873; nghi�n c&#7913;u. Th� d&#7909; nh&#432; c�c b&#7841;n c� th&#7875; n�i &#273;� l�
+1:52:03 &#7915; &#273;�y m�nh m&#7903; n�y m�nh c&#361;ng qu�n m&#7845;t l� ph&#7843;i b&#7853;t c�i con n�y m&#7899;i &#273;�ng. &#272;� v� d&#7909;
+1:52:09 nh&#432; m�nh n�i l� &#7901;
+1:52:15 g� ta? &#7901; thi&#7871;t k&#7871; th�m c�c b&#7843;ng cho plus sale
+1:52:25 &#273;� v� t�m c�c p� h&#7907;p cho
+1:52:36 &#7901; ecom
+1:52:42 m�ng b�n l&#7867; link &#7901; b�n l&#7867; &#273;&#7875; &#273;&#7891; vi t�nh &#273;i
+1:52:47 ha. V� d&#7909; v&#7853;y thi&#7871;t b&#7883;
+1:52:51 thi&#7871;t b&#7883; &#7901; thi&#7871;t b&#7883; di &#273;&#7897;ng &#273;i mobile ha.
+1:52:59 &#272;� b�n &#273;�y m�nh from � th� th&#432;&#7901;ng m�nh s&#7869; c&#7909; th&#7875; h&#417;n m&#7897;t t� v� n� c&#361;ng s&#7869; &#273;i
+1:53:07 t�m ki&#7871;m &#273;&#432;&#7907;c nhi&#7873;u h&#417;n. V� th�ng th&#432;&#7901;ng th� n� t�m th� c�c b&#7841;n
+1:53:11 c&#361;ng bi&#7871;t l� n� s&#7869; t�m c�i ngu&#7891;n n�o cho n�n m�nh s&#7869; th&#7845;y n� s&#7869; &#273;�ng tin c&#7853;y h&#417;n.
+1:53:16 V� d&#7909; nh&#432; Desuru n�, Link in r&#7891;i c�c ki&#7875;u r&#7891;i &#273;� th� n� s&#7869; thi&#7871;t k&#7871; l&#7841;i c�i
+1:53:20 b&#7843;n n�y. &#272;� th� cho n�n l� m&#7897;t s&#7889; c�i v&#7845;n &#273;&#7873; li�n
+1:53:25 quan search � th� m�nh s&#7869; d�ng con B City h&#7895; tr&#7907; nhi&#7873;u h&#417;n l� m�nh x�i con
+1:53:31 n�y. Con n�y x�i v� r&#7845;t l� u&#7893;ng nh&#432;ng l� m�nh c&#361;ng hay k�u n� &#273;&#432;a ra m&#7897;t s&#7889; c�i
+1:53:37 g&#7885;i l� sao ta? T&#7913;c l� con n�y n� s&#7869; h&#7907;p trong c�i chuy&#7879;n l� tri&#7875;n khai h&#417;n &#273;�.
+1:53:46 &#273;� tri&#7875;n khai v� l�m r� h&#417;n, l�m chi ti&#7871;t h&#417;n th� c�c b&#7841;n th&#7845;y n� r&#7845;t l� ok.
+1:53:50 C�n n&#7871;u nh&#432; m� &#273;&#7875; nghi�n c&#7913;u gi&#7843;i ph�p th�i � th� c�c b&#7841;n x�i OP 4.1 cho nh&#432;
+1:53:55 v&#7853;y n� r&#7845;t l� ph�. Sonet 4 th� x�i c&#361;ng &#273;&#432;&#7907;c nh&#432;ng m� n� ch&#7881; d�ng code th�i c�c
+1:53:59 b&#7841;n ch&#7913; c�n m&#7845;y c�i thinking n�y n&#7885; n� kh�ng qu� m&#7841;nh &#273;�u. &#272;&#7863;c bi&#7879;t nh&#7919;ng v&#7845;n
+1:54:03 &#273;&#7873; ph&#7913;c t&#7841;p &#7911;a n� m&#7845;t ti�u r&#7891;i. � &#273;&#7893;i model th� n� s&#7869; c�i kh�c. Ok k&#7879; n� &#273;i
+1:54:10 c�c b&#7841;n. N�y m�nh load l&#7841;i &#273;�.
+1:54:18 � n�y c�c b&#7841;n ch&#7855;c c&#361;ng &#273;&#7875; � l� m�nh c� m&#7897;t con &#273;�y n� 200 MCP n�y n� c�c b&#7841;n.
+1:54:23 &#272;� n&#7857;m &#7903; &#273;�y n�. Th� c�i n�y n� l�n s&#7889; hai � l� n� do n�y c� c�i l&#7879;nh c�i t&#7893;ng
+1:54:31 v� �. &#272;�y c�c b&#7841;n th&#7845;y n�. &#7900; &#273;�y l� c� th&#7853;t ra m�nh m�nh c� m&#7897;t c�i con MCP &#273;�
+1:54:38 c�i &#273;�y r&#7891;i th� &#273;&#7875; m�nh ch&#7881; c�c b&#7841;n c&#7845;u h�nh trong &#273;�y lu�n h. &#272;� ch�nh l� c�i
+1:54:47 b&#7841;n &#273; ch�t x�u nha c�i l�u qu� kh�ng c� &#7845;y con n�y.
+1:54:51 &#7900; &#273;�y c�c b&#7841;n v� c�i ph&#7847;n setting connector
+1:54:56 v� n� s&#7869; c� m&#7897;t c�i g&#7885;i l� config. &#272;�y ch&#7895; n�y n� c�c b&#7841;n. Th�
+1:55:05 ch�nh x�c l� ch&#7895; &#273;�u ta? Add custom connector.
+1:55:12 &#7910;a gi&#7901; n� &#273;&#7893;i r&#7891;i. &#7910;a c�c b&#7841;n &#273;&#7873;u ch�t x�u nha. &#272;&#7875; coi n�
+1:55:20 n&#7857;m &#7903; &#273;�u ta. &#7900; l�c tr&#432;&#7899;c th� n� qu&#259;ng n� qu&#259;ng m�nh
+1:55:24 v� c�i file &#273;� lu�n m� sao b�y gi&#7901; n� kh�ng c� ta?
+1:55:29 &#7900; pro custom kh�ng ph&#7843;i c�i n�y. &#7914;
+1:55:36 t&#7913;c l� n� s&#7869; c� m&#7897;t c�i file mcb ch c�i file g&#7885;i l� ch&#7845;m mcb. &#272;� c�c
+1:55:43 b&#7841;n th� n� n&#7857;m trong &#273;� m� l�u qu� m�nh kh�ng v� th� n� h&#417;i &#273;&#7893;i
+1:55:48 m&#7897;t ch�t. Ch� nh&#7899; n&#7857;m &#7903; &#273;�u? � developer &#273;�y r&#7891;i &#273;�y &#273;�y c�c b&#7841;n n�. N&#7857;m &#7903; trong
+1:55:54 c�i ch&#7895; &#273;�y n�. &#272;�.
+1:55:58 N� c� c�i file g&#7885;i l� close desktop configation � n&#7857;m
+1:56:03 trong m&#7897;t c�i th&#432; m&#7909;c r&#7845;t l� s�u trong c�i &#273;&#432;&#7901;ng d&#7851;n m� d&#7851;n v� c�i app. Th� c�i
+1:56:08 file n�y ch�nh l� c�i c�i file Jason kia th�i ch&#7913; kh�ng g� h&#7871;t tr&#417;n. Y chang � c�
+1:56:11 c&#7845;u tr�c y chang. Th� m�nh &#273;ang c� m&#7897;t c�i &#273;�y n�. M�nh c&#361;ng c� m&#7897;t c�i con
+1:56:14 local m�nh ch&#7841;y nh&#432; th&#7871;. Th&#432;&#7901;ng th� m&#7845;y c�i n�y m�nh hay vi&#7871;t local m�nh ch&#7841;y
+1:56:18 th�i ch&#7913; m�nh kh�ng c� c&#7847;n c�i m&#7845;y c�i kia &#273;�u c�c b&#7841;n. T&#7841;i n� c&#417; b&#7843;n m�.
+1:56:24 Ok ha. &#272;� th� &#273;&#7841;i kh�i l� nh&#432; th&#7871;. M&#7897;t c�i n�t off n&#7857;m &#7903; &#273;�u v&#7873; tr&#7901;i?
+1:56:39 R&#7891;i ch&#7895; n�y c�c b&#7841;n th&#7845;y ok kh�ng &#7841;? &#272;� l� c�ch m� c�c b&#7841;n c� th&#7875; c�i &#273;&#432;&#7907;c MCP
+1:56:45 v� cho con m&#7845;y con chat lu�n � l� ok la lu�n.
+1:56:50 R&#7891;i t&#7915; &#273;� th� ch�ng ta c� th&#7875; tri&#7875;n khai ti&#7871;p th�i.
+1:56:56 Nh&#432; v&#7853;y h�m nay l� c�c b&#7841;n &#273;� hi&#7875;u v&#7873; MCP lu�n h&#7871;t r&#7891;i &#273;�ng kh�ng? Cho m�nh
+1:57:00 xin l&#7841;i c�i reaction nh�. V� th&#7853;t ra l&#7901;i khuy�n c&#7911;a m�nh � l� c�c
+1:57:10 b&#7841;n n�n k�o c�i t&#7913;c l� c�c b&#7841;n n�n bull su&#7897;t c�i con MCP server v&#7873; c�c b&#7841;n ch&#7841;y
+1:57:16 nha c�c b&#7841;n. R&#7891;i c�c b&#7841;n nh&#7899; check su&#7897;t c&#7911;a n�. N&#7871;u nh&#432; m� MCB l&#7841; l&#7841; � th� c�c
+1:57:21 b&#7841;n nh&#7899; check c&#7911;a n� ch�t x�u cho em th�i l� n� &#273;ang c� m&#7897;t s&#7889; c�i back door
+1:57:24 ho&#7863;c l� sao &#273;� n� c&#361;ng kh� l� nguy hi&#7875;m. Ok kh�ng &#7841;? &#272;� cho n�n l� c� th&#7875; x�i c&#7847;n
+1:57:29 th&#7853;n tr&#7885;ng m&#7897;t ch�t. C�i th&#7913; hai l� m&#7845;y c�i ENV c&#7911;a MCP � th� c�c b&#7841;n nh&#7899; &#273;&#7915;ng
+1:57:34 c� cho AI n� &#273;&#7885;c v�. &#272;� c&#361;ng kh� l� quan tr&#7885;ng n&#7871;u c�c b&#7841;n &#273;ang c� m&#7897;t s&#7889; MCB m&#7845;y
+1:57:39 c�i m�i tr&#432;&#7901;ng nh&#7841;y c&#7843;m. &#7900; c�i &#273;i&#7875;m th&#7913; ba � l� m&#7895;i m&#7897;t n� s&#7869; c�
+1:57:45 nhi&#7873;u c�ng c&#7909; v� m&#7895;i c�ng c&#7909; n�y c� ph&#7847;n description r&#7845;t l� t&#7889;n token k�nh. Th�
+1:57:50 khi n�o c&#7847;n th� c�c b&#7841;n g&#7841;t l�n, c�c b&#7841;n x�i c�c b&#7841;n off xu&#7889;ng nha &#273;&#7875; m&#7845;t c�ng
+1:57:55 from n� t&#7889;n token n� l�m lo�ng c�i token n� r&#7891;i t&#7921; nhi�n c� l�c l&#7841; l&#7855;m l� kh�ng
+1:57:59 c&#7847;n g&#7885;i MCB n� c&#361;ng g&#7885;i n&#7919;a. &#272;� th� tr�nh &#273;&#432;&#7907;c m&#7845;y c�i l&#7895;i &#273;� th� c�c b&#7841;n
+1:58:04 c&#7847;n l&#432;u �. Cho n�n l� ch&#7889;t l&#7841;i m&#7897;t c�u � l� c�i stack c&#7911;a c�c b&#7841;n � n� ph&#7843;i l�m
+1:58:10 sao &#273;&#7875; n� ng&#7855;n nh&#7845;t, &#273;&#7911; nh&#7845;t v� &#273;�ng nh&#7845;t. Ok kh�ng &#7841;?
+1:58:18 L� &#273;&#432;&#7907;c. &#272;&#7845;y v&#7851;n l� t&#7853;p trung v&#7873; context &#273;�. Th� th&#7853;t ra n&#7871;u m� n�i v&#7873; contact
+1:58:24 engineering th� c&#361;ng ch&#7881; l� c�i n�y th�i c�c b&#7841;n. &#272;� ch�ng ta d�ng m&#7885;i c�ch &#273;&#7875; m�
+1:58:28 gi&#7919; cho contact n� hi&#7879;u qu&#7843; nh&#7845;t. Cho n�n l� ch�ng ta s&#7869; kh�ng add qu� nhi&#7873;u
+1:58:34 MCP v�o MCP v�o nha. R&#7891;i ok kh�ng c�c b&#7841;n?
+1:58:39 Cho m�nh xin l&#7841;i c�i reaction v� m�nh s&#7869; ch&#7855;c xin &#273;&#432;&#7907;c k&#7871;t th�c bu&#7893;i h�m nay t&#7841;i
+1:58:44 &#273;�y. M�nh s&#7869; g&#7863;p l&#7841;i c�c b&#7841;n v�o th&#7913; s�u nha. M�nh s&#7869; n�i v&#7873; ki&#7871;n tr�c m&#7897;t x�u
+1:58:50 r&#7891;i sau &#273;� m�nh n�i m&#7897;t s&#7889; c�i v&#7845;n &#273;&#7873; v&#7873; implement m&#7845;y c�i ru &#273;&#7875; m� in ki&#7871;n tr�c
+1:58:56 v� n� li�n quan c&#361;ng l&#7841;i li�n quan t&#7899;i context n&#7919;a l� &#273;&#7875; &#273;&#7885;c &#273;�ng file c�c b&#7841;n
+1:59:01 ch&#7913; n� kh�ng c� c&#7847;n ph&#7843;i &#273;&#7885;c d� file nhi&#7873;u nha. R&#7891;i ok bye bye m&#7885;i ng&#432;&#7901;i v&#7853;y
+1:59:06 r&#7891;i ch�c v&#7873; ng&#7911; ngon.

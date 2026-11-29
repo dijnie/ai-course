@@ -1,0 +1,1343 @@
+0:07 Ờ c�c bạn c� đang nghe r� m�nh kh�ng ạ? Rồi ok m�nh đ� thấy reaction rồi nha.
+0:16 Ừ c�c bạn đợi m�nh một ch�t nha. Tại m�nh đang
+0:22 m�nh đang kiếm một c�i t�i liệu m�nh share cho lớp xong rồi m�nh sẽ bắt
+0:32 đầu lu�n. C�c bạn mở k�nh Discord l�n nha. V� c�c
+0:50 bạn c� thể download c�i hai c�i t�i liệu m� m�nh
+0:56 mới vừa gửi nha c�c bạn. Đặc biệt l� c�i t�i liệu đầu ti�n m�nh sẽ lấy để l�m c�i
+1:00 buổi ng�y h�m nay. Ừ. Rồi c�c bạn c� đ� nh�n thấy được m�n
+1:16 h�nh m�nh chưa ạ? Cho m�nh xin confirm nha.
+1:29 Ờ rồi vậy th� ok. C�c bạn mở c�i t�i liệu c�i file PDF đầu ti�n l�n trong
+1:34 Discord nh�. Đ�y l� c�i file n�y n�. Ờ nh�n tiện th� cũng nhắc lu�n l� cuối
+1:41 tuần n�y ch�ng ta sẽ c� một c�i event. Đ�y
+1:44 >> em em chưa c� trong c�i group đ�.
+1:47 >> Ủa c� bạn chưa v�o được c�i n�y hả? Mấy bạn phải
+1:54 chắc nhờ b�n m�nh add v�o �. Chắc mấy bạn mới v�o ng�y h�m nay đ�ng kh�ng? Ủa
+1:59 bạn c� được c�i link mời v� Discord chưa? Bạn c� thể check lại gi� m�nh được
+2:03 kh�ng? Tại v� thường c�c bạn th� sẽ c� bạn b�n
+2:08 học vụ add c�i n�y �. Rồi hoặc l� m�nh xin lại c�i.
+2:18 >> Ok được rồi. Được rồi.
+2:19 >> Được được chưa ạ?
+2:20 >> Rồi được rồi.
+2:21 >> Ok. C�c bạn lưu � l� ch�ng ta sẽ c� c�i k�nh
+2:26 chat ri�ng ha. c�i k�nh chat private của channel của
+2:31 lớp m�nh đ� l� CA03 v� ch�ng ta sẽ hoạt động tr�n c�i group n�y v� to�n bộ những
+2:35 c�i group ở ngo�i đ�y. Ờ v� cuối tuần ch�ng ta sẽ c� một c�i event nho nhỏ về
+2:41 system design ha. C�i n�y m�nh cũng đang cố gắng l� mỗi tuần l� c�ch một tuần �
+2:45 th� m�nh sẽ chia sẻ cho c�c bạn học vi�n. Cho n�n nếu được th� c�c bạn cứ
+2:50 tham gia tại v� c�i n�y l� c�i quyền lợi của c�c bạn học vi�n nha.
+2:56 Rồi b�y giờ th� m�nh xin được mở c�i slide ng�y h�m nay th� cũng nh�n tiện
+3:01 th� cũng giới thiệu với c�c bạn lu�n l� c�i slide n�y � l� m�nh sẽ m�nh gen từ
+3:05 c�i thằng Zenpark. Th�
+3:10 h�m trước c�i kh�a CE01 � th� m�nh cũng ngồi l�m c�i slide về cơ bản về n�i
+3:17 chung l� c�i buổi l� thuyết nhưng m� l�m tới lm thui l�m lui � th� thấy xấu qu�.
+3:21 Thế l� m�nh thử x�i c�i con Zenbug n�y n� cho n� gen ra. Tại m�nh biết l� mấy
+3:25 c�i nội dung n�y th� n� cũng kh� l� popular rồi th� m�nh tin l� n� sẽ l�m
+3:30 được. Th� đ�ng l� n� sẽ l�m được một c�i slide n� nh�n n� kh� l� đẹp. Để m�nh mở
+3:34 lu�n c�i trang xem lu�n cho c�c bạn. Xưa � th� m�nh sẽ xuất lu�n c�i link.
+3:43 Tức l� c�i link n�y n� l� c�i link m� c�c bạn c� thể thấy được lu�n ha. Nhưng
+3:50 m� nhưng m� gần đ�y � th� Zenbug n� mới đổi lại c�i ch�nh s�ch l� n� kh�ng cho
+3:55 nữa c�c bạn. Thậm ch� l� mấy c�i chức năng export n�y n� th� n� cũng kh�ng cho
+3:59 lu�n. C�c bạn phải l�n Pro mới l�m được. Th� m�nh cũng kh�ng c� đăng k� Pro thằng
+4:03 n�y đ�u. M�nh chỉ x�i c�i RIT m� th�i. Rồi th� nội dung của ng�y h�m nay ch�ng
+4:08 ta sẽ c�ng t�m hiểu về một số c�i l� thuyết về EOM.
+4:16 Ok ha. Rồi m�nh sẽ bắt đầu lu�n. Th� đầu ti�n � ch�ng ta sẽ t�m hiểu một t� về
+4:22 c�ch vận h�nh của một c�i rồi giới thiệu cũng như l� một số c�i key parameter
+4:29 hoặc l� mấy c�i n�y d�nh cho mấy bạn n�o kiểu lập tr�nh với v� tin chỉnh model
+4:35 th�i chứ c�n b�nh thường th� thật sự l� cũng kh�ng c� cần phải ch� � tới mấy
+4:38 thằng l�m g�. C�i quan trọng nhất của buổi h�m nay n� sẽ c� hai phần l� phần
+4:42 giới thiệu về prom v� c�ch thứ hai � l� giới thiệu về Asian.
+4:49 C�n mấy c�i phần trước đ� l� l� thuyết th� chắc c� thể l� m�nh sẽ xin được ph�p
+4:52 l� đi nhanh. V� c�i phần c�n lại th� m�nh sẽ demo tr�n c�i con LM Studio cho
+4:58 c�c bạn nha. Rồi ờ c�i n�y chắc l� ai cũng biết cho n�n
+5:03 m�nh xin ph�p đi nhanh. Th� LM n� l� một c�i m� h�nh ng�n ngữ lớn th� n� sẽ được
+5:08 training tr�n một c�i một c�i tập dữ liệu n� rất l� lớn về tex. V� c�i mục
+5:14 ti�u đầu ti�n của EOM � ra đời � l� để d�nh cho b�n m�ng dịch. C� nghĩa l�
+5:19 ch�ng ta c� một c�i ng�n ngữ v� dụ như l� phim một c�i văn bản tiếng Anh v�
+5:23 ch�ng ta cần dịch tiếng Việt hoặc l� qua lại giữa c�c c�i ng�n ngữ kh�c. Th� dựa
+5:27 tr�n c�i nhu cầu đ� đ� th� b�n Google họ đ� ra bắt một c�i
+5:33 một c�i model kh�ng thật ra th� kh�ng phải l� một c�i model m� l� một c�i
+5:37 paper về c�i kiến tr�c n� t�n l� Transformer th� do c�i n�y n� cũng qu�
+5:40 l� nổi tiếng rồi. V� sau đ� th� b�n Open AI � th� họ mới kế thừa c�i kiến tr�c đ�
+5:48 để họ tạo l�n những c�i con model đầu ti�n th� n� ch�nh l� những c�i con model
+5:52 về GPT. Th� một trong những con m� hiện tại �
+5:58 chắc cũng kh� nổi tiếng đ� ch�nh l� phi�n bản LGBT 4 v� 5. Th� một số c�i v�
+6:04 dụ của n� v� dụ như l� ch�ng ta c� thể tạo được content, ch�ng ta c� thể dịch,
+6:09 ch�ng ta c� thể ph�n t�ch dữ liệu, ch�ng ta c� thể research Q&A n� hoặc l� thậm
+6:14 ch� l� ch�ng ta c� thể d�ng n� để code v� c�c hệ thống c� AI th� c�i n�y n�
+6:19 ch�nh l� AI. C�n model ch�ng ta hiện tại rất l� nhiều rồi c�c bạn ạ. N� c�i n�y
+6:25 chỉ l� bốn c�i phổ biến th�i chứ c�n lại th� như bạn biết � b�y giờ model cực cực
+6:30 kỳ nhiều ha. Th� trong đ� l� phổ biến nhất th� vẫn l� mấy c�i con ở tr�n đ�y
+6:36 rồi. Ủa sao n� kh�ng n�t được ta? Ủa sorry c�c bạn, c�i trang n�y n� n� c� n�
+6:42 c� n� c� bất n� c� lỗi th�i. M�nh mở tr�n đ�y lu�n đi. Rồi th�
+6:49 c�i c�ch của b�n L n� hoạt động � th� n� sẽ nguy�n tắc của n� l� n� sẽ c� một c�i
+6:54 th� th�ng thường c�i đầu v�o sẽ l� một c�i text. Thật ra b�y giờ c�c bạn c� thể
+6:58 l� quăng một c�i tấm h�nh hoặc l� bất kỳ một c�i dạng định dạng dữ liệu kh�c th�
+7:04 n� cũng c� thể hiểu được. Nhưng m� c�i thuở ban đầu của n� th� n� vẫn hoạt động
+7:07 tr�n tex. V� dụ như l� một c�i c�u input l� the
+7:13 th� đ�y ch�nh l� một c�i tas để ho�n tất để ho�n tất c�i c�u n�y. Th� đ�y l� c�i
+7:17 c�ch m� dễ nhất. Th� n� sẽ th�ng qua một số bước. Thật ra th� c�i m� h�nh n� c�
+7:22 nhiều bước nhưng m� ch�ng ta đến nhanh lu�n c�i bước m� token prediction l� gần
+7:27 như c�i bước cuối c�ng rồi th� n� sẽ c� một c�i bảng ờ x�c phước thống k� l�
+7:32 những c�i chữ n�o m� n� c� thể xuất hiện được sau c�i c�i chữ fering n�y. Tức l�
+7:39 n� sẽ c� một chuỗi t�nh to�n n� sẽ rất l� t�nh to�n rất l� nhiều. Th� n� sẽ
+7:43 t�nh to�n l� phần v� dụ Sunny l� 87%. Nice C g� đ� th� n� sẽ �t phần hơn. Th�
+7:50 như vậy th� c�c bạn biết l� c�i chữ Sunny n�y sẽ được chọn th� n� sẽ l� very
+7:54 sunny. V� c� thể l� n� một c�i c�u d�i hơn th� n� sẽ l� l� như thế ha. N� sẽ l�
+7:59 như thế để mở ra tiếp tục những c�i chữ ph�a sau nữa cho tới khi n�o n� hết th�
+8:04 th�i nha c�c bạn. Cho n�n l� n� sẽ chạy theo kiểu thế. C� nghĩa n� sẽ l� một c�i
+8:08 v�ng lập v� n� cứ push c�i ờ c�i input n�y n� để m� n� v� n� n� sẽ ra được c�i
+8:13 chữ tiếp theo. V� cứ như thế cứ như thế cứ thế ha. sẽ khi đoạn n� ho�n tất c�i
+8:16 c�u vậy th�i. Rồi th� khi m� n� chạy � th� với một c�i input như thế n�y th� n�
+8:23 sẽ t�ch n� sẽ thực hiện một c�i bước đ� l� n� sẽ tokenization c� nghĩa l� n� sẽ
+8:27 t�ch c�i c�u n�y n� th� n� ra sẽ ra những c�i chữ th� thật ra n�i l� c�i chữ
+8:33 th� n� cũng kh�ng c� được ch�nh x�c lắm nhưng m�
+8:36 ờ c�c bạn cũng c� thể hiểu l� ờ loại từ cũng được kh�ng kh�ng sao hết
+8:41 trơn �. n� cũng n� cũng đ�ng th�i. Tại v� n� sẽ c� một số trường hợp th� một
+8:45 c�i chữ d�i th� n� cũng n� sẽ n� n� sẽ l� hai c�i token. Ok ha. Đ� th� c�ch dễ
+8:52 nhất th� để hiểu th� c�c bạn cứ coi như đ� l� một token l� một chữ đi. Rồi th�
+8:58 v� một token l� một chữ th� c�i c�u n� sẽ c� l� 1 2 3 4 5 chữ th� l� năm token
+9:03 v� mỗi một c�i model � th� n� sẽ c� một c�i gọi l� contact window size c� nghĩa
+9:07 l� c�i cửa sổ ờ token tạm dịch như thế. Th� dụ như l� 8K đi th� n� chỉ chạy được
+9:16 l�n tới 8000 c�i chữ n�y m� th�i l� hết. th� vượt qua 8000 th� n� vượt qua c�i
+9:22 khả năng của model th� n� sẽ kh�ng c� hoạt động được nữa. Th� đương nhi�n l�
+9:26 những c�i model gần đ�y c�c bạn sẽ biết l� n� l�n tới 100 �t nhất th� cũng l�
+9:30 đ�u đ� hơn 100k hoặc l� c� c�i l�n tới cả triệu như thằng Zemini đấy. Đ� th�
+9:35 đ�y ch�nh l� c�i conct Windows ha. Th� x�u nữa m�nh sẽ mở c�i LM Studio l�n để
+9:43 cho c�c bạn xem c�i c�i c�i contact Windows n�y cũng được.
+9:47 Rồi c�n c�i tokenization n�y � th� c�c bạn c� thể search c�i chữ n�y ở tr�n đ�y
+9:54 tokenization tr�n trang
+10:00 ờ ờ kh�ng h�nh như l� token th�i th� c� một c�i trang tokenizer demo của
+10:08 b�n a ờ c�i m� h�nh của b�n gọi l� c�i open AI
+10:15 � th� họ c� l�m cho cho c�c bạn c�i trang như thế n�y để m�nh mở m�nh share
+10:18 c�i link cho c�c bạn lu�n nha. B�y giờ m�nh lấy đại đoạn tex n�y đi.
+10:27 M�nh vo xuống đ�y. Đ� th� c�c bạn thấy l� đ�y c�i chữ open AI n� c�c bạn thấy
+10:33 n� viết liền nhưng m� bản chất n� sẽ l� hai token �. Open l� một token, AI l�
+10:37 một token. Ok kh�ng ạ? Sau đ� l� phẩy S l� một token l� một token đ� cứ thế ha.
+10:42 Th� n� sẽ ph�n t�ch như thế n�y. Ok kh�ng c�c bạn? Đ�.
+10:47 Rồi th� như vậy tổng c�i đoạn m� m�nh quăng v� � th� n� l� 86 token
+10:54 character th� n� l� 434. Vậ c�i số n�y kệ n� đi c�c bạn chỉ quan t�m c�i số n�y
+10:58 th�i l� 86 token th� như vậy l� đ�y ch�nh l� c�i c�ch t�nh token ha. Nếu c�c
+11:03 bạn coi theo token ID � th� đ�y n� sẽ l� token ID. C� nghĩa l� với mỗi một c�i từ
+11:08 n�y �, v� dụ chữ open đi th� n� sẽ quy ra một c�i con số định danh.
+11:13 Tức l� mỗi model n� đ� gọi l� c� c�i tập từ vận v� n� đ� định danh cho c�i chữ đ�
+11:20 rồi th� n� sẽ g�n c�i ID n�y v�o c�c bạn ha. Đấy, c�n đ�y l� nh�n theo mặt chữ
+11:26 đ�y. Chữ token c�c bạn cũng thấy l� n� cũng l� hai token đ�. N� t�ch ra n� c�c
+11:32 bạn. Rồi th� bước một l� c�c bạn cần phải hiểu
+11:36 c�i token n�y ha. Sau đ� th� bước hai l� c�c bạn hiểu c�i độ lớn của một c�i m�
+11:40 h�nh. Đấy. V� dụ như b�y giờ nếu như m�nh cứ li�n tục ờ v� dụ vậy n�
+11:47 th� tới một l�c v�o đ� th� c�i n�y n� l�n một con số đủ lớn th� n� sẽ vượt qua
+11:50 c�i khả năng t�nh to�n của c�i con model n� đang chạy. V� dụ model n� đang gen
+11:54 tch như thế n�y đi. N� đang gen z gen ra đ�ng kh�ng? Tiện g� chữ vậy th� nếu m�
+11:57 n� vượt qua c�i ngưỡng token win window của n� th� n� sẽ kh�ng c� chạy nữa tại
+12:03 v� n� đ� vượt qua c�i khả năng t�nh to�n rồi tới đấy th� n� sẽ n� sẽ dừng rồi. Ok
+12:08 c�c bạn th� đ� ch�nh l� c�i phần l� thuyết về c�i kh�i niệm token n�y ha.
+12:16 Rồi th� b�y giờ ch�ng ta sẽ đến ba c�i tham số. Đ� thứ nhất l� c�i temperator.
+12:20 C�i tham số n�y l� c�i tham số m�nh nghĩ l� n� sẽ l� tham số m� c�c bạn x�i dưng
+12:23 nhất n�y. Th� temperator n� sẽ quyết định c�i c�i t�nh chất gọi l� randomness
+12:30 l� độ ngẫu nhi�n hoặc l� c�c bạn gọi l� c�i độ s�ng tạo. Th� n� một c�ch nhanh
+12:36 ch�ng � để c�c bạn hiểu nhanh � th� khi m� temperature n� c�ng thấp � th� model
+12:41 n� sẽ �t s�ng tạo hơn hay c�n gọi l� model n� sẽ consistency hơn. C�c bạn c�
+12:45 thể giữ v� dụ như c�ng một c�i form input v�o. V� dụ m�nh n�i l� thủ đ� của
+12:50 Việt Nam l� g�? Nếu c�c bạn set c�i n�y thấp � th� dụ l� zero lu�n ha l� thấp
+12:55 cực kỳ lu�n th� n� sẽ lu�n ra l� thủ đ� của Việt Nam l� H� Nội. V� dụ vậy. V�
+12:59 khi c�c bạn input lại th� n� cũng lại ra l� thủ đ� của Việt Nam l� H� Nội. C�
+13:03 nghĩa l� c�i phần trả về của n� n� sẽ n� sẽ được gọi l� tiếng Anh n� gọi l� deed.
+13:08 M�nh kh�ng biết tiếng Việt dịch c�i chữ như thế n�o cho hay giống như n� sẽ n�
+13:11 sẽ cố định hơn n� sẽ kh�ng c� bay bỏng. C�n nếu m� c�c bạn x l�n v� dụ như 0.7
+13:17 hoặc l� 1 ấy th� c� khả năng n� l� một c�i b�i văn lu�n c�c bạn. N� sẽ d�i hơn.
+13:22 B�y giờ ch�ng ta sẽ xem v� dụ n�y n�. Th� đ�y ch�nh l� temperature 0.2 đ�. Th�
+13:27 n� trả lời đ�y l� thủ đ� nước Ph�p � l� Paris l� Paris rồi n� n�i g� đ� l� hết.
+13:33 Ok kh�ng c�c bạn? Nhưng m� nếu m� c�c bạn set cho n� l�n 0.7 � đ�y th� c�c bạn
+13:39 sẽ thấy l� n� n� d�i d�ng hơn. C�c bạn x�t cho n� 1.2 �. Đấy th� bắt
+13:45 đầu n� lại văn chương rồi c�c bạn. Đ� n� sẽ bắt đầu văn vẽ v� n� sẽ s�ng tạo hơn
+13:51 v� đem những c�i thứ g� đ� v� � giống như n� đang viết văn
+13:55 vậy đ�. N� đang văn vẽ v� n� đang kiểu tiểu thuyết rồi c�c bạn ha. đ� th� c�c
+13:59 bạn sẽ thấy l� n� sẽ chạy như thế n�y. Ờ cho n�n nếu như m� c�c bạn l�m những c�i
+14:03 task n�o m� n� li�n quan tới t�nh t�nh đ�ng đắng hoặc l� n� cần reasoning
+14:09 một c�ch ch�nh x�c � th� c�c bạn set cho c�i tem n�y thấp.
+14:13 C�n nếu c�c bạn đang cần n� s�ng tạo bay bỏng hơn th� c�c bạn sẽ set
+14:18 temp temperature n� l� cao. Cho n�n ở đ�y n� cũng c� để một c�i cho c�c bạn
+14:22 n�y. Đ� khi m� cần trả lời sự thật hoặc l� coding hoặc l� logistic start g� đ�
+14:28 đ�. Đ� c�c bạn set th� thấp thật ra l� 0.4 l� c�n cao lắm. Thường th� m�nh cũng
+14:30 set n�y l� ở 0.1 l� 0 th�i. Rồi ờ b�y giờ ch�ng ta sẽ đến với kh�i niệm
+14:36 thứ hai. C�i tham thứ thứ hai l� topy. Thật ra khi m� c�c bạn đ� set temp
+14:40 temperator rồi th� c�c bạn cũng kh�ng cần phải quan t�m tới c�i c�i tham số
+14:43 topy l�m g� cả. Nhưng m� trong một c�i trường hợp m� nếu như c�c bạn muốn x�i
+14:47 topy th� c�c bạn d�ng. Thật ra th� c�i topy � n� ch�nh l� c�i gọi l� c�i x�c
+14:54 suất � tức l� c�i bậch ch�ng ta đang lấy theo x�c suất lớn nhất hay c�n gọi l�
+14:58 tổng x�c suất lớn nhất để m� chọn từ. B�y giờ th� c�c bạn biết c�i cơ chế hoạt
+15:04 động của LM th� n� sẽ ra c�i gọi l� x�c suất cho c�c chữ tiếp theo đ�ng kh�ng?
+15:09 Th� b�y giờ m�nh lấy th� dụ l� c� ch�n chữ tiếp theo cần phải được lựa chọn. Ok
+15:14 m� đương nhi�n c�n một mớ nữa nhưng m� ch�ng ta sắp xếp theo c�i x�c suất cao
+15:18 nhất. l� một c�i chữ g� đ� n� c� 0,28% 0,28 l� 28%
+15:24 ờ 0,22 th� c� nghĩa l� nếu như c�c bạn chọn topy l� 0,5 � th� n� sẽ lấy được
+15:32 hai chữ n�y, n� sẽ xem x�t được trong hai chữ n�y c�c bạn. Tại v� tổng tổng
+15:37 x�c suất của hai chữ n�y � n� l� 50% nhưng m� chữ thứ ba th� n� vượt qua rồi
+15:42 n� kh�ng lấy nữa. Ok kh�ng c�c bạn? Th� � l� như thế đ�. C�i chữ m� cumulative
+15:48 b�n dưới � th� m�nh c� biết dịch c�i việc n� l� sao? C� nghĩa l� c�i c�i tổng
+15:52 t�ch lũy c�c bạn th� n� đ� l�n dần l�n cho khi n�o m� n� vượt qua c�i n�y th�
+15:56 th�i. Cho n�n khi m� ch�ng ta set topy 0.9 th� n� sẽ chọn tới đ�y đ�y n�. Dựa
+16:02 tr�n đ�y n� chọn tới đ�y th� tới đ�y l� 0. Đ�y ch�nh l� 88% rồi. Tổng t�ch lũy
+16:06 từ token 1 với 6 l� 88% rồi. L�n đ�y 92 th� như vậy th� 7 89 tức l� những c�i
+16:12 token n�y n� kh�ng kh�ng được chọn nữa. N� chỉ chọn trong s�u token n�y th�i.
+16:16 Ok kh�ng c�c bạn? Đ� th� đ�y l� trường hợp 0.9. Như vậy th� từ đ� suy ra c�c
+16:21 bạn cũng c� thể thấy được � l� topy c�ng cao
+16:26 th� model n� sẽ động hơn. C� nghĩa l� n� sẽ
+16:30 chọn được nhiều từ xuất hiện hơn. Ok kh�ng ạ? V� từ đ� th� n� cũng ảnh hưởng
+16:36 tới c�i được gọi l� ừ n� sẽ phần n�o n� sẽ c� nhiều c�i kết quả để mở đưa ra
+16:43 hơn. Th� dụ như c�c bạn đang l�m một c�i c�ng chat để chăm s�c kh�ch h�ng � th�
+16:46 c�c bạn m� set c�i mấy c�i temporat thấp qu� đ� th� n� trả lời rất l� cứng giống
+16:52 như l� m�nh hay hỏi như l� ok sản phẩm n�y c�n b�o h�nh động em c�i h�m n�y
+16:56 chưa c�. Ok kh�ng c�c bạn? N� trả lời một c�ch cọc l�c � tức l� n� rất l� kỳ
+17:00 cục. Ok kh�ng? th� n� phải n� phải mềm mại hơn, n� phải
+17:05 ờ c� một ch�t g� đ� n� n� văn vẽ hơn một t� ha. Đấy th� đ�y ch�nh l� kh l� về
+17:11 toping cho n�n c�i n�y th� m�nh đ� n�i rồi, topy c�ng cao th� c�ng s�ng tạo v�
+17:16 kh�c biệt. Topy c�ng thấp th� n� sẽ bị giới hạn lại v� n� sẽ ờ thi�n về c�i sự
+17:22 thật hơn. N� chỉ n�i về c�i thứ thực tế th�i. Rồi
+17:26 một c�i nữa nếu m� c�c bạn kh�ng x�i topy tại v� c�c bạn cũng chả biết bao
+17:30 nhi�u phần trăm l� đ�ng đ�ng kh�ng? Th� ch�ng ta x�i top K. Ok kh�ng ạ? Đối với
+17:35 top B th� n� sẽ l� lấy theo tổng phần trăm t�ch lũy. C�n nếu n�i nếu m� n�i về
+17:39 top K � th� n� chỉ cần quan t�m tới bao nhi�u từ kh�a th�i. Th� dụ như ch�ng ta
+17:42 set topk bằng 5 th� n� sẽ lấy năm c�i từ c�i từ token m� với x�c suất lớn nhất n�
+17:49 bao nhi�u cũng được. Ok c�c bạn. Nhưng m� n� l� năm c�i x�c suất lớn nhất. Ok
+17:53 ha. Th� như vậy th� ch�ng ta cũng sẽ c� năm mức thường thấy. Ba mức thường thấy
+17:56 l� c�i ky b = 5, khay bằng 20, khay bằng 50. N� cũng y chang như vậy. C�ng khi
+18:01 c�ng thấp � th� n� sẽ c�ng thi�n về c�i sự thật hoặc l� n� sẽ consistent hơn v�
+18:08 n� dễ gọi l� predicable l� n� sẽ dễ d�ng biết trước được. Đấy, c�n mấy c�i ky cao
+18:15 hơn th� đương nhi�n rồi. N� sẽ ra những c�i nội dung m� c� phần n� sẽ văn vẽ
+18:19 hơn, n� kh�c biệt hơn. Đấy, rồi như vậy th�ng thường th� ch�ng ta x�i
+18:26 K � th� kh�ng c� x�i bi, x�i pi � th� kh�ng c� x�i K. Ok kh�ng c�c bạn? Đ�,
+18:30 chứ ch�ng ta sẽ kh�ng c� đi set một l�c mấy tham số đ� ha. V� c�i c�ch dễ nhất
+18:35 để d�ng l� c�c bạn set c�i temperator m� th�i. Ờ c�i temperator tại sao m� đ�i
+18:40 khi phải x�i tới c�i top c�i topy top � l� tại v� đ�i khi c�c bạn set
+18:45 temperature xong c�c bạn cũng thấy l� h�nh như c�i mod vẫn c�n
+18:49 ờ n� vẫn c�n đang đ�i khi c�c bạn muốn n� n� c�n bằng một t� nhưng m� c�c bạn
+18:55 set c�i temperator c� phải n� kh�ng c� đ�ng như c�c bạn mong muốn. Tại v� c�i
+19:00 temperator c�c bạn sẽ kh�ng biết được l� n� đang l� K bao nhi�u v� Bo nhi�u � th�
+19:03 c�c bạn x�t xuống h�ng n� lu�n. Th� đ� l� c�i trường hợp m� tại sao phải cần
+19:07 biết tới hai h�ng nạ. C�n nếu kh�ng th� th�i c�c bạn cứ kệ n�. Thường th� ch�ng
+19:11 ta l�m dep ch�ng ta cũng chả cần quan t�m mấy thằng
+19:16 n�y. Với lại mấy thằng n�y thường n� cũng bị b�n ph�a
+19:19 c�i đầu cục c�p dịch vụ � n� set rồi ch�ng ta kh�ng đụng được. Trừ khi l� c�c
+19:23 bạn đang lập tr�nh gọi EOM � th� c�c bạn mới x�i.
+19:28 Rồi ờ b�y giờ ch�ng ta sẽ đến với c�i phần from Engineer nha c�c bạn. Chỗ n�y
+19:33 ok kh�ng ạ? Nếu như ok cho m�nh xin một v�i c�i reaction l�n nha.
+19:49 Rồi th�
+19:54 tại sao lại cần phải c� from Engineer v� Priom Engineer để l�m c�i g� c�c bạn?
+20:00 Th� thật ra nếu m� n�i một c�ch ngắn gọn về prom � th� prom cũng chỉ l� một c�ch
+20:05 để m� ch�ng ta ra lệnh cho AI v�o th�i. Chứ l� c�ch ch�ng ta giao tiếp với AI.
+20:10 Th� c�i c�ch m� giao tiếp với AI � th� n� cũng c� những c�i mức độ kh�c nhau.
+20:15 Th� dụ như thật n� cũng giống như c�ch giao tiếp với người � c�c bạn. Tức l�
+20:19 khi m� ch�ng ta n�i một c�i thứ g� đ� m� n� cục n� cọc l�c n� kh�ng c� đầu đu�i
+20:22 g� hết th� c�i người kia nghe cũng chả hiểu l� ch�ng ta đang muốn n�i về c�i
+20:27 g�. Ờ th� cũng kh�ng thể n�o m� c� c�u lợi c�u c�u trả lời n� tốt được. C�n nếu
+20:33 như m� ch�ng ta giao tas, ch�ng ta giao tiếp một c�ch hiệu quả l� ch�ng ta sẽ
+20:39 tr�nh b�y một c�ch r� r�ng đ�u đ� c� đầu c� đu�i ch�ng ta muốn c�i g� th� ch�ng
+20:43 ta n�i r� ra. Th� như vậy th� đ� l� một c�ch giao tiếp hiệu quả. n� cũng y chang
+20:47 như thế th�i. Th� như vậy th� c�i về prom engineer n�
+20:52 cũng v� c�i c�ch m� để m� input v� c�i con LM n�y để c� được c�i sự ch�nh x�c
+20:58 tốt hơn ờ hợp l� hơn v� để c� được những c�i output n� hữu �ch. Ok kh�ng ạ? Ờ v�
+21:05 v� dụ như c�c bạn c� thể thấy l� một c�i form form engine n� sẽ c� những c�i
+21:10 th�nh phần như l� x�c định được c�i context tức l� cung cấp context c�c bạn
+21:14 ha. Giống như b�y giờ c�c bạn đang n�i về Apple ấ th� giống như tự nhi�n c�c
+21:19 bạn n�i l� ờ Apple n�y c� ngon kh�ng? V� dụ m�nh
+21:23 chat c�c bạn, c�c bạn m�nh ghi c�i đ� th� c�c bạn nghĩ chữ Apple l� c�i g� ạ?
+21:26 L� một tr�i t�o hay l� c�c bạn đang nhắc tới c�ng ty Apple gần đ�y l� mới ra mắt
+21:29 sự kiện ấy. Ok kh�ng ạ? Tại v� c�i chữ c� ngon kh�ng? Của Việt Nam m�nh lại l�
+21:33 c�i chữ m� n� cũng hai nghĩa nữa đ�ng kh�ng ạ? Một l� đang hỏi về c�i vị của
+21:38 một c�i m�n ăn n�o đ�. Ờ c�n hai � l� đang hỏi g� một c�i thứ g� đ� c� xịn
+21:43 kh�ng? Th� như vậy th� nghe n� n� hơi mập mờ qu�, m�nh cũng chả hiểu l� c�c
+21:48 bạn đang n�i tới Apple n�o. Th� như vậy ch�ng ta phải cung cấp theo th�ng tin.
+21:52 Ok ha. Rồi Pacific l� n� phải cụ thể ờ sử dụng example. V� dụ như c�c bạn muốn
+21:58 l� c�i thứ m� output ra � th� n� phải được
+22:03 như thế n�o th� c�c bạn cũng c� thể l� l� sử dụng những c�i example n�y. Thật
+22:09 ra n� c� một c�i chữ đ� l� view source prompting.
+22:13 Ờ l� một c�i kỹ thuật m� nằm trong c�i prom engineer. Nhưng m� trong kh�a n�y
+22:17 th� m�nh cũng sẽ kh�ng muốn c�c bạn phải bị lậm sang mấy c�i đ� nhiều đ�u. Tại
+22:22 b�y giờ th� mấy c�i prom engineer n�y � th� c�c bạn chỉ cần biết một c�ch cơ bản
+22:28 th�i. Rồi sau đ� th� b�y giờ mấy con Asian n� cũng đ� c� một c�i bộ gọi l�
+22:32 c�i bộ xử l� prom cho c�c bạn rồi. N� cũng đ� hỗ trợ một phần rồi. Ok ha.
+22:36 Nhưng m� vẫn quan trọng nha c�c bạn chứ kh�ng phải l� k�m quan trọng nha. Rất
+22:39 quan trọng đấy. Rồi chỉ l� dạo n�y th� n� đỡ hơn th�i. Rồi c�c bạn cũng c� thể
+22:44 l� đưa v�o những c�i r�n buộc những c�i r�n buộc m� thường thấy nhất. Th�
+22:50 th� dụ như c�c bạn kh�ng muốn n� ảo tưởng đi th� c�c bạn phải l�m g� ạ? C�c
+22:55 bạn phải dặn n� l� � đừng c� th� dụ như l� những c�i th�ng tin n�o m� cần v� dụ
+23:00 cần t�m kiếm đi th� c�c bạn phải dặn n� l� ok l� h�y đi t�m kiếm trong những c�i
+23:04 t�i liệu sau đ�y hoặc l� t�m kiếm trong những c�i nguồn website sau đ�y v� trả
+23:09 lời. Nếu như m� kh�ng c� th�ng tin th� sẽ n�i l� t�i kh�ng biết. V� dụ thế ha.
+23:13 Th� c�c bạn đang cũng đang r�n buộc c�i n�y rồi. Rồi cuối c�ng l� ch�ng ta
+23:17 structure c�i form l� tổ chức sao cho n� r� r�ng c�c bạn th� n� dễ đọc cho con
+23:22 người v� cũng m�y n� cũng thật ra th� ừ theo những c�i nghi�n cứu gần đ�y � th�
+23:27 c�c bạn thấy l� n� cũng kh�ng c� cần phải trure mấy c�i n�y đ�u. N� hiểu hết
+23:31 �. Nhưng m� thật ra l� c�i c�ch m� trure n�y để cho con người th�i. Tức l� người
+23:35 dễ hiểu c�c bạn. Rồi ok. Những c�i advance technic th� dưới đ�y m�nh sẽ
+23:40 lister th�i. C�c bạn c� thể xem th�m ha. V� dụ đ�y l� một c�i prom cơ bản th�i
+23:46 th� n� kh� l� tệ. V� dụ viết một c�i g� đ� về thay đổi kh� hậu th� như vậy th�
+23:52 n� qu� l� sao ạ? N� kh�ng c� focus n� rồi n� kh�ng c� contact hoặc l� mục ti�u
+23:57 n�. N� kh�ng c� cụ thể cũng như l� format v� lens. C�c bạn muốn viết b�
+24:02 luận hay l� viết b�i post đăng chơi hay l� c�c bạn muốn l�m c�i g� ok kh�ng ạ?
+24:07 Th� ch�ng ta kh�ng c� g� hết. Thật ra c�i form n�y vẫn chạy tới l� kh�ng kh�ng
+24:12 chạy nha c�c bạn. Nhưng m� c�i c�i c�i trả về của model � th� n� đang được thả
+24:16 tro c� nghĩa l� ờ muốn sao cũng được. Rồi đ�y ha. C�i n�y c�i n�y c�i n�y c�i
+24:22 chữ contact n�y l� để cho c�c bạn hiểu th�i � chứ thật ra l� kh�ng c� cần chữ
+24:25 n�y đ�u m� n� l� chữ n�y n� c�c bạn. Từ ra tới đ�y. Ok ha. B�y giờ t�i đang
+24:29 chuẩn bị một c�i buổi thuyết tr�nh 5 ph�t cho mấy bạn sinh vi�n trường cấp
+24:35 hai về thay đệp về những c�i t�c động thay đổi kh� hậu th� c�i tas l� h�y viết
+24:41 ra một c�i một c�i b�i giới thiệu g� đ� m� gồm c� 300 từ th�i. Trong đ� sẽ bao
+24:48 gồm giải th�ch về đ�y. Một � l� thay đổi kh� hậu l� g� trong một c�i ngắn gọn
+24:54 th�i, trong những c�i định nghĩa ngắn gọn th�i. ờ v� ba c�i t�c động m�i
+24:59 trường ch�nh. Rồi sau đ� l� vậy th� n� đang ảnh hưởng như thế n�o với đời sống
+25:06 của con người h�ng ng�y. Rồi format th� c�i n�y c�i phần content th�m đ� l� sử
+25:11 dụng c�i ng�n ngữ n� giờ biết dịch chữ n�y sao cho hay n� sẽ
+25:16 ng�n ngữ tương t�c ờ conversional kiểu giống như đang n�i chuyện c�c bạn hội
+25:23 thoại �. Đ�. Đ�. Rồi v� nhưng m� d�ng c�i ng�n ngữ đơn giản th�i chứ đừng tức
+25:28 l� đừng c� d�ng những c�i ng�n ngữ m� n� thuộc phạm tr� khoa học h�a rồi bao gồm
+25:34 một cho tới hai c�i spray ph�t l� mấy c�i sự thật m� n� g�y ngạc nghi�ng c�c
+25:40 bạn. Sự thật sốc �. Đ�. Rồi v� dụ vậy ha. Đ�. Th� như vậy th� ch�ng ta đ�y
+25:44 ch�nh l� c�i prom th� n� sẽ hiệu quả hơn bởi v� n� c� context, n� c� mục ti�u, n�
+25:49 c� c�i sự r� r�ng về y�u cầu structure cũng như l� n� cũng ra được c�i defile
+25:56 format rồi. Đấy th� c�c bạn thấy một c�i form tốt � th� thật ra cũng kh�ng c� đổi
+26:00 lại cỡ n�y rồi c�c bạn. Nhưng m� th�ng thường th� nếu như ch�ng ta t ch�ng ta
+26:04 đầu tư cho c�i việc viết prom � th� n� sẽ l� như thế n�y. V� đặc biệt những anh
+26:08 em n�o m� đang code ra mấy con aention � tức l� đang l�m ra mấy c�i gọi l� mấy
+26:13 c�i bộ system prom ấy th� c�c bạn lại c�ng phải đầu tư c�i n�y nhiều hơn tại
+26:17 v� n� rất l� quan trọng n� ảnh hưởng tới c�i h�nh vi của rất l� nhiều c�c bạn ha.
+26:22 Cho n�n c�i n�y thật sự m� n�i th� n� sẽ quan trọng. Rồi ok. Th� đ� l� về c�i
+26:29 kh�i niệm về engineering chỗ n�y c�c bạn hiểu kh�ng ạ?
+26:35 C�c bạn cho m�nh xin khoảng 1 ph�t nha. M�nh đi lấy đồ c�i. Đ
+27:48 Ok kh�ng m�nh � tiếp tục nha c�c bạn. Ờ để m�nh
+27:59 ph�ng l�n một x�u th sợ b� qu� mấy bạn coi hơi kh�.
+28:04 Rồi v� đ�y l� một số v� dụ đ�y l� c�i prom
+28:09 hiệu quả cho m�i trường dep n�y. Ờ th� dụ c�c bạn muốn tạo một c�i
+28:16 project mới th� thay v� c�c bạn ghi l� make me a react app for to do this � th�
+28:22 c�c bạn sẽ n�n ghi thế n�y. Ok kh�ng ạ? X�u th� m�nh cũng sẽ chỉ bạn một số c�i
+28:27 tip. C�c bạn cũng kh�ng cần phải ngồi nghĩ mấy c�i n�y l�m chi đ�u. C�c bạn
+28:30 vẫn c� thể x�i ai cũng được để m� gen c�i n�y ha. Ờ đấy thật ra th� c�i c�u
+28:36 n�y đương nhi�n l�m được tại v� n� cũng đ� c� tắt c� tắt react rồi. N� cũng c�
+28:42 mục ti�u l� l�m ra được c�i c�i trang tod list rồi th� đương nhi�n
+28:47 n� vẫn hiểu. Chẳng qua l� n� thiếu một số thứ. Đ�y c�c bạn cũng c� thể l� cho
+28:52 th�m một số chức năng như l� add, edit, delete, g� đ� thật ra mấy c�i n�y th�
+28:56 những model mới nha c�c bạn n� đều hiểu hết. C� nghĩa l� mặc định � l� c�i phần
+29:01 retrain model n� hiểu rồi th� n� l�m lu�n nhưng m� đ�i khi c�c bạn muốn n�
+29:06 chi tiết hơn, c�c bạn muốn n� kiểm so�t một c�ch tốt hơn. V� dụ như c�i data
+29:10 superit g� n�. Đấy, b�nh thường th� n� sẽ kh�ng c� lưu data xuống c�i local
+29:14 storage đ�u m� n� sẽ chạy tr�n memory th�i. Th� b�y giờ c�c bạn muốn c� c�i
+29:18 n�y th� c�c bạn y�u cầu th�m đ�. Ok ha. Rồi ờ sau đ� th� ch�ng ta c� thể l� r�n
+29:25 buộc n�. Đ� l� use modern react practice như l� x�i hook, x�i functional
+29:31 component. Thật ra những c�i n�y những model mạnh như l� clot 3.7 rồi 4 trở l�n
+29:38 � th� c�c bạn cũng thấy l� n� mặt nhi�n l� n� cũng đ� x�i những c�i n�y rồi tại
+29:42 v� n� được trend tr�n những c�i repo react n� đ� c� sẵn th� đ�i khi c�c bạn
+29:48 kh�ng cần. Nhưng m� c�i mục ti�u của c�i việc m� ch�ng ta học về prompting � th�
+29:54 ch�ng ta muốn l� cho d� l� chạy với một c�i con model yếu, th� dụ như yếu hơn l�
+30:00 cỡ dips 3 hoặc l� gpt 4 ấy. Đ� hoặc l� mini 4 � th� đ� th� �t nhất th� c�c bạn
+30:09 prom như thế n�y n� th� may ra n� sẽ l�m đ�ng nha. C�n nếu m� chỉ c� vậy th�i �
+30:13 th� c�i phần c�i phần gen code ra n� sẽ hơi n� hơi tệ. c� thể n� kh�ng c� những
+30:18 c�i phần như thế n�y. Ok ha. Cho n�n vẫn l� như thế l� mục ti�u của Promptin l�
+30:23 để c�c bạn ph�t huy được hết c�i sức mạnh của c�i con AOM. Ok ha.
+30:30 Rồi một số trường hợp kh�c ha th� đ�y l� một
+30:35 c�i form chưa tốt. V� dụ add một c�i search feature v� c�i chỗ n�y đ� th� n�
+30:42 kh�ng biết add v�o đ�u th� c�c bạn sẽ y�u cầu n� muốn l�m g� đ� th� c�c bạn
+30:47 y�u cầu ra. Thật ra th� mấy c�i n�y đương nhi�n rồi. Ờ
+30:53 c�i n�y chẳng qua l� c�c bạn đang n�i cho n� biết l� c�i c�i c�i structure ở
+30:56 đ�y thế n�o th�i. Rồi từ đ� n� th�m v�. Ok kh�ng ạ? Đ� rồi
+31:02 ờ feedback cũng vậy th� � c�i feedbox n�y cũng l� c�i v� dụ n� thường � v� dụ
+31:08 như c�c bạn x�i tr�n nền tảng curs hoặc l� wins mấy c�i editor đ�ng kh�ng th�
+31:13 c�c bạn hay thấy lỗi c�c bạn thấy n� class rồi c�c bạn from v� rất l� hồn
+31:17 nhi�n n� l� a c�i app t�i n� bị class rồi fit đi th� thật ra th� l�m vẫn được
+31:22 c�c bạn nhưng m� n� sẽ tốn một c�i step l� n� sẽ n� sẽ đi start lại hoặc l� n�
+31:27 chạy lại. để n� bắt v� c�i conso �. Tại v� nếu như
+31:32 m� trước đ� c�c bạn kh�ng kh�ng tức l� n� chưa c� start consol chạy c�c bạn
+31:35 đang tự chạy � th� n� kh�ng c� th�ng tin đ� th� n� sẽ tốn nhiều step v� token để
+31:40 l�m chuyện đ�. Th� nếu như c�c bạn đang cầm c�i lỗi ok kh�ng ạ? Th� c�c bạn pass
+31:44 bass v� l� xong. Th� dụ như c�i lỗi n�y n�. Đ� tại v� c�i lỗi n�y rất l� quan
+31:48 trọng. Giống như c�c bạn muốn sửa lỗi bạn nh�n v� vậy c�c bạn sửa lu�n rồi
+31:50 đ�ng kh�ng n�? C�c bạn quăng c�i n�y v� l� n� biết lu�n rồi. Đ� l� ok. B�y giờ
+31:55 t�i sẽ cần đọc c�i file to do list ch JavaScript v� ở c�i line 12. Ok ha. Th�
+32:01 nhi�u đ�y th�i l� c�i th�ng tin n�y n� cũng đ� đủ để m� n� gi�p �ch rồi. Th�
+32:05 như vậy th� Asian n� kh�ng cần tốn th�m những c�i set trung gian nữa v� từ đ� n�
+32:09 feedback được nhanh hơn. Ok c�c bạn ha. Rồi một số những c�i kh�c c�c bạn cứ xem
+32:17 th�m nha. C�i n�y l� th�m v� dụ cho ch�ng ta th�i. Rồi
+32:24 v� b�y giờ ch�ng ta sẽ đến với kh�i niệm � l� agent. Một c�ch để m� c�c bạn hiểu
+32:29 agent nhanh nhất th� c�c bạn c� thể mở c�i file n�y ra. Ok kh�ng ạ?
+32:42 Đ� l� c�i file n�y. Thật ra ch�nh l� c�i file n�y m�nh đang mở lu�n c�c bạn. C�i
+32:45 trang số 6 �. Đ� c�c bạn k�o xuống c�i trang đ�y n� 6
+32:50 6 off 42 � th� n� c� c�i h�nh n�y co đ�y l� c�i t�i liệu cũ rồi nhưng m�
+32:56 n� cũng c� v�i c�i điểm hay c�c bạn c� thể đọc n�. Th� trong c�i c�i chỗ
+33:04 c�i chỗ t�i liệu n�y c�c bạn thấy kh�ng? K ch�t x�u.
+33:08 Th� b�n đ�y � th� hồi xưa khi m� chưa c� kh�i niệm AG đ� c�c bạn th� ch�ng ta sẽ
+33:14 d�ng mấy con chatbot th�i. M�nh đ v� dụ như l� c�c bạn c� c�i from th� chatbot
+33:21 th� thường n� sẽ cung cấp th�ng tin th�i đ�ng kh�ng? Th� c�c bạn c� c�i from l�
+33:24 t�m c�i t�m kiếm c�i những c�i blog post m� c�
+33:30 performance tốt nhất gọi l� c� c� g� ta? Performment g�? Để g� trời?
+33:35 c� c�i kết quả c� c�i phần hiệu quả tốt nhất của t�i ha từ c�i qu� trước đ� v�
+33:42 cũng như v� những c�i ra social media g� đ� update
+33:46 for cho từng c�i đi. Ok. Th� như vậy ở đ�y n� sẽ chatbot th� n� hiểu c�u n�y n�
+33:52 sẽ đưa ra một số c�i c�ch để m� ch�ng ta l�m nhưng m� ch�ng ta đọc c�i n�y xong
+33:56 rồi ch�ng ta phải tự l�m. Rất l� quen thuộc đ�ng kh�ng ạ? Giống như b�y giờ
+33:59 c�c bạn chat chat với con bot, c�c bạn n�i l� � ờ t�i muốn l�m một c�i prom để
+34:07 login giữ sử dụng tắt React v� Twin. Ờ th� ok th� n� sẽ l�m cho c�c bạn th�i
+34:14 đ�ng kh�ng? N� sẽ gen n� gen n� gen một đ� mới code tr�n đ�y n�. Nhưng m� rồi
+34:18 sao nữa c�c bạn phải tự copy v� em ạ. C�c bạn phải tự b� c�i code đ� v� trong
+34:23 c�i project của c�c bạn ha. C�i đ� c�c bạn phải tự l�m th� đ� l� chckbot. C�n
+34:28 khi m� tiến tới Asian � th� n� c� đặc điểm vậy cũng l� c�i prom đ� nhưng m�
+34:33 Asian n� sẽ l�m m� ch�ng ta kh�ng cần l�m nữa. N� sẽ đi kết nối database sẽ
+34:37 l�m g� đ�, n� ph�n t�ch c�i g� đ� rồi n� tự l�m hết m�y n�y lu�n. Ok kh�ng ạ? N�
+34:42 schedule post and social. Đương nhi�n l� c�i con Asian n� n� đ� được t�ch hợp sẵn
+34:47 một số c�i c�ng cụ để l�m để m� l�m được chuyện đ�. V� dụ như m�nh lấy lại c�i v�
+34:51 dụ m� n� n� c� thể code v� edit được những c�i file code trong m�y của m�nh
+34:57 th� n� phải được cung cấp những c�i c�ng cụ như l� đọc file code đọc file đ�ng
+35:01 kh�ng? Rồi update file rồi cũng như l� tạo file th� l�c đ� mới l�m được th� l�c
+35:08 đ� n� mới thật sự l� edit được xuống những c�i file đ� v� n� sẽ l�m cho ch�ng
+35:12 ta. Th� đ�y l� c�ch hiểu nhanh nhất về A.
+35:17 C�n theo định nghĩa th� Aion n� chỉ l� một c�i hệ thống th�i, một c�i hệ thống
+35:21 tự động m� n� c� sử dụng AOM như l� c�i phần gọi l� c�i phần bộ n�o của n� để m�
+35:30 n� đưa ra quyết định để m� n� biết được l� c�i chỗ n�o th� cần d�ng c�i tool g�
+35:36 v� edit c�i g�. Ok kh�ng c�c bạn? Th� đ� l� c�i định nghĩa ờ về một c�i Asian
+35:43 rồi ha. Th� quay lại với c�i n�y đi. Đ�y. Đ�.
+35:50 Th� c�i phần định nghĩa l� ở đ�y c�c bạn sẽ thấy l� n� sẽ đ� v�i d�ng văn tự dậy
+35:54 kệ n�. Th� ủa c�i tấm h�nh n�y lỗi th� thật ra
+35:59 � th� nguy�n c�i slide n�y n� lỗi v� tấm h�nh n� lỗi nữa c�c bạn. N� kh�ng đủ
+36:02 stack. C�c bạn coi trong c�i file PDF gi�p m�nh ha.
+36:04 Thật ra � th� đầu năm nay l� 2025 � bắt đầu từ th�ng 1
+36:12 th� kh�i niệm AI A mới bắt đầu ra đời. Trước đ� th� �t lắm c�c bạn. Trước đ� �t
+36:19 b�n t�ch hợp sau đ� th� n� b�m nổ v� bắt đầu từ th�ng 2 sau khi dip x� � th� bắt
+36:23 đầu n� sẽ b�m nổ hơn. Th� l�c đ� th� thay v� l� chatbot th�
+36:27 b�y giờ n� đ� tiến l�n th�nh những co rồi v� n� l�m t�c vụ cho ch�ng ta được
+36:32 lu�n chứ kh�ng c�n l� theo c�i kiểu c�i kiểu truyền thống nữa ha. Sorry c�c
+36:37 bạn l� c�i tấm h�nh n�y n� bị fail. C�c bạn c� thể coi c�i tấm n�y của b�n
+36:50 cũng được ơ c�i b�n N8N cũng được ha. Để m�nh mở
+36:55 to l�n cho c�c bạn xem n�. Th� đ�y ch�nh l� một c�i con Asian n�
+37:02 c�c bạn. C�i c�i c�i chỗ n�y kệ n� đi ha. Đ�y l� c�i đường chicker v� th�i.
+37:07 Th� n� sẽ được c� ba c�i cục. Ba th�nh phần ch�nh của một c�i con Asient. Thứ
+37:12 nhất l� n� sẽ phải c� c�i con AOM model chắc chắn rồi để m� n� chạy n� hoạt
+37:19 động. C�i thứ hai � ch�nh l� c�i memory của
+37:23 n�. Hiện tại th� c�i đường memory n�y chưa được setup. Th�ng thường th� ch�ng
+37:28 ta c� thể setup theo kiểu l� một c�i Windows
+37:32 5. C� nghĩa l� ch�ng ta sẽ đi lấy năm c�i c�u chat gần nhất l�m memory. Đ� c�n
+37:39 ở đ�y chữ setup ha. Ờ rồi c�i quan trọng nhất ch�nh l� c�i mấy c�i c�ng cụ. Th�
+37:45 dụ như ở đ�y ch�ng ta c� Notion đ�ng kh�ng? ch�ng ta c� c�o dữ liệu tr�n web,
+37:50 ch�ng ta c� gửi noti v� cho Discord. Đ� th� đ�y ch�nh l� những c�i bộ m� n� sẽ
+37:56 d�ng. Th� c�c bạn cũng đo�n được l� khi m� c�i con ấy chạy � th� với một c�i
+38:02 để sao một c�i request th� dụ như để coi ba c�ng cụ n�y m�nh lấy một c�i prom n�o
+38:07 để m�nh m�nh n�i cho c�c bạn hiểu kh�ng? Th� dụ như l� c�c bạn muốn đi t�m, v� dụ
+38:13 như m�nh hỏi l� � b�y giờ t�i muốn học về EOM ạ. B�y giờ t�i muốn học về th�
+38:19 h�y list cho t�i những c�i trang n�o m� c� những c�i kh�a học free nhưng m� d�nh
+38:24 cho người mới bắt đầu chưa biết về ờ mấy c�i
+38:31 g�c về lập tr�nh Python cũng như l� to�n học rồi c�c kiểu đ�. Th� l�c đ� đ� tại
+38:37 v� ở trong đ�y n� đ� c� một c�i system prom c�c bạn tương tự l� giống như c�i
+38:40 prom b�nh thường � nhưng m� sẽ c� một c�i
+38:43 system prom n� sẽ kẹp v� để m� n� cho c�i con c�i con n�y n� biết l� ok với
+38:49 những c�i y�u cầu như vậy ấy th� một số th�ng tin bạn phải đi d�ng c�i c�i c�ng
+38:54 cụ c�o web n�y n� th� để bạn đi lấy th�ng tin để trả lời tại v� mấy th�ng
+38:58 tin � th� th� n� th� c�i c�i m độ n� kh�ng c� th� n� sẽ đi search search xong
+39:04 th� n� sẽ trả trả về cho con con n�y. Rồi sau khi c� con n�y � th� n� sẽ lấy
+39:10 những th�ng tin n�y n�, n� c� thể l� save v� trong c�i thằng notion. V� dụ
+39:14 như c�i prom l� � tổng hợp xong th� c� thể lưu ở trong c�i notion của t�i đ�
+39:18 kết hợp rồi đ�. Sve đ�y. Ok ha. Th� c�c bạn cũng c� thể ra lệnh tiếp một c�i l�
+39:24 khi m� l�m xong � tức l� khi m� l�m xong hết � th� c� thể l� bắn một c�i noti về
+39:29 Discord đ�. Th� c�c bạn th� m�nh đang cố gắng ờ c� một c�i prom m� x�i được cho
+39:34 cả ba c�ng cụ lu�n. Đ� th� l�c đ� con eo n� sẽ l�m tự l�m hết. N� tự l�m cho tới
+39:39 khi ho�n tất đinh hết lu�n rồi n� trả về. Ok sau đ�y l� c�i c�i ờ c�i gọi c�i
+39:45 phần c�ng việc m� t�i đ� ho�n th�nh đ�. Th� đ�y l� notion của bạn th� c� nhi�u
+39:49 ra trang rồi t�i đ� bắn v� c�c disc channel g� đ�. Đ� th� c�c bạn tưởng
+39:55 tượng như thế ha. Th� đ�y ch�nh l� một c�i c�ch chạy của một c�i con Asian. Th�
+40:00 mỗi một con Asian n�y th�ng thường th� người ta sẽ thiết kế sao cho n� c� một
+40:03 c�i c�i một c�i nhiệm vụ nhất định th�i, một c�i
+40:07 sự chuy�n chấp th�i chứ n� kh�ng c� n�n l� một c�i con m� c�c bạn gắn gọi l� mấy
+40:11 chục c�i c�i c�ng cụ v�o đ�y rồi c�c bạn muốn n�
+40:16 ờ l�m được mọi thứ ha. Thật ra th� ch�ng ta sẽ kh�ng c� l�m một con như vậy. Ờ
+40:20 tại v� l�m một con như vậy n� sẽ rất l� tốn token. Tức l� ờ c�i phần system from
+40:27 � n� cũng tốn tại v� ch�ng ta c� qu� nhiều trường hợp đi. Ch�ng ta phải phải
+40:31 ngồi cho n� hiểu l� ok c� những c�i th� phải
+40:35 cần x�i tool n�y, c� những c�i phải cần x�i tool n�y, c�i kiểu kiểu g� đ� c�c
+40:38 bạn. V� mỗi c�i thằng n�y n�, mỗi một c�i c�ng cụ n�y � th� n� lại c� một c�i
+40:42 phần system from để m� n� cho c�i con model n� hiểu l� x�i c�ng cụ n�y như thế
+40:49 n�o. Th� dụ như c�c bạn lấy một c�i đơn giản nhất l� lấy thời tiết đi của tức l�
+40:56 c�c bạn đang c� một c�i c�i c�c bạn cứ tưởng tượng gi�p m�nh ha l� c�c bạn đang
+40:59 c� một c�i ờ
+41:05 c�c bạn c� một c�i ii về thời tiết đi. Ok ha. L� một c�i API về weer �.
+41:12 Nhưng m� c�i IPI weer n�y n� th� khi m� n� chạy � th� n� sẽ cần cung cấp th�ng
+41:18 tin đ� l� location v� time. Th� dụ như l� th�nh phố Hồ Ch�
+41:24 Minh v� 19 v� 42 th� để cần cung cấp v�o đ�y th� con n�y � n� mới trả về được. Ok
+41:31 kh�ng ạ? đ� th� n� trả về c�i kiểu như vậy th�
+41:35 Jason th�i c�c bạn th� đ� ch�nh l� m�nh lấy đại đi ha th� n� trả lời về c�i
+41:41 temperator � v� dụ l� vậy n� th� n� trả lời đại v� dụ
+41:46 như l� 28�ộ đ� đơn vị t�nh bằng độ C th� như vậy c�i
+41:52 con của bạn � c�c bạn c� thể tưởng tượng l� n� sẽ chạy theo kiểu như vậy n�
+41:58 th� c�c bạn tưởng tượng c�i form của m�nh ha đ� l�
+42:01 ờ nhiệt độ của th�nh phố Hồ Ch� Minh ờ v�o l�c 1900
+42:09 l� bao nhi�u? Th� dụ vậy. Th� con th� bước
+42:14 một � l� c�i c�u n�y n� sẽ được n�m v� để m�nh vẽ ở đ�y cho c�c bạn hiểu. C�i
+42:20 c�u n�y sẽ được n�m v� AOM. Ok ha. V� c�c bạn nhớ gi�p m�nh � l�
+42:28 ch�ng ta đ� c� một c�i c�i c�i c�i system from nằm sẵn ở ngo�i rồi. M�nh sẽ
+42:34 ghi đơn giản cho c�c bạn hiểu l� như vậy. Đ� l�
+42:38 ờ sử dụng sử dụng ở đ�y v� l� chữ IPI m�nh sẽ lấy IBI ha.
+42:45 Sử dụng IBI weather để truy cập th�ng tin g� đ�.
+42:54 c�ch d�ng th� trong n� cũng n�i lu�n ha m�nh m�nh ghi về cho c�c bạn hiểu th�i
+42:59 nha đ� l� v� dụ như c g� đ� truyền v� ờ location v�
+43:09 h v� thậm ch� n� cũng n�i lu�n l� c�i trả về n� sẽ như thế n�o lu�n c�c bạn n�
+43:12 sẽ l�m đủ hết ở đ�y th� hai c�i c�u n�y n� n� gộp v�
+43:19 ok n� quăng v� con eo em th� em hiểu l� � b�y giờ bước
+43:23 th� t�i phải gọi v� đ�y đ�ng kh�ng? T�i gọi v� đ�y. Đ�, xong rồi t�i c� được c�i
+43:29 c�i temperator n�y. T�i c� được c�i temperator n�y. Rồi th� l�c đ� c�i con
+43:34 LM n�y v� n� được sinh ra để l�m nhiệm vụ l� TX m� c�c bạn th� thấy ok temp l�
+43:40 28 th� n� mới n� mới như thế n�y ha. Đ�y trả về đ�. Th� sau đ� th� n� mới design
+43:46 ra một c�i c�u th�n thiện hơn. V� dụ l� như vậy. Ờ m�nh sẽ lấy v� dụ như l� � ờ
+43:53 nhiệt độ hiện tại l� v� dụ vậy. Ờ ok c�c bạn ha. C�i c�i dấu ghi độ
+44:03 khi sao ta đ� v� dụ vậy đ�. Đ� th� nghĩa l� c�i c�ch chạy cơ bản của một c�i con
+44:08 asent n� sẽ đi lấy thời tiết. Đ� th� c�i tool n�y n� sẽ d�ng để truy cập v� ch�ng
+44:13 ta phải c� c�i phần system để n� hiểu đ�. Rồi ok kh�ng ạ?
+44:18 Chỗ n�y c�c bạn hiểu kh�ng ạ? Đ�ng rồi, n� đang l� function con đấy.
+44:35 Rồi. Ok ha. B�y giờ ch�ng ta sẽ tiếp tục xem c�i
+44:41 ừ rồi. Ok. Th� như vậy mấy c�i tx n�y c�c bạn
+44:47 c�c bạn xem th�m nha. M�nh chỉ n�i mấy c�i c�i c�i ch�nh th�i. V� n� sẽ c� một
+44:53 số c�i pattern về Asian. Th� mấy c�i n�y nếu như c�c bạn n�o m� quan t�m lập
+44:59 tr�nh mấy con Asian n�y � th� mấy bạn c� thể coi tr�n cũng được nhưng m� hiện tại
+45:03 th� ch�ng ta kh�ng c� cần quan t�m đến với tụi n�. Cứ kệ th�i. V� đ� ch�nh l�
+45:08 c�i nội dung l� thuyết của ng�y h�m nay. C�i quan trọng nhất l� ch�nh l� c�i kỹ
+45:12 thuật l�m prompting. V� c�i thứ hai � l� c�c bạn hiểu về mấy c�i con Asian n�y n�
+45:18 sẽ như thế n�o. Tr�n thực tế th� một hệ thống n� kh�ng thể n�o m� c� một Asient
+45:22 được. N� sẽ l� tổ hợp của một v�i con Asian để phối hợp với nhau. Mỗi con n�
+45:27 sẽ chạy một c�i nhiệm vụ chuy�n tr�ch n�o đ� để m� tụi n� phối hợp lại th� n�
+45:32 sẽ hiệu quả hơn l� ch�ng ta sẽ d�ng c� một con m� bắt n� l�m từ đầu đến cuối ha
+45:37 c�c bạn ha. Rồi ok kh�ng ạ? Chỗ n�y cho m�nh xin
+45:42 một số reaction nha. Rồi chỗ n�y c�c bạn c� c�u hỏi g� kh�ng
+45:49 ạ? C�c bạn đừng c� ngại hỏi nha.
+46:01 Nếu m� bạn n�o kh�ng tiện mở mic � th� c�c bạn chat l�n cho m�nh cũng được.
+46:21 Rồi ở đ�y c� � đ�y c� c�u hỏi rồi
+46:31 mỗi lần form n� nh�t v� đ� c�c bạn n� sẽ v� lại nha. c�i system from m� n� kh�ng
+46:35 c� dục v�o đ�u, n� sẽ v� tiếp vậy. Tức l� cứ mỗi lần m� c�c bạn prom �, c�c
+46:42 bạn prom c�c bạn gọi v� � th� n� sẽ c� c�i phần sin m� đẩy v� đ�. Rồi sau đ�
+46:49 l�m c�i g� đ� n� trả ra c�c bạn form tiếp th� n� cũng lại l� c�i cục s form �
+46:53 ị v� lại nh�t v� lại �. Đ� cho n�n l� as m� c�ng nhiều tool c�ng đa nhiệm � th�
+47:00 c�c bạn sẽ t�m tốn c�i kh�ng gian n�y n�. C�i kh�ng gian system prom n�y rất
+47:04 rất l� nhiều. Tại v� c� những c�i tas m� c�c bạn n� l�m rất l� đơn giản, c� thậm
+47:09 c� thể tự trả lời được m� kh�ng cần phải x�i tool lu�n �. Nhưng m� n� vẫn bị tốn
+47:13 c�i n�y. M� c�c bạn biết l� token th� n� sẽ sao ạ? Tức l� l�m việc của LM th� th�
+47:18 n� t�nh gi� theo token m� th� c�c bạn sẽ c�ng tốn tiền th�i.
+47:24 Ok ha. Ok. Bạn Gi�p hỏi đi ạ. Anh Việt cho em hỏi c�i c�i conect
+47:30 window n�y � l� khi m�nh hiện tại em x�i th� em x�i để em search trong code �. V�
+47:37 dụ như em để em t�m hiểu c�i một c�i logic n�o đ� trong code th� khi m� em
+47:41 gọi em t�m hiểu một c�i logic đ� n� sẽ đi search n� sẽ thực hiện một c�i t�c
+47:45 v�i c�i t�c vụ l� đi search theo work rồi n� ra một số th�ng tin rồi n� đi
+47:51 search tiếp th� n� c� ảnh hưởng tới c�i context window kh�ng ta? Ok. Thật ra c�i
+47:57 b�i n�y l� nội dung kh�c nhưng m� do c� c�u hỏi th� m�nh cũng cũng
+48:02 trả lời cho c�c bạn lu�n như thế n�y. Th� để m�nh kiếm c�i kh�ng gian n�o đ�
+48:07 m�nh vẽ lại th� c�c bạn c� thể hiểu c�i contact
+48:11 window n� sẽ l� như thế n�y ha. Th� đ�y l� một con t� khoảng 100k đi. Đấy. Rồi
+48:18 th� như vậy th� khi m� mới đầu chạy � th� chắc chắn l� c�c bạn sẽ bị tốn c�i
+48:23 phần kh�ng gian của system prom n�y. Ok kh�ng ạ? Th� đ�y ch�nh l� c�i
+48:29 ờ system prom c�c bạn ha. Rồi bắt buộc phải tốn sau đ� l� một x�u
+48:38 kh�ng gian của user input you nhỏ rồi ha. V� dụ vậy.
+48:46 Rồi sau đ� th� con Asian n� sẽ chạy. Th� dụ như c�i của bạn l� n� sẽ l�m g� ạ? N�
+48:51 sẽ đi tại v� n� đang ph t�ch s code m� đ�ng kh�ng? Th� lấy th� dụ cho c�c bạn
+48:55 xem n� chạy thế n�o ha. Th� đầu ti�n � l� n� sẽ ok. n� sẽ n�i l� ok ờ t�i sẽ
+49:04 ờ để coi để sẽ đi qu�t qua ha sẽ đi qu�t qua
+49:09 ủ code của bạn đ�y. Rồi sau đ� n� sẽ chạy c�i c�u n�y chạy
+49:16 c�i c�u chạy n�y n� n� sẽ run c�i c�u LS � l� n� list ra LS tr- A đ� như vậy n�.
+49:22 Đ� sẽ chạy c�u n�y. N� chạy c�i c�u n�y th� n� sẽ c� c�i phần trả về. Ok kh�ng
+49:27 ạ? Tức l� c�i c�ng tức l� c�i c�i c�i n�y l� c�i tool c�i n�y c�i scripting
+49:31 tool n� chạy th� n� sẽ trả về một mớ g� ở đ�y đ�ng kh�ng ạ? Đ�y một c�i danh
+49:35 s�ch � một c�i list of file and folder th� n� tốn một khoảng đ c�i n�y l� t c�i
+49:43 danh s�ch th�i nha chứ kh�ng phải l� c�i nội dung file c�c bạn ha. Th� n� cũng n�
+49:47 cũng c� một ch�t nhỏ th�i c�c bạn. Th� tới đ�y ok kh�ng ạ? Rồi sau đ� th� n�
+49:52 mới c�i ok b�y giờ để t�i đọc c�i n� sẽ đi
+49:57 v� một c�i file index n�o của c�c bạn đi. V� dụ file index.ts
+50:02 th� n� sẽ tốn một c�i khoảng token. V� dụ c�i file ts của bạn l� to ha. V� dụ
+50:08 như ở đ�y l� khoảng 2k token đi th� c�i cục n�y � n� sẽ l�
+50:14 2k token. V� dụ vậy l� 2k. V� cứ như thế v� nếu cứ c�ng đọc file
+50:19 tức l� b�y giờ c�i sụ code của bạn m� l�m to � tức l� mỗi file n� to � th� n�
+50:23 sẽ tốn n c�i ở đ�y. Ok c�c bạn. Đ� n� sẽ vậy n�.
+50:29 Đ� v� cứ thế cứ thế cứ thế. Sau đ� th� bước ba l� ok l� rồi b�y giờ t�i đ� hiểu
+50:35 g� đ� ha. Đ� th� n� sẽ tạo ra c�i file R. B�y giờ ch�ng ta sẽ l� ok. B�y giờ
+50:38 t�i sẽ tạo R ờ g� đ�. Th� c�i t�u Redmi n�y � n� tốn
+50:46 v� dụ như l� 4k token đ�. Th� c�c bạn thấy hiểu l� như vậy. M�nh tưởng trưng
+50:53 th�i nha. Đ� sau đ� l� tới 4k token đ�y.
+51:00 Rồi b�y giờ v� dụ tới đ�y l� c�c bạn x�i tới đ�u c� 80k token rồi đ� c�c bạn. Đ�
+51:05 th� n� sẽ chạy như thế. Chụ một prom một nha. Một prom đồ v�o
+51:09 th�i �. chạy ra tới đ�y l� 8k token ph�n t�ch sụ cod g� đ� tạo ra parit m lu�n
+51:14 th� b�y giờ nếu m� chạy nữa đấy th� l�c đ� l� do c�i con asent n� n� biết l� sắp
+51:19 hết rồi tức l� ch�ng ta c�n c� 20k th�i th� n� sẽ l�m một c�i c�i gọi l� r�t gọn
+51:25 c�i token đi. Tại v� b�y giờ muốn muốn chạy tiếp � th� c�i cửa sổ Windows n�
+51:30 phải dịch chuyển vậy n� c�c bạn. Ok kh�ng ạ? C� nghĩa l� n� sẽ qu�n n� sẽ
+51:35 qu�n đi những c�i thằng n�y, những c�i thằng ph�a trước n�y bớt đi để chạy. Th�
+51:39 b�y giờ ch�ng ta phải c� một c�i th� b�y giờ để m� n� kh�ng n� kh�ng bỏ ấy � th�
+51:44 n� phải l� một c�i c�i trick n� sẽ lại. V� dụ như ở đ�y đi. Đ�y chỉ c� tầm 1k
+51:51 token th�i. V� dụ như vậy để n� sum sum summary lại l� những thứ
+51:56 m� m� đ� l�m g� những c�i đồng việc ch�nh th�i ha. n� sẽ l�m ở đ�y th� để n�
+52:01 c� thể l� đẩy được c�i c�i n�y qua đ�y n� bỏ được v� dụ mới tới đ�y lu�n đi. Đ�
+52:06 th� l�c đ� n� chạy tiếp th� c�i kh�ng gian n�y vẫn l� 100k đ�y n� 100k th� n�
+52:10 vẫn ở đ�y th�i n� đi tiếp ha c�c bạn ha. Đ� th� cho n�n l� c�i phần n�y n� đ�
+52:13 qu�n rồi. N� kh�ng c�n nằm trong c�i context window nữa. Th� tới đ�y nếu như
+52:18 m� c�c bạn truy xuất c�c bạn hỏi về c�i thứ m�
+52:21 c�i ri�ng c�i s form hi đặc biệt x�u nằm n� lu�n lu�n l� được đ� v� nha. C�c bạn
+52:25 hỏi c�i thứ m� n� đ� ở trong đ�y n� th� c� khả năng l� n� kh�ng biết. Tức l� nếu
+52:30 trong một c�i token n� kh�ng c� bao gồm c�i th�ng tin đấy th� n� sẽ kh�ng biết.
+52:34 Ok c�c bạn. Đ� th� đ� l� c�i c�ch m� ờ AN v� Lom n� hoạt động ha. Cho n�n c�i
+52:41 c�i context Windows n� l� như vậy. N� gọi l� window l� n� sẽ l� một c�i c�i
+52:45 giống như l� c�i thuật to�n c�i cửa sổ trược � c�c bạn. Đ� n� sẽ chạy như thế
+52:51 rồi. Ok kh�ng ạ? Ủa sao m�nh nghe c�i bum c�i kh�ng thấy
+52:58 g� hết trơn ta. Kh�ng thấy chat cũng kh�ng thấy thấy c� c�i g� cả.
+53:04 Rồi c�c bạn hiểu chỗ n�y kh�ng ạ? Nếu ok cho m�nh xin c�i reaction nha.
+53:15 Rồi b�y giờ � th� để m� ờ demo tại m�nh cũng kh�ng biết l� c�c
+53:21 bạn đang x�i c�i n�o. Ờ th� b�y giờ c� c�i n�o � th� c�c bạn x�i c�i nấy ha.
+53:26 H�m trước m�nh cũng đ� c� giới thiệu một số c�i c�ng cụ m� m�nh đang x�i rồi th�
+53:30 m�nh hi vọng l� c�c bạn sẽ mua v� trải nghiệm một trong số đ�. Th� b�y giờ nếu
+53:37 như c�c bạn chưa mua c�i n�o hết x�i free đi ha. Th� c�c bạn c� thể c�i con
+53:41 LM Studio v�. Ok ha. Đ�y c�c bạn c�i con LM Studio
+53:47 gi�p m�nh. Ủa n� đang c� update hả ta? Mới chạy g� trời?
+53:53 � ok n� mới update. Rồi th� b�y giờ h�m trước m�nh cũng đ�
+53:59 n�i với c�c bạn � l� c�c bạn n�n download về một c�i model nhẹ nhẹ. Th�
+54:05 dụ như l� con Zemma để coi c�i con nhẹ nhất. Th� c�c bạn c�
+54:09 thể lấy con sem 1 n� để cho n� nhanh đ�. C�c bạn c� thể download con n�y cũng
+54:13 được. Ok ha. M�nh m�nh bấm cho c�c bạn coi thử �. Đ� th� n� sẽ đ c�i con n�y
+54:18 nhanh qu�. C�i con n�y nhẹ qu� c�c bạn th� n� đau c�c bạn đợi ch�t x�u ha. Đau
+54:22 về th� nguy�n tắc � l� model n�o m� c�ng �t c�i số bi � gọi l� đ�y l� 1 tỷ th�m
+54:28 số th� đương nhi�n rồi n� sẽ yếu hơn mấy con m� nhiều tỷ th�ng số hơn. Ờ v� c�c
+54:34 bạn cũng lưu � � l� c�i phần quadation của n� ha. Đ�y l� K� 14 4 bit. Ờ thật ra
+54:40 c�i n�y m�nh cũng muốn g� hết nhiều nhưng m� đại � l� vậy n�. Tức l� c�ng l�
+54:43 c� thể l� c�ng l� 1 bi nhưng m� c�i con 4 bit � n� sẽ mạnh hơn con 2 bit v�
+54:48 đương nhi�n l� yếu hơn con 8 bit v� 16 bit tại v� n� đ� được �p xuống mỗi c�i
+54:52 th�ng số tức l� c�i độ lớn của một c�i tức l� c�i value của một c�i c�i c�i
+54:58 tham số c�c bạn th� n� đ� bị gọi l� c xuống � c down � th� n� l�m
+55:05 ngắn đi, n� l�m tr�n bớt đi th� c� thể n� ảnh hưởng tới c�i độ ch�nh x�c ờ của
+55:10 c�i model kh� l� nhiều. Rồi ok. Ở trong m�y m�nh th� m�nh đang c� sẵn một c�i
+55:16 con đ� l� con ờ kill con quen con quen ba. Th� m�nh
+55:24 bữa giờ m�nh c� thử c�i con n�y. C�n nếu như m� tại m�nh kh�ng biết l� mấy c�c
+55:28 bạn như thế n�o c�c bạn c� thể thử c�i con ZMA 31B l� được rồi. Tại v� học ROM
+55:32 th�i �. Th� b�y giờ ch�ng ta sẽ qua lại cửa sổ chat ha. V� ch�ng ta sẽ chọn
+55:36 model v�. V� dụ c�c bạn chọn con n�y ok kh�ng ạ? C�c bạn chọn vậy th� n� sẽ bật
+55:42 ra c�i n�y. Th� b�y giờ đ�y l� cửa sổ tổng tổng maximum c�i model support cho
+55:47 c�c bạn một c�i cửa sổ l� 30 2000 token l� 32k.
+55:52 C�c bạn c� thể k�o mắt lu�n mắt c�y lu�n nhưng m� khi m� c�c bạn k�o c�i số n�y
+55:59 c�ng cao � th� n� sẽ ảnh hưởng v� c�i load memory của bạn c�ng nhiều. Ok kh�ng
+56:04 ạ? Th� m�y n�o m� nhiều RAM th� c�c bạn k�o nhiều được. C�n m�y n�o m� �t ra qu�
+56:08 th� c�c bạn c�y vừa vừa vừa th�i ha. Ở đ�y m�nh lấy v� dụ như m�nh chọn 4K đi.
+56:13 Đ� l� chỉ c� tối đa l� 4K th�i đ� c�c bạn. Rồi ok mấy c�i n�y c�c bạn c� để
+56:17 giữ nguy�n v� ch�ng ta sẽ lad model độ n�y v�. Đ�y n� sẽ lot v� n�. C�i thanh
+56:22 l�t n�y đ�y. V� c�c bạn sẽ thấy l� RAM n�y n� n� cắn từ từ l�n. Ok kh�ng ạ? Đ�
+56:27 400 rồi n�. Model n�y c� 1π th�i nha m� n� c�n thế đ� c�c bạn. 1 GB rồi n� c�c
+56:32 bạn. Ờ đ�y cuối c�ng th� n� tốn 1 GB4 để m� n� load c�i model n�y l�n v� l�m việc
+56:38 với 4K token l� maximum. V� b�y giờ m�nh sẽ tạo một c�i chat ha. Đấy th� b�y giờ
+56:44 c�c bạn cứ prom như b�nh thường. Ờ m�nh thử một c�i v� dụ n�y thử coi n� n� trả
+56:48 lời như thế n�o ha kh�ng. V� dụ như l� how many m�nh bỏ tiếng Việt đi. How many
+56:53 in running?
+57:00 Rồi ờ chữ N trong word n�y xuất hiện bốn
+57:05 lần. Đ�y c�c bạn thấy n� l�m sai rồi n�. Đấy n� đếm c� tới chữ R nữa c�c bạn. Đ�y
+57:12 n�. R n�. Đ�y c�c bạn thấy l� model 1 B � n� chạy vậy n�. Ok kh�ng ạ? một c�i
+57:18 b�i một c�i b�i đơn giản th�i nhưng m� n� cũng t�nh n� cũng t�nh sai nữa ha.
+57:22 Thật ra m�nh cũng đang hy vọng l� n� sẽ ra l� hai th�i l� n� đếm c� hai chữ n�y
+57:27 n�. Thường n� sẽ trả lời l� hai nhưng m� c�i model n�y tệ qu� n� chỉ trả lời được
+57:32 c� n� trả lời sai lu�n c�i mấy c�i đ�n mất ti�u rồi đấy. Ok ha. Th� n� n� đang
+57:38 l�m sai ở đ�y rồi. H�nh như c� ai hỏi đ�ng kh�ng ta?
+57:43 Em ra tới seven lu�n. Rồi b�y giờ m�nh sẽ thử cho n� đếm lại
+57:50 nha. V� dụ như l� th� b�y giờ m�nh sẽ d�ng
+57:55 promptin m�nh sẽ thử coi n� đếm đếm được đ�ng kh�ng ha. Th� m�nh n�i � l�
+58:00 c�c bạn c� thể l�m một c�i mới đi ha. Tại v� c�i n�y n� bị d�nh. Th� b�y giờ
+58:04 nếu m� c�c bạn đ�y n� c�c bạn from tip � ờ th� n� sẽ l�m c�i g� ạ? Đ�y n� c�c bạn
+58:09 c� thể để � ở đ�y n� đang l� 63 token rồi n�. Th� b�y giờ nếu c�c bạn from
+58:12 tiếp th� c�i cục n�y n� đ� c� trong context Windows rồi th� n� ảnh hưởng đến
+58:16 kết quả. Cho n�n b�y giờ nếu c�c bạn muốn bỏ lu�n � th� c�c bạn cứ mạnh tay
+58:20 bỏ lu�n đi. C�c bạn cứ chơi c�i chat mới. Rồi th� m�nh sẽ n�i l� ờ how many
+58:30 in ở đ�y m�nh sẽ đ�ng chuỗi v� một c�i đi
+58:34 nha cho n� r� r�ng hơn. Rồi th� b�y giờ m�nh sẽ hướng dẫn n� ok
+58:41 kh�ng ạ? Th� m�nh sẽ n�i � l� v� dụ như l� you
+58:46 s break
+58:50 ờ the work đi ha. Into character
+58:58 đ�. Then how
+59:04 Đ� v� dụ vậy th� m�nh sẽ ghi một c�i c�u nữa. Đ�y ch�nh l� c�i form dạng form
+59:08 instruction đ� c�c bạn dạng hướng dẫn �. Rồi để coi n� l�m được kh�ng.
+59:15 Đấy c�c bạn thấy n� kết quả n� sẽ được c� � thiện đ� n� sẽ break ra v� n� đếm
+59:22 c�i n�y th� n� sẽ thấy l� c� ba chữ. Tức l� tức l� như c�c bạn thấy đ�, tức
+59:28 l� b�y giờ một c�i model n� chạy d�m qu� n� kh�ng biết. Th� b�y giờ m�nh phải c�
+59:33 c�i c�ch prom sau đ� để m�nh ờ cho n� hiểu. Tức l� trong c�i trường hợp n�y l�
+59:40 m�nh m�nh muốn n� phải l�m theo từng bước để m� n� ra được c�u trả lời ha. Đ�
+59:45 th� đ�y l� c�i c�ch m� để ch�ng ta c� thể điều chỉnh lại được c�i h�nh vi của
+59:50 c�i m model chứ c�n nếu m� phơi phơi n�i một c�u vậy th� mấy con dốt dốt như như
+59:54 mấy con c� một bi th�i th� n� kh�ng c� hiểu. Th� tương tự cho những c�i trường
+59:59 hợp phức tạp hơn ở những c�i mod lớn cũng vậy th�i. Th� nếu như m� c�c bạn
+1:00:04 để n� thả qu� bu�ng thả qu� th� n� cũng kh�ng c� ổn đ�u ạ. Rồi b�y giờ m�nh sẽ
+1:00:08 th�o con n�y ra nha. M�nh sẽ thử với con Thinking 4B n�. Con n�y sẽ mạnh hơn kh�
+1:00:14 l� nhiều. Ờ rồi m�nh sẽ con n�y 40. Ok. Lad l�n
+1:00:21 thử nha c�c bạn coi n� ăn bao nhi�u gram nha.
+1:00:26 Rồi n� ăn l�n tới 2.5 GB. Con kia c� một chấm mấy ha. Th� con n�y ăn GB. C�c bạn
+1:00:32 c� thể tạo ch�ch mới nha. Đ�. Rồi th� b�y giờ con n�y n� hỗ trợ một số c�i c�i
+1:00:40 h�nh như h�nh ảnh hay c�i g� đ� c�c bạn. Th� kể đ� đi ha. Th� b�y giờ m�nh hỏi
+1:00:44 m�nh sẽ hỏi lại ha. How many and in running?
+1:00:50 Con n�y c� than king c�c bạn ạ. N� tự t�ch ra lu�n rồi n� c�c bạn.
+1:00:58 Ủa sao n� đếm c�i g�? � n� đang t�ch ra n� đếm n rồi n� đếm ra ba k�a c�c bạn.
+1:01:01 M�nh thấy ba đấy. Ok kh�ng ạ? Th� c�c bạn thấy l� một con mod mạnh � th� v�
+1:01:07 c�i lại c� thinking nữa chứ. Th� hiển nhi�n ha. Th� c�i chuyện m� n� n� trả
+1:01:11 lời được c�i n�y l� một chuyện rất l� hiển nhi�n. Th� c�c bạn thấy l� m� đồ
+1:01:14 mạnh th� ch�ng ta sẽ ờ bớt l�m chuyện đ�. Nhưng m� giả định như l� b�y giờ
+1:01:19 kh�ng trả lời được đi l� cũng kh�ng cũng cũng kh�ng biết lu�n, cũng đếm sai lu�n.
+1:01:23 Th� c�c bạn vẫn c� thể ờ điều chỉnh n� bằng c�ch y chang như
+1:01:29 m�nh th�i l� t�ch ra, break down ra đếm đếm c�i số k� tự th� n� sẽ đ�ng. Ok
+1:01:37 kh�ng ạ? Th� đ� l� c�i c�ch m� điều chỉnh Đ�nh V. Rồi b�y giờ m�nh sẽ thử
+1:01:42 cho n� một c�i test kh�c l� Ok. Th� cũng giống như l� make
+1:01:49 to do list ờ app in React th� đương nhi�n l� c�i
+1:01:56 c�u n�y n� n� cũng l�m được c�c bạn. Tại v� c�i con n�y n� n�ing n� mạnh m� n�
+1:01:59 l�m được nhưng m� c�c bạn muốn n� c� th�m c�i � se nữa đi ha. Đ� rồi in
+1:02:09 react rồi m�nh chỉ l�m một c�i đơn giản th�i l� m�nh muốn c� một c�i search
+1:02:12 th�i. Đấy th� m�nh sẽ th�m một c�i c�u đơn
+1:02:27 giản nhẹ nh�ng. � qu�n nữa. Ờ inwin lu�n c�c bạn ha. React and SIN đi đấy chứ
+1:02:34 kh�ng th�i n� ra c�i đống ấy quải lắm. Rồi b�y giờ m�nh sẽ thử c�i n�y. Ờ để
+1:02:41 coi c�n g� kh�ng. � từ tự nha. Ừ tại v� nếu m� thật ra enter lu�n cho
+1:02:48 c�c bạn chạy cũng được nhưng m� m�nh biết l� n� sẽ ra mấy c�i thứ như l� pet
+1:02:51 đồ n�y nọ n�n th�i m�nh chỉ n�i n� l� only generate
+1:03:00 ồ. Single pag single page v� dụ vậy nữa ha. Đ� th� đ�
+1:03:07 cũng ch�nh l� một c�i c�i c�ch m� m�nh điều chỉnh prom để tra được c�i � muốn
+1:03:10 chứ kh�ng phải n� l�m l�u lắm c�c bạn. Mất thời gian của c�c bạn chờ th�i chứ
+1:03:13 kh�ng g� hết trơn �. Rồi th� khi m� chạy � th� CPU n� l�n hơi
+1:03:20 cao một t� nhưng m� đ�y ch�nh l� c�i con LM Studio n� sẽ thật ra n� cũng vậy dạ
+1:03:24 nhẹ c�c bạn chứ h�i mấy con như l� Oama chạy n� k�o 99% � c�c bạn chạy kh�ng nổi
+1:03:29 đ�u. Ok kh�ng ạ? V� c�c bạn để � c�i contact nha x�u x�u nữa n� n� ra c�c bạn
+1:03:34 để � contact ha. M�nh mới enter v� đ�y l� c�i c�u n�y của m�nh tốn 35 token rồi
+1:03:37 n� c�c bạn. Tốn 35 tr�n tổng số 400. Ok kh�ng ạ? Rồi b�y giờ n� đang thở kệ n�
+1:03:44 đi. N� đang dễ c�n đang trong c�i step thing.
+1:03:46 Mấy con th�n king n�y n� hơi nhiều chuyện step g� n�. Đ� c�c bạn thấy
+1:03:50 kh�ng? N� sẽ bắt đầu ra ng đ�. Hi vọng m� đưởng lố 4K nha. Trời
+1:04:05 như lại khi chạy con n�y th� m�y m�nh vừa đang share screen cho c�c bạn m�
+1:04:09 cũng tốn c�i c�i CPU �. Cho n�n nếu như m� đang lag th�
+1:04:14 c�c bạn th�ng cảm nha. Đ�y n� đang v�o đ ra rồi n�.
+1:04:17 V� n� chỉ ra c� c�i trang n�y th�i. Sleway mặc d� c�i phần th của n� để ra
+1:04:21 t�m lum t� la hết trơn � nhưng m� c�i phần cuối c�ng
+1:04:25 th� n� sẽ ra như vậy. C�i con W n�y n� c l� c�i con m� code rất kh� l� tốt nha
+1:04:31 c�c bạn. Mặc d� n� b� nhưng m� n� n� cũng ok lắm �.
+1:04:36 Với mấy c�i t�ch nho nhỏ vậy th� n� sẽ l�m được th�i.
+1:04:41 N� c�n tổng kết lại nữa n�. Ok ha. Rồi n� c�n hướng dẫn tổng kết g�
+1:04:48 đ� c�i kiểu sa highlight đồ c�i kiểu nữa chứ.
+1:04:52 Đ� chạy như thiệt. Rồi c�c bạn sẽ thấy l�
+1:04:57 ủa c�i đếm token đ�u rồi? Chưa đếm xong. C�c bạn thấy l� đ�y n� n�
+1:05:02 vượt rồi n� c�c bạn. Đấy 115 c� nghĩa l� n� đ� bỏ đi để m� chạy �
+1:05:09 th� c�i Windows token n� sẽ dịch chuyển ra ph�a trước. n� đ� bỏ đi bớt một số
+1:05:14 thứ g� đ� tr�n đ�y của m�nh chắc chắn rồi tại v� 35 token đầu ti�n th� chắc
+1:05:18 chắn b�y giờ n� kh�ng c�n rớt đ� đ�u. N� phải l� ở đ�y. Nhưng m� v� n� c� c�i
+1:05:21 phần c� thể tổng kết lại c�i phần n�y n� th� n� sẽ đ�y c�i từ c�i đoạn n�y n� th�
+1:05:27 c� thể l� n� vẫn c�n đang nắm được l� c�i y�u cầu đầu ti�n l� c�i g� nhưng m�
+1:05:31 giả định như c�c bạn đang chat chơi với n� đ� c�c bạn n�i l� � t�i t�n l� Việt
+1:05:36 v� sa g� đ� n� chat đồng hồ hồ c�c bạn cứ chơi chat d�i l�n c�i l�t nữa n� vượt
+1:05:40 qua đ�y c�c bạn hỏi lại t�i t�n g� n� kh�ng nhớ ok kh�ng ạ đ� cho n�n c�i kiểu
+1:05:47 context window n� chạy như thế ha đ�y th� c� c�i n�y c�c bạn cũng dễ h�nh dung
+1:05:51 l� đ� trong trường hợp n�y n� đ� hơi lố rồi, hơi lố contact của ch�ng ta đấy. V�
+1:05:56 n� sẽ ra một c�i bảng như thế n�y. Rồi ok
+1:06:00 th� đ� l� c�i c�ch m� giao tiếp với c�c bạn ha. Rồi chỗ n�y ok kh�ng c�c
+1:06:07 bạn? Ừ m�nh nghĩ l� c� t�nh đ� c�c bạn. C�
+1:06:13 c� t�nh v� con window nha cho n�n n� nhiều qu�.
+1:06:24 Ok kh�ng c�c bạn? Chỗ n�y c�c bạn hiểu kh�ng ạ?
+1:06:29 Rồi l�c n�y � m�nh cũng c� n�i với c�c bạn � l� c� thể l� nếu như m� c�c bạn
+1:06:34 cảm thấy c�i phần prom của m�nh n� kh�ng c� được ổn ấy th� b�y giờ vậy n�. Th�
+1:06:41 b�y giờ v� dụ như c�c bạn c�c bạn sẽ cho ủa để trong c�i n�y m�nh
+1:06:47 đi c�i slide hơi nhanh đ� ta. M�nh kiếm lại một số c�i coi n� c� c�i đấy kh�ng.
+1:06:54 � đ�y n� c� một c�i prom c�i chỗ n�y n� c�c bạn để � ha. Đ� l� as datais g� đ�.
+1:07:00 Th� c�i c�i c�i đoạn n�y � l� c�i đoạn m� hồi xưa m�nh rất l� hay d�ng để m�nh
+1:07:05 g�n thật b�y giờ cũng d�ng nhưng m� �t hơn th�i. Đ� l� g�n c�i r� cho c�i con
+1:07:10 Lom. Tại v� b�y giờ muốn giải th�ch c�i n�y n� như thế sao ta. C� nghĩa l� đ�y
+1:07:15 ch�nh l� c�i c�i c�ch m� để x�c định được c�i ngữ cảnh nhanh nhất. Th� dụ như
+1:07:18 c�i t li�n quan tới ph�n t�ch dữ liệu th� c�c bạn g�n cho n� l� một nh� ph�n
+1:07:22 t�ch dữ liệu l� c�ch nhanh nhất đỡ phải mất c�ng gọi l� ghi th�m tại v� n� sẽ
+1:07:29 hiểu l� ok l� b�y giờ c�i c�i v�ng kh�ng gian vector của n� dạng vậy đ�. Tại v�
+1:07:35 model khi m� n� chạy � th� n� sẽ c� một số c�i gọi l� thứ nhất l� về c�i kh�ng
+1:07:42 gian vore n� sẽ c� nhiều c�i gọi l� g ta key feature của c�i conx l� một. C�i thứ
+1:07:47 hai l� một số model n� c� c�i chức năng meture of expert � giống như con dips �
+1:07:53 th� khi m� c�c bạn g�n được c�i n�y cho n� đ� th� n� sẽ hỗ trợ con model l�
+1:07:57 chuyển hướng xuống tới c�i con chuy�n cho c�i lĩnh vực n�y để c�c bạn đỡ phải
+1:08:02 mất c�ng v� mấy c�i con m� l�m t chung chung th� n� sẽ kh�ng c� hiệu quả.
+1:08:07 Rồi b�y giờ ch�ng ta sẽ quay lại với LM Studio đi. Th� b�y giờ c�c bạn muốn n�
+1:08:14 hỗ trợ c�c bạn viết prom tốt hơn từ một c�i prom cơ bản � th� c�c bạn h�y g�n
+1:08:19 cho n� l� v� dụ như l� you are một l� as hai l� c�c bạn ghi n� l� you are
+1:08:26 a prom engineer.
+1:08:30 Ok l� g�n roll. Sau đ� th� c�c bạn n�i l� ờ help me đi, help me
+1:08:38 ờ optimiz ha. Optimize
+1:08:43 ờ dis bạn ghi g� đ� hiểu? Rồi c�c bạn ghi v� dụ như l� make a simple
+1:08:51 application in react. Đ�y l� một c�i c�u rất l�
+1:08:56 chung chung. Th� thật ra l� m�nh cũng khuy�n c�c bạn kh�ng c� n�n d�ng những
+1:08:59 c�i c�u như vậy. Với c�u n�y chắc n� cũng gặp kh� đ�. Để m�nh thử coi n� trả
+1:09:02 lời sao nha. � c�i con n�y n� n� n� c� c�i thi�n kinh
+1:09:07 n� n� hơi mất c�ng c�c bạn. N� hơi n� hơi l�u c�i phần th�n hả đấy.
+1:09:18 Ok ạ. Đấy th� n� sẽ thậm ch� l� c�n trả lời l� tại sao tốt
+1:09:23 hơn nữa c�c bạn. Ờ ủa n� đang ra c�i g� vậy ta?
+1:09:35 Ờ rồi ok đấy th� mấy c�n để nhiều chuyện đi. Đ� th� n� sẽ
+1:09:41 ra một c�i trả lời đ�y. Đ�y l� optima đ�y n�. Đ� l� tạo ra một c�i single file
+1:09:49 g� đ� vanilla g� ha. Rồi kh�ng c� những c�i thư viện như reduce hoặc l� contact
+1:09:55 API m� c� đ�. Rồi take input g� đ� tức l� đ�y l� c�i phần m� phỏng.
+1:10:01 Ok c�c bạn. Đ� th� c�c bạn c� thể l� dựa th�m những c�i n�y để m� c�c bạn c� thể
+1:10:08 ờ học c�ch form tốt hơn cũng được. Đương nhi�n th� c�i con n�y n� cũng hơi n� hơi
+1:10:12 th�i qu� một ch�t. Th� c�c bạn c� thể l� thử tr�n những c�i con AI m� c�c bạn
+1:10:16 đang x�i. Ok ha. th� n� cũng sẽ l�m được. V� một trong những c�i t�c vụ m�
+1:10:22 m�nh cũng hay y�u cầu n� l�m chi tiết hơn � ch�nh l� c�i prom tin
+1:10:29 về h�nh ảnh. Đương nhi�n l� sẽ c� c�i bộ system prom rồi th� m�nh hướng dẫn dễ
+1:10:34 hơn. Nhưng m� giả sử b�y giờ c�c bạn muốn gen ra một c�i tấm ảnh l� một c�i
+1:10:38 c� g�i g� đ� đang đứng tr�n bờ s�ng chứ chẳng hạn. Vậy c�c bạn th� giờ c�c bạn
+1:10:43 prom l�m sao? Tức l� tại v� khi m� prom với ảnh muốn hiệu quả th� n� bao gồm c�i
+1:10:47 th�ng tin như l� v� dụ như l� style c� g�i l� g�, c�i bối cảnh của ảnh l�
+1:10:53 g�, c�c bạn muốn l� ảnh n� vintage hay l� n� modern, c� g�i đ� l� theo kiểu �
+1:10:59 Đ�ng hay l� sao c�i kiểu kiểu n� nhiều lắ c� thứ đ� c�c bạn. Rồi hướng �nh s�ng
+1:11:03 rồi m�i trường xung quanh rồi ảnh đang focus v�o đ�u rất l� nhiều ha. Th� những
+1:11:09 c�i dạng thở loại h�nh ảnh � th� n� hơi nhiều. Th� c�c bạn c� thể l� l�m một c�i
+1:11:15 con ờ con boss n� hỗ trợ th� b�y giờ n� sẽ
+1:11:20 l� như vậy th� cũng l� như thế th�i. You are
+1:11:23 ờ you are a � c�c bạn c� thể prom tiếng Việt nha.
+1:11:29 Qu�n mất thật mấy c�i trường hợp n�y dễ qu� c�c bạn kh�ng tiếng Việt đi ha. You
+1:11:32 v� dụ b�y giờ trường hợp n�y n� đ� l� you are a prom
+1:11:38 engineer thậm ch� c�c bạn g�n lu�n l� senior from engineer cũng được đ�
+1:11:44 sorry mọi người thật ra x t�nh tải cũng kh�ng sao hết con n� sẽ tự hiểu rồi m�nh
+1:11:50 n�i lu�n ha you can ờ make
+1:11:56 g� ta more detail đ m�nh ghi đơn giản th� more detail for
+1:12:03 image generating from rồi sau đ� c�c bạn c� thể ghi l� v�
+1:12:15 dụ như l� the output g� output from
+1:12:24 c�i g� đ� ok kh�ng ạ v� dụ như l� c�c bạn muốn n� c� những c�i thứ m�
+1:12:30 cần c� đ� v� dụ như l� lighting rồi style
+1:12:38 rồi environment and more đi m�nh cũng chả biết l� th�m
+1:12:48 c�i g� nữa đ� v� dụ vậy đi ha environment của viết sign đ� and more
+1:12:55 detail v� dụ vậy th� đ�y c�i phần format output của m�nh th�i đ� m�nh ghi cũng
+1:13:01 đại kh�i th�i ha. Rồi th� m�nh cũng n�i lu�n � l�
+1:13:07 ờ if user đi v� dụ như if user from
+1:13:14 is Vietnamese. Ok ha. đ� rồi ờ
+1:13:22 translate to in list
+1:13:28 and process. Đấy th� c�c bạn c� thể thấy n� sẽ như
+1:13:34 vậy rồi. V� b�y giờ ch�nh l� c�i c�u my prom n�.
+1:13:41 Th� c�c bạn tưởng tượng l� c�i c�i c�u n�y n�, c�i c�u n�y � nếu m� c�c bạn
+1:13:44 đang dựng ra một c�i con AI agent � th� c�i c�u n�y ch�nh l� c�i c�u nằm trong
+1:13:49 system from � để c�c bạn đỡ phải sao ạ? Viết đi viết đi viết lại đi viết lại.
+1:13:52 Th� hồi xưa c�c bạn thấy năm ngo�i kh�ng c�ch đ 3 năm m� kh�ng khoảng c đ� th� c�
+1:13:57 một c�i trending l� đi ngồi tạo gọi g� ta? Người ta gọi l� training ra
+1:14:02 mấy con bot � ở tr�n GPT �. Trời mấy c�i chữ � l� mấy c�i gọi l� sao ạ? n� nghe
+1:14:08 n� fancy thật ra l� thật ra c�i n�y n� c�c bạn. Tức l� ch�ng ta sẽ d�ng c�i
+1:14:12 prom engineer � để m� ch�ng ta viết những c�i n�y th� từ đ� ch�ng ta sẽ c�
+1:14:16 được một c�i con bot tạm gọi l� � c�i con bot m� chuy�n đi
+1:14:20 tối ưu prom cho ẩm ha. Đ� th� đơn giản vậy th�i. Rồi prom của m�nh như sau. Ờ
+1:14:27 tiếng Việt ha. Tại v� b�y giờ m�nh c� thể d�ng tiếng Việt n�. Đ� l�
+1:14:31 ờ c� g�i đứng c� g�i đứng b�n bờ s�ng. Ok c�c bạn m�nh thử nh�. Enter c�i n�y
+1:14:43 kệ n� ra n� thinking. Hi vọng l� con 4 B n�y giải quyết được nha. B� qu� kh�ng
+1:14:48 biết c� ok kh�ng nữa c�c bạn. Nhưng m� đ�y l� c�ch m� để c�c bạn đỡ tốn tiền
+1:14:52 tại m�nh kh�ng biết l� c�c bạn c� đang mua mấy c�i token mấy c�i ở ngo�i hay
+1:14:56 kh�ng ấy. Chỗ n�y c�c bạn hiểu kh�ng ạ? Ừ. Dạ.
+1:15:07 Ờ mỗi tab mới một token window ri�ng đ�ng nha. c� nhưng m� sẽ c� một số chức
+1:15:14 năng v� dụ như l� một số c�i đoạn chat c�c bạn chat nhiều � th� tại v� c�i con
+1:15:20 th� dụ mấy c�i con như c�c bạn đang n�i n con như l� chatbt � n� sẽ c� một c�i
+1:15:24 chức năng trong system prom của bản th�n n� lu�n l� n� cảm thấy c�i th�ng tin n�
+1:15:27 quan trọng th� n� sẽ nhớ n� sẽ update v� c�i memory c�i l�c m� c�c bạn c� c�i
+1:15:34 text n� gọi hiện ra l� memory updated � đ� l� n� ok ha đ� th� cho n�n c� một C�i
+1:15:40 hiện tượng l� khi m� c�c bạn chat với AI đủ nhiều �, v� dụ c�c bạn x�i n� một
+1:15:45 tuần �, sau đ� c�c bạn from v� l� vậy n�. Ờ theo bạn th� t�i l� một người như
+1:15:51 thế n�o th� n� sẽ trả lời cho c�c bạn. Tại v� c�c bạn cứ tối ng�y chửi n� qu�
+1:15:54 hoặc l� c�c bạn khắc khe � th� n� cũng sẽ biết, n� sẽ trả lời ra ha. Đ�. Rồi
+1:16:01 th� trừ khi n� c� c�i phần li�n kết hoặc l� c�i phần history � th� mới biết th�i
+1:16:04 chứ c�n kh�ng th� n� sẽ ri�ng biệt ho�n to�n lu�n. C�c bạn cứ y�n t�m ha.
+1:16:10 Rồi ok. Đ�y c�c bạn thấy n� sẽ ra một c�i prom d�ng mặn. Sorry c�c bạn lỡ lỡ
+1:16:16 dil v� discard đi. Ok c�c bạn. Đ� n� sẽ ra vậy n�. Ờ c�i g� vậy � ha? Ờ black
+1:16:23 blue custom press standby g� g� qu� trời chi tiết lu�n.
+1:16:28 Ok c�c bạn. Đ� m�nh m�nh cũng kh�ng giỏi tiếng Anh tới nổi l� dịch hết được c�i
+1:16:31 chỗ n�y đ�u. Tại c� mấy từ m�nh cũng kh�ng biết. đ� th� thậm ch� l� n� phải
+1:16:36 surround by white flower mấy c�i hoa dạy rồi c�i kiểu n� đ� rồi cỏ cao g� n� đ�
+1:16:43 th� đ�y ch�nh l� c�i prom m� c�c bạn c� thể d�ng để gen ảnh con n�y gen ảnh đ�ng
+1:16:47 kh�ng ta h�nh như l� kh�ng ờ
+1:16:52 m�nh kh�ng nhớ l� con n�y gen ảnh được hay kh�ng nhưng m�nh nhớ l� kh�ng đ� c�c
+1:16:55 bạn b�y giờ m�nh sẽ đi quăng v� một c�i con chuy�n gen ảnh th� con sider
+1:17:01 c�i tool l� ảnh rồi ta. Ờ c�c bạn đợi m�nh x�u nha, l�u qu� m�nh
+1:17:07 kh�ng d�ng nữ m�nh qu�n rồi. Đ�y con m� m�nh mua theo năm v� m�nh ờ
+1:17:15 đ�y v� m�nh d�ng n� trong một số trường hợp
+1:17:21 ha. Đ� đ�y n�. V� dụ như một số c�i ảnh đấy. B�y giờ m�nh sẽ d�ng
+1:17:26 một c�i model ư để coi chắc l� chơi tới Ultra lu�n cho
+1:17:33 n� đẹp đi ha. Chắc hơi l�u th�i. Kể chơi Pro đi. Plus 1.1 Pro l� đủ rồi.
+1:17:38 Thật ra b�nh thường � l� c�c bạn ghi đơn giản c�c bạn bấm n�t n�y n�. Kh�ng kh�ng
+1:17:43 phải n�t đ�. C�i n�t đ�y n�. C�i optimiz prom th� bản chất n� cũng giống vậy lu�n
+1:17:47 c�c bạn. n� sẽ tự l�m n� sẽ c� một c�i c�i con để m� tự l�m c�i đ� ra c�i n�y.
+1:17:52 Rồi b�y giờ ch�ng ta c� c�i n�y ch�ng ta base v� th�i.
+1:17:59 M�nh cũng hơi thắc mắc l� c�i n�y l� c�i g�
+1:18:02 m�nh sẽ mang cho con n�y dịch. Ok.
+1:18:09 From lu�n ở đ�y cũng được. Translate to Vietnam.
+1:18:20 � c�c bạn c� thể tremil cũng được nha tại v� n� c� c�u ở tr�n rồi. Tại v� c�i
+1:18:24 c�u n�y nằm trong c�i window context rồi th� n� sẽ biết.
+1:18:32 Ừ giờ v�ng hả? Ok. Đ�y n� n� đang th� kinh tới vận dịch lu�n rồi.
+1:18:40 C� vẻ văn vẽ qu� kh�ng? N� dịch từng đoạn đoạn đoạn n� gh�p v�
+1:18:51 c�c bạn. Ok để coi c� h�nh chưa. Đấy. Đ� c�c bạn sẽ ra được c�i tấm h�nh như vậy.
+1:18:57 Ok. Nh�n cũng hơi xấu �. Chắc c�i n�y cũng hơi bị thiếu mấy th�ng
+1:19:01 tin như l� c� g�i phải focus c�i face của c� g�i hay sao ấy. Đ� nhưng m� � l�
+1:19:07 đại kh�i l� ch�ng ta sẽ c� được một c�i tấm mảnh m�
+1:19:11 ờ đứng b�n bờ s�ng nhưng m� n� c� phần chi tiết hơn. N� sẽ quy định được l�
+1:19:15 hướng s�ng rồi c� g�i n mặc tại m�nh c� thấy dịch ra l� c�i c�i một c�i bộ v�y
+1:19:20 g� đ� ha. Cỏ cao n� c�c bạn. Đ�. Ok ha. Rồi đấy. Th� đ� l� c�i v� dụ
+1:19:29 Thanh B�nh � m�u xanh nhạt đ�ng lu�n nha c�c bạn nha. Đ�. Trong veo chạy �m đềm
+1:19:35 giờ v�ng rồi đ�ng lu�n đ�. �nh s�ng g� đ� c�i kiểu c�c bạn. Rồi trời n� d�i qu�
+1:19:40 th�i m�nh cũng lười đọc rồi. Ok c�c bạn. Đ� th� c�i phần n�y c�
+1:19:45 phần demo th�i. Rồi c�c bạn cũng c� thể l� l� l�
+1:19:50 hiểu được l� n� sẽ chạy như thế n�o rồi đ�ng kh�ng?
+1:19:55 Đ� hoặc l� một c�i test m� c�c bạn cũng hay thấy l� ch�ng ta hay l�m mấy c�i con
+1:19:59 giống như c�i con m� c�c bạn đang thả hay thả v� lớp �. Ủa lớp g� kh�ng c�. V�
+1:20:03 dụ như vậy đi. M�nh copy như vậy m�nh quăng v� đ�y ở
+1:20:09 tab mới ha. M�nh sẽ k�u l� t�m tắt t�m tắt
+1:20:17 chat m�nh quản đ�ng n�y v� đ�.
+1:20:24 �i trời c�i c�i �ng Thi�n Kinh qu� biết vậy đi kiếm c�i con kh�ng Thi�n King cho
+1:20:27 n� lẹ c�c bạn. Thi�n Kingh th� được c�i n� l�m tốt hơn nhưng m� đ�i khi đợi l�u
+1:20:31 lắm. Mấy c�i mấy c�i summary n�y kh�ng cần
+1:20:38 thin. N�y m�nh qu�n thử m�nh k�u n� l� đừng gọi l� đ�ng thử coi n� hiểu kh�ng.
+1:20:57 Đ�y đ�y đ�y c�c bạn thấy n�. Đ� n� đang t�m tắt n�.
+1:21:02 Trời ơi n� l�m n� th n� thi�n n� l�m l�u qu�. C�i phần n�y n� n� vừa thin vừa l�m
+1:21:07 lu�n rồi c�c bạn chứ kh�ng hẳn l� thin kh�ng nữa. Chắc lại độ ch�nh x�c n�. Đ�y
+1:21:13 rồi đ�. n� t�m tắt ra trong cuộc tr� chuyện th� bạn Giang Hồ đặt c�u hỏi ủa ờ
+1:21:18 ủa bạn Giang Giang Hồ lu�n về t�nh năng Fon Calling đ� rồi bạn
+1:21:24 Thuận Nguyễn Phước g� đ� hỏi l� liệu system form c� g� đ� hay kh�ng. Ok. C�i
+1:21:29 cục n�y c�c bạn thấy n� kh�ng ưng � th� c�c bạn k�u đ� l� ờ out coi g� output
+1:21:37 đ�y l� đ�y c�i phần m�nh cũng hay l�m output
+1:21:40 format đ� l� coi ờ autor name hai chấm chat
+1:21:50 ok c�c bạn ấy nữa qu�n mất lại đữ trời ơi khổ gh� Đấy.
+1:22:01 Đ�y n�. Đ�ng rồi n�. Đ�. Tức th�m c�i thời gian nữa th�i. Ok c�c
+1:22:06 bạn ha. Đấy th� đ� l� c�ch x�i � x�i ai. V� đương nhi�n l� nếu như m� ngay từ đầu
+1:22:11 c�c bạn muốn n� như thế n�y lu�n n� th� c�c bạn n�n g�i v� trong c�i c�u n�y
+1:22:14 lu�n. Ok kh�ng ạ? Th� c�c bạn muốn n� out ph ra vậy n� ra vậy lu�n chứ mất
+1:22:18 c�ng phải ngồi ờ prom tiếp. Tại v� khi m� from tiếp như
+1:22:22 vậy � th� n� bị t�nh double contact đ�ng kh�ng? Đ�y n�. Đ�y l� c�i context để m�
+1:22:25 n� xử l� xong rồi sau c�c bạn l�m như vậy n� phải out lại c�i phần contact n�y
+1:22:29 nữa th� n� bị tốn l�n nhiều hơn. Đ� l� l� do tại sao m� ch�ng ta cần phải from
+1:22:35 engineer � l� ngay từ đầu th� c�c bạn muốn như thế n�y c�c bạn l�m lu�n. Ok
+1:22:40 ha. Trời ơi thiền quả lầu m� n� n�ng m�y nữa c�c bạn. M�y m�nh n�
+1:22:47 cũng đang k�o CPU �. vừa đang livestream vừa cả gen th� n� hơi l�u. � sorry c�c
+1:22:55 bạn nghe. Thường � l� lớp m�nh sẽ c� một c�i nghỉ giả lao giữa giờ l� đ�u đ� 8:10
+1:23:01 hay l� 8:00 l� nghỉ rồi nghỉ khoảng 5 ph�t nhưng m� sorry n�y giờ kh�ng để �
+1:23:06 do n�y giờ ai l�m m� m�nh c� l�m g� đ�u cho n�n l� kh�ng để � c�c bạn. C�c bạn
+1:23:11 th�ng cảm nha h�m nay hơi lố giờ giả lao. Chắc l� m�nh nghỉ ch�t tới 8:30 rồi
+1:23:17 l�m tiếp c�c bạn ha. C�c bạn cũng c� thể thực h�nh th�m giống m�nh nha.
+1:23:23 Ok kh�ng Cho m�nh xin c�i reaction với. Trời chưa xong lu�n. Ui cha.
+1:23:39 Đấy th� thật do c�i c�i n�y ngắn qu� th� n� c�i tổng hợp hồi n� cũng ra giống như
+1:23:45 c�i l�c đầu nếu m� d�i hơn th� n� sẽ ấy đ�. Ok ha. Đ tổng hợp lại. Rồi đ�y l�
+1:23:51 c�i � ch�nh. C�i � ch�nh của c�i phần n�y của ch�ng
+1:23:54 ta l� xong đ�. Th� m�nh demo v�i c�i chơi cho c�c bạn hiểu th�i ha. Rồi chắc
+1:23:59 l� m�nh xin được nghỉ giả lao một t� x�u nữa 8:30 m�nh sẽ quay lại nha c�c bạn
+1:24:06 nha. Rồi ok m�nh đ� quay lại m�y t�nh rồi.
+1:29:33 C�c bạn quay lại chưa ạ? Cho m�nh xin reaction với nha.
+1:29:41 N�y m�nh cũng c� thấy c�c bạn c� n�i một c�i c�u ở tr�n đ�y
+1:29:45 đ� l� chang nhưng m� thi�n hẳng 9 ph�t như m�nh c� để � l� c�i chỗ n�y của c�c
+1:29:49 bạn n� n� đang bị chạy tới 300% CPU lận. Tức l� tức l� c�i cấu h�nh m�y của c�c
+1:29:56 bạn n� đang n� đang kh�ng c� chịu nổi c�i con n�y m�nh đo�n ở thế hoặc l� n�
+1:30:00 đang x�i sai c�i gọi l� c�i g� ta? sai c�i c�i c�i
+1:30:10 ờ c�i g� c�i run time �. Tại v� v� dụ như m�nh l� m�y Apple M1 � th� m�nh sẽ
+1:30:18 m�nh sẽ đe m�nh sẽ đi lấy c�i model m� n� c� hỗ trợ. Đ�y n� c�c bạn c� hay thấy
+1:30:22 c�i chữ LMX kh�ng? Th� LMX � th� n� l� một c�i AIML
+1:30:29 framework của b�n Apple Silicon th� n� sẽ ph� hợp.
+1:30:33 Cho n�n c�c bạn cần phải chọn đ�ng ha. Tại v� c� khả năng l� c�i con n�y nếu m�
+1:30:39 n� n� chạy cỡ đ� th� c�c bạn n�n giảm xuống. C�c bạn kiếm c�i con nhẹ hơn nha.
+1:30:43 C�c bạn kiếm c�i con XP hoặc l� kh�ng c� than king � th� n� nhẹ hơn chứ kh�ng
+1:30:47 th�i n� n� chạy c�i n�y s�t m�y kh�ng c�c bạn.
+1:30:51 Rồi th� n� n� n� n� l�u hơn nhưng m� m�nh
+1:30:55 cũng c� thấy h�nh như l� c�i phần c�i phần trả về � h�nh như l� cũng giống
+1:30:59 giống c�i phần trả tại v� m�nh đang để � v�
+1:31:03 c�i chỗ context của bạn ngủ sao tới 185% dữ vậy ta. Đ� th� đấy th� t�m t�m lại l�
+1:31:09 n� đang hơi bị vượt c�i cấu h�nh m� mấy bạn đang c� thể chịu được ấy.
+1:31:17 Rồi ok. N�i chung l� c�c bạn muốn chạy m� ngon �
+1:31:23 th� c�i m�y n� n�n l� một con c� card m�n h�nh nếu c�c bạn đang x�i Windows.
+1:31:28 C�n nếu m� c�c bạn kiểu m� muốn chạy nhẹ nhẹ th� th�i � th� c�c bạn c� thể giảm
+1:31:34 model xuống hoặc l� c�c bạn x�i mấy c�i con chip silicon � th� n� đỡ hơn một t�
+1:31:39 nha. Ồ ok. Ủa m�y n�y mạnh dữ vậy.
+1:31:46 I7 8 x 16 lu�n. Thật ra c�i n�y l� bạn đang n�i c�i con
+1:31:52 CPU th�i đ�ng kh�ng? Nhưng m� khi m� model chạy � th� tốt nhất m� n� ngon n�
+1:31:57 ngon nhất � l� n� phải c� c�i m�n h�nh. Th� v� dụ như bạn đang x�i một con NVDN
+1:32:03 RTX 3060 đi th� n� cũng rất l� ngon. N� ngon hơn
+1:32:07 con n�y nha. N� ngon hơn c�i c�i CPU n�y rất l� nhiều.
+1:32:11 Đ� c�n đương nhi�n c�c bạn đang host con GPT ngon rồi. C�i con n�y l� mạnh rồi
+1:32:16 như n� cũng nhiều bi lắm c�c bạn. Ừ.
+1:32:22 � c�i b�n Jubinu � n� bị một c�i vấn đề l� h�nh như c�c bạn phải đi c�i th�m c�i
+1:32:29 driver c�i m�n h�nh hay sao �. M�nh nhớ kh�ng l�m tức l� kh�ng phải l� c�i th�m
+1:32:33 driver c�i m�n h�nh để bạn để l�n c�i m�n h�nh với game m� n� l� kiểu c�i
+1:32:37 driver m� để vận h�nh c�i c�c bạn. H�nh như l� phải c� th�m c�i đ� nữa hay sao
+1:32:43 ấy. � card t�ch hợp th� n� kh�ng c� rồi c�c
+1:32:46 bạn. T�ch hợp l� kẹt như onbard đ�ng kh�ng? Lấy từ chia sẻ từ
+1:32:53 c� c�i chip tr�n bo mạch chủ lu�n � th� n� kh�ng ấy ha. C�i k� m�n h�nh n� phải
+1:32:57 l� kẹt rời k�a th� n� mới n� mới mạnh nha.
+1:33:03 Ừ. Rồi ok. Th� đ� l� c�i phần LM Studio. Th� b�y giờ
+1:33:10 h�m nay � m�nh cũng tranh thủ để m�nh c� thể giới thiệu lại cho c�c bạn một số
+1:33:15 thứ. V� dụ như l� con c�c bạn c� thể x�i con n�y đi ha. Con Black CD � th� c�c
+1:33:20 bạn cứ truy cập b�nh thường. V� dụ như l� m�nh g�
+1:33:24 black cd. Ờ
+1:33:29 c�c bạn c� thể l� login v� một c�i t�i khoản Gmail n�o đ� ha. Th� c�c bạn sẽ
+1:33:35 x�i được c�i bản m�nh thử lấy một c�i Gmail n�o đ� m� kh�ng c� đăng k� nha.
+1:33:41 Sợ l� c�i tr�nh duyệt n�y n� đang kh�ng c� kết nối tới c�i con một c�i Gmail
+1:33:45 thế. �y da, n� v� lu�n c�i
+1:33:51 n� v� lu�n c�i t�i khoản Promotive th�i kệ. C�c bạn cứ đăng c�c bạn cứ chọn một
+1:33:56 c�i Gmail bất kỳ đi th� c�c bạn sẽ được x�i Pro khoảng ba c�u.
+1:34:02 Ok ha. Pro l� c�i n�y n�. Ờ c�i pro search hoặc l� c�i research. Đương nhi�n
+1:34:08 h�nh như c�i kh�ng được x�i c�i thằng n�y được x�i n� c�c bạn. Đ� th� h�nh như
+1:34:12 c�c bạn được x�i ba c�u. Th� c�c bạn c� thể d�ng c�i product city n�y để m� c�c
+1:34:18 bạn đi research hoặc l� học. Tại v� c�i n�y
+1:34:22 n� c� t�ch hợp cho c�c bạn l� đ�y n� lu�n lu�n l� bật c�i n�y l�n để m�
+1:34:26 resarch web. C�c bạn đừng c� off n�y nha. Kh�ng ai l� model n� bị
+1:34:30 n� bị ảo tưởng ấy th� c�c bạn n�n search c�i n�y. Nếu như c�c bạn muốn tham khảo
+1:34:34 mấy c�i b�nh luận ở tr�n mạng � th� c�c bạn search c�i n�y l�n. Ok ha. Để m�nh
+1:34:42 thử một c�i case n�o đ� đi. M� c� cả social
+1:34:49 tự nhi�n c�i ngồi nghĩ kh�ng ra c�c bạn. Ừ. Ừ. Th� dụ như m�nh muốn biết l� mấy
+1:34:56 c�i thảo luận gần đ�y của mấy c�i tụi m� CL AI Asian � th� n� phải như thế n�o
+1:35:04 ha. Th� b�y giờ m�nh sẽ n�i l� b�y giờ m�nh sẽ prom một c�i c�u đơn giản tại v�
+1:35:09 mấy c�i con n�y n� đ� c� system prom mạnh rồi th� c�c bạn c� thể l� prom đơn
+1:35:13 giản cũng được. Th� dụ như c�c bạn sẽ hỏi một c�u l� c�c bạn sẽ y�u cầu l�
+1:35:18 collect some information bỏ tiếng Việt đi ha c�c
+1:35:22 bạn. C�c bạn đợi m�nh x�u để m�nh Ủa c�i g�
+1:35:26 vậy? Ủa sao ra c�i đống n�y ta?
+1:35:30 Sorry mọi người. Nhầm ph�m tắt. Ừ. Collect
+1:35:35 some about
+1:35:42 led ừ. Ai
+1:35:48 c i and
+1:35:52 make some compare and make ờ v� dụ như l� thế n�y nha c�c bạn nha.
+1:36:05 V� m�nh c� gạt c�i thảo luận ở tr�n social. Thậm ch� c�c bạn c� thể n�i n�
+1:36:10 l� ờ chỉ chỉ đi lấy c�c th�ng tin tr�n
+1:36:16 Redit th�i �. V� dụ cũng như kể cũng được lu�n �. Đấy th� b�y giờ m�nh sẽ cho
+1:36:20 thử chạy c�u n�y. Đ� th� n� sẽ đi search qua một số nguồn.
+1:36:26 Th� c�c bạn thắc mắc l� n� đang search qua những c�i nguồn n�o th� c�c bạn c�
+1:36:29 thể bấm v� đ�y. Ok kh�ng c�c bạn? Đ� để x nguồn n�y v�
+1:36:33 đ�y l� c�i c�i c�c step m� n� đ� chạy. V� đ�y l� c�i phần answer. Đ�y l� c�i
+1:36:38 phần tổng hợp h�nh ảnh của li�n quan ha. C�n đ�y l� c�i phần answer của n� th� n�
+1:36:43 sẽ ra được những c�i con leading AI agent n�y bao gồm c� con Gemini của
+1:36:49 Google. � sorry n�y m�nh qu�n để � l� c�i c�i t�i c�i n�y n� đang n� đang l�
+1:36:53 c�i con B đang chọn đại � c�c bạn. Rồi close code conu
+1:37:00 con open AA n� c� con code X c� con ID v� n� sẽ c� một số c�i so s�nh ra cho
+1:37:08 c�c bạn ha. Đấy con n�y th� đang free n� c�c bạn. Th� c�c bạn x�i
+1:37:14 c�i n�y n� key feature sẽ c� reason powerful context v� open source. Con R
+1:37:22 code th� n� sẽ l� autonomous CLI coding tức l� d�nh cho tự động h�a mấy c�i tas
+1:37:27 của code n�. Rồi par interation đấy n� cũng để c�i nguồn lu�n nha c�c bạn nha.
+1:37:34 Đ�y n� c�i th�ng tin n�y lấy từ nguồn n�o th� n� để th�m ở đ�y. Đ�. Rồi b�y
+1:37:38 giờ nếu như c�c bạn kh�ng th�ch c�i kiểu n�y c�c bạn để m�nh điều chỉnh lại c�i
+1:37:43 model đi ha. M�nh muốn x�i model lot 4 chẳng hạn. Vậy m�nh cũng kh�ng nhớ l�
+1:37:49 nếu c�c bạn x�i free c�c bạn được chọn c�i n�y hay kh�ng. Nhưng m� th�i th� cứ
+1:37:52 l� pro l� x�i được rồi ha. Ờ � c�i l�c m� chọn c�i c�i nguồn search � th� c�c
+1:37:58 bạn chọn được c�i c�u đầu ti�n th�i nha. C�n qua tới đ�y th� n� sẽ kh�ng c�n chọn
+1:38:01 được nữa. Th� b�y giờ c�c bạn, b�y giờ m�nh sẽ n�i � l�
+1:38:05 ờ search more ờ on
+1:38:12 v� dụ như l� m�nh muốn thắc mắc l� tr�n Reddit � th� họ đang thảo luận những c�i
+1:38:17 g� đ�. Ok.
+1:38:31 Tại v� tr�n Red th� theo kiểu n� nhiều thứ hơn, c� thể l� bao gồm những th�ng
+1:38:36 tin về drama đồ n�y nọ th� đ�i khi n� sẽ ch�nh x�c đối lộn kh�ng phải l� ch�nh
+1:38:42 x�c m� đ�i khi n� sẽ vui hơn. C�c bạn muốn t� m� xem mấy c�i đấy th� c�c bạn
+1:38:45 đ�y n� sẽ đi thực hiện một số step n� n� vẫn đang review 18 s g� nữa n�. Credit
+1:38:51 một đống. compare code nữ c�c bạn căng thiệt chứ
+1:39:01 đ� th� n� sẽ ra như thế n�y cực kỳ gọi l� positive lu�n đ�nh gi�
+1:39:09 được cộng đồng n�y lấy nguồn từ những c�i n�y đ� c�c
+1:39:14 bạn c� thể thắc mắc l� c�i th�ng tin n�y l đ�u ra th� c�c bạn c� thể coi như c�i
+1:39:16 n�y rồi feedback th� tốc độ v� hiệu quả � c�i
+1:39:23 n�y đang n�i về con hả? Ok rồi c�i n�y đang n�i về con lot code đ�y
+1:39:29 th� trải nghiệm thực tế của user n� c�c bạn. Đ� computer consensus l� c�i đồng
+1:39:34 thuận cộng đồng � th� con n�y n� sẽ outerform c�i
+1:39:39 rất l� nhiều ha. Thật ra con semin n� mới ra th� đương nhi�n rồi n� cũng so
+1:39:43 s�nh vậ n� cũng hơi hơi hơi tội của seminar c�c bạn ạ.
+1:39:48 Ờ rồi clean ok real hoặc g� đ� ok ha. Th� đ� th� c�c bạn c� thể l� sử dụng c�i
+1:39:55 con city theo c�i kiểu đấy th� c�c bạn c� thể l� correct được một số th�ng tin
+1:39:59 tương đối l� nhanh ch�ng. Nhưng m� c�i độ mức độ ch�nh x�c � th� n� cũng h�n
+1:40:03 xui nha. Đ� th� tại v� m�nh l�i mấy c�i từ cộng đồng với
+1:40:08 trang ch�nhqy ra rồi th� c�i trang ch�nhq th� �ng n�o cũng chả nhận ổng l�
+1:40:11 ngon nhất đ�u c�c bạn. Th� cộng đồng th� n� cũng c� một số c�i yếu tố chủ quan
+1:40:16 nữa đ�. Nhưng m� đ�y l� c�i c�ch m� m�nh c� thể
+1:40:20 catchup một c�i lượng th�ng tin nhất định n�o đ�. V� dụ như dạo n�y c� con
+1:40:28 Space Kit đi đ�ng kh�ng? M�nh qu�n mất c�i demo v� dụ đợi th� c�c bạn c� thể
+1:40:33 hỏi l� ờ what is packet
+1:40:41 and why use it in practice.
+1:40:49 Rồi ờ v� dụ m�nh cũng thắc mắc l� coi g� nữa ta.
+1:40:55 Ừ v� dụ như max some example
+1:41:01 max some example when
+1:41:11 and g� ta and some g� đ with v� dụ như l� m�nh sẽ y�u cầu l�m như vậy
+1:41:19 v� model � th� m�nh sẽ chọn con ok lớ c�c bạn c� thể l�n tới con con n�y cũng
+1:41:24 được nhưng m� c�i n�y h�nh như phải l�n phải phải l�n tới bắt mới x�i được cho
+1:41:28 n�n l� m�nh kh�ng c� c�i n�y. M�nh chỉ c� bốn th king th�i l�n tới đ�y lu�n đi
+1:41:32 ha. Rồi chủ đề n�y th� m�nh cũng sẽ search tr�n web lẫn social.
+1:41:39 Ờ đấy. V� dụ l� như vậy rồi.
+1:41:46 Ờ nếu như m� c�c bạn muốn x�i tiếng Việt th� cũng được nhưng m� c�c bạn lưu � �
+1:41:50 l� khi m� c�c bạn prom tiếng Việt v�o th� c�c bạn n�i � l� chỉ search tr�n
+1:41:53 nguồn tiếng Anh th�i, search tr�n nguồn English resource th�i. Rồi sau đ�
+1:41:58 translate ngược về tiếng Việt th� l�c đ� n� vẫn l�m như vậy v� n� translate về
+1:42:01 tiếng Việt cho c�c bạn đọc nha. đ� cho n�n l� c�c bạn cũng kh�ng cần qu� lo
+1:42:03 lắng đ�u nhưng m� theo m�nh th� c�c bạn vẫn thật c�c bạn thấy l� tr�nh độ tiếng
+1:42:07 Anh của m�nh n� cũng g� lắm m�nh x�i cơ bản th�i l� đủ rồi
+1:42:12 th v� dụ như c�c bạn thấy tiếng Anh c�c bạn đ kh�ng nổi c�c bạn dịch qu tiếng
+1:42:15 Việt th�i đ� ờ ok c�i n�y l� chắc lấy từ định nghĩa
+1:42:21 lu�n rồi n� gọi l� pacification driven
+1:42:26 development th� c� nghĩa l� đại kh�i l� trước đ� c�c bạn rồi c� đầu ấy.
+1:42:32 Rồi ok vấn đề của vi coding g� đ� ha. truyền thống n� sẽ như thế n�o c�c kiểu
+1:42:37 c�c kiểu rồi b�y giờ c�i specic solution th� n� l�m c�i g� ở đ�y c�c kiểu đ� th�
+1:42:42 n� sẽ benefit n� mang lại l� n� sẽ clean hơn v� n� ra những c�i code n� sẽ
+1:42:48 reliable hơn c� đ�ng tin cậy hơn th�ng qua một số c�i pacification n� được định
+1:42:54 nghĩa ra trước đấy n� improve c�i phần align giữa c�c I output v� cũng như l�
+1:43:01 c�i c�i phần mục ti�u của dự �n c�c bạn ha. Đ� th� n� sẽ như thế n�y rồi giảm
+1:43:08 lỗi g� đ� ha. Đ� v� đ�y l� c�ch d�ng. C�ch d�ng th� ch�ng ta sẽ c� bốn c� bốn
+1:43:15 c�i face workflow. Thứ nhất l� ch�ng ta sẽ pacifile l� ch�ng ta sẽ ghi tức l�
+1:43:20 ch�ng ta sẽ tạo spec n� c�c bạn. Rồi plan n�y sẽ l� x plan rồi x. Thật ra l�
+1:43:25 paskit th� n� đang support cho tại v� sorry c�c bạn l� c�i con Pkit th� m�nh
+1:43:29 l�m m�nh x�i thử rồi m�nh biết l� c�i g� rồi ấy m�nh n�i lu�n l� n� đang được c�i
+1:43:35 v� mấy con Asian CI như l� cloud code Zemini v� CEX th� n� sẽ tạo ra c�c bạn
+1:43:41 lu�n mấy c�i mấy c�i gọi l� das command c� nghĩa l�
+1:43:46 dấu xệt n�y n� c�c bạn th� n� tạo trước cho c�c bạn rồi ha th� c�c bạn cứ x�i
+1:43:49 th�i. Đ�y c�c bạn thấy n�. Bụp bụp bụp bụp. Init project cho
+1:43:55 clot n� c�c bạn. E l� clot code n�. Đ� th� l�c đ� tự động n� đ� mấy c�i file
+1:44:00 class v� c�i thằng close rồi ha. Sau đ� c�c bạn start close l�n c�c bạn x�i được
+1:44:04 ba comment n�y. Bốn comment chứ. Đ�y tổng cộng l� ủa kh�ng sorry mọi người ba
+1:44:10 th�i. Sorry m ba th�i. Rồi c�i bước kia l� implement rồi c�i đ� th� bước cuối đ�
+1:44:15 th� n� sẽ c� c�i bộ như thế. Ok c�c bạn ha. Th� dụ như l� specify n�,
+1:44:23 build a personal g� đ� kh�ng call feature c�i chỗ n�y l� c�i dạng m� ghi
+1:44:28 user story co feature n�y nọ th�i. B�y giờ giả sử c�c bạn kh�ng biết ghi c�i
+1:44:32 n�y. Giờ giả sử c�c bạn kh�ng biết ghi mấy c�i n�y đi ha. Như c�i kiểu n�y th�
+1:44:37 again dễ th�i đ�ng kh�ng ạ? Th� b�y giờ c�c bạn chơi như thế n�y n�.
+1:44:42 Ok m�nh x�i lu�n con n�y lu�n nha. Thầy b�c c�ng lười mở tab mới
+1:44:48 ờ. Ok b�y giờ m�nh sẽ n�i l�
+1:44:54 tiếp tục you are �i khỏi lu�n đi. M�nh n�i � l� make a prom
+1:45:03 for MVP product
+1:45:11 some section như vậy ha. Shi enter xuống c�c bạn ha.
+1:45:15 Rồi b�y giờ m�nh sẽ đ�y c� feature user theory v� set matric đ�ng rồi. Ok
+1:45:28 đ�y score feature c�c bạn y�u cầu n� l� ờ list
+1:45:35 list list about
+1:45:40 10 tới 5 tới đi ha. Ok ha. Ờ c� feature
+1:45:51 rồi m�nh t�nh ghi d�i hơn l� mất c�ng qu�. Ờ c�i n�y l� use
+1:45:57 stories đ�ng kh�ng? Rồi tiếp tục l� some of
+1:46:02 use. Th� n� cũng tự hiểu rồi n�n th�i m�nh
+1:46:11 cũng sẽ để cho n� khoảng ờ năm c�i đi c�c bạn đ�.
+1:46:19 Ủa sao n� mất chữ L ta? Đ�
+1:46:24 number user story. Rồi cuối c�ng l� key g� ta? S matric đ�ng kh�ng? N� l� su
+1:46:37 mat đấy. V� b�y giờ c�c bạn
+1:46:44 ghi l� my product n�y c� m�nh nghĩ g� ta?
+1:46:52 Ờ pet shop đi haftop website
+1:47:02 th� dụ như vậy nha. Th� c�i n�y l� một c�i nhu cầu cơ bản v� c�c bạn c� thể l�
+1:47:07 đ� c�i n�y chạy l�u lắm c�c bạn cứ kệ n� đi. Th� đ� l� c�i c�ch m� để c�c bạn c�
+1:47:11 được c�i n�y. Thậm ch� c�c bạn thấy l� c�c bạn muốn c� thể format vậy lu�n n�.
+1:47:15 Đ�y đ�y ch�nh l� c�i phần output format ra l� đ�y ch�nh l� t�n module rồi c�i s
+1:47:20 description. C�n đ�y l� c�i kiểu c�i c�u template của
+1:47:23 user story đ� l� add a user tức l� format sẽ l� add a
+1:47:29 user row us trong c�i dấu ngoặc ngoặc nhọn hoặc ngoặc vu�ng ha phẩy I should
+1:47:35 able to l� I want to rồi c�c bạn ghi l� action action detail hay g� đ� th� như
+1:47:40 vậy n� hiểu rồi th� n� sẽ n� sẽ ghi ra từng c�i c�u n�y cho c�c bạn th� đ� l�
+1:47:44 c�ch m� để c�c bạn ứng dụng lại c�i c�i b�i h�m nay
+1:47:48 ok c�c bạn đ� th� ủa N� n�y l� tới đ�. Tới đ�u rồi ta?
+1:47:53 Ờ n� tự đặt t�n cho c�i n�y lu�n. Đ� l� Petp g� đ�. Petp g� đ� rồi go n� c�c
+1:48:01 bạn. Rồi sau đ� n� sẽ c� ờ đ�y một số chức năng ch�nh rồi. Usery
+1:48:07 đ�ng kh�ng? Đ�y Wen in a user n� cũng tự hiểu lu�n c�c bạn. Đ� th� l� best owner
+1:48:13 thậm ch� n� c�n ghi tốt hơn c�i kia nữa chứ. Đấy ok m� c� năm c�i
+1:48:18 user story n�. Sau đ� l� tới c�i sric th� c�c bạn c� thể hiểu l� như vậy n�.
+1:48:23 Thật ra c�i back kit � n� kh�ng c� c�i g� gọi l� gh� đ�u. Chẳng qua l� g� ạ?
+1:48:28 Đương nhi�n rồi. N� sẽ d�ng một c�i model mạnh. Th� nếu m� trong m�i trường
+1:48:32 của lot n� sẽ x�i con opus 4.1 n� sẽ l�m ra c�i n�y cực kỳ kinh khủng v� chi
+1:48:36 tiết. Th� bản chất l� c�c bạn vẫn c� thể prom được b�nh thường m� đ�ng kh�ng? C�c
+1:48:39 bạn vẫn c� thể l�m b�nh thường kh�ng sao hết. Chẳng qua c�i system prom n� c�i v�
+1:48:43 sẵn cho c�c bạn th�i. Đ�. Rồi sau đ� c�c bạn c� thể l� từ c�i đ� th� c�c bạn c�
+1:48:48 thể l� plan ra b�y giờ kh�ng b�y giờ m�nh cũng từ c�i n�y m�nh thử plan cho
+1:48:52 c�c bạn xem nha. Rồi. Ok. Make a plan to implement đi ha. Implement.
+1:49:02 Ờ sorry mọi người nhắm nhầm. Make a plan
+1:49:09 to implement the project. V� dụ dạng.
+1:49:18 Đấy th� n� cũng sẽ ok th�i. Th� thật ra những c�i n�y c�c bạn c� thể
+1:49:26 l� tự l�m bộ flow được nhưng m� chẳng qua l� sp kit � th� họ đ� định nghĩa cho
+1:49:29 c�i phần n�y n� một c�ch gọi l� tốt nhất c� thể rồi. Th� c�c bạn c� thể l� từ đ�
+1:49:33 v� l�m th�i. Đ�y c�c bạn thậm ch� l� thấy c�i con c�i con nhỏ x�u vậy th�i n�
+1:49:38 m� n� đ� chạy ra được c�i phần plan T cho c�c bạn rồi ấy. Đ� th� n� l�m như
+1:49:44 vậy. Rồi c�i phần n�y cũng kh�ng hẳn l� n� plan m� n� đang n� đang theo kiểu ok
+1:49:49 n� đang chia ra l�m khoảng 5 ph sẽ g� vậy ok kh�ng c�c bạn rồi sle 30d
+1:49:57 g� vậy ta � ok kể n� đi. Đ� th� đ�y ch�nh l� c�c bạn thấy n� l�
+1:50:04 một c�i con model b x�u x m� c�c bạn cũng đ� thấy l� n� l�m được tới cỡ n�y
+1:50:08 rồi. Ok kh�ng ạ? Th� như vậy th� những c�i con m� close gọi l� mấy con như Opus
+1:50:13 4.1 l�m cỡ n�o đi nữa đ� th�ẽ l�m cũng sẽ rất l� ok th�i. Đ�y tới đ�y l� c�c
+1:50:17 bạn sẽ c� được c�i plan. Rồi b�y giờ v� dụ nh� m�nh sẽ chơi vậy n�. Rồi đ� l�
+1:50:23 breakfast for c�i n�y. Ok kh�ng ạ?
+1:50:31 Đấy th� c�c bạn thấy l� c�ch sử dụng c�i c�i
+1:50:36 mấy con B l� như thế �. Tức l� ch�ng ta sẽ chia
+1:50:40 nhỏ ra specific n� v� khi m� n� đ� c� được c�i phần setup nền rồi � th� c�c
+1:50:46 bạn c� thể l� từ đ� m� xử l� tiếp. Thật ở đ�y l� trong m�i trường chatbot đ�
+1:50:50 nha. Chứ c�n trong m�i trường Asian l� n� c�n chạy gh� hơn ấy.
+1:50:56 Ok ha. Đấy n� hiểu với c�i phần n�y n� c�c bạn. Th� n� break test ra. Ok c�c
+1:50:59 bạn. Đ�y l� tab 1 tạo basic HTML template g�
+1:51:03 đ� ha. N� sẽ mở lu�n c�i n�y rồi. N� n� out n� c�i gen ra cho n�n n� out
+1:51:10 c�i format của c�i bảng c�c bạn. Rồi c�c bạn
+1:51:17 hiểu kh�ng ạ? Con BFX City em thấy c� nhiều tiền �ch.
+1:51:23 Đ�ng rồi ạ. Export MD PDF. Thật ra th� m�nh cũng giới thiệu lu�n cho c�c bạn
+1:51:30 thứ nhất l� n� c� c�i phần basis n�y. Basis n�y n� ch�nh l� c�i phần để tạo
+1:51:36 system prom đ� c�c bạn. Để m�nh bấm dấu cộng cho c�c bạn hiểu nha. Đ�y th� dụ
+1:51:41 c�c bạn muốn tạo một c�i con m� để chuy�n học to�n giống như m�nh đi. Dạo
+1:51:44 n�y m�nh cũng rảnh rảnh đi học lại to�n � th� c�c bạn sẽ kiểu như l� con một c�i
+1:51:49 con m� hỗ trợ học to�n. C�c bạn tại cạnh đại th� kh�ng li�n quan bỏ đi c�i n�y
+1:51:54 item from đ�y l� g�? Đ�y ch�nh l� đ�y l� c�c bạn thấy c�i chữ n�y kh�ng? Đ�y
+1:51:58 ch�nh l� system prom �. Ok l� xong đ� l� c�c bạn sẽ ch�nh thức c� c�i con đ�
+1:52:02 th�i. M�nh cũng c� một con ủa kh�ng phải nằm như t�i khoản n�y ta.
+1:52:08 Để m�nh mở cho c�c bạn xem nha. Edit c�i n�y t�. Đ�y th� m�nh sẽ g�n cho n� rất
+1:52:14 l� cơ bản th�i. Tại v� b�nh thường c�i c�u n�y m đủ mạnh rồi. M�nh sẽ n�i l� ok
+1:52:18 bạn l� một expert AI v� AOM research � th� đ� m�nh sẽ ghi mấy c�i n�y ra v�
+1:52:24 m�nh muốn giải th�ch. Đ�y n�. searching on in resources and rồi chase
+1:52:29 tiếng Việt ha v� dụ như như thế n�y th� mấy c�i kh�i niệm bị hơi hơi hơi hơi lằn
+1:52:33 mằng � đọc n� hơi nhứt đầu � đấy rồi ok c�c bạn v� m�nh c� y�u cầu � l� khi m�
+1:52:38 dịch � th� giữ lại mấy c�i th g�c v� dụ như chữ linear n� a c�i chữ linear � l�
+1:52:43 tuyến t�nh đ� ok c�c bạn th� từ đ� th� c�c bạn v� đ�y c�c bạn x�i đ� th� c�c
+1:52:50 bạn hỏi ở đ�y th� l�c đ� n� add c�i phần n�y v�
+1:52:53 ok haậm ch� c�c bạn c� thể add một số c�i file
+1:52:57 document cũng được l� đ�y l� một c�i chức năng m� m�nh x�i kh� l� nhiều nha.
+1:53:00 M�nh rất l� th�ch n� l� một. C�i thứ hai � l� n� sẽ c� c�i phần
+1:53:07 task. C�i n�y h�m bữa m�nh test n�. C�i phần tas đ�u rồi ta?
+1:53:20 Ủa ờ bỗng như kh�ng thấy
+1:53:27 n� nằm ở đ�u ta? H�m bữa n� nằm ngay tr�n đ�y lu�n n� c�c bạn. N� c� c�i phần
+1:53:33 ử tờ. Ừm. Ok. Th�i kệ đi ha. Thật ra th� h�m
+1:53:46 trước m�nh c� nhớ l� m�nh c� thấy c�i phần
+1:53:50 � hay l� tr�n app th� kh�ng c� ta. Để m�nh check lại tr�n
+1:53:54 n�y đi. Discover. Ủa c� kh�ng c� lu�n.
+1:54:07 >> Alo anh Việt nghe
+1:54:09 >> anh Việt bấm v�o c�i gi� gửi t�n chỗ c�i account anh �.
+1:54:14 Bấm b�n chỗ account đ�y. Đ
+1:54:16 >> đ�y. Ủa sao lại thấy ta? Đ�y n�. Th� c�i tas n� sẽ l� một c�i để m� ch�ng ta hẹn
+1:54:23 �. Ch�ng ta muốn n� chạy tự động một số giống như l� m�nh lấy v� dụ l�
+1:54:30 ờ đ�y l� market forecast c� nghĩa l� đ�y l� weekly g� đ� ha. C�c bạn chạy weekly
+1:54:36 c�n đ� t inside c�c bạn muốn đi collect mấy c�i
+1:54:40 th�ng tin về c�ng nghệ hay g� đ� th� thm th� c�c bạn
+1:54:44 c� thể viết c�i phần n�y ok m� c�c bạn c� thể l� m� tả n�y ra lấy c�i v� dụ như
+1:54:49 t market n�y đi. Đ�y thế l� vậy n� c�c
+1:54:53 bạn. Đ�y ch�nh l� c�i phần prom đấy n� vẫn lại li�n quan tới frontting. Ok
+1:54:58 kh�ng ạ? Đ� ở đ�y c� tổng cộng l� ba bước đ�ng kh�ng ạ? Bước một l�m g�? Bước
+1:55:03 hai l�m g�? l�m g� đ� v� ở đ�y sẽ được c�i phần schedule
+1:55:07 c�c bạn c� thể cho chạy h�ng ng�y, h�ng tuần mỗi
+1:55:12 tuần c�i ng�y đ� trong tuần lưu yearly hoặc l� một lần th�i đ� v� chạy l�c n�o
+1:55:17 c�c kiểu c�c kiểu ha. Đ�y l� thời gian hết hạn nếu c� v�o đ�y l� c�i
+1:55:21 notification gửi về c�c bạn c� thể l� bắn noti hay g� đ� ha. V� đ�y ch�nh l�
+1:55:25 c�i phần model option n� c� thể l� search di
+1:55:30 research hoặc l� ờ c�i search chọn được c�i mấy c�i c�ng mục model n�y. Đ�y n�y
+1:55:37 như cũ rồi. Ok c�c bạn. Đ� th� đ�y ch�nh l� c�i phần m� để c�c bạn schedule tas
+1:55:42 chạy tr�n đ�y cũng được. Th� c�i phần n�y cũng kh� l� hay. M�nh cũng l�c trước
+1:55:45 hay d�ng n� để collect nhanh mấy c�i th�ng tin c�ng
+1:55:49 nghệ quan trọng li�n quan tới AI � th� để cho nhanh th�i. Rồi ờ v� thật ra c�i
+1:55:57 chủ chốt vẫn l� m�nh x�i complexity n�y n� cho c�i phần nghi�n cứu về giải ph�p.
+1:56:04 Th� dụ như c�c bạn cũng đang hơi lăn tăng về mấy c�i giải ph�p về hệ thống
+1:56:07 ấy. V� dụ như c�c bạn cũng đang thắc mắc l� b�y giờ muốn dựng một con full tus �
+1:56:12 th� n�n x�i c�i con n�o l� tốt nhất. V� dụ như El Search, SX hoặc l� S g� đ� th�
+1:56:18 c�c bạn c� thể ghi ở đ�y v� y�u cầu n� so s�nh th�ng qua những c�i b�i viết
+1:56:22 thực tế của c�c chuy�n gia chẳng hạn. Vậy th� n� sẽ tổng hợp cho c�c bạn v�
+1:56:25 rất l� đầy đủ lu�n. Th� c�c bạn thấy c�i output n�y c�c bạn thấy cực kỳ cực kỳ
+1:56:30 h�i l�ng. Mặc d� b�y giờ cũng c� những con AI l�m tốt nhưng m�
+1:56:34 City n�y l� một trong những con m� m�nh vẫn c�n d�ng tới cho tới b�y giờ c�c
+1:56:37 bạn. Rồi ok. Đ� c�c bạn hiểu kh�ng ạ?
+1:56:53 Ừ thực ra th� mấy c�i nếu m� l�m t�m tắt
+1:56:57 s�u � th� c�c bạn cũng kh�ng c� n�n thật ra nếu m� để search th�i được rồi
+1:57:02 c�c bạn ơi. Chứ resarch th� nghe th� n� hơi gh�. Thật ra resarch th� n� sẽ chạy
+1:57:06 s�u hơn �. C�n nếu m� c�c bạn chỉ muốn t�m tắt th�ng tin th�i � th� c�c bạn
+1:57:10 search l� được rồi cho n� nhanh. Ờ ok ha. Đ� th� đ� l� c�i c�ch m� m�nh
+1:57:19 đang tận dụng những c�i con m� gọi l� gi� rẻ
+1:57:25 tại l�u l�u m�nh cũng c� đăng k� mấy c�i t�i khoản đợt n�y c� PayPal � n� lại
+1:57:30 miễn ph� v� 1 năm cho n�n m�nh vẫn kh� l� th�ch d�ng n�. C�i con thứ hai m� c�
+1:57:35 thể c�c bạn sẽ n�n d�ng � th� đ� ch�nh l� c�i con n�y
+1:57:40 n�. Con n�y m�nh mới mở l�n gen ảnh cho c�c bạn �. Đ� l� con
+1:57:45 sider. Đ�y con sider n�y th� con sider n�y n�
+1:57:50 c� rất l� nhiều c�ng cụ. Như một trong những c�i c�ng cụ m� m�nh d�ng nhiều
+1:57:53 nhất � th� n� li�n quan tới c�i việc l� v� dụ như m�nh đang
+1:58:00 v� dụ như bấm đại đi v� c�i b�i n�y.
+1:58:05 Ok c�c bạn ha. Đ� th� c�c bạn c� thể sử dụng c�i con m�nh kiếm c�i đoạn n�o d�i
+1:58:11 d�i x�u nha. Sao ki ng gắn ngắn kh�ng vậy?
+1:58:15 Tới đạn n�y đi. V� dụ như c�c bạn phải dịch đạn n�y hoặc l� c�c bạn dịch c�i
+1:58:18 c�u c�i trang n�y cũng được. N� sẽ c� c�i c�i treo ở đ�y n� c�c bạn. Ờ đ�y do
+1:58:23 bữa m�nh cấu h�nh dịch bằng lot 4 � cho n� ch�nh x�c về mấy c�i code � th� n� sẽ
+1:58:28 hơi n� hơi l�u chứ b�nh thường dịch nhanh lắm. Đ�y th� đ� n� sẽ giữ c�i c�u
+1:58:34 gốc v� n� sẽ dịch c�i n�y ra. Ủa c�i n�y phải lớp 4 ta. Dịch hơi dịch hơi lạ.
+1:58:42 Đ� th� c�c bạn c� thể l� d�ng những c�i attention dạng n�y l� một v� summarize
+1:58:47 cũng được hoặc l� ờ tạo slide lu�n n�. Đ� web to slide n�.
+1:58:53 Rồi x�y c�i page n�y. Hoặc l� nếu c�c bạn muốn l�m g� đ� th�m � th� c�c bạn
+1:58:57 lại mở n�y ra. Để m�nh v� c�i chat đi. Đ�y n�. Đ� n� sẽ hiện
+1:59:04 c�i n�y l�n cho c�c bạn muốn l�m g� c�c bạn l�m ha. Đ� c�c bạn c� thể cấu h�nh
+1:59:08 đ�y cũng thế th�i. C� thể l� tạo ảnh hay l� thậm ch� con n�y n� tạo ảnh bằng c�i
+1:59:12 n�y lu�n n� c�c bạn. Nano � th� một trong những c�i con tạo ảnh m� m�nh thấy
+1:59:19 ngon nhất hiện tại lu�n � l� con n�y n� m� free nữa. Ok ha. Th� từ đ� c�c bạn c�
+1:59:24 thể l� d�ng n� cho c�c c�ng việc h�ng ng�y th�
+1:59:29 m�nh x�i con n�y cho những c�i việc m� li�n quan tới tại n� n� l� một c�i
+1:59:33 attention m� th� x�i n� ok. V� một trong những c�i m� m�nh nghĩ l� ok nhất �
+1:59:39 ch�nh l� coi video tr�n YouTube. Th� để m�nh mở đại g� đ� để m�nh th� nếu như
+1:59:49 c�c bạn th�ch n� th� c�c bạn c� thể l� x�i cũng được. M�nh đang kh�ng c� login
+1:59:53 đ�ng kh�ng ta? Đang ở đ�u vậy? Ờ well
+2:00:01 chết l� qu�n c�i chữ well sao rồi kh�ng phải c�i chữ n�y th�i. G� đại chữ
+2:00:09 đi hả c�c bạn ha. Ok.
+2:00:14 V� dụ như clip n�y đi ha. M�nh th� n� sẽ c� c�i n�y. N� sẽ c� c�i
+2:00:22 c� một c�i chức năng m� n� d�t n� n� t�nh đ�y lu�n để m� dịch. Tức l� n� sẽ
+2:00:26 d�ng dịch cho n�n n� sẽ rất l� rất l� ok c�c bạn. L� một. C�i thứ hai � l� nếu
+2:00:33 như c�i clip n�y d�i qu� được kh�ng ạ? Nếu như m� c�i clip c�i clip ủa đang c�
+2:00:38 quảng c�o hả? Ờ chữ hiện clip. Nếu m� clip d�i qu� th� n� c� một c�i chức năng
+2:00:43 l� short t�nh clip lại. Tức l� n� sẽ n� đi
+2:00:51 c�i tạo clip ngắn hơn. C�n ủa n� nằm ở đ�u ta? C�i giao diện n�y n� hơi
+2:00:57 n� hơi phiền. Ủ mở c�i full base l�n kiếm n� để cho n�
+2:01:03 nhanh. C�i n�y l� l�c x�i tr�n � tool l�c x�i th�i. C�n b�nh thường m�nh sẽ v�
+2:01:07 đ�y. Trời ơi c�i n�y chắc m�. Tool đ�u rồi?
+2:01:15 N� c� một c�i chức năng l� lip ngẫm đ�u trời. Đ�y c�i đ�y l� c�i IIER � th� c�i
+2:01:23 chức năng n�y n� kh� l� khủng khiếp. C�c bạn quăng m�nh h�m trước m�nh c� thử
+2:01:27 m�nh quăng một c�i link đại th�i l� Seven Design button kh� l� d�i clip g�c
+2:01:31 d�i đ� c�c bạn nhưng m� n� n� t�m lại khoảng 2 ph�t rồi clip n�y như 30 ph�t
+2:01:36 hay 2 ph�t g� đ� t�m lại c�n nhi�u đ�y th�i th� đ�y l� chức năng kh� l� vui
+2:01:40 kiểu kiểu l� muốn coi clip � nhưng m� thấy clip d�i qu� l� đi đi tống tắt c�c
+2:01:45 bạn ok ha đ� th� cũng c� một v�i thứ m� m�nh cũng hay d�ng để m�nh học th�i
+2:01:53 rồi ok c�c bạn ha v� đương nhi�n rồi Rồi nếu m� code th� m�nh vẫn x�i với những
+2:01:56 c�i c�ng cụ code b�nh thường th�i chứ m�nh kh�ng c� x�i mấy c�i con đ� để để
+2:02:00 code nha. Tại m�nh muốn n� c� c�i c�i kh�ng gian editor để code th�i. Rồi ok
+2:02:05 kh�ng ạ? Em thấy anh kh�ng c� hay x�i hay giới
+2:02:10 thiệu về chest GBT. Ờ thật ra th� c� chứ l� kh�ng. Nhưng m�
+2:02:16 xui l� đợt trước m�nh đ� cancel sub c�i c�i t�i khoản chat GBT rồi để bữa xong
+2:02:25 m�nh sub lại rồi m�nh demo cho c�c bạn cho. Kh�ng sao đ�u nha. Th� c�i con chat
+2:02:29 CBT n�y � nếu m� c�c bạn x�i ch�nh h�ng tr�n Open AI � th� n� mới mạnh nha. L�c
+2:02:34 đ� mới thực sự ch�nh n� v� n� mạnh hơn nhiều. C�n nếu m� c�c bạn x�i chọn model
+2:02:39 5 tr�n c�i nền tỉnh kh�c � th� m�nh thấy n� kh� l� yếu. Chỉ c� hai c�ch x�i để
+2:02:43 mạnh th�i. Một l� x�i tr�n k�nh chat của n�. Hai l� x�i tr�n trang codex tr�n c�i
+2:02:48 a c�i c�i terminal codex � th� n� ngon hơn nha.
+2:02:53 C�n so s�nh với mấy thằng n�y � th� cũng
+2:03:00 hơi tội cho bọn n�y c�c bạn �. Th� tức l� như vậy n�. C�i con B City � th� n�
+2:03:05 l� một c�i Aent v� n� c� thể chọn được model kh�c nhau trong đ� c� GPT5.
+2:03:11 Con BT n�y c�c bạn d�ng để search ok kh�ng ạ? Để search v� với mức độ ch�nh
+2:03:16 x�c tương đối l� cao hoặc l� tạo t g� đ� th� đ�y l� c�i điểm mạnh nhất của n� ha.
+2:03:23 Cho n�n l� m�nh sẽ kh�ng d�ng con n�y để code. Con cider � th� n� l� attention
+2:03:28 th� n� lại c� một c�i sự tiện lợi kh�c của attention m� những c�i mấy c�i chỗ
+2:03:31 kh�c bị mất c�ng c�c bạn phải đi pass link v� n�y nọ đ�ng kh�ng? Đ�. Rồi chứ
+2:03:37 thật ra c�n c�i độ m� rồi sao ta? Sức mạnh của model � th�
+2:03:43 đương nhi�n rồi l� nếu như m� c�c bạn đang x�i chat GBT ở tr�n c�i nền c�i nền
+2:03:49 tảng chat của ch�nh n� đấy th� c�c bạn c� thể d�ng
+2:03:54 để gen ảnh để chat với n� hoặc l� c�i n� vẫn giống như con B City v�
+2:04:02 c� thể l� tổng hợp nhưng m� n� kh�ng được c�i UX cũng như l� c�i mức độ như
+2:04:07 l� của B CD c� tức l� như vậy n� Nếu như m� c�c bạn chọn
+2:04:17 v� dụ như b�y giờ c�c bạn chọn con con đ�y đi con GPT5 ok kh�ng ạ? Đ� v� c�c
+2:04:23 bạn x�i tr�n nền của B CD � th� n� cũng sẽ kh�c so với khi m� c�c bạn đang chọn
+2:04:29 con GPT5 Thinking ở tr�n nền của Open AI. C�i mức độ kh�c l� do c�i con BT �
+2:04:36 n� được thiết kế để n� chuy�n cho c�i phần search v� tổng hợp th�ng tin tr�n
+2:04:40 search. Ok kh�ng ạ? C�n c�i con GBT open AI tr�n c�i con chat app th� � c�i
+2:04:48 của n� đ� th� n� l� một c�i con được thiết kế cho tất cả c�c nhiệm vụ chung
+2:04:52 chung. C� nghĩa l� c�i g� n� cũng l�m được hết. Cho n�n l� n� c� thể l�m được
+2:04:57 gọi l� từ trung b�nh cho tới ổn ở mọi thể loại TAS.
+2:05:02 Nhưng m� ri�ng c�i phần search th� m�nh lại kh�ng thấy n� ngang được, n� bằng
+2:05:06 được với con city n�y. Ok kh�ng c�c bạn? Đ� th� đ� l� c�i phần m� c� nh�n m�nh
+2:05:13 trải nghiệm l� m�nh thấy như thế. Nhưng m� n� sẽ c� một số c�i đặc t�nh ri�ng m�
+2:05:17 n� vượt qua được mấy con n�y. V� dụ như c�i gen ảnh tại v� c�c bạn kh�ng thể n�o
+2:05:20 m� x�i parity để gen ảnh theo kiểu của thằng
+2:05:25 HPT được. Ok tại v� n� kh�ng c� c�i đ� c� thể n� vẫn gen ảnh g� n� sẽ đang gọi
+2:05:30 một c�i con n�o đ� n� gen th�i chứ n� kh�ng c� trực tiếp như l� c�i con chatt
+2:05:34 ha. Rồi th� đ� c�i phần so s�nh nhanh cho c�c bạn. Đấy th�
+2:05:39 khi m� c�c bạn x�i AI � c�c bạn chỉ cần nắm được c�i điểm mấu chốt th�i l�
+2:05:44 prompting. V� c�c bạn hiểu l� mấy con n�y n� n� c� một số c�i ưu thế g� th�i
+2:05:49 l� xong rồi. Th� c�c bạn kh�ng cần phải đi đi foro theo theo thị trường nữa. B�y
+2:05:54 giờ h�m nay n� ra c�i n�y h�m sắ c�i ra c�i kệ n�. Model cũng giống vậy th�i.
+2:05:59 Thật ra model n� cũng đang gặp tới một c�i điểm gọi l� giới hạn rồi. Th� b�y
+2:06:04 giờ tụi n� đang cũng xem xem như nhau th�i. C�c bạn cũng kh�ng thấy được c�i
+2:06:08 sự kh�c biệt nhiều đ�u. Nhưng m� ch�nh c�i c�ch m� ch�ng ta prom v� �, ch�nh
+2:06:11 c�i c�ch ch�ng ta prom v� v� ch�ng ta sử dụng n� th� n� mới l� c�i thứ quyết định
+2:06:15 l� c�i c�i model đ� mất mớ c� hiệu quả hay
+2:06:20 kh�ng với ch�ng ta. V� bản th�n c�c bạn phải x�i để so s�nh. Th� c� thể l� với
+2:06:24 c�i t�c vụ của c�c bạn � th� c�i con model n�y n� lại ngon hơn c�i con model
+2:06:29 kh�c th� c�i l� do c�i đặc th�. Ok kh�ng ạ? Thậm ch� c�c bạn code c� thể l� code
+2:06:34 Java Cap th� kh�c sắt th� n� cũng kh�c �. Đ� th� cho n�n c�c bạn cần phải trải
+2:06:38 nghiệm. Ok ha. Tương tự với mấy con ai code th�i. Đ� th� từ đ� để đỡ ngồi cứ
+2:06:47 phải lăn tăng l� a n� ra c�i g� mất c�ng c�c bạn phải bỏ tiền ra mua c�i đ� th�
+2:06:53 n� thốn lắm c�c bạn ạ. Rồi ok th� đ� l� buổi ng�y h�m nay. N�i
+2:06:59 chung th� chia sẻ c�c bạn th�m một �t thứ v� c�i quan trọng nhất l� về c�i
+2:07:04 c�ch hoạt động của model nh�. Hiện c�c provider như Open AI, Google
+2:07:10 hay Antopic yếu tố n�o l�m n�n điểm kh�c biệt trong c�c model họ releasing như
+2:07:16 m�nh mới n�i xong th� mỗi một �ng th� sẽ c� một c�i chiến lược ph�t triển focus.
+2:07:23 Thường th� họ sẽ kh�ng c�n đi theo chiều rộng như hồi xưa m� họ đi theo chiều
+2:07:27 s�u. V� dụ như con Anthopic th� c�c bạn cũng biết rồi, model của
+2:07:33 Anthopic l� model chuy�n code từ đ� tới giờ.
+2:07:39 Model của Open AI l� model c� phần n� hơi general, c� nghĩa l� n� sẽ l�m c�i
+2:07:45 g� cũng được hết. V� n� c� một số c�i ti�u điểm như l� tạo h�nh c�c kiểu ấy.
+2:07:50 Th� của b�n Open AI gần đ�y th� họ muốn chuyển qua lĩnh vực code nhưng m� cũng
+2:07:55 chưa thể bằng được với Ansopic ha. Ờ model của Google th� đặc t�nh của n� l�
+2:08:01 c� một c�i contact rất l� rộng l� 1 triệu token. V� c�i sự kiểm so�t tr�n
+2:08:07 contex c�i chuyện n�y mấy buổi sau m�nh sẽ n�i c�c bạn l� c�i gọi l� v� dụ như
+2:08:12 kh�ng phải c�i model n�o m� 1 triệu n� cũng x�i tốt hết trơn �. M� ri�ng c�i
+2:08:15 con Zemine 2.5 5 Pro � th� n� lại kiểm so�t được khi m� contact n� l�n tới 800k
+2:08:21 hoặc l� 500k th� n� vẫn x� tốt chứ bả như mấy thằng kia l� l�n contact cao qu�
+2:08:25 n� bắt đầu ng�o ra rồi tức l� n� kh�ng xử l� được c�c bạn n� bắt đầu kh�ng hiểu
+2:08:29 bị nhầm lẫn hoặc l� ảo gi�c ở trong đ� ok ha th� thật ra mấy c�i n�y c�c bạn c�
+2:08:36 thể trải nghiệm hoặc l� bỏ tiền trải nghiệm hoặc l� nh�n l�c tụi n� đang c�n
+2:08:40 free. Con Google Semin CLI � th� n� đang c�n free th� c�c bạn cứ thử. Mỗi khi m�
+2:08:49 n� ra model th� n� sẽ hay cho free một tuần lắm. Th� cứ thế m� c�c bạn
+2:08:55 x�i th�i. Rồi c�c bạn x�i thử l� c�c bạn cũng sẽ nhận ra sự kh�c biệt. � nhưng m�
+2:09:00 khi m� x�i th� c�c bạn cứ lưu � v� c�i buổi ng�y h�m nay. H�m nay ch�ng ta chỉ
+2:09:03 mới học tới prompting th�i, chưa n�i g� tới context đồ n�y nọ ha.
+2:09:08 Rồi được kh�ng ạ? Như vậy th� chắc l� mọi người cũng cũng hiểu rồi đ�ng kh�ng?
+2:09:14 Cho m�nh xin lại c�i reaction confirm nha.
+2:09:22 Ok v� m�nh xin được kết th�c buổi h�m nay tại đ�y v� m�nh sẽ gặp lại c�c bạn
+2:09:28 v�o thứ hai tuần sau v� ch�c c�c bạn ngủ ngon v�o cuối tuần vui vẻ nha.
