@@ -26,10 +26,6 @@ Bài đi theo hai giai đoạn. Ở giai đoạn đầu, các bạn tự viết 
 
 ## Mục tiêu
 
-![Learning objectives và roadmap của notebook Project 3](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/01-02m24s.jpg)
-
-*Mục tiêu học và lộ trình 6 phần của notebook `ask_the_web_agent.ipynb`.*
-
 Sau bài này các bạn sẽ:
 
 - Hiểu vì sao tool calling hữu ích và LLM "gọi" một tool bên ngoài như thế nào.
@@ -38,13 +34,11 @@ Sau bài này các bạn sẽ:
 - Dùng **LangChain** để có sẵn function calling cùng ReAct reasoning, memory, multi-step planning.
 - Kết hợp LLM với tool tìm kiếm web để làm một ask-the-web agent đơn giản, có giao diện web.
 
-Lộ trình của notebook gồm 6 phần: chuẩn bị môi trường; viết tool đơn giản và nối với LLM; chuẩn hoá tool calling bằng `to_schema`; dùng LangChain để bổ sung tool cho LLM; xây agent tìm kiếm web kiểu Perplexity; và (tuỳ chọn) backend, frontend tối giản. Trong bài này, các phần đó được chia nhỏ thành 9 bước.
+Lộ trình của notebook `ask_the_web_agent.ipynb` gồm 6 phần: chuẩn bị môi trường; viết tool đơn giản và nối với LLM; chuẩn hoá tool calling bằng `to_schema`; dùng LangChain để bổ sung tool cho LLM; xây agent tìm kiếm web kiểu Perplexity; và (tuỳ chọn) backend, frontend tối giản. Trong bài này, các phần đó được chia nhỏ thành 9 bước.
 
 ## Chuẩn bị
 
 ### File `environment.yml`
-
-![environment.yml của Project 3](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/02-03m36s.jpg)
 
 ```yaml
 name: web_agent
@@ -73,8 +67,6 @@ Hai điều cần để ý:
 
 ### Tạo môi trường conda và cài model qua Ollama
 
-![Lệnh tạo môi trường conda và cài model qua Ollama](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/03-04m00s.jpg)
-
 ```bash
 # Tạo và kích hoạt môi trường conda
 conda env create -f environment.yml && conda activate web_agent
@@ -92,13 +84,11 @@ ollama list           # xem các model đã pull
 ollama pull gemma3:1b
 ```
 
-Sau đó chọn kernel `web_agent` trong VS Code (hoặc Jupyter). Project tiếp tục dùng **Ollama** vì nó rất tiện cho prototype; xem lại phần Ollama và vLLM ở [Project 2](05-xay-dung-chatbot-cham-soc-khach-hang-rag.md). Notebook gợi ý bắt đầu với `gemma3:1b`, rồi thử thêm `mistral:7b`, `phi3:mini`, `llama3.2:1b` để so sánh.
+Sau đó chọn kernel `web_agent` trong VS Code (hoặc Jupyter). Project tiếp tục dùng **Ollama** vì nó rất tiện cho prototype; xem lại phần Ollama và vLLM ở [Project 2](05-xay-dung-chatbot-cham-soc-khach-hang-rag.md). `ollama pull` tải model về máy để chạy cục bộ, không cần gọi API. Notebook gợi ý bắt đầu với `gemma3:1b` vì nó nhẹ và chạy được trên hầu hết các máy, rồi thử thêm `mistral:7b`, `phi3:mini`, `llama3.2:1b` để so sánh.
 
 > **Mẹo:** Gemma3 1B sẽ **không** chạy tốt ở các bước sau, và đó là một phần của bài học. Hãy bắt đầu với nó, quan sát nó hỏng ở đâu, rồi mới đổi sang model lớn hơn. Các bạn nên pull sẵn `llama3.2:3b`, `llama2:7b` và `gemma3` (bản `latest`) để so sánh.
 
 ## Tool calling hoạt động thế nào
-
-![Phần Tool Calling của notebook và 4 bước thực hiện](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/04-07m04s.jpg)
 
 LLM trả lời câu hỏi giỏi nhưng không tự truy cập được dữ liệu bên ngoài như kết quả web, API hay phép tính. Tool calling lấp khoảng trống đó: ta mô tả giao diện của từng tool trong prompt (tool làm gì, nhận tham số nào). Khi model thấy cần tool, nó sinh ra output có cấu trúc, ví dụ `TOOL_CALL: {"name": "get_current_weather", "args": {"city": "San Francisco"}}`. Code của ta phát hiện output này, chạy hàm tương ứng và đưa kết quả lại cho LLM để hội thoại tiếp tục.
 
@@ -117,9 +107,9 @@ Tool calling tự viết đi qua 4 bước, tương ứng Bước 1 đến Bư�
 
 Với tool thời tiết, các bạn có hai lựa chọn: gọi một weather API thật (ví dụ OpenWeatherMap; nhiều API cần kinh độ, vĩ độ), hoặc viết một hàm giả trả về câu cố định. Ở đây ta chọn cách thứ hai cho đơn giản, vì mục tiêu là hiểu cơ chế tool calling chứ không phải tích hợp API.
 
-![Hàm get_current_weather đầu tiên trong notebook](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/05-09m12s.jpg)
-
 ```python
+# Yêu cầu: hàm tên get_current_weather, nhận city và unit (mặc định "celsius"),
+# trả về một câu ngắn mô tả thời tiết.
 def get_current_weather(city, unit="celsius"):
     return f"It is 23 {unit[0].upper()} and sunny in {city}"
 
@@ -131,9 +121,8 @@ get_current_weather("San Diego")
 
 ## Bước 2: Viết system prompt và mô tả tool
 
-![SYSTEM_PROMPT, TOOLS_SPEC và USER_QUESTION](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/06-13m12s.jpg)
-
 ```python
+# Thử nghiệm với các system prompt và user prompt khác nhau
 SYSTEM_PROMPT = (
     "You are an assistant that can call tools. "
     "When the user asks something requiring fresh data, respond **only** with a JSON like: "
@@ -160,13 +149,13 @@ USER_QUESTION = "What is the weather in San Diego today?"
 
 Ollama có endpoint tương thích OpenAI, nên các bạn dùng luôn client của thư viện `openai`, chỉ cần trỏ `base_url` vào server Ollama:
 
-![Tạo OpenAI client trỏ vào server Ollama](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/07-13m36s.jpg)
-
 ```python
 from openai import OpenAI
 
 client = OpenAI(api_key="ollama", base_url="http://localhost:11434/v1")
 
+# Gửi SYSTEM_PROMPT + USER_QUESTION cho model rồi in response thô
+# Tham khảo: https://platform.openai.com/docs/api-reference/chat/create
 MODEL = "gemma3:1b"
 
 response = client.chat.completions.create(
@@ -186,19 +175,16 @@ print("\n Model output:\n", raw)
 - `response` là một object `ChatCompletion`. Nội dung thật nằm ở `response.choices[0].message.content`.
 - Mỗi lần gọi mất khoảng 1–3 giây. Terminal chạy `ollama serve` sẽ hiện request với mã 200.
 
-![Gemma3 1B trả về đúng định dạng TOOL_CALL](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/08-18m48s.jpg)
-
-Kết quả mong đợi:
+Kết quả Gemma3 1B trả về:
 
 ```text
+Model output:
 TOOL_CALL:{"name": "get_current_weather", "args": { "city": "San Diego", "unit": "celsius" }}
 ```
 
 Với LLM đây chỉ là một chuỗi token, nhưng model đã nhận ra cần tool nào, theo đúng định dạng, đúng thành phố. Các bạn có thể đổi câu hỏi sang Boston, rồi "What is the weather in Boston today in Fahrenheit?": Gemma3 1B vẫn làm đúng. Với ví dụ một tool đơn giản như thế này, model 1B là đủ.
 
 ## Bước 4: Parse output và gọi tool
-
-![Parse TOOL_CALL bằng regex rồi gọi hàm](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/09-26m00s.jpg)
 
 ```python
 import re, json
@@ -215,6 +201,7 @@ if match:
 else:
     print("No tool call detected!")
 result
+# Với câu hỏi "What is the weather in Boston today in Fahrenheit?":
 # 'It is 23 F and sunny in Boston'
 ```
 
@@ -235,13 +222,13 @@ result
 def get_current_weather(city: str, unit: str = "celsius"):
     "Getting the curernt weather for a given city."
     return f"It is 23 {unit[0].upper()} and sunny in {city}"
+
+get_current_weather("San Diego")   # 'It is 23 C and sunny in San Diego'
 ```
 
 *Lưu ý:* docstring có lỗi gõ "curernt". Nó được giữ nguyên để khớp với output schema bên dưới.
 
 ### Viết hàm `to_schema`
-
-![Hàm to_schema dùng inspect để đọc signature](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/10-35m52s.jpg)
 
 ```python
 from pprint import pprint
@@ -271,13 +258,15 @@ tool_schema = to_schema(get_current_weather)
 pprint(tool_schema)
 ```
 
-![Output của to_schema cho get_current_weather](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/11-38m24s.jpg)
+Kết quả:
 
-```python
+```text
 {'description': 'Getting the curernt weather for a given city.',
  'name': 'get_current_weather',
- 'parameters': {'properties': {'city': {'description': 'Argument city', 'type': 'string'},
-                               'unit': {'description': 'Argument unit', 'type': 'string'}},
+ 'parameters': {'properties': {'city': {'description': 'Argument city',
+                                        'type': 'string'},
+                               'unit': {'description': 'Argument unit',
+                                        'type': 'string'}},
                 'required': ['city'],
                 'type': 'object'}}
 ```
@@ -293,8 +282,6 @@ pprint(tool_schema)
 
 ### Gửi schema cho model
 
-![messages với tool schema dạng JSON](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/12-38m08s.jpg)
-
 ```python
 functions = [get_current_weather]          # thêm bao nhiêu hàm cũng được
 tool_schema = []
@@ -306,9 +293,18 @@ messages = [
     {"role": "system", "content": json.dumps(tool_schema)},
     {"role": "user", "content": "How is the weather in Seattle?"},
 ]
+messages
 ```
 
-Tool schema là một **list** vì thực tế có nhiều tool. Vòng lặp duyệt qua các hàm, gọi `to_schema` cho từng hàm và gom vào list, rồi `json.dumps` thành chuỗi để đưa vào system message.
+Tool schema là một **list** vì thực tế có nhiều tool. Vòng lặp duyệt qua các hàm, gọi `to_schema` cho từng hàm và gom vào list, rồi `json.dumps` thành chuỗi để đưa vào system message. Khi in `messages` ra, các bạn sẽ thấy schema giờ chỉ là một chuỗi JSON nằm trong system message thứ hai:
+
+```text
+[{'role': 'system',
+  'content': 'You are an assistant that can call tools. When the user asks something requiring fresh data, respond **only** with a JS...
+ {'role': 'system',
+  'content': '[{"name": "get_current_weather", "description": "Getting the curernt weather for a given city.", "parameters": {"type": ...
+ {'role': 'user', 'content': 'How is the weather in Seattle?'}]
+```
 
 ### So sánh các model
 
@@ -334,7 +330,13 @@ print(raw2.choices[0].message.content)
 | `llama3.2:3b` | Is Boston warmer today or Seattle? | Sinh ra **hai** tool call (Boston và Seattle), `unit` vẫn chưa chuẩn. |
 | `llama2:7b` | Is Boston warmer today or Seattle? | Quay về định dạng cũ, sai. |
 
-![Llama 3.2 3B sinh hai TOOL_CALL cho câu hỏi so sánh](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/13-45m52s.jpg)
+Với câu hỏi so sánh (đổi nội dung user message thành `"Is Boston warmer today or Seattle?"`), Llama 3.2 3B trả về hai tool call trên cùng một dòng:
+
+```text
+TOOL_CALL:{"name": "get_current_weather", "args": {"city": "Boston", "unit": "F"}}; TOOL_CALL:{"name": "get_current_weather", "args": ...
+```
+
+`"unit": "F"` là lý do bảng ghi `unit` chưa chuẩn: tool spec chỉ chấp nhận `"celsius"` hoặc `"fahrenheit"`.
 
 Gemma3 1B hỏng vì model chỉ có 1 tỷ tham số và không được huấn luyện cho tool calling, nên dễ rối khi prompt có schema phức tạp hơn và sinh output không parse được. Thêm hàm thì còn hỏng nhiều hơn.
 
@@ -342,9 +344,7 @@ Bài học ở đây: **số tham số rất quan trọng**. Thực tế hiếm 
 
 ## Bước 6: Khép vòng lặp agent
 
-Đến đây các bạn mới có tool call. Một agent còn phải parse nó, chạy hàm, **đưa output trở lại LLM** (thêm vào context), rồi để LLM sinh tiếp. Với câu hỏi Boston/Seattle, sau khi có hai kết quả thì gửi lại để LLM trả lời bên nào ấm hơn. Phần parse các bạn đã có ở Bước 4; phần còn lại chỉ là một vòng lặp:
-
-![Pseudocode vòng lặp agent](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/14-93m12s.jpg)
+Đến đây các bạn mới có tool call. Một agent còn phải parse nó, chạy hàm, **đưa output trở lại LLM** (thêm vào context), rồi để LLM sinh tiếp. Với câu hỏi Boston/Seattle, sau khi có hai kết quả thì gửi lại để LLM trả lời bên nào ấm hơn. Phần parse các bạn đã có ở Bước 4; phần còn lại chỉ là một vòng lặp (dạng pseudocode):
 
 ```python
 # for i in range(K):
@@ -381,17 +381,21 @@ Giờ chuyển sang LangChain. Các bạn không cần tự dựng `TOOLS_SPEC`,
 
 ### Đăng ký tool bằng `@tool`
 
-![get_current_weather đã có type hint và docstring](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/15-50m00s.jpg)
-
 Cách đơn giản nhất để đăng ký một hàm làm tool: import `tool` từ `langchain.tools` và đặt decorator `@tool` trước hàm. LangChain sẽ thêm hàm vào danh sách tool, trích các thông tin cần thiết (tên, docstring, tham số) và đưa vào tool schema, đúng việc `to_schema` đã làm ở Bước 5.
 
-Có một ràng buộc quan trọng: kiểu agent dùng ở đây mong mỗi tool nhận **đúng một tham số**, trong khi `get_current_weather` có hai (`city` và `unit`). Đặt `@tool` thẳng lên nó sẽ lỗi.
+Có một ràng buộc quan trọng: kiểu agent dùng ở đây mong mỗi tool nhận **đúng một tham số**, trong khi `get_current_weather` có hai (`city` và `unit`). Đặt `@tool` thẳng lên nó sẽ lỗi:
 
-![Đặt @tool trực tiếp lên hàm hai tham số](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/16-57m28s.jpg)
+```python
+from langchain.tools import tool
+
+# Cách này lỗi khi tạo agent ở bước sau: agent mong tool chỉ nhận một tham số
+@tool
+def get_current_weather(city: str, unit: str = "celsius") -> str:
+    """Return the current weather as a human-readable sentence."""
+    return f"It is 23°{unit[0].upper()} and sunny in {city}."
+```
 
 Cách giải là viết một **hàm bọc** `get_weather(city)` chỉ nhận một tham số, gọi `get_current_weather(city)` với `unit` mặc định, và đăng ký hàm bọc làm tool. Hàm bọc phải có docstring (LangChain bắt buộc); hàm bên trong không đăng ký làm tool thì không cần, vì LangChain chỉ nhìn thấy `get_weather`.
-
-![Hàm bọc get_weather được đăng ký bằng @tool](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/23-102m08s.jpg)
 
 ```python
 from langchain.tools import tool
@@ -416,8 +420,6 @@ def get_weather(city: str) -> str:
 - `SELF_ASK_WITH_SEARCH`: tách câu hỏi phức tạp thành các câu hỏi đơn giản rồi dùng search.
 
 Các API này đã được đánh dấu deprecated. Từ LangChain 1.0 (tháng 10/2025), API được khuyến nghị là `create_agent` trong `langchain.agents`; `create_react_agent` của LangGraph cũng đã bị deprecated. Chữ ký khác nhưng bên dưới vẫn là cùng một cơ chế, kiến thức không đổi.
-
-![Agent ReAct với ChatOllama và ZERO_SHOT_REACT_DESCRIPTION](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/18-60m24s.jpg)
 
 ```python
 from langchain_community.chat_models import ChatOllama
@@ -447,16 +449,38 @@ Nếu in `agent` ra, các bạn sẽ thấy một object `AgentExecutor` với *
 
 Nếu các bạn chạy cell trên với các model khác nhau, kết quả sẽ như sau:
 
-![Lỗi output parsing với Gemma3 1B](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/19-60m56s.jpg)
-
 - **`gemma3:1b`:** `ValueError: An output parsing error occurred`. Output của model không theo đúng định dạng mà parser của LangChain (`MRKLOutputParser`) cần.
 - **`llama3.2:3b`:** tiến bộ hơn. Model nghĩ đúng hướng, nhưng viết action thành `get_weather(city: "Seattle")` thay vì tên tool rồi `Action Input` riêng. Agent báo "is not a valid tool" và lặp lại.
 - **`llama2:7b`:** cũng không ổn.
 - **`gemma3`** (tag `latest`, bản 4B, khoảng 3.3 GB): chạy được.
 
-![Llama 3.2 3B lặp lại vì action sai định dạng](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/20-63m36s.jpg)
+Với `gemma3:1b`, cuối traceback là thông báo lỗi kèm đúng dòng action mà parser không đọc được:
 
-![Gemma3 bản lớn hoàn thành vòng ReAct](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/21-64m56s.jpg)
+```text
+ValueError: An output parsing error occurred. In order to pass this error back to the agent and have it try again, pass `handle_parsi...
+Action: get_weather(city: 'Seattle')`
+For troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/OUTPUT_PARSING_FAILURE
+```
+
+Với `llama3.2:3b`, agent không lỗi ngay nhưng lặp đi lặp lại cùng một action sai định dạng (model còn tự bịa ra cả dòng `Question:`):
+
+```text
+> Entering new AgentExecutor chain...
+Question: What is the current weather in Seattle?
+Thought: Hmm, let me check. *uses get_weather*
+Action: get_weather(city: "Seattle")
+Action Input: None
+Observation: get_weather(city: "Seattle") is not a valid tool, try one of [get_weather].
+Thought:Question: What is the current weather in Seattle?
+Thought: Hmm, let me check. *uses get_weather*
+Action: get_weather(city: "Seattle")
+Action Input: None
+Observation: get_weather(city: "Seattle") is not a valid tool, try one of [get_weather].
+Thought:
+...
+```
+
+Với `gemma3` bản latest, vòng ReAct chạy trọn vẹn:
 
 ```text
 > Entering new AgentExecutor chain...
@@ -464,10 +488,20 @@ I need to find out the weather in Seattle to determine if I need an umbrella.
 Action: get_weather
 Action Input: city=Seattle
 Observation: It is 23°C and sunny in city=Seattle.
-Thought: I now know the weather in Seattle is sunny, so I don't need an umbrella.
+Thought:I now know the weather in Seattle is sunny, so I don't need an umbrella.
 Final Answer: No, you don't need an umbrella in Seattle today.
+
 > Finished chain.
 ```
+
+`agent.invoke` trả về một dict chứa cả câu hỏi lẫn câu trả lời:
+
+```text
+{'input': 'Do I need an umbrella in Seattle today?',
+ 'output': "No, you don't need an umbrella in Seattle today."}
+```
+
+Để ý `Action Input: city=Seattle`: model truyền nguyên chuỗi `city=Seattle` làm tham số, nên Observation thành "sunny in city=Seattle". Agent vẫn chạy được vì hàm giả không kiểm tra tên thành phố.
 
 Đây chính là ReAct: model sinh **Thought**, rồi **Action**. Lúc đó agent dừng tương tác với LLM, parse action, gửi sang hàm, nhận kết quả. Kết quả được đặt sau `Observation:` và đưa vào context để gửi lại LLM, rồi LLM sinh Thought tiếp theo, cho đến khi có `Final Answer:`.
 
@@ -475,9 +509,23 @@ Mỗi framework đòi một định dạng output nhất định từ LLM. LangC
 
 Nếu các bạn hỏi một câu khó hơn như "Is boston warmer today or bay area?", hãy nhớ rằng hàm luôn trả 23°C, đáp án đúng phải là bằng nhau.
 
-![Agent gọi tool hai lần và kết luận hai nơi bằng nhau](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/22-91m20s.jpg)
-
 Agent sẽ gọi `get_weather` cho Boston, rồi cho Bay Area, và trả lời "They are the same." Đúng.
+
+```text
+> Entering new AgentExecutor chain...
+I need to find out the weather in both Boston and the Bay Area to compare their temperatures.
+Action: get_weather
+Action Input: city=boston
+Observation: It is 23°C and sunny in city=boston.
+Thought:I now know the temperature in Boston. Let's get the weather for the Bay Area.
+Action: get_weather
+Action Input: city=bay area
+Observation: It is 23°C and sunny in city=bay area.
+Thought:Both Boston and the Bay Area have the same temperature today.
+Final Answer: They are the same.
+
+> Finished chain.
+```
 
 > **Mẹo chọn model:** trên trang thư viện của Ollama, chọn bộ lọc **Tools** để chỉ xem các model được huấn luyện cho tool calling (ví dụ Llama 3.1 có bản 8B, 70B, 405B).
 >
@@ -489,12 +537,10 @@ Agent sẽ gọi `get_weather` cho Boston, rồi cho Bay Area, và trả lời "
 
 Nếu tool thật sự cần nhiều tham số, các bạn có thể "lách" giới hạn một tham số bằng cách cho hàm bọc nhận một chuỗi `query` theo định dạng cố định, ví dụ `"Boston, Celsius"`, rồi tự parse trong hàm:
 
-![Hàm bọc nhận một chuỗi query rồi tự parse](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/24-87m20s.jpg)
-
 ```python
 @tool
 def get_weather(query: str) -> str:
-    # parse and extract correct args from query to send to get_current_weather
+    # Parse query để lấy đúng tham số rồi truyền cho get_current_weather
     """Return the current weather as a human-readable sentence."""
     return get_current_weather(city)   # sau khi parse ra city và unit
 ```
@@ -503,13 +549,11 @@ def get_weather(query: str) -> str:
 
 ## Bước 8: Thêm tool tìm kiếm web
 
-![Phần Perplexity-Style Web Search của notebook](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/25-69m12s.jpg)
+Đến giờ tool vẫn là hàm giả. Giờ thêm một tool tìm kiếm web thật (DuckDuckGo), đưa cho agent theo đúng cách tool calling như trước. Agent mạnh hơn hẳn khi tra được thông tin mới trên web thay vì chỉ dựa vào kiến thức có sẵn trong model. Mục tiêu không phải làm giống Perplexity (vốn phức tạp hơn nhiều), mà để thấy thêm web search vào những gì đã có dễ thế nào: người dùng đặt câu hỏi, LLM quyết định tìm gì, agent thực hiện việc tìm và đưa kết quả vào khung ReAct, lặp lại cho đến khi LLM đủ tự tin để trả lời.
 
-Đến giờ tool vẫn là hàm giả. Giờ thêm một tool tìm kiếm web thật. Mục tiêu không phải làm giống Perplexity (vốn phức tạp hơn nhiều), mà để thấy thêm web search vào những gì đã có dễ thế nào: người dùng đặt câu hỏi, LLM quyết định tìm gì, agent thực hiện việc tìm và đưa kết quả vào khung ReAct, lặp lại cho đến khi LLM đủ tự tin để trả lời.
+Notebook dẫn link ví dụ tới trang PyPI của `duckduckgo-search` (https://pypi.org/project/duckduckgo-search/). Đó là tên cũ của thư viện; môi trường của project giờ dùng `ddgs`.
 
 ### Tool `web_search` dùng DDGS
-
-![search_web dùng DDGS và hàm bọc web_search](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/26-131m36s.jpg)
 
 ```python
 from ddgs import DDGS
@@ -520,7 +564,7 @@ def search_web(query: str, max_results: int = 10) -> str:
     result = []
     with DDGS() as ddgs:
         for r in ddgs.text(query, max_results=max_results):
-            result.append(f"- {r['title']} - {r['href']}")
+            result.append(f"- {r['title']} — {r['href']}")
     return "\n".join(result)
 
 @tool
@@ -533,8 +577,6 @@ def web_search(query: str) -> str:
 - `search_web` có hai tham số, nên lại cần một hàm bọc `web_search` nhận một tham số để đăng ký với LangChain, giống `get_weather` ở Bước 7.
 
 ### Agent tìm kiếm web
-
-![Khởi tạo agent với tool web_search](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/27-171m12s.jpg)
 
 ```python
 from langchain.agents import initialize_agent, AgentType
@@ -554,13 +596,40 @@ agent.invoke({"input": "Is boston warmer today or bay area?"})
 - Lần này agent **chỉ** có `web_search`, không có `get_weather`.
 - **Temperature:** với hệ thống dựa vào dữ kiện (lấy kết quả tìm kiếm thật rồi trả lời), hãy để thấp cho chắc chắn. Với brainstorm hay viết sáng tạo, các bạn có thể thử cao hơn, nhưng phải chấp nhận output bất thường.
 
-![Vòng ReAct với kết quả tìm kiếm thật](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/28-168m08s.jpg)
+Agent sẽ tìm "current temperature boston", nhận 10 kết quả (AccuWeather, Weather Underground, National Weather Service…) làm Observation, rồi nghĩ: "I now have the current temperature for Boston from multiple sources. I need to find the current temperature for the Bay Area." Nó tìm tiếp "current temperature bay area", rồi đưa ra kết luận kiểu "Boston (around 78°F) and San Francisco (around 68°F)", **Final Answer: Boston is warmer today.** Kết quả tìm kiếm thật thay đổi theo thời điểm chạy, nên output của các bạn sẽ khác. Trong buổi học, output như sau (các URL dài được cắt bớt):
 
-Agent sẽ tìm "current temperature boston", nhận 10 kết quả (AccuWeather, Weather Underground, National Weather Service…) làm Observation, rồi nghĩ: "I now have the current temperature for Boston from multiple sources. I need to find the current temperature for the Bay Area." Nó tìm tiếp "current temperature bay area", rồi đưa ra kết luận kiểu "Boston (around 78°F) and San Francisco (around 68°F)", **Final Answer: Boston is warmer today.**
+```text
+> Entering new AgentExecutor chain...
+I need to find out the current temperatures in Boston and the Bay Area to determine which location is warmer.
+Action: web_search
+Action Input: "current temperature boston"
+Observation: - Boston, MA Current Weather | AccuWeather — https://www.accuweather.com/en/us/boston/02108/current-weather/348735
+- Boston, MA Weather Conditions | Weather Underground — https://www.wunderground.com/weather/us/ma/boston
+- Weather for Boston, Massachusetts, USA — https://www.timeanddate.com/weather/usa/boston
+- Weather Forecast and Conditions for Boston, Massachusetts ... — https://weather.com/weather/today/l/Boston+Massachusetts?...
+- 7-Day Forecast 42.36N 71.07W - National Weather ServiceBoston, MA Weather Conditions | Weather UndergroundWeather for Boston, ...
+- Boston, Massachusetts | Current Weather Forecasts, Live Radar ... — https://www.weatherbug.com/weather-forecast/now/boston-ma-...
+- Weather today - Boston, MA — https://www.weather-atlas.com/en/massachusetts-usa/boston
+- 10-Day Weather Forecast for Boston, Massachusetts - The Weather Channel | weather.com — https://weather.com/weather/tenday/l/...
+- Boston, MA weather forecast - NBC10 Boston — https://www.nbcboston.com/weather/
+- Weather Forecast and Conditions for Faneuil Hall, Boston, Massachusetts - The Weather Channel | Weather.com — https://weather.com/...
+Thought:I now have the current temperature for Boston from multiple sources. I need to find the current temperature for the Bay Area.
+Action: web_search
+Action Input: "current temperature bay area"
+Observation: - Past Weather in San Francisco BayArea, California, USA... — https://www.timeanddate.com/weather/@10630414/historic...
+- bay.weatherstem.com — https://bay.weatherstem.com/
+- Maps show how the BayArea has been unusually cold this summer — https://www.sfchronicle.com/weather/article/temperature-bay-area-...
+- Roller coaster temps come to the BayArea weather forecast — https://www.sfgate.com/weather/article/humidity-rain-bay-area-...
+- Bayareatemperature map - Map of bayareatemperature (California... — https://maps-san-francisco.com/bay-area-temperature-map
+- World Water Temperature & from Global Sea Temperatures — https://www.seatemperature.org/
+...
+Thought:I now have the current temperature for Boston (around 78°F) and San Francisco (around 68°F).
+Final Answer: Boston is warmer today.
+```
 
 ### Vì sao kết quả chưa đáng tin: context engineering
 
-Nếu các bạn đối chiếu, nhiệt độ thực tế ở Boston có thể khác xa (ví dụ thực tế chỉ khoảng 57°F trong khi câu trả lời nói 78°F). Con số trong câu trả lời vì vậy không đáng tin, dù kết luận cuối có thể đúng hay sai tuỳ nguồn. Code không sai: vấn đề là các nguồn tìm được không cung cấp đúng ngữ cảnh. Ví dụ có link là dự báo 7 ngày, trong khi câu hỏi là về hôm nay. Hơn nữa `search_web` chỉ trả tiêu đề và link, nên LLM có rất ít dữ kiện thật để dựa vào.
+Chính mình cũng không chắc kết luận này đúng hay sai, vì câu trả lời chỉ đáng tin bằng các nguồn mà agent tìm được. Các con số 78°F và 68°F vì vậy chưa thể coi là chính xác. Code không sai: vấn đề là các nguồn tìm được không cung cấp đúng ngữ cảnh. Ví dụ có link là dự báo 7 ngày, trong khi câu hỏi là về hôm nay. Hơn nữa `search_web` chỉ trả tiêu đề và link, nên LLM có rất ít dữ kiện thật để dựa vào.
 
 Đây là lý do **context engineering** ngày càng quan trọng. Khác biệt giữa project này và một hệ thống như Perplexity là họ thêm nhiều thành phần để kiểm chứng kết quả có đúng và liên quan không. Model lớn hơn cũng tự nhận ra nguồn nào ít liên quan tốt hơn.
 
@@ -570,11 +639,10 @@ UI luôn để cuối: nó không tốn nhiều thời gian, code không nhằm 
 
 ### Backend `app.py`
 
-![backend/app.py: agent, FastAPI, CORS và endpoint /ask](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/29-81m52s.jpg)
-
 ```python
 agent = initialize_agent(
-    # ... tools, llm
+    tools,
+    llm,
     agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION,
     verbose=True,
 )
@@ -599,14 +667,14 @@ async def ask(req: AskRequest):
     return {"answer": result["output"]}
 ```
 
-- Mọi thứ nằm trong một file `backend/app.py`: hàm `search_web`, tool `web_search`, LLM và agent, giống hệt Bước 8. Đoạn trên chỉ trích phần cuối; `tools` và `llm` truyền vào `initialize_agent` như ở Bước 8. LLM trong file dùng `llama3` bản latest, mạnh hơn.
+- Mọi thứ nằm trong một file `backend/app.py`: hàm `search_web`, tool `web_search`, LLM và agent, giống hệt Bước 8. Đoạn trên chỉ trích phần cuối; `tools = [web_search]` và `llm` được tạo phía trên như ở Bước 8. LLM trong file dùng `llama3` bản latest, mạnh hơn. Nếu file `app.py` các bạn tải về vẫn có dòng `from duckduckgo_search import DDGS` (bản đầu của project dùng thư viện `duckduckgo-search`), hãy đổi thành `from ddgs import DDGS` cho khớp với môi trường đã cài `ddgs`.
 - CORS cho phép frontend ở `http://localhost:5173` gọi sang backend.
 - Endpoint `POST /ask` nhận `{"question": ...}`, chuyển cho `agent.invoke` và trả về `{"answer": ...}` lấy từ `result["output"]`.
 - **FastAPI** rất tiện cho prototype và chạy cục bộ, là một lựa chọn ngoài Streamlit. Có công ty dùng FastAPI cho production, nhưng hãy tự đánh giá theo yêu cầu của hệ thống các bạn.
 
 ### Chạy UI
 
-![Hướng dẫn chạy UI trong notebook](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/30-82m40s.jpg)
+Frontend React gửi câu hỏi của người dùng tới backend FastAPI và hiển thị câu trả lời của agent. Cần ba terminal:
 
 ```bash
 # Terminal 1
@@ -629,9 +697,7 @@ Khi các bạn hỏi "What are the sport events this weekend in Boston?" trên m
 
 ### Hướng mở rộng
 
-![Phần tổng kết của notebook](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/32-83m20s.jpg)
-
-Các bạn đã xây một **web-enabled agent** theo chuỗi tool calling → JSON schema → LangChain ReAct → web search → UI đơn giản. Một số hướng để tự thử tiếp:
+Các bạn đã xây một **web-enabled agent** theo chuỗi tool calling → JSON schema → LangChain ReAct → web search → UI đơn giản. Những kỹ thuật này cũng là nền tảng của nhiều agent và chatbot đang chạy trong production. Một số hướng để tự thử tiếp:
 
 - Viết thêm tool (tin tức, tài chính…), thêm vào danh sách `tools` và xem chất lượng có cải thiện không.
 - Thử kết hợp nhiều tool trong cùng một agent, thử nhiều model.
@@ -781,10 +847,8 @@ MCP server thay cho API, và quan trọng hơn là **chuẩn hoá** cách tươn
 
 Project không có phần MCP vì một khi hiểu khái niệm thì phần còn lại chỉ là cú pháp, và cú pháp thay đổi liên tục. Với LangChain, dùng thư viện `langchain-mcp-adapters`:
 
-![langchain-mcp-adapters: load_mcp_tools rồi create_react_agent](tai-lieu/07-xay-dung-agent-tim-kiem-va-hoi-dap-web/slides/43-151m20s.jpg)
-
 ```python
-# Create server parameters for stdio connection
+# Tạo tham số cho kết nối stdio tới MCP server
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
@@ -793,19 +857,19 @@ from langgraph.prebuilt import create_react_agent
 
 server_params = StdioServerParameters(
     command="python",
-    # Make sure to update to the full absolute path to your math_server.py file
+    # Đổi thành đường dẫn tuyệt đối tới file math_server.py của các bạn
     args=["/path/to/math_server.py"],
 )
 
 async with stdio_client(server_params) as (read, write):
     async with ClientSession(read, write) as session:
-        # Initialize the connection
+        # Khởi tạo kết nối
         await session.initialize()
 
-        # Get tools
+        # Lấy danh sách tool từ server
         tools = await load_mcp_tools(session)
 
-        # Create and run the agent
+        # Tạo và chạy agent
         agent = create_react_agent("openai:gpt-4.1", tools)
         agent_response = await agent.ainvoke({"messages": "what's (3 + 5) x 12?"})
 ```

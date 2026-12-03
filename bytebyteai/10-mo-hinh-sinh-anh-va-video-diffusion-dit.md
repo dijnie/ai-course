@@ -116,8 +116,6 @@ VAE **rất dễ cài đặt**: nó chỉ là một class Python kế thừa `nn
 
 **Bước 1: định nghĩa model.**
 
-![Class VAE trong notebook MNIST](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/06-16m08s.jpg)
-
 ```python
 class VAE(nn.Module):
 
@@ -132,7 +130,7 @@ class VAE(nn.Module):
             nn.LeakyReLU(0.2)
             )
 
-        # latent mean and variance
+        # mean và variance của latent
         self.mean_layer = nn.Linear(latent_dim, 2)
         self.logvar_layer = nn.Linear(latent_dim, 2)
 
@@ -175,8 +173,6 @@ class VAE(nn.Module):
 
 **Bước 2: loss và vòng lặp huấn luyện.**
 
-![Loss function và vòng lặp huấn luyện VAE](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/07-19m44s.jpg)
-
 ```python
 model = VAE().to('cuda')
 optimizer = optim.Adam(model.parameters(), lr=1e-3)
@@ -215,8 +211,6 @@ def train(model, optimizer, epochs, x_dim=784):
 
 **Bước 3: bỏ encoder, dùng decoder để sinh chữ số mới.**
 
-![Bỏ encoder, dùng decoder để sinh chữ số mới](tai-lieu/10-mo-hinh-sinh-anh-va-video-diffusion-dit/slides/08-20m40s.jpg)
-
 ```python
 MEAN=.2
 LOG_VAR=0
@@ -226,7 +220,7 @@ x_decoded = model.decode(z_sample)
 digit = x_decoded.detach().cpu().reshape(28,28)
 plt.imshow(digit, cmap='gray')
 plt.axis('off')
-plt.show()
+plt.show()   # hiện ra ảnh 28×28 của chữ số vừa sinh
 ```
 
 Ở bước này encoder không còn được dùng. Ta tự tạo một điểm `z_sample` trong không gian 2 chiều rồi đưa vào decoder. Ở đây hai toạ độ được gán cố định, nhưng các bạn hoàn toàn có thể chọn ngẫu nhiên. Kết quả là một ảnh giống số **2**; rất khó có ảnh nào trong dữ liệu huấn luyện giống hệt như vậy, nên đây là ảnh mới. Hãy thử thay `MEAN` và `LOG_VAR` để xem chữ số thay đổi thế nào.
@@ -490,7 +484,7 @@ Google bắt đầu với **Imagen 1** (2022, chỉ 64×64), rồi Imagen 2 (1K)
 Khi dùng Imagen 4 qua Vertex AI, các bạn cần biết các thông số:
 
 - **Độ phân giải theo tỉ lệ:** 1:1 1024×1024, 3:4 896×1280, 4:3 1280×896, 9:16 768×1408, 16:9 1408×768.
-- **Ngôn ngữ prompt:** English, Chinese, Hindi, Japanese, Korean, Portuguese, Spanish.
+- **Ngôn ngữ prompt:** English, Chinese (simplified), Chinese (traditional), Hindi, Japanese, Korean, Portuguese, Spanish.
 - **Giới hạn:** 20 request API mỗi phút mỗi project, 1 ảnh mỗi request text-to-image, ảnh tải lên tối đa 10 MB, prompt tối đa 480 token.
 
 ### FLUX và các model khác

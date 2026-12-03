@@ -281,17 +281,15 @@ flowchart LR
 
 Nhắc lại: LLM chỉ dự đoán **token tiếp theo**. "How is the weather today in San Francisco?" → "It", rồi "… It" → "is", → "sunny", → ".", → `<EOS>`. Trong thực tế luôn có một **phần mềm** cài đặt vòng lặp này và lo các việc khác: tokenization, prompt engineering, tạo template `<user, assistant>` đúng như lúc model được huấn luyện. Các sơ đồ trong bài đôi khi vẽ câu hỏi đi thẳng vào LLM và ra câu trả lời cho gọn, nhưng các bạn nên luôn nhớ rằng có phần mềm này ở giữa.
 
-![Hàm generate: vòng lặp sinh token](tai-lieu/06-ai-agent-workflow-tool-calling-va-mcp/slides/13-26m40s.jpg)
-
 Phần mềm đó trông như sau:
 
 ```python
 def generate(self, messages: list[dict]) -> str:
     """
-    messages: e.g. [{"role": "user", "content": "Hello"}]
-    Returns the full assistant reply as text.
+    messages: ví dụ [{"role": "user", "content": "Hello"}]
+    Trả về toàn bộ câu trả lời của assistant dưới dạng text.
     """
-    # 1. Build a prompt with system / user / assistant roles.
+    # 1. Dựng prompt với các role system / user / assistant.
     prompt_text = self.chat_template.apply(
         self.prompt_engineer.build_prompt(messages)
     )
@@ -299,16 +297,16 @@ def generate(self, messages: list[dict]) -> str:
     # 2. Tokenize prompt.
     token_ids = self.tokenizer.encode(prompt_text)
 
-    # 3. Autoregressive loop.
+    # 3. Vòng lặp tự hồi quy (autoregressive).
     for _ in range(self.max_tokens):
         next_id = self.llm.predict_next(token_ids)
         token_ids.append(next_id)
 
-        # Stop if we hit an EOS (or any custom) token.
+        # Dừng khi gặp token EOS (hoặc token dừng tuỳ chỉnh).
         if next_id in self.stop_tokens:
             break
 
-    # 4. Detokenize and return only the assistant's part.
+    # 4. Decode và chỉ trả về phần trả lời của assistant.
     generated_text = self.tokenizer.decode(token_ids)
     return self.chat_template.extract_assistant_reply(generated_text)
 ```
@@ -912,19 +910,17 @@ Bây giờ các bạn thêm vào system prompt một tool thứ hai, mô tả b�
 - Hỏi tổng hai số → model đề xuất dùng `add`.
 - "How is the weather in San Francisco today?" → câu khó hơn vì tool nhận vĩ độ/kinh độ chứ không nhận tên thành phố. Model tự điền toạ độ San Francisco: `<tool> get_forecast(37.7749, -122.4194) </tool>`. Model mạnh hơn có thể dùng thêm tool khác như web search để tra toạ độ.
 
-![More tools: Add.py và weather API](tai-lieu/06-ai-agent-workflow-tool-calling-va-mcp/slides/36-79m36s.jpg)
-
 Hàm weather API dùng `api.weather.gov` (`HEADERS` được định nghĩa ở chỗ khác, ví dụ chứa User-Agent mà API yêu cầu):
 
 ```python
 def get_forecast(lat, lon):
-    # Translate lat/lon to the right grid endpoint
+    # Đổi lat/lon thành endpoint của ô lưới tương ứng
     points_url = f"https://api.weather.gov/points/{lat},{lon}"
     resp = requests.get(points_url, headers=HEADERS, timeout=5)
     resp.raise_for_status()
     forecast_url = resp.json()["properties"]["forecast"]
 
-    # Fetch the forecast itself
+    # Lấy dự báo thật
     resp = requests.get(forecast_url, headers=HEADERS, timeout=5)
     resp.raise_for_status()
     return resp.json()
@@ -1016,13 +1012,13 @@ def get_forecast(lat: float, lon: float) -> dict:
     Return the full forecast JSON for the given latitude / longitude
     using api.weather.gov.
     """
-    # Translate lat/lon to the right grid endpoint
+    # Đổi lat/lon thành endpoint của ô lưới tương ứng
     points_url = f"https://api.weather.gov/points/{lat},{lon}"
     resp = requests.get(points_url, headers=HEADERS, timeout=5)
     resp.raise_for_status()
     forecast_url = resp.json()["properties"]["forecast"]
 
-    # Fetch the forecast itself
+    # Lấy dự báo thật
     resp = requests.get(forecast_url, headers=HEADERS, timeout=5)
     resp.raise_for_status()
     return resp.json()
@@ -1234,8 +1230,6 @@ LLM gốc được huấn luyện trên dữ liệu internet, nơi hiếm có v�
 
 Lý thuyết có nhiều chi tiết, nhưng thực tế các bạn chỉ cần vài dòng code. Ví dụ với **LangChain** (thư viện đơn giản hoá phát triển ứng dụng LLM), tạo tool bằng decorator `@tool`:
 
-![LangChain: tạo tool bằng decorator @tool](tai-lieu/06-ai-agent-workflow-tool-calling-va-mcp/slides/47-104m48s.jpg)
-
 ```python
 from langchain_core.tools import tool
 
@@ -1245,9 +1239,9 @@ def multiply(a: int, b: int) -> int:
     return a * b
 ```
 
-Gọi tool trực tiếp và xem schema:
+Ngoài `@tool`, LangChain còn cho tạo tool bằng cách kế thừa lớp `BaseTool` hoặc dùng `StructuredTool`, nhưng tài liệu của LangChain khuyên dùng `@tool` trong đa số trường hợp.
 
-![LangChain: gọi tool trực tiếp và xem schema](tai-lieu/06-ai-agent-workflow-tool-calling-va-mcp/slides/48-105m20s.jpg)
+Gọi tool trực tiếp và xem schema:
 
 ```python
 multiply.invoke({"a": 2, "b": 3})
@@ -1264,11 +1258,19 @@ print(multiply.args)
 
 Lưu ý `name`, `description`, `args` chính là những gì "auto-formatter" ở trên làm: LangChain tự trích từ tên hàm, docstring và type hints.
 
-![LangChain: bind_tools gắn tool vào model](tai-lieu/06-ai-agent-workflow-tool-calling-va-mcp/slides/49-106m24s.jpg)
+Theo hướng dẫn "How to do tool/function calling" của LangChain: định nghĩa các tool `add`, `multiply`, cài gói tích hợp Gemini, đặt API key, khởi tạo model, rồi `bind_tools` để có một LLM mới biết mọi tool và có thể gọi chúng:
 
-Theo hướng dẫn "How to do tool/function calling" của LangChain: định nghĩa các tool `add`, `multiply`, khởi tạo model, rồi `bind_tools` để có một LLM mới biết mọi tool và có thể gọi chúng:
+```bash
+pip install -qU "langchain[google-genai]"
+```
 
 ```python
+import getpass
+import os
+
+if not os.environ.get("GOOGLE_API_KEY"):
+    os.environ["GOOGLE_API_KEY"] = getpass.getpass("Enter API key for Google Gemini: ")
+
 from langchain.chat_models import init_chat_model
 
 # Lưu ý: gemini-2.0-flash đã ngừng từ tháng 6/2026; hãy thay bằng model Flash hiện hành của Gemini API
@@ -1276,11 +1278,11 @@ llm = init_chat_model("gemini-2.0-flash", model_provider="google_genai")
 llm_with_tools = llm.bind_tools(tools)
 ```
 
-Ở đây `tools` là danh sách các tool đã định nghĩa (ví dụ `[add, multiply]`). Khi LLM trả về lời gọi tool, chúng nằm trong thuộc tính `.tool_calls` của message (tên tool, đối số, và có thể có id).
+Ở đây `tools` là danh sách các tool đã định nghĩa (ví dụ `[add, multiply]`). `bind_tools()` chuyển các hàm này thành tool và gắn vào model, nên mỗi lần gọi model thì mô tả tool được gửi kèm. Khi LLM trả về lời gọi tool, chúng nằm trong thuộc tính `.tool_calls` của message (tên tool, đối số, và có thể có id).
 
 ![Bảng search tool có sẵn trong LangChain](tai-lieu/06-ai-agent-workflow-tool-calling-va-mcp/slides/50-107m12s.jpg)
 
-LangChain còn có sẵn rất nhiều tool tích hợp chỉ cần đổi vài dòng: search (Brave, DuckDuckGo, Exa, Google Search, Google Serper, Jina, Mojeek, SearchApi, SearxNG, SerpAPI…, có loại miễn phí, có loại trả phí hoặc có hạn mức miễn phí), code interpreter, productivity tools (GitHub, Gmail, Jira, Office365…).
+LangChain còn có sẵn rất nhiều tool tích hợp chỉ cần đổi vài dòng: search (Bing, Brave, DuckDuckGo, Exa, Google Search, Google Serper, Jina, Mojeek, SearchApi, SearxNG, SerpAPI…, có loại miễn phí, có loại trả phí hoặc có hạn mức miễn phí), code interpreter, productivity tools (GitHub, Gmail, Jira, Office365…).
 
 ---
 

@@ -8,6 +8,9 @@ Tài liệu đi kèm từng bài nằm trong `tai-lieu/<tên-bài>/`:
 
 - `slides/` chứa ảnh minh hoạ và màn hình thực hành đi kèm bài học.
 - `transcript.txt` / `transcript.json` là bản ghi lời giảng gốc (tiếng Anh) để tra cứu khi cần.
+- `project/` (bài 03, 05, 07) chứa tài nguyên gốc của project do giảng viên phát hành: notebook đề bài, notebook lời giải chính thức (`*_solution.ipynb`, có ở Project 1 và 2), file `environment.yml`, dữ liệu và code mẫu.
+
+Nguồn của `project/`: bản sao repo project của khoá tại [prasadt1/ai-eng-projects-bytebyteai-cohort](https://github.com/prasadt1/ai-eng-projects-bytebyteai-cohort), lấy ở commit `76df46f` (commit cuối của giảng viên). Lời giải riêng mà chủ repo thêm sau đó không được đưa vào. Repo này mới có Project 1–3; Project 4 (bài 09) và Project 5 (bài 11) chưa có.
 
 | Bài | Chủ đề | Nội dung chính |
 |---|---|---|

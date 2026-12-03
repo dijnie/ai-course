@@ -44,8 +44,6 @@ Sau bài này, các bạn sẽ biết cách:
 
 ## Kiến trúc tổng quan
 
-![Learning objectives và lộ trình 6 bước của notebook](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/01-01m52s.jpg)
-
 Notebook đi theo lộ trình 6 phần:
 
 1. **Environment setup.**
@@ -93,8 +91,6 @@ Các file có bảng biểu và định dạng không hoàn toàn sạch. Điề
 
 Tạo môi trường conda từ file `environment.yml` với các phiên bản thư viện cố định:
 
-![environment.yml với các phiên bản thư viện cố định](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/03-05m04s.jpg)
-
 ```yaml
 name: rag-chatbot
 channels:
@@ -128,9 +124,8 @@ Sau đó chọn kernel `rag-chatbot` trong Jupyter.
 
 ## Bước 2: Import thư viện
 
-![Cell import, có chú thích lý do dùng từng thư viện](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/04-10m08s.jpg)
-
 ```python
+# Thư viện chuẩn để xử lý file và văn bản
 import os, pathlib, textwrap, glob
 
 # Load tài liệu từ nhiều nguồn (URL, file text, PDF)
@@ -167,12 +162,16 @@ Chuẩn bị dữ liệu nghĩa là đưa dữ liệu từ nơi lưu trữ vào 
 
 ### Lấy danh sách file
 
-![glob lấy đường dẫn 4 file PDF](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/05-13m20s.jpg)
-
 ```python
 pdf_paths = glob.glob("data/Everstorm_*.pdf")
 raw_docs = []
 print(pdf_paths)   # 4 đường dẫn
+```
+
+Kết quả là list 4 đường dẫn (một đoạn của dòng in ra; thứ tự do `glob` trả về nên có thể khác trên máy các bạn):
+
+```text
+... 'data/Everstorm_Product_sizing_and_care_guide.pdf', 'data/Everstorm_Shipping_and_Delivery_Policy.pdf' ...
 ```
 
 Khi có thêm tài liệu, các bạn chỉ cần bỏ vào thư mục `data/`, dòng `glob` sẽ tự lấy hết.
@@ -194,27 +193,32 @@ Tạo `PyPDFLoader(...)` mới chỉ có object loader; phải gọi `load()` m�
 
 Mỗi trang PDF là một `Document`, vì thế khi gộp nhiều file các bạn dùng `extend` thay vì `append`:
 
-![Vòng lặp load toàn bộ PDF: 8 trang từ 4 file](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/06-17m36s.jpg)
-
 ```python
 for path in pdf_paths:
     tmp = PyPDFLoader(path).load()
     raw_docs.extend(tmp)
 
 print(f"Loaded {len(raw_docs)} PDF pages from {len(pdf_paths)} files.")
-# Loaded 8 PDF pages from 4 files.
 ```
 
-Kết quả mong đợi: 8 trang từ 4 file. Vài dòng cảnh báo `Ignoring wrong pointing object …` của thư viện PDF có thể bỏ qua.
+Kết quả:
+
+```text
+Ignoring wrong pointing object 81 0 (offset 0)
+Ignoring wrong pointing object 76 0 (offset 0)
+Ignoring wrong pointing object 80 0 (offset 0)
+Loaded 8 PDF pages from 4 files.
+```
+
+Kết quả mong đợi: 8 trang từ 4 file. Các dòng cảnh báo `Ignoring wrong pointing object …` đến từ thư viện đọc PDF, có thể bỏ qua.
 
 ### (Tuỳ chọn) Load trang web
 
 Với URL, mẫu làm giống hệt PDF: tạo object loader rồi gọi `load()`. Ví dụ dưới đây lấy vài trang tài liệu về shipping và refund của BigCommerce; các bạn có thể thay bằng URL của cửa hàng mình.
 
-![WebBaseLoader: lấy 2 tài liệu từ web](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/07-21m20s.jpg)
-
 ```python
 URLS = [
+    # --- BigCommerce - shipping & refunds ---
     "https://developer.bigcommerce.com/docs/store-operations/shipping",
     "https://developer.bigcommerce.com/docs/store-operations/orders/refunds",
     # --- Stripe - disputes & chargebacks ---
@@ -235,15 +239,20 @@ Trong code thật, các bạn nên có cơ chế fallback: bắt exception khi t
 
 ## Bước 4: Chia văn bản thành chunk
 
-![RecursiveCharacterTextSplitter: 8 trang thành 42 chunk](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/08-26m32s.jpg)
-
 ```python
 chunks = []
 text_splitter = RecursiveCharacterTextSplitter(chunk_size=300, chunk_overlap=30)
 chunks = text_splitter.split_documents(raw_docs)
 
-print(f"✅ {len(chunks)} chunks ready for embedding")   # 42 chunks
+print(f"✅ {len(chunks)} chunks ready for embedding")
 print(chunks[0])
+```
+
+Kết quả (cắt bớt):
+
+```text
+✅ 42 chunks ready for embedding
+page_content='Everstorm  Outfitters    RETURN  &  EXCHANGE  POLICY    Document  ROX-2025-05   Easy-Fit  Promise    If ...
 ```
 
 - `chunk_size` và `chunk_overlap` là hyperparameter. Ở đây bắt đầu với 300 ký tự và overlap 30 ký tự. Con số 300 chỉ là điểm khởi đầu, các bạn nên thử nghiệm thêm.
@@ -284,8 +293,7 @@ print(embeddings)   # có max_seq_length = 512
 
 - `max_seq_length = 512` chính là context window của embedding model. Input dài hơn 512 token sẽ bị cắt bớt (truncate): phần vượt quá không được đưa vào embedding. Các chunk 300 ký tự của ta đủ ngắn.
 - Nên để việc load model ở một cell riêng, để không phải load lại mỗi lần chạy các cell phía sau.
-
-![Thử embed: vector có 384 chiều](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/10-34m48s.jpg)
+- Khi load, notebook in ra vài cảnh báo như `LangChainDeprecationWarning` (class này đã bị deprecate trong LangChain) và `TqdmWarning`. Code vẫn chạy bình thường, các bạn có thể bỏ qua.
 
 ```python
 text = "Hello world!"
@@ -296,9 +304,16 @@ print(len(embedding_vector))   # 384
 
 Vậy `gte-small` nhận chuỗi tối đa 512 token và trả về vector **384 chiều**. Hãy dùng một tên biến thống nhất (`embeddings`) cho model trong toàn notebook để tránh nhầm.
 
-![Hai câu "Hello world!" và "Hi world." được embed](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/29-90m32s.jpg)
+Embed thêm một câu gần nghĩa để so sánh:
 
-*"Hello world!" và "Hi world." cho hai vector rất gần nhau.*
+```python
+# Embedding cho từng câu
+embedding_vector = embeddings.embed_query("Hello world!")
+embedding_vector2 = embeddings.embed_query("Hi world.")
+print(len(embedding_vector))   # 384
+```
+
+Hai câu "Hello world!" và "Hi world." cho hai vector rất gần nhau trong không gian 384 chiều: đo khoảng cách giữa chúng sẽ ra một số rất nhỏ.
 
 Trong RAG, mỗi chunk của PDF (ví dụ đoạn "Who we ship" trong chính sách giao hàng) thành một vector. Câu hỏi "Where are you shipping from?" cũng được embed và sẽ nằm gần chunk đó chứ không gần chunk "Processing time". Retriever trả về chunk gần nhất, và LLM có đủ thông tin trong context window để trả lời.
 
@@ -322,21 +337,24 @@ Theo kinh nghiệm của mình, FAISS là thư viện được dùng nhiều nh�
 
 Mục đích của việc embed là để truy vấn: khi có query (ví dụ "red car"), hệ thống ánh xạ nó vào cùng không gian, tìm các điểm gần nhất và trả lại nội dung gốc của chúng.
 
-![FAISS.from_documents, as_retriever với k=8: 42 embedding](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/12-42m16s.jpg)
-
 ```python
+# Các bước cần làm:
+#   1. Dựng FAISS index từ list chunk và embedding của chúng.
+#   2. Tạo retriever với k phù hợp (ví dụ 8).
+#   3. Lưu vector store xuống máy (ví dụ vào thư mục "faiss_index").
+#   4. In một dòng xác nhận số embedding đã lưu.
+
 vectordb = FAISS.from_documents(chunks, embeddings)
 retriever = vectordb.as_retriever(search_kwargs={"k": 8})
 vectordb.save_local("faiss_index")
 print("✅ Vector store with", vectordb.index.ntotal, "embeddings")
+# ✅ Vector store with 42 embeddings
 ```
 
 - `from_documents` embed toàn bộ chunk và dựng index trong một dòng.
 - `as_retriever(search_kwargs={"k": 8})`: `k` là số chunk trả về mỗi lần truy vấn. Mặc định là 4, ở đây đặt 8.
-- `save_local("faiss_index")` ghi index ra thư mục `faiss_index/` gồm hai file `index.faiss` và `index.pkl`. Bước này bắt buộc nếu các bạn làm Streamlit app ở Bước 10, vì app sẽ load index từ file.
+- `save_local("faiss_index")` ghi index ra thư mục `faiss_index/` (nằm cạnh notebook) gồm hai file `index.faiss` và `index.pkl`. Bước này bắt buộc nếu các bạn làm Streamlit app ở Bước 10, vì app sẽ load index từ file.
 - Kết quả mong đợi: `✅ Vector store with 42 embeddings`, khớp với số chunk.
-
-![Thêm vectordb.save_local("faiss_index") và thư mục faiss_index được tạo](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/25-79m04s.jpg)
 
 Với 4 PDF thì index lại rất nhanh, nhưng ngoài thực tế có hàng triệu tài liệu và bước này rất lâu. Vì vậy luôn lưu index sau khi dựng, để lần sau chỉ cần load file.
 
@@ -360,15 +378,13 @@ Nếu các embedding đã được chuẩn hoá (độ dài 1), cả ba cho cùn
 
 Lõi của mọi hệ RAG là một **LLM**, còn gọi là **generator**. Retriever tìm thông tin liên quan, LLM dùng thông tin đó cùng câu hỏi để sinh câu trả lời mạch lạc theo ngữ cảnh.
 
-![Phần 4 của notebook: Gemma 3 (1B) và Ollama](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/13-46m08s.jpg)
-
 ### Chọn model
 
 Project dùng **Gemma 3 1B**, một model nhỏ, chạy được trên laptop. Đổi lại, nó dễ trả lời sai khi câu hỏi phức tạp hoặc khi các bạn thêm nhiều tài liệu. Nếu chatbot của các bạn cho kết quả kém, gần như chắc chắn nguyên nhân là model nhỏ.
 
 > **Kinh nghiệm:** rất nhiều vấn đề được giải quyết chỉ bằng cách đổi sang model mạnh hơn. Cái giá là chi phí cao hơn và thời gian xử lý lâu hơn.
 
-Thư viện model của Ollama có GPT-OSS (model open-weight của OpenAI), Qwen3, DeepSeek-R1, Gemma 3 (có bản 270M rất nhỏ, và các bản 4B, 12B nếu có GPU), Llama, Phi… Tất cả đều là model open-weight.
+Thư viện model của Ollama ([ollama.com/library](https://ollama.com/library), có ghi kích thước từng model) có GPT-OSS (model open-weight của OpenAI), Qwen3, DeepSeek-R1, Gemma 3 (có bản 270M rất nhỏ, và các bản 4B, 12B nếu có GPU), Llama, Phi… Tất cả đều là model open-weight.
 
 ### Ollama và vLLM
 
@@ -378,11 +394,9 @@ Thư viện model của Ollama có GPT-OSS (model open-weight của OpenAI), Qwe
 - Model registry và công cụ dòng lệnh để pull, chạy, quản lý model.
 - Hỗ trợ nhiều model (Gemma, Llama, Mistral, Phi…), rất hợp để thử nghiệm.
 
-Sau khi model đã tải về, các bạn không cần API key hay Internet. **vLLM** làm cùng việc nhưng mở rộng tốt hơn và sẵn sàng cho production hơn. Mình khuyên dùng Ollama cho thử nghiệm, prototype và phát triển cục bộ; khi lên production thì cân nhắc vLLM.
+Sau khi model đã tải về, các bạn không cần API key hay Internet. Tài liệu và mã nguồn của Ollama nằm ở [github.com/ollama/ollama](https://github.com/ollama/ollama). **vLLM** làm cùng việc nhưng mở rộng tốt hơn và sẵn sàng cho production hơn. Mình khuyên dùng Ollama cho thử nghiệm, prototype và phát triển cục bộ; khi lên production thì cân nhắc vLLM.
 
 ### Cài đặt và chạy server
-
-![Các bước cài Ollama, chạy server và pull model](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/14-48m40s.jpg)
 
 ```bash
 # macOS
@@ -399,11 +413,9 @@ ollama pull gemma3:1b
 ollama pull gemma3:270m # thử thêm bản nhỏ hơn
 ```
 
-Khi chạy `ollama pull`, terminal của server hiện request `POST /api/pull` với mã 200. Các bạn chỉ dùng được model đã pull; gọi một model chưa pull sẽ báo lỗi.
+Lệnh `ollama pull gemma3:1b` tải bản 1B của Gemma 3 về máy; sau đó Ollama tự lo việc load model vào bộ nhớ và cache. Khi chạy `ollama pull`, terminal của server hiện request `POST /api/pull` với mã 200. Các bạn chỉ dùng được model đã pull; gọi một model chưa pull sẽ báo lỗi.
 
 ### Sanity check
-
-![Gọi Gemma 3 1B qua Ollama: model tự giới thiệu](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/15-52m08s.jpg)
 
 ```python
 llm = Ollama(model="gemma3:1b", temperature=0.1)
@@ -421,8 +433,6 @@ response
 Đã có embedding, retriever và LLM. Giờ cần một prompt để ghép chúng lại.
 
 ### System prompt
-
-![SYSTEM_TEMPLATE của chatbot](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/16-54m48s.jpg)
 
 ```python
 SYSTEM_TEMPLATE = """
@@ -458,8 +468,6 @@ Prompt engineering cuối cùng chỉ là việc thiết kế một **system pro
 
 `PromptTemplate` là object của LangChain biết cách format template. Ví dụ trong tài liệu: `PromptTemplate.from_template("Say {foo}")` rồi `prompt.format(foo="bar")`.
 
-![Tạo PromptTemplate và thử format](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/17-60m00s.jpg)
-
 ```python
 prompt = PromptTemplate(input_variables=["context", "question"], template=SYSTEM_TEMPLATE)
 formatted = prompt.format(context="no refund policy", question="what is the refund policy.")
@@ -474,9 +482,12 @@ Kết quả là system prompt với `{context}` đã thành "no refund policy" v
 
 `ConversationalRetrievalChain.from_llm` nhận LLM, retriever và prompt template, rồi trả về một **chain**: một object chứa toàn bộ hệ thống trong sơ đồ kiến trúc. Khi có câu hỏi của người dùng, các bạn chỉ cần đưa vào chain, mọi việc còn lại nó lo.
 
-![Code tạo chain hoàn chỉnh](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/19-66m56s.jpg)
-
 ```python
+# Các bước cần làm:
+#   1. Tạo PromptTemplate dùng SYSTEM_TEMPLATE đã định nghĩa, với input variables là "context" và "question".
+#   2. Khởi tạo LLM qua Ollama với model gemma3:1b và temperature thấp (ví dụ 0.1) để câu trả lời ổn định, bám tài liệu.
+#   3. Tạo ConversationalRetrievalChain từ LLM, retriever và prompt ở trên, đặt tên là "chain".
+
 prompt = PromptTemplate(input_variables=["context", "question"], template=SYSTEM_TEMPLATE)
 
 llm = Ollama(model="gemma3:1b", temperature=0.1)
@@ -497,14 +508,17 @@ Các API này đã bị deprecate: từ LangChain 1.0 (tháng 10/2025), `Convers
 
 ### Kiểm thử với 3 câu hỏi
 
-![Vòng lặp kiểm thử với chat_history](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/20-70m16s.jpg)
-
 ```python
 test_questions = [
     "If I'm not happy with my purchase, what is your refund policy and how do I start a return?",
     "How long will delivery take for a standard order, and where can I track my package once it ships?",
     "What's the quickest way to contact your support team, and what are your operating hours?",
 ]
+
+# Các bước cần làm:
+#   1. Khởi tạo list chat_history rỗng.
+#   2. Lặp qua test_questions, đưa từng câu hỏi cùng chat history hiện tại vào chain, rồi append câu trả lời mới.
+#   3. In từng câu hỏi và câu trả lời của LLM để kiểm tra chain chạy đúng.
 
 chat_history = []
 for q in test_questions:
@@ -515,16 +529,31 @@ for q in test_questions:
 
 - Chain bắt buộc có cả `question` và `chat_history` trong dict đầu vào; thiếu `chat_history` sẽ báo lỗi.
 - Sau mỗi lượt, cặp (câu hỏi, câu trả lời) được thêm vào `chat_history`.
-- Với Gemma 3 1B trên laptop, mỗi lần gọi mất khoảng 17–19 giây. Trên máy có GPU sẽ nhanh hơn nhiều.
+- Với Gemma 3 1B trên laptop, mỗi lần chạy cell mất khoảng 17–19 giây. Trên máy có GPU sẽ nhanh hơn nhiều.
 
 ### Đọc kết quả một cách phản biện
 
-![Câu trả lời của chatbot cho 3 câu hỏi](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/21-70m48s.jpg)
+Kết quả của một lần chạy trong buổi học (mỗi câu trả lời bị cắt ở 350 ký tự và hiển thị không hết trên màn hình; model sinh câu trả lời khác nhau mỗi lần chạy):
+
+```text
+Q: If I'm not happy with my purchase, what is your refund policy and how do I start a return?
+A: Okay, here's the refund policy and return process, based on the provided context:
+
+**Refund Policy**
+
+We offer refunds for defective or warranty-related items within 12 days of delivery.  If you're not satisfied, you can ...
+
+Q: How long will delivery take for a standard order, and where can I track my package once it ships?
+A: A standard order will take approximately 7.95 days to arrive, and you can track your package through the live chat ...
+
+Q: What's the quickest way to contact your support team, and what are your operating hours?
+A: You can contact our support team through chat at 08:00–18:00 MT. You can also email us at logistics@everstorm.examp...
+```
 
 Đừng chỉ nhìn xem chatbot "có trả lời"; hãy so với tài liệu gốc:
 
-- **Refund:** model mở đầu đúng như system prompt yêu cầu ("based on the provided context"). Tài liệu ghi 30 ngày kể từ khi giao hàng để hoàn tiền hoặc đổi size miễn phí, nhưng model nói hoàn tiền cho hàng lỗi "within 12 days of delivery", và ở lần chạy khác còn nói "3-day return window". Đó là **hallucination**.
-- **Delivery:** tạm ổn, có thời gian giao và cách theo dõi đơn. Tuy vậy con số "approximately 7.95 days" trong câu trả lời trông đáng ngờ; hãy mở PDF chính sách giao hàng để đối chiếu.
+- **Refund:** model mở đầu đúng như system prompt yêu cầu ("based on the provided context"). Tài liệu ghi 30 ngày kể từ khi giao hàng để hoàn tiền hoặc đổi size miễn phí, nhưng model nói hoàn tiền cho hàng lỗi "within 12 days of delivery". Con số 12 không có trong tài liệu, đó là **hallucination**. Ở lần chạy trước đó, model lại trả lời đúng: "**30-Day Return Window:** You have 30 days from…".
+- **Delivery:** con số "approximately 7.95 days" là sai. Trong PDF chính sách giao hàng, 7.95 là phí ship Standard trong nước Mỹ (USD, cho đơn dưới $75), còn thời gian giao Standard tính theo vùng, từ 2–3 ngày làm việc (West Coast US) đến 7–10 ngày (AU/NZ). Model cũng nói theo dõi đơn qua live chat, trong khi tài liệu ghi link theo dõi được gửi qua email khi tạo nhãn vận chuyển.
 - **Contact:** đúng giờ live chat 08:00–18:00 MT và email `logistics@everstorm.example`. Số điện thoại gần đúng nhưng sai vài chữ số so với tài liệu (+1 (406) 555-0199).
 
 Đây là giới hạn của model 1B. Với model từ 8B trở lên (ví dụ Llama 8B), các lỗi hiển nhiên như sai email hay số điện thoại với câu hỏi đơn giản gần như biến mất.
@@ -545,9 +574,7 @@ Muốn dùng, các bạn gửi câu hỏi vào và giữ `chat_history`. Bản t
 
 Bước này tuỳ chọn. **Streamlit** là thư viện rất dễ dùng để làm UI cho prototype và demo (không dành cho production). Cài bằng `pip install streamlit` (đã có trong `environment.yml`).
 
-Code UI được ghi vào file `app.py` (trong notebook có thể dùng một cell heredoc để ghi file). Đầu file gồm các import, `st.set_page_config` và `st.title("Customer Support Chatbot")`. Phần chính là hàm khởi tạo chain:
-
-![Hàm init_chain trong app.py](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/22-75m04s.jpg)
+Code UI được ghi vào file `app.py`. Trong notebook, cell này là một cell `%%bash` dùng heredoc: mở đầu bằng `cat > app.py <<'PY'`, kết thúc bằng dòng `PY` rồi `echo "app.py written"`, nên chạy cell là file được ghi ra cạnh notebook. Đầu file gồm các import, `st.set_page_config` và `st.title("Customer Support Chatbot")`. Phần chính là hàm khởi tạo chain:
 
 ```python
 @st.cache_resource
@@ -569,7 +596,6 @@ def init_chain():
         llm,
         retriever,
         memory=memory,
-        # ...
     )
 ```
 
@@ -577,11 +603,9 @@ def init_chain():
 - `FAISS.load_local("faiss_index", ...)` đọc index đã lưu ở Bước 6, với cùng embedding model `thenlper/gte-small`. `allow_dangerous_deserialization=True` cho phép đọc file `index.pkl`; chỉ bật với index do chính các bạn tạo.
 - `ConversationBufferMemory` là một cách đưa memory hội thoại vào chain.
 
-*Lưu ý:* đoạn code trên chưa đầy đủ các tham số của `from_llm`; hãy đối chiếu với lời giải của project.
+*Lưu ý:* khác với Bước 9, `from_llm` ở đây không nhận `combine_docs_chain_kwargs`, nên app dùng prompt mặc định của LangChain chứ không dùng `SYSTEM_TEMPLATE`. Muốn app trả lời theo đúng system prompt của các bạn, hãy thêm `combine_docs_chain_kwargs={"prompt": prompt}` như ở Bước 9 (và tạo `prompt` trong `app.py`).
 
 Vòng hội thoại:
-
-![Vòng hội thoại Streamlit](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/23-75m36s.jpg)
 
 ```python
 chain = init_chain()
@@ -618,7 +642,7 @@ streamlit run app.py      # mở http://localhost:8501
 
 Khi app đã chạy, nếu các bạn hỏi:
 
-- "What is your name?": model sẽ **không trả lời**, đúng như system prompt yêu cầu chỉ trả lời dựa trên tài liệu của cửa hàng. Đây là điểm đáng chú ý, vì ngay cả model 1B cũng tuân thủ được quy tắc này.
+- "What is your name?": model sẽ **không trả lời**, vì prompt yêu cầu chỉ trả lời dựa trên context truy hồi từ tài liệu của cửa hàng. Đây là điểm đáng chú ý, vì ngay cả model 1B cũng tuân thủ được quy tắc này.
 - "What is your refund policy?": chain sẽ truy hồi chunk, đưa vào LLM và sinh câu trả lời.
 
 ![Câu trả lời về chính sách hoàn tiền trên giao diện Streamlit](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/26-80m40s.jpg)
@@ -667,7 +691,20 @@ Nguyên tắc chung cho công ty nhỏ hoặc startup làm prototype: dùng nh�
 
 - **`RuntimeError: … could not open faiss_index/index.faiss for reading: No such file or directory`** khi chạy Streamlit app. Nguyên nhân: app gọi `FAISS.load_local("faiss_index", …)` nhưng notebook chưa lưu index. Trong notebook không gặp lỗi vì `vectordb` vẫn nằm trong bộ nhớ. Cách sửa: thêm `vectordb.save_local("faiss_index")` như ở Bước 6.
 
-  ![Lỗi: không mở được faiss_index/index.faiss](tai-lieu/05-xay-dung-chatbot-cham-soc-khach-hang-rag/slides/24-77m12s.jpg)
+  Giao diện Streamlit hiện lỗi như sau (đã rút gọn đường dẫn):
+
+  ```text
+  RuntimeError: Error in faiss::FileIOReader::FileIOReader(const char *) at .../faiss/impl/io.cpp:68: Error: 'f' failed: could not open faiss_index/index.faiss for reading: No such file or directory
+
+  Traceback:
+  File ".../app.py", line 32, in <module>
+      chain = init_chain()
+  ...
+  File ".../app.py", line 13, in init_chain
+      vectordb = FAISS.load_local(
+  ...
+      index = faiss.read_index(str(path / f"{index_name}.faiss"))
+  ```
 
 - **Lỗi import hoặc lỗi khi gọi `langchain.embeddings`, `langchain.llms`…** gần như luôn là vấn đề phiên bản. Các bạn hãy kiểm tra mình đang dùng đúng kernel `rag-chatbot` và các phiên bản trong `environment.yml`.
 - **Template đòi biến lạ** (ví dụ `source`): có một cặp `{...}` thừa trong template. Bỏ ngoặc nhọn ở những chỗ chỉ là ví dụ.

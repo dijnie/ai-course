@@ -156,8 +156,6 @@ Phần lớn chất lượng đến từ các quy tắc trong prompt:
 
 Đưa CV vào, hệ thống tự tìm việc phù hợp và soạn email ứng tuyển cho từng công ty.
 
-![Notebook job_app_no_agent: chức năng và hướng thương mại hoá](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/08-33m52s.jpg)
-
 ### 3.2. Kiến trúc và tech stack
 
 1. Đọc CV (PDF hoặc TXT), chia chunk, embed và lưu vào **FAISS**.
@@ -165,11 +163,14 @@ Phần lớn chất lượng đến từ các quy tắc trong prompt:
 3. Gọi API việc làm thật **Remotive** với các kỹ năng đó, giới hạn top 5 công việc.
 4. Trả về tên công việc, công ty, URL, rồi dùng LLM **soạn email ứng tuyển** cho từng công ty. Email được lưu thành file text để người dùng xem lại và tự gửi.
 
-![Notebook trên Google Colab: các bước và lệnh cài đặt](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/09-35m28s.jpg)
-
-Dự án có hai phiên bản: notebook Jupyter chạy local (soạn email bằng `Gemma3:4b`) và notebook trên Google Colab dùng Gemma 2B instruct. Các bước trên Colab: cài thư viện, upload CV, build FAISS index, tóm tắt và trích kỹ năng, gọi Remotive API, sinh danh sách việc làm và email. Phần import cho thấy pipeline dựa trên LangChain:
+Dự án có hai phiên bản: notebook Jupyter chạy local (`job_app_no_agent`, soạn email bằng `Gemma3:4b`) và notebook trên Google Colab dùng Gemma 2B instruct. Phần import của notebook local cho thấy pipeline dựa trên LangChain:
 
 ```python
+import os
+from pathlib import Path
+from typing import List, Dict, Any
+import requests
+
 from langchain_community.document_loaders import PyPDFLoader, TextLoader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
@@ -178,6 +179,30 @@ from langchain_community.embeddings import HuggingFaceEmbeddings
 ```
 
 > **Lưu ý:** đây là các import theo LangChain 0.x của notebook gốc. Với LangChain 1.x, dùng `from langchain_text_splitters import RecursiveCharacterTextSplitter` và `from langchain_huggingface import HuggingFaceEmbeddings`.
+
+Notebook trên Colab chia thành sáu bước: cài thư viện, upload CV, build FAISS index, tóm tắt và trích kỹ năng, gọi Remotive API, sinh danh sách việc làm và email. Ô đầu tiên cài thư viện với phiên bản cố định (dòng bắt đầu bằng `!` là lệnh shell chạy trong notebook):
+
+```text
+!pip install --quiet langchain==0.3.26 langchain-community==0.3.27 langchain-openai==0.3.27 pypdf
+!pip install --quiet transformers==4.44.2 accelerate==1.0.1 bitsandbytes==0.44.1
+!pip uninstall -y faiss faiss-cpu faiss-gpu numpy
+!pip install -q "numpy==1.26.4"
+import numpy as np
+print("NumPy version:", np.__version__)
+!pip install --quiet sentence-transformers==3.2.1 faiss-cpu==1.8.0 requests  # Đảm bảo faiss-cpu được cài
+!pip install --quiet triton  # Cài triton cho bitsandbytes
+print("Dependencies installed")
+```
+
+Phần đầu output cho thấy bước gỡ cài đặt chạy trước khi cài lại bản cố định:
+
+```text
+WARNING: Skipping faiss as it is not installed.
+Found existing installation: faiss-cpu 1.8.0
+Uninstalling faiss-cpu-1.8.0:
+  Successfully uninstalled faiss-cpu-1.8.0
+...
+```
 
 ### 3.3. Điểm hay và bài học: khi agent không chạy nổi
 
@@ -189,7 +214,7 @@ Bài học thứ hai là về an toàn: tự động gửi email mà người d�
 
 ### 3.4. Hướng phát triển
 
-Deploy lên AWS ECS + API Gateway + DynamoDB (multi-tenant); tích hợp LinkedIn, Indeed, Greenhouse; xác thực OAuth để gửi email trực tiếp cho nhà tuyển dụng; chat kiểu "tìm vị trí Staff Engineer ở Qualcomm lương trên 180k"; gợi ý mức lương để đàm phán dựa trên levels.fyi; dashboard theo dõi số việc đã xem, đã nộp, tỷ lệ được phỏng vấn; phát hiện kỹ năng còn thiếu và gợi ý khoá học (ByteByteGo, Coursera, Udemy); agent luyện phỏng vấn.
+Deploy lên AWS ECS + API Gateway + DynamoDB (multi-tenant); tích hợp LinkedIn, Indeed, Greenhouse và hỗ trợ nhiều CV; xác thực OAuth với các trang này để tự động gửi email cho công ty hoặc nhà tuyển dụng; huấn luyện một "Personal AI Recruiter" theo CV và sở thích của từng người; chat kiểu "tìm vị trí Staff Engineer ở Qualcomm lương trên 180k"; gợi ý mức lương để đàm phán dựa trên levels.fyi; dashboard theo dõi số việc đã xem, đã nộp, tỷ lệ được phỏng vấn; phát hiện kỹ năng còn thiếu và gợi ý khoá học (ByteByteGo, Coursera, Udemy); agent luyện phỏng vấn.
 
 ---
 
@@ -458,7 +483,7 @@ Prompt template gán vai trò **photography director**, có câu kích hoạt ch
 
 ![Kết quả: danh sách cảnh chụp cho chủ đề "Urban street photography in Tokyo at night"](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/23-77m28s.jpg)
 
-Với chủ đề chụp phố đêm Tokyo, model trả về danh sách cảnh chụp có thứ tự: shot 1 góc rộng để làm nổi bối cảnh đô thị, các shot tiếp theo cận cảnh chủ thể… Danh sách có thể tải về.
+Với chủ đề chụp phố đêm Tokyo, model trả về danh sách 6 cảnh chụp có thứ tự: cảnh đầu dùng ống kính góc rộng để làm nổi bối cảnh đô thị về đêm, tiếp theo là một cảnh trung bắt chuyển động của chủ thể, hai cảnh cận vào chi tiết trang phục và phong cách, cuối cùng là hai cảnh hero thể hiện tinh thần đêm Tokyo. Danh sách có thể tải về.
 
 ### 6.5. Điểm hay và bài học
 
@@ -509,9 +534,19 @@ Cùng bài toán text-to-SQL với SQL Query Buddy, nhưng dùng stack khác:
 
 Cách nạp schema: toàn bộ file SQL schema được nạp vào vector DB một lần, **mỗi bảng là một dòng**. Với câu hỏi cần JOIN (ví dụ customer và address), embedding search trả về cả hai cấu trúc bảng để gửi cho LLM.
 
-![Câu hỏi mẫu về Lifetime Value và percentile 95](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/25-88m40s.jpg)
+Dự án chưa có UI nên các bạn chạy trực tiếp trong terminal, chọn provider rồi nhập câu hỏi. Câu hỏi mẫu trong README là kiểu câu của business analyst:
 
-Câu hỏi mẫu kiểu business analyst: *"Calculates the Lifetime Value (LTV) for every customer, finds the 95th percentile of that LTV, and returns a list of all customer_ids, LTV and loyalty tier whose LTV exceeds this threshold."* Hệ thống in câu SQL đã sinh và kết quả.
+```text
+$ python app.py
+Current Working Directory: C:\src\python\llm_samples\rag_app
+Loading environment from: C:\src\python\llm_samples\rag_app\.env.example
+Select provider (ollama/gemini) [gemini]:
+Enter questions for the RAG chain (type 'quit' or 'exit' to stop).
+
+Enter a question for the RAG chain (or 'quit' to exit): calculates the Lifetime Value (LTV) for every customer. finds the 95th percentile of that LTV, and returns a list of all customer_ids, LTV and loyalty tier whose LTV exceeds this threshold.
+```
+
+Hệ thống in câu SQL đã sinh và kết quả (customer ID, LTV, loyalty tier). README còn một câu hỏi mẫu nữa: *"Can you find all the products that need to be urgently restocked. Find all the products which have the total current stock across all warehouses less than 2000 and total ordered quantity for these products in last 90 days is greater than 5."*
 
 Khác với SQL Query Buddy, hệ thống này **chưa giới hạn ở thao tác đọc**: nó có thể thay đổi dữ liệu. Đây là quyết định thiết kế các bạn phải đưa ra sớm: làm công cụ cho data analyst (chỉ đọc) hay cho database administrator (có quyền thay đổi, và cần thêm lớp bảo vệ).
 
@@ -605,11 +640,12 @@ Hai model cho kết quả khác nhau trên cùng một câu. Thử vài câu th�
 
 ### 8.3. Prompt và structured output
 
-![System prompt của DLP extractor](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/30-104m40s.jpg)
+System prompt nằm trong file `pii/prompts.py`, khai báo thành một chuỗi Python để dùng với `ChatPromptTemplate` của LangChain:
 
-System prompt nằm trong file `pii/prompts.py`:
+```python
+from langchain_core.prompts import ChatPromptTemplate
 
-```text
+SYSTEM_PROMPT = """\
 You are a Data Loss Prevention (DLP) extractor. Your job is to read input text and return
 
 protected_attributes: a list of protected attributes detected in the text.
@@ -642,6 +678,7 @@ Rules:
 - For MRN/Health_Plan_ID/Diagnosis_Code, require clear health cues (patient, chart, ICD, claim, policy/member ID).
 - For Context, infer from cues:
 ...
+"""
 ```
 
 Một vài điểm đáng học từ prompt này:
@@ -674,8 +711,6 @@ class PiiGraphState(TypedDict, total=False):
 
 ### 8.4. Đánh giá có hệ thống
 
-![report.csv: so sánh phi4 và gemma3 bằng TP, FP, FN, TN, F-score và latency](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/31-107m04s.jpg)
-
 Quy trình đánh giá gồm ba bước:
 
 1. **Dữ liệu:** gom từ internet và từ các bộ dữ liệu công khai của một số sản phẩm (có cả mẫu positive là dữ liệu cần bảo vệ, và mẫu negative). Gộp thành một file CSV có nhãn (`labeled_set.csv`) gồm nội dung text, vị trí… Khoảng 50 mẫu.
@@ -684,10 +719,12 @@ Quy trình đánh giá gồm ba bước:
 
 Để bắt đầu đơn giản, tiêu chí đánh giá được rút gọn thành **một giá trị Boolean**: văn bản này có cần bảo vệ hay không. Đánh giá từng thuộc tính hay domain là bước tiếp theo.
 
-| Model | TP | FP | FN | TN | F-score | Avg duration (s) | P90 duration (s) |
-|---|---|---|---|---|---|---|---|
-| phi4:14b-q8_0 | 16 | 2 | 11 | 18 | 0.7111 | 1.5094 | 1.9954 |
-| gemma3:4b | 18 | 3 | 9 | 17 | **0.75** | **1.0868** | **1.2182** |
+Nội dung `report.csv` sau khi chạy `report.py`:
+
+| model | model_id | TP | FP | FN | TN | F_score | Avg_Duration_s | P90_Duration_s |
+|---|---|---|---|---|---|---|---|---|
+| phi4:14b-q8_0 | phi4_14b_q8_0 | 16 | 2 | 11 | 18 | 0.7111 | 1.5094 | 1.9954 |
+| gemma3:4b | gemma34b | 18 | 3 | 9 | 17 | **0.75** | **1.0868** | **1.2182** |
 
 - **F-score** là độ đo hay dùng cho bài toán phân loại, càng cao càng tốt: F1 = 2·TP / (2·TP + FP + FN). Ví dụ phi4 là 32/45 ≈ 0,711, gemma3 là 36/48 = 0,75.
 - Kết quả bất ngờ: **Gemma 3 4B nhỉnh hơn Phi-4 14B** dù nhỏ hơn nhiều, và nhanh hơn: khoảng 1,1 giây mỗi request so với khoảng 1,5 giây.
@@ -745,13 +782,12 @@ Nếu các bạn tìm sách trí tuệ nhân tạo của một tác giả cụ t
 
 Tự sinh câu hỏi trắc nghiệm từ tài liệu khoá học để người học tự kiểm tra kiến thức, thay vì phải đọc đi đọc lại nhiều lần.
 
-![README của QuizMaster AI](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/34-124m16s.jpg)
-
-Ý tưởng lớn là đọc toàn bộ slide, sơ đồ, PDF của khoá để sinh câu hỏi cả dạng factual lẫn reasoning. Bản POC thu hẹp lại để chạy được trước:
+Ý tưởng lớn là đọc toàn bộ slide, sơ đồ, PDF của khoá để sinh câu hỏi cả dạng factual lẫn reasoning. Theo README, QuizMaster AI là một proof-of-concept chạy local làm trong khoá học, xây hoàn toàn trên Ollama, FAISS và Streamlit. Bản POC thu hẹp lại để chạy được trước:
 
 - **Corpus:** chỉ một trang lịch học của khoá, in ra thành PDF.
 - Trích kiến thức có cấu trúc từ PDF, chia thành text chunk, build **FAISS** vector index.
-- **Engine sinh câu hỏi:** lấy chunk liên quan rồi tạo câu hỏi trắc nghiệm bằng model Ollama (**mistral:7b** và **phi3:mini**). Output được chuẩn hoá thành JSON có cấu trúc để UI luôn hiển thị nhất quán.
+- **Engine sinh câu hỏi:** lấy chunk liên quan rồi tạo câu hỏi trắc nghiệm bằng model Ollama (**mistral:7b** và **phi3:mini**). Prompt cố định định dạng câu hỏi trắc nghiệm (README gọi là *deterministic prompting*), và output được chuẩn hoá thành JSON có cấu trúc để UI luôn hiển thị nhất quán.
+- Mỗi quiz được lưu kèm tên model, thời điểm sinh và chủ đề.
 - **UI Streamlit**, chạy hoàn toàn local, không gọi API.
 
 ![Trang lịch học của khoá được dùng làm corpus](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/35-125m12s.jpg)
@@ -763,8 +799,6 @@ Ba file chính:
 - `app/quiz_app.py`: nhận chủ đề và model, hiển thị quiz, quản lý session state (câu trả lời, bài nộp, điểm), ghi kết quả vào CSV.
 - `scripts/generate_questions.py`: lấy chunk từ vector store, đưa cho model, parse output thành JSON, trả về cho Streamlit.
 - `scripts/ollama_utils.py`: model mặc định, nạp model, prompt template, gọi inference local qua Ollama.
-
-![generate_questions.py: retrieval và parse câu hỏi](tai-lieu/12-phan-tich-10-du-an-ai-thuc-te/slides/36-130m48s.jpg)
 
 Phần chính của `scripts/generate_questions.py`:
 
@@ -782,6 +816,10 @@ with open(RECORDS_PATH, "rb") as f:
 embedder = SentenceTransformer(EMBED_MODEL)
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
+
+# ----------------------------
+# HÀM RETRIEVAL
+# ----------------------------
 def retrieve_context(query, top_k=3):
     """Retrieve top-k chunks most relevant to a query."""
     query_vec = embedder.encode([query])
@@ -789,8 +827,14 @@ def retrieve_context(query, top_k=3):
     results = [records[i] for i in I[0] if i < len(records)]
     return "\n\n".join([r["text"] for r in results])
 
+
+# ----------------------------
+# SINH CÂU HỎI (bản cập nhật)
+# ----------------------------
 def parse_questions_to_json(raw_text):
-    """Parse quiz text in the standardized format with 'Answer: X'"""
+    """
+    Parse quiz text in the standardized format with 'Answer: X'
+    """
     questions = {"multiple_choice": [], "short_answer": []}
     mcq_pattern = re.compile(
         r"(\d+\..*?(?:\n\s*[A-D]\).*?){2,}\n\s*Answer:\s*([A-D]))",
@@ -802,7 +846,8 @@ def parse_questions_to_json(raw_text):
         lines = [l.strip() for l in block.splitlines() if l.strip()]
         question = lines[0]
         options = {}
-        # ...
+        for l in lines[1:]:
+            ...
 ```
 
 Những dòng quan trọng:

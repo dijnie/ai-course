@@ -97,15 +97,56 @@ Chuẩn bị dữ liệu có ba bước: **crawl Internet → làm sạch dữ l
 
 ### 2.1 Crawl Internet
 
-![Web crawler đơn giản viết bằng Python](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/08-17m04s.jpg)
-
 Web crawler là phần mềm bắt đầu từ một vài URL gốc, tải nội dung, tìm các link đi ra, rồi lặp lại với các link đó. Logic cốt lõi chỉ gồm:
 
 - `to_visit`: danh sách URL đã phát hiện nhưng chưa xử lý.
 - `visited`: tập URL đã xử lý, để không crawl lại.
 - Vòng lặp `while`: lấy một URL, gửi request, lấy HTML, tìm mọi thẻ `<a>`, ghép thành URL đầy đủ, thêm vào `to_visit`.
 
-Crawler thực tế phức tạp hơn nhiều, nhưng đều dựa trên logic này.
+Đây là một crawler đơn giản mà mình nhờ ChatGPT viết để minh hoạ:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+from urllib.parse import urljoin
+
+class SimpleWebCrawler:
+    def __init__(self, base_url, max_pages):
+        self.base_url = base_url
+        self.max_pages = max_pages
+        self.visited = set()   # các URL đã xử lý
+
+    def crawl(self):
+        to_visit = [self.base_url]   # các URL đã phát hiện nhưng chưa xử lý
+
+        while to_visit and len(self.visited) < self.max_pages:
+            url = to_visit.pop(0)
+            if url in self.visited:
+                continue
+
+            print(f'Crawling: {url}')
+            try:
+                response = requests.get(url, timeout=5)
+                if 'text/html' not in response.headers.get('Content-Type', ''):
+                    continue
+                soup = BeautifulSoup(response.text, 'html.parser')
+            except requests.RequestException:
+                continue
+
+            self.visited.add(url)
+
+            # Link có thể là đường dẫn tương đối, nên ghép với url hiện tại thành URL đầy đủ
+            for link in soup.find_all('a', href=True):
+                full_url = urljoin(url, link['href'])
+                if full_url.startswith(self.base_url) and full_url not in self.visited:
+                    to_visit.append(full_url)
+
+# Ví dụ sử dụng:
+crawler = SimpleWebCrawler('https://example.com', max_pages=5)
+crawler.crawl()
+```
+
+Crawler này chỉ đi theo các link nằm trong trang gốc (`full_url.startswith(self.base_url)`) và dừng sau `max_pages` trang. Crawler thực tế phức tạp hơn nhiều, nhưng đều dựa trên logic này.
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 500}}}%%
@@ -139,8 +180,6 @@ Bài báo GPT-2 viết rõ OpenAI tự tạo một bản web scrape chú trọng
 
 ### 2.2 Làm sạch dữ liệu
 
-![HTML thô chứa nhiều thẻ không cần thiết](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/12-22m00s.jpg)
-
 ```mermaid
 flowchart LR
     subgraph S["1.2 Data cleaning"]
@@ -148,9 +187,37 @@ flowchart LR
     end
 ```
 
+Ví dụ, HTML thô của một trang review laptop trông như sau:
+
+```html
+<html>
+<head>
+  <title>Best Laptops 2025 | TechGear</title>
+  <meta name="description" content="Our top picks for the best laptops in 2025.">
+</head>
+<body>
+  <header>
+    <h1>Top 10 Laptops in 2025</h1>
+    <nav>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/reviews">Reviews</a></li>
+        <li><a href="/about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <article>
+    <h2>1. MacBook Pro M4</h2>
+    <p><strong>Price:</strong> $2,499</p>
+    <p>The new MacBook Pro M4 features the latest Apple silicon...</p>
+    <p><a href="/buy-macbook-pro">Buy here</a></p>
+    ...
+```
+
 HTML thô có nhiều vấn đề cần xử lý:
 
-- **Thẻ, markup, thuộc tính** không có ích cho việc học. Ta chỉ muốn phần văn bản người dùng thấy trên trình duyệt.
+- **Thẻ, markup, thuộc tính** không có ích cho việc học. Ta chỉ muốn phần văn bản người dùng thấy trên trình duyệt, thường nằm trong các thẻ như `<h1>` hay `<p>` (ví dụ câu "The new MacBook Pro M4 features the latest Apple silicon...").
 - **Trùng lặp**: cùng một tin được đăng lại ở rất nhiều trang. Nếu mô hình thấy đi thấy lại, nó sẽ học thuộc lòng thay vì học kiến thức.
 - **Nội dung không an toàn hoặc không hữu ích** cần loại bỏ.
 
@@ -296,21 +363,23 @@ Trang **tiktokenizer.vercel.app** cho thấy một câu được cắt thành nh
 
 ![Thư viện tiktoken của OpenAI](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/26-59m12s.jpg)
 
-![Dùng tiktoken để encode và decode trong notebook](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/27-62m16s.jpg)
-
 Thư viện **tiktoken** của OpenAI là một BPE tokenizer nhanh (nhanh hơn 3–6 lần so với các lựa chọn khác) và đi kèm tokenizer đã huấn luyện sẵn:
 
 ```python
 import tiktoken
-tokenizer = tiktoken.encoding_for_model("gpt-4o")   # encoding o200k_base
-tokenizer.encode("I love machine learning!")         # [40, 3047, 7342, 7524, 0]
-tokenizer.decode([40, 3047, 7342, 7524, 0])
-tokenizer.n_vocab                                     # khoảng 200.000
+tokenizer = tiktoken.encoding_for_model("gpt-4o")
+print(tokenizer)                                   # <Encoding 'o200k_base'>
+
+tokenizer.encode("I love machine learning!")       # [40, 3047, 7342, 7524, 0]
+tokenizer.decode([40, 3047, 7342, 7524, 0])        # 'I love machine learning!'
+tokenizer.decode([40, 3021, 54, 5780, 6975, 0])    # 'IoneyW256quence!'
+tokenizer.n_vocab                                  # 200019
 ```
 
 - `encoding_for_model("gpt-4o")` lấy đúng tokenizer mà GPT-4o dùng (encoding `o200k_base`).
 - `encode` trả về dãy ID; `decode` đi ngược lại, khôi phục câu gốc.
-- `n_vocab` cho biết kích thước vocabulary, khoảng 200.000 token, nằm đúng trong khoảng điển hình của subword tokenizer.
+- Đưa vào `decode` một dãy ID tuỳ ý, các bạn vẫn nhận về một chuỗi, chỉ là chuỗi vô nghĩa như `'IoneyW256quence!'`.
+- `n_vocab` cho biết kích thước vocabulary: 200.019 token, nằm đúng trong khoảng điển hình của subword tokenizer. Tokenizer của GPT-3.5 cũ hơn chỉ có 100.277 token.
 
 Mỗi mô hình dùng tokenizer khác nhau, nên cùng một câu cho ra dãy ID khác nhau. Trong thực tế các bạn hiếm khi phải tự cài BPE hay tự huấn luyện tokenizer; chỉ cần dùng đúng tokenizer của mô hình.
 
@@ -494,7 +563,7 @@ Tăng số layer và chiều vector thì mô hình có nhiều tham số hơn, c
 
 ## 5. Huấn luyện: dạy mô hình dự đoán token kế tiếp
 
-![Vị trí của bước huấn luyện trong pipeline pre-training](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/43-97m20s.jpg)
+![Bước 3 của pre-training: huấn luyện để mô hình đưa ra xác suất token kế tiếp đúng](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/43-97m20s.jpg)
 
 Trước khi huấn luyện, mọi trọng số là ngẫu nhiên, nên xác suất đầu ra vô nghĩa. Huấn luyện là quá trình điều chỉnh các tham số để mô hình dự đoán token kế tiếp chính xác. Mỗi vòng huấn luyện gồm hai bước.
 
@@ -638,9 +707,42 @@ Luôn chọn token có xác suất cao nhất ở mỗi bước. Đơn giản v�
 - **Không nhìn trước**: có thể bỏ lỡ nhánh khác có xác suất tổng thể cao hơn.
 - **Lặp lại**: dễ sinh ra cùng một chuỗi token lặp đi lặp lại.
 
-![Greedy search với GPT-2 sinh ra văn bản lặp](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/56-121m12s.jpg)
+Thử với GPT-2 trong notebook. Đầu tiên tải model và tokenizer bằng thư viện `transformers`, rồi tokenize câu mở đầu:
 
-Ví dụ với GPT-2: "I enjoy walking with my cute dog, but I'm not sure if I'll ever be able to walk with my dog. I'm not sure if I'll ever be able to walk with my dog..."
+```python
+from transformers import AutoModelForCausalLM, AutoTokenizer
+import torch
+
+torch_device = "cuda" if torch.cuda.is_available() else "cpu"
+tokenizer = AutoTokenizer.from_pretrained("gpt2")
+model = AutoModelForCausalLM.from_pretrained("gpt2", pad_token_id=tokenizer.eos_token_id).to(torch_device)
+
+model_inputs = tokenizer('I enjoy walking with my cute dog', return_tensors='pt').to(torch_device)
+print(model_inputs)
+# {'input_ids': tensor([[   40,  2883,  6155,   351,   616, 13779,  3290]]), 'attention_mask': tensor([[1, 1, 1, 1, 1, 1, 1]])}
+```
+
+Gọi `generate` mà không bật lấy mẫu thì thư viện dùng greedy search:
+
+```python
+greedy_output = model.generate(**model_inputs, max_new_tokens=40)
+
+print("Output:\n" + 100 * '-')
+print(tokenizer.decode(greedy_output[0], skip_special_tokens=True))
+```
+
+Kết quả:
+
+```text
+Setting `pad_token_id` to `eos_token_id`:None for open-end generation.
+Output:
+----------------------------------------------------------------------------------------------------
+I enjoy walking with my cute dog, but I'm not sure if I'll ever be able to walk with my dog. I'm not sure if I'll ever be able to walk with my dog.
+
+I'm not sure
+```
+
+Dòng `Setting pad_token_id...` chỉ là cảnh báo của thư viện. Chuỗi "I'm not sure if I'll ever be able to walk with my dog" có xác suất cao, nên greedy chọn lại nó hết lần này đến lần khác.
 
 ### 6.2 Beam search
 
@@ -687,18 +789,33 @@ Chọn tập token nhỏ nhất có **xác suất tích luỹ vượt ngưỡng 
 
 Top-p chính là top-k với k thay đổi linh hoạt theo hình dạng phân phối. **Đây là phương pháp được dùng phổ biến nhất trong LLM hiện nay.**
 
-![Top-p sampling với GPT-2 trong notebook](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/60-135m20s.jpg)
-
-Với thư viện `transformers`, các bạn bật top-p như sau:
+Với thư viện `transformers`, các bạn bật top-p trên cùng `model` và `model_inputs` ở phần 6.1 như sau:
 
 ```python
-model.generate(**model_inputs, max_new_tokens=40, do_sample=True, top_p=0.92, top_k=0)
+sample_output = model.generate(
+    **model_inputs,
+    max_new_tokens=40,
+    do_sample=True,
+    top_p=0.92,
+    top_k=0
+)
+
+print("Output:\n" + 100 * '-')
+print(tokenizer.decode(sample_output[0], skip_special_tokens=True))
 ```
 
 - `do_sample=True` chuyển từ greedy sang lấy mẫu.
 - `top_p=0.92` đặt ngưỡng xác suất tích luỹ.
 - `top_k=0` tắt top-k để chỉ còn top-p quyết định.
 - `max_new_tokens=40` giới hạn độ dài, tương ứng điều kiện dừng thứ hai ở trên.
+
+Một lần chạy cho ra đoạn sau (mỗi lần chạy một khác):
+
+```text
+Output:
+----------------------------------------------------------------------------------------------------
+I enjoy walking with my cute dog [expletive deleted], saying, "I love walking with my baby dog" and having an empty apartment without dogs and other conveniences. A more positive influence to me and definitely have friends of
+```
 
 Kết quả không còn lặp, và mỗi lần chạy cho ra một đoạn khác. Nếu đoạn văn chưa hay, đó là do GPT-2 yếu, không phải do thuật toán.
 
@@ -731,11 +848,34 @@ Base model chỉ biết **viết tiếp** văn bản, không trả lời câu h�
 
 ### 7.1 Base model chỉ viết tiếp
 
-![GPT-2 viết tiếp câu hỏi thay vì trả lời](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/63-144m00s.jpg)
+Dùng lại GPT-2 và đoạn code top-p ở phần 6.5, chỉ đổi câu đầu vào và thêm `temperature`:
+
+```python
+model_inputs = tokenizer('How is the weather?', return_tensors='pt').to(torch_device)
+
+sample_output = model.generate(
+    **model_inputs,
+    max_new_tokens=40,
+    do_sample=True,
+    top_p=0.9,
+    temperature=0.7,
+    top_k=0
+)
+
+print("Output:\n" + 100 * '-')
+print(tokenizer.decode(sample_output[0], skip_special_tokens=True))
+```
+
+Một lần chạy cho ra (mỗi lần chạy một khác):
+
+```text
+How is the weather? Weather is one of the most common problems for people who are tired and stressed...
+```
 
 ![Llama 3.1 405B bản base chạy trên Hyperbolic](tai-lieu/02-nen-tang-llm-tu-du-lieu-den-chatbot/slides/64-145m28s.jpg)
 
-- GPT-2 với "How is the weather?" viết tiếp thành "Weather is one of the most common problems for people who are tired and stressed..."
+- GPT-2 không trả lời "How is the weather?" mà viết tiếp thành "Weather is one of the most common problems for people who are tired and stressed..."
+- Với đầu vào "In quantum computing, we", GPT-2 viết tiếp "...can take an equation and generate an equation with the result that we can divide by the number of different elements in the equation." Câu này vô nghĩa, nhưng dùng đúng thuật ngữ của lĩnh vực: dù nhỏ, base model vẫn học được từ nào hay đi cùng từ nào.
 - Llama 3.1 405B **base** viết tiếp mạch lạc và đúng chủ đề hơn nhiều (mô hình lớn có kiến thức ngầm tốt hơn), nhưng khi hỏi "What is the best way to learn machine learning?" nó vẫn chỉ viết tiếp ("originally appeared on Quora...") chứ không trả lời.
 
 Nếu các bạn chạy một base model qua một dịch vụ như Hyperbolic, các bạn sẽ thấy đúng hành vi viết tiếp này.

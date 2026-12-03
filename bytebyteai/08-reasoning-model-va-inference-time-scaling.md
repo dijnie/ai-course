@@ -289,7 +289,7 @@ Paper *Self-Consistency Improves Chain of Thought Reasoning in Language Models* 
 
 ![Self-consistency vượt sample-and-rank khi tăng số reasoning path](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/14-36m48s.jpg)
 
-Trên GSM8K, MultiArith, ARC… độ chính xác của self-consistency (đường xanh) **tăng dần theo số reasoning path được lấy mẫu**, vượt greedy decode (chỉ sinh một lần) và sample-and-rank.
+Trên GSM8K, MultiArith, ARC… độ chính xác của self-consistency (đường xanh dương có dấu sao) **tăng dần theo số reasoning path được lấy mẫu**, vượt greedy decode (chỉ sinh một lần) và sample-and-rank.
 
 ### Chọn câu trả lời tốt nhất bằng cách nào?
 
@@ -421,7 +421,7 @@ So với CoT + SC, ToT không khác nhiều về bản chất. Nếu đủ compu
 
 ![Paper "Scaling LLM Test-Time Compute Optimally": độ chính xác tăng theo generation budget](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/18-47m20s.jpg)
 
-Mình rất khuyến khích các bạn đọc paper *Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters* (DeepMind, 2024, arXiv 2408.03314). Paper phân tích cách inference-time scaling cải thiện độ chính xác trên toán khi tăng generation budget, so sánh parallel sampling với majority voting, best-of-N weighted…
+Mình rất khuyến khích các bạn đọc paper *Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters* (DeepMind, 2024, arXiv 2408.03314). Paper phân tích cách inference-time scaling cải thiện độ chính xác trên toán khi tăng generation budget. Trong hình bên trái, đường đỏ là parallel sampling và đường xanh dương là chiến lược compute-optimal; mỗi chiến lược được chọn đáp án bằng majority voting (nét đứt) hoặc best-of-N weighted (nét liền).
 
 ![So sánh Best-of-N, Beam Search và Lookahead Search với PRM](tai-lieu/08-reasoning-model-va-inference-time-scaling/slides/19-48m32s.jpg)
 
@@ -549,7 +549,7 @@ Nếu các bạn đưa vài chuỗi vào **Tiktokenizer** với tokenizer của 
 
 | Chuỗi | Kết quả |
 |---|---|
-| `<hi>` | 3 token: `<`, `hi`, `>` (ID 30, 6360, 32) |
+| `<hi>` | 3 token: `<`, `hi`, `>` (ID 30, 6366, 32) |
 | `<scratchpad>` | 5 token (30, 48398, 2471, 24591, 32), không phải special token |
 | `<think>` | **1 token** (ID 128798) |
 | `</think>` | 1 token (ID 128799) |

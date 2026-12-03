@@ -129,7 +129,7 @@ Paper gốc: *Parameter-Efficient Transfer Learning for NLP* (2019). Mỗi adapt
 Một linear layer biến input `x` thành output bằng ma trận trọng số `W` kích thước `d_out × d_in`. LoRA làm như sau:
 
 - Giữ nguyên `W` (đóng băng). Nhánh chính vẫn cho ra `Wx`.
-- Thêm một nhánh song song gồm **hai ma trận hạng thấp A và B**. Nhánh này cho ra `BAx`, có cùng shape với `Wx`.
+- Thêm một nhánh song song gồm **hai ma trận hạng thấp A và B**. Nhánh này cho ra `BAx`, có cùng shape với `Wx`. Hình trên đặt tên hai ma trận ngược lại nên ghi nhánh này là `A(Bx)`; bài này dùng cách đặt tên của paper gốc, trong đó B có kích thước `d_out × r` và A có kích thước `r × d_in`.
 - Output cuối cùng là `Wx + BAx`. Chỉ A và B được học.
 - LoRA có thể gắn vào **bất kỳ linear layer nào** trong model. Trong thực tế người ta thường chỉ chọn một số layer (ví dụ các ma trận `q_proj`, `v_proj` của attention); thư viện `peft` mặc định cũng chỉ gắn vào hai layer này với Qwen, và con số 3.686.400 tham số ở Bước 2 ứng với đúng hai layer đó.
 
@@ -152,14 +152,43 @@ model_id = "Qwen/Qwen2.5-3B-Instruct"   # model đã post-train, 3 tỷ tham s�
 tokenizer = AutoTokenizer.from_pretrained(model_id)
 model = AutoModelForCausalLM.from_pretrained(model_id, device_map=device)
 
-print(model)   # embed_tokens, 36 layer decoder (self_attn, mlp...), lm_head
+print(model)
 print(sum(p.numel() for p in model.parameters()))   # 3085938688, đúng là khoảng 3 tỷ
 ```
 
-![Cấu trúc Qwen2.5-3B-Instruct khi in model](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/09-15m04s.jpg)
-*`print(model)` cho thấy lớp embedding, 36 layer decoder (self-attention, MLP) và `lm_head`.*
+`print(model)` cho thấy lớp embedding, 36 layer decoder (self-attention, MLP) và `lm_head`:
 
-Dòng cuối đếm tổng số tham số: 3.085.938.688, đúng với con số "3B" trong tên model.
+```text
+Qwen2ForCausalLM(
+  (model): Qwen2Model(
+    (embed_tokens): Embedding(151936, 2048)
+    (layers): ModuleList(
+      (0-35): 36 x Qwen2DecoderLayer(
+        (self_attn): Qwen2SdpaAttention(
+          (q_proj): Linear(in_features=2048, out_features=2048, bias=True)
+          (k_proj): Linear(in_features=2048, out_features=256, bias=True)
+          (v_proj): Linear(in_features=2048, out_features=256, bias=True)
+          (o_proj): Linear(in_features=2048, out_features=2048, bias=False)
+          (rotary_emb): Qwen2RotaryEmbedding()
+        )
+        (mlp): Qwen2MLP(
+          (gate_proj): Linear(in_features=2048, out_features=11008, bias=False)
+          (up_proj): Linear(in_features=2048, out_features=11008, bias=False)
+          (down_proj): Linear(in_features=11008, out_features=2048, bias=False)
+          (act_fn): SiLU()
+        )
+        (input_layernorm): Qwen2RMSNorm((2048,), eps=1e-06)
+        (post_attention_layernorm): Qwen2RMSNorm((2048,), eps=1e-06)
+      )
+    )
+    (norm): Qwen2RMSNorm((2048,), eps=1e-06)
+    (rotary_emb): Qwen2RotaryEmbedding()
+  )
+  (lm_head): Linear(in_features=2048, out_features=151936, bias=False)
+)
+```
+
+Vocabulary của Qwen có 151.936 token, mỗi token được biểu diễn bằng vector 2048 chiều. Dòng cuối của đoạn code đếm tổng số tham số: 3.085.938.688, đúng với con số "3B" trong tên model.
 
 **Bước 2: áp dụng LoRA và kiểm tra số tham số cần huấn luyện.**
 
@@ -173,11 +202,10 @@ model = get_peft_model(model, peft_config)
 model.print_trainable_parameters()
 # trainable params: 3,686,400 || all params: 3,089,625,088 || trainable%: 0.1193
 
-# Huấn luyện trên dataset của bạn, rồi lưu lại
+# Huấn luyện model trên dataset của bạn
+# Lưu model đã fine-tune
 model.save_pretrained("qwen2.5-3b-lora")
 ```
-
-![Áp dụng LoRA: chỉ 0,12% tham số được huấn luyện](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/10-17m36s.jpg)
 
 - `r=16` là hạng của hai ma trận A và B. `r` càng nhỏ thì càng ít tham số phải học.
 - `get_peft_model` bọc model gốc và chèn các nhánh LoRA.
@@ -194,6 +222,8 @@ inputs = tokenizer("What is the refund policy?", return_tensors="pt")
 outputs = model.generate(**inputs.to(device), max_new_tokens=50)
 print(tokenizer.decode(outputs[0], skip_special_tokens=True))
 ```
+
+Đoạn code này khác notebook lúc ghi hình ở hai điểm. Notebook truyền thẳng biến `model` (lúc đó đã được `get_peft_model` bọc LoRA) vào `PeftModel.from_pretrained`; ở đây tải lại model gốc trước để adapter được gắn lên một model sạch. Notebook dùng câu `"Preheat the oven to 350 degrees and place the cookie dough"` làm input, còn ở đây dùng câu hỏi về chính sách hoàn tiền như lúc giảng.
 
 ---
 
@@ -236,11 +266,11 @@ Model trả lời "Take the class." theo đúng định dạng. Câu trả lời
 Few-shot cũng hữu ích với model đã post-train. Nếu các bạn hỏi Llama 3.1 405B Instruct "John has 4 books and buys 3 more. How many books does he have?" thì model trả lời dài: "Easy one! John has 4 books initially… John now has 7 books!". Nếu các bạn chỉ muốn đáp số, hãy đưa một ví dụ:
 
 ```text
-Q: If you have 3 apples and get 2 more, how many apples do you have? A: 5
+Q: If you have 3 apples and get 2 more, how many apples do you have? A: answer <5>
 Q: John has 4 books and buys 3 more. How many books does he have? A:
 ```
 
-Model trả lời đúng `7`, theo đúng định dạng mẫu.
+Model trả lời `A: 7`: chỉ có đáp số, không còn phần giải thích dài như trước.
 
 ### Zero-shot prompting: không cần ví dụ
 
@@ -624,9 +654,30 @@ flowchart LR
 
 Cốt lõi của generation là một **LLM đa dụng**: các chunk đã lấy được ghép với câu hỏi thành prompt rồi đưa vào LLM. Bản nâng cao **kết hợp với prompt engineering**: các chunk và câu hỏi đi qua bước prompt engineering (thêm vai trò, CoT…) trước khi vào LLM. Đây là chỗ mọi kỹ thuật ở phần prompt engineering được dùng lại.
 
-![Mẫu prompt kết hợp nhiều kỹ thuật](tai-lieu/04-fine-tuning-prompt-engineering-va-rag/slides/43-96m40s.jpg)
-
 Một mẫu prompt kết hợp nhiều kỹ thuật:
+
+```text
+User's initial query: [INITIAL_QUERY]
+Context from the search: [CONTEXT]
+-------------------
+You are a helpful search assistant who answers [company name] internal questions.
+
+Your task is to deliver a concise and accurate response to a user's query, drawing from the given search results. Your answer must be precise, of high quality, and written by an expert using an unbiased and journalistic tone. It is EXTREMELY IMPORTANT to directly answer the query. NEVER say "based on the search results" or start your answer with a heading or title. Get straight to the point. Your answer must be written in the same language as the query, even if language preference is different.
+
+You MUST cite the most relevant search results that answer the query. Do not mention any irrelevant results. You MUST ADHERE to the following instructions for citing search results:
+- to cite a search result, enclose its index located above the summary with brackets at the end of the corresponding sentence, for example, "Ice is less dense than water[1][2]." or "Paris is the capital of France[3][4][5]."
+- NO SPACE between the last word and the citation, and ALWAYS use brackets. Only use this format to cite search results. NEVER include a References section at the end of your answer.
+- If you don't know the answer or the premise is incorrect, explain why. If the search results are empty or unhelpful, answer the query as well as you can with existing knowledge.
+- If there is a reasoning process to generate the response, think step by step and put your steps in bullet points.
+-------------------
+Use the following user profile to personalize the output. Only use the profile if relevant to the request.
+- Write in this language: [LANGUAGE]
+- User profile: [OS, GENDER, AGE, etc.]
+- Location: [LOCATION]
+- Current date: [DATE]
+```
+
+Mỗi phần của prompt ứng với một kỹ thuật đã học:
 
 | Phần trong prompt | Kỹ thuật |
 |---|---|

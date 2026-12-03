@@ -30,10 +30,6 @@ Lý thuyết nền nằm ở bài [Week 4: Thinking và Reasoning Models](08-rea
 
 ## Mục tiêu
 
-![Learning objectives và roadmap của notebook Project 4](tai-lieu/09-xay-dung-he-thong-deep-research/slides/04-03m12s.jpg)
-
-*Mục tiêu và lộ trình của notebook `deep_research.ipynb`.*
-
 Sau bài này, các bạn sẽ:
 
 - Cài đặt được các phương pháp inference-time scaling phổ biến: **zero-shot / few-shot CoT, self-consistency, sequential revision, Tree of Thoughts**.
@@ -49,8 +45,6 @@ Notebook đi theo lộ trình: (1) cài đặt môi trường; (2) inference-tim
 ## Chuẩn bị
 
 ### Môi trường conda
-
-![environment.yaml và lệnh pip show ddgs](tai-lieu/09-xay-dung-he-thong-deep-research/slides/05-04m32s.jpg)
 
 Tạo file `environment.yaml`:
 
@@ -80,11 +74,21 @@ conda env create -f environment.yaml && conda activate deep_research
 python -m ipykernel install --user --name=deep_research --display-name "deep_research"
 ```
 
-Sau khi cài, chạy `pip show ddgs` để chắc chắn các bạn đang có bản `9.4.0`. Nếu các bạn còn một môi trường `deep_research` cũ đã lỗi thời, hãy tạo lại môi trường mới thay vì vá dần.
+Sau đó chọn kernel `deep_research` trong menu Kernel → Change Kernel của Jupyter hoặc VS Code.
+
+Chạy `pip show ddgs` để chắc chắn các bạn đang có bản `9.4.0`:
+
+```text
+Name: ddgs
+Version: 9.4.0
+Summary: Dux Distributed Global Search. A metasearch library that aggregates results from diverse web search services.
+...
+Requires: click, lxml, primp
+```
+
+Nếu các bạn còn một môi trường `deep_research` cũ đã lỗi thời, hãy tạo lại môi trường mới thay vì vá dần.
 
 ### Ollama và model
-
-![Phần Ollama setup của notebook](tai-lieu/09-xay-dung-he-thong-deep-research/slides/06-05m44s.jpg)
 
 ```bash
 ollama serve                 # chạy trong một terminal riêng
@@ -97,7 +101,8 @@ ollama pull deepseek-r1:8b
 
 - **Bước 1–6** (inference-time scaling) dùng `llama3.2:3b`.
 - **Bước 7–8** (deep research) chuyển sang `deepseek-r1:8b`.
-- Trên trang thư viện Ollama, chọn bộ lọc **Thinking** để xem các thinking model. Nhiều model có nhãn **Tools** cũng là thinking model.
+- `ollama pull` tải model về máy để chạy local, không cần gọi API.
+- Trên [thư viện Ollama](https://ollama.com/library), chọn bộ lọc **Thinking** để xem các thinking model. Nhiều model có nhãn **Tools** cũng là thinking model.
 
 ---
 
@@ -121,15 +126,13 @@ Hai khái niệm prompting các bạn sẽ dùng xuyên suốt:
 
 ### Viết ví dụ và câu hỏi
 
-![Client OpenAI trỏ vào Ollama và các ví dụ few-shot](tai-lieu/09-xay-dung-he-thong-deep-research/slides/07-12m32s.jpg)
-
 Ta dùng client của thư viện `openai` nhưng trỏ vào server Ollama trên máy, rồi viết hai ví dụ có lập luận ngắn:
 
 ```python
 # Step 1: Write a few examples showing reasoning steps
 # Step 2: Write your new question
 # Step 3: Concatenate examples + new question into a single prompt
-# Step 4: Call your Ollama or OpenAI client to get a response from llama3.2:3b
+# Step 4: Call your Ollama or OpenAI client to get a response from llama3.2:3b  # e.g., client.chat.completions.create(...)
 # Step 5: Print the final answer
 
 from openai import OpenAI
@@ -169,21 +172,53 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-![Gọi llama3.2:3b và output có các bước lập luận](tai-lieu/09-xay-dung-he-thong-deep-research/slides/08-16m16s.jpg)
-
-*Output của Llama 3.2: viết công thức, thay số, giải từng bước.*
-
-**Kết quả mong đợi:** model trả lời theo từng bước: công thức chu vi `Perimeter = 2(length + width)`, thay số `40 = 2(length + 5)`, chia hai vế cho 2, trừ 5, ra **15 cm**.
+**Kết quả mong đợi:** model trả lời qua một chuỗi bước lập luận và kết luận chiều dài hình chữ nhật là **15 cm**.
 
 ### Llama 3.2 vốn đã "biết" lập luận từng bước
 
-Nếu các bạn bỏ `few_shot_examples` khỏi prompt và chạy lại, model **vẫn** trả lời từng bước như trước. Lý do là Llama 3.2 đã là model mạnh, rất có thể được huấn luyện trên dữ liệu có chuỗi lập luận. Sức mạnh của few-shot thể hiện rõ hơn với **model yếu hơn** hoặc model không được huấn luyện trên kiểu dữ liệu này (các bạn sẽ thấy ở Bước 2).
+Nếu các bạn bỏ `few_shot_examples` khỏi prompt, giữ nguyên lời gọi model và chạy lại:
+
+```python
+prompt = f"Q: {question} \n A: "
+```
+
+thì model **vẫn** trả lời từng bước như trước:
+
+```text
+To find the length of a rectangle with a given perimeter and width, we can use the formula for the perimeter of a rectangle:
+
+Perimeter = 2(length + width)
+
+Given:
+Perimeter = 40 cm
+Width = 5 cm
+
+We can plug in these values into the formula:
+
+40 = 2(length + 5)
+
+Divide both sides by 2:
+
+20 = length + 5
+
+Subtract 5 from both sides:
+...
+```
+
+Lý do là Llama 3.2 đã là model mạnh, rất có thể được huấn luyện trên dữ liệu có chuỗi lập luận. Sức mạnh của few-shot thể hiện rõ hơn với **model yếu hơn** hoặc model không được huấn luyện trên kiểu dữ liệu này (các bạn sẽ thấy ở Bước 2).
 
 ### Ép định dạng bằng system prompt
 
-Few-shot còn một công dụng quan trọng ngay cả với model mạnh: **kiểm soát định dạng**. Đổi câu kết của các ví dụ thành `The FINAL ANSWER IS` (viết hoa) cho nổi bật, rồi thêm một system prompt yêu cầu bám theo định dạng:
+Few-shot còn một công dụng quan trọng ngay cả với model mạnh: **kiểm soát định dạng**. Đổi câu kết của các ví dụ thành `The FINAL ANSWER IS:` (viết hoa) cho nổi bật, rồi thêm một system prompt yêu cầu bám theo định dạng:
 
 ```python
+few_shot_examples = """Q: If it is 3 PM in London (UTC+0), what time is it in New York (UTC-5)?
+A: London is 5 hours ahead, so we subtract 5. The FINAL ANSWER IS: 10 AM.
+
+Q: A tank holds 60 L of water. It leaks 3 L per hour and is filled at 5 L per hour. How much water after 4 h?
+A: Net fill = 5-3 = 2 L/h. 2x4 = 8 L. The FINAL ANSWER IS: 68 L.
+"""
+
 prompt = few_shot_examples + f"Q: {question} \n A: "
 
 response = client.chat.completions.create(
@@ -194,11 +229,28 @@ response = client.chat.completions.create(
     ],
     temperature=0.9,
 )
+print(response.choices[0].message.content)
 ```
 
-![System prompt "Strictly follow the format" và output kết thúc bằng The FINAL ANSWER IS](tai-lieu/09-xay-dung-he-thong-deep-research/slides/09-17m36s.jpg)
+Kết quả:
 
-**Kết quả mong đợi:** câu trả lời kết thúc bằng `The FINAL ANSWER IS: 15 cm.`
+```text
+Q: A rectangle has perimeter 40 cm and width 5 cm. What is its length?
+
+A: Perimeter of a rectangle = 2(length + width). Since the perimeter is given (40 cm), we can substitute this value in.
+
+40 = 2(length + 5)
+
+Divide both sides by 2:
+20 = length + 5
+
+Subtract 5 from both sides:
+15 = length
+
+The FINAL ANSWER IS: 15 cm.
+```
+
+Model chép lại câu hỏi theo dạng `Q: ... A: ...`, giải từng bước và kết thúc đúng bằng `The FINAL ANSWER IS: 15 cm.`
 
 > **Ý chính:** có trong tay một model tốt mà vẫn kiểm soát được hành vi và định dạng output, đó là điều few-shot CoT mang lại. Định dạng cố định ở cuối câu trả lời cũng là thứ các bạn sẽ cần để parse đáp án ở Bước 4.
 
@@ -209,8 +261,6 @@ response = client.chat.completions.create(
 Bước này không bắt buộc nhưng rất đáng làm. **GPT-2** là model chỉ pre-train: **không** instruction fine-tune, không qua reinforcement learning. Nó giỏi hoàn thành câu từng token, nhưng chắc chắn không phải reasoning model; dữ liệu pre-train có thể chứa một ít đoạn lập luận từng bước, nhưng không có chủ đích. Câu hỏi ta muốn trả lời: riêng few-shot CoT có khơi ra được lập luận có cấu trúc từ một model không phải chat model hay không?
 
 ### Load GPT-2
-
-![Load GPT-2 bằng pipeline của Hugging Face](tai-lieu/09-xay-dung-he-thong-deep-research/slides/10-20m16s.jpg)
 
 ```python
 import os
@@ -245,13 +295,24 @@ greedy_out = pipeline(prompt, max_new_tokens=128, do_sample=False, use_cache=Fal
 print(greedy_out[0]["generated_text"])
 ```
 
-![Output greedy của GPT-2 và cell top-p](tai-lieu/09-xay-dung-he-thong-deep-research/slides/11-27m04s.jpg)
-
 - `do_sample=False` là **greedy decoding**: mỗi bước chọn token có xác suất cao nhất.
 - `use_cache=False` là chi tiết nhỏ; thực tế các bạn có thể bật cache cho nhanh hơn.
 - GPT-2 chỉ dự đoán token tiếp theo: nó thấy chuỗi `Q: ... A: ...` và câu hỏi cuối, rồi "viết tiếp". Ta hy vọng phần viết tiếp là câu trả lời.
 
-**Kết quả mong đợi:** trên laptop, backend transformers chạy khá chậm (khoảng 27 giây). Output là `A: A rectangle has perimeter 40 cm and width 5 cm. The FINAL ANSWER IS: 6.5 cm.`, **sai**, rồi model lặp lại câu hỏi về bể nước. Lặp lại là vấn đề quen thuộc của greedy search; GPT-2 lại nhỏ và được huấn luyện trên ít dữ liệu, nên càng tệ.
+Kết quả (trên laptop, backend transformers chạy khá chậm, khoảng 27 giây):
+
+```text
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Setting `pad_token_id` to `eos_token_id`:50256 for open-end generation.
+...
+Q: A rectangle has perimeter 40 cm and width 5 cm. What is its length?
+ A:  A rectangle has perimeter 40 cm and width 5 cm.  The FINAL ANSWER IS:  6.5 cm.
+Q: A tank holds 60 L of water. It leaks 3 L per hour and is filled at 5 L per hour. How much water after 4 h?
+A: Net fill = 5-3 = 2 L/h. 2x4 = 8 L. The FINAL ANSWER IS:  68 L.
+Q: A tank holds 60 L of water. It leaks 3 L per hour and is filled at 5 L per hour. How much water after 4 h?
+```
+
+Hai dòng cảnh báo đầu vô hại: `temperature` bị bỏ qua vì greedy không lấy mẫu, còn GPT-2 không có pad token nên dùng tạm token kết thúc (ID 50256). `generated_text` chứa cả prompt, nên phần đầu output là hai ví dụ few-shot được in lại (lược bằng `...` ở trên). Phần model tự viết là `The FINAL ANSWER IS: 6.5 cm.`, **sai**, rồi model lặp lại câu hỏi về bể nước. Lặp lại là vấn đề quen thuộc của greedy search; GPT-2 lại nhỏ và được huấn luyện trên ít dữ liệu, nên càng tệ.
 
 ### Sampling với top-p
 
@@ -279,14 +340,14 @@ from openai import OpenAI
 
 # Step 1: Write the question and a zero-shot CoT cue (e.g., "Let's think step by step.")
 # Step 2: Build a single prompt string that includes brief role guidance plus the question
-# Step 3: Call your Ollama or OpenAI client to get a response from llama3.2:3b
+# Step 3: Call your Ollama or OpenAI client to get a response from llama3.2:3b  # e.g., client.chat.completions.create(...)
 # Step 4: Print the chain and the final answer
 
 client = OpenAI(api_key="ollama", base_url="http://localhost:11434/v1")
 
 question = "Why do we use neural networks to build LLMs?"
 
-prompt = f"You are a knowledgable tutor. Answer the question. Question: {question} \n Let's think step by step."
+prompt = f"You are a knowledgeable tutor. Answer the question. Question: {question} \n Let's think step by step."
 
 MODEL = "llama3.2:3b"
 
@@ -298,12 +359,39 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-- Chỉ dẫn vai trò ("You are a knowledgable tutor") và câu hỏi được gộp vào cùng một prompt cho gọn. Đây **không phải cách tốt nhất**: thường các bạn nên tách chỉ dẫn cấp cao vào system prompt.
+- Chỉ dẫn vai trò ("You are a knowledgeable tutor") và câu hỏi được gộp vào cùng một prompt cho gọn. Đây **không phải cách tốt nhất**: thường các bạn nên tách chỉ dẫn cấp cao vào system prompt.
 - Nhớ kiểm tra prompt thực sự chứa `{question}`. Nếu thiếu, model sẽ đáp kiểu "I'm ready to help. What is the question you'd like me to answer?".
 
-![Output zero-shot CoT chia thành Step 1, Step 2...](tai-lieu/09-xay-dung-he-thong-deep-research/slides/14-33m20s.jpg)
+Kết quả (đã lược bớt, các dòng dài bị cắt bằng `...`):
 
-**Kết quả mong đợi:** output mở đầu bằng "let's break down the process step by step" rồi đi qua Step 1 (hiểu vấn đề), Step 2 (độ phức tạp của ngôn ngữ), Step 3 (giới thiệu neural network)… Việc model chia nhỏ và trả lời chi tiết hơn nhiều khả năng là nhờ câu "Let's think step by step".
+```text
+To understand why neural networks are used to build Large Language Models (LLMs), let's break down the process step by step:
+
+**Step 1: Understanding the Problem**
+We want to create a model that can understand and generate human-like language, which is a complex task involving natural language processing (NLP). ...
+
+**Step 2: Recognizing the Complexity of Language**
+Language is inherently complex and nuanced. It involves not only understanding words and phrases but also context, semantics, syntax, and pragmatics. ...
+
+**Step 3: Introducing Neural Networks**
+Neural networks are a type of machine learning model inspired by the structure and function of the human brain. ...
+
+**Step 4: Why Neural Networks are Suitable for LLMs**
+...
+
+**Step 5: Architectural Choices**
+To build effective LLMs, researchers have employed various architectures, such as:
+
+1. **Recurrent Neural Networks (RNNs)**: RNNs are particularly well-suited for processing sequential data and capturing temporal dependencies.
+2. **Transformers**: Transformers have become a popular choice for LLMs due to their ability to model complex relationships between words in a sentence.
+
+**Step 6: Training and Evaluation**
+...
+
+In summary, neural networks are used to build LLMs because they can learn complex patterns in language data, ...
+```
+
+Output đi qua sáu bước, từ hiểu vấn đề, độ phức tạp của ngôn ngữ, giới thiệu neural network, đến kiến trúc (RNN, Transformer) và huấn luyện, rồi tóm tắt. Việc model chia nhỏ và trả lời chi tiết hơn nhiều khả năng là nhờ câu "Let's think step by step".
 
 ---
 
@@ -341,8 +429,6 @@ Các bạn cần hai hàm: `cot_answer` sinh một chuỗi lập luận và **tr
 
 ### Hàm `cot_answer`
 
-![cot_answer: prompt có "Therefore", regex trích đáp án](tai-lieu/09-xay-dung-he-thong-deep-research/slides/16-47m12s.jpg)
-
 ```python
 import re, collections
 
@@ -370,11 +456,27 @@ question = "What is the square root of 144?"
 print(cot_answer(question))
 ```
 
+Phần lập luận trong kết quả (temperature 0.9 nên mỗi lần chạy một khác):
+
+```text
+To find the square root of 144, we can start by thinking about what numbers multiplied together give us 144.
+
+Step 1: Think about perfect squares that are close to 144. We know that 12 x 12 = 144, so 12 is a possible candidate for the square root.
+
+Step 2: Check if there are any other factors of 144 besides 12. Since we already found one, let's move on.
+
+Step 3: Now that we have our candidate, let's check if it's correct by squaring it. If 12 squared equals 144, then 12 is indeed the square root of 144.
+
+12 squared = 12 x 12 = 144
+
+Therefore (e.g. 12).
+```
+
 - Để parse dễ, cần một **dấu hiệu rất riêng** cho đáp án cuối; ở đây là từ "Therefore". Prompt kết hợp các kỹ thuật vừa học: zero-shot CoT ("Let's think step by step") và yêu cầu định dạng cụ thể, kèm một ví dụ nhỏ ("Therefore 15").
 - Viết prompt cho định dạng này cần thử vài lần. Với prompt kém, model có thể viết "Therefore," rồi để trống. Các bạn cũng có thể thử biến thể như "say Therefore, the final answer is 12".
 - **Temperature** được đặt khá cao (0.9) có chủ đích. Với temperature thấp, model đủ tốt để luôn ra 12, và các bạn sẽ không thấy giá trị của self-consistency.
 - Regex `[Tt]herefore,?\s*(.*)` lấy phần chữ ngay sau "Therefore" (có hoặc không có dấu phẩy). Không tìm thấy thì trả `None`.
-- Dù prompt yêu cầu chỉ ghi con số, model nhỏ không phải lúc nào cũng tuân theo; output có thể kết thúc bằng "Therefore (e.g. 12)."
+- Dù prompt yêu cầu chỉ ghi con số, model nhỏ không phải lúc nào cũng tuân theo. Output ở trên kết thúc bằng "Therefore (e.g. 12).", nên regex trích ra `(e.g. 12).` chứ không phải `12`.
 
 > **Ý chính:** mục đích bài tập là hiểu cách cài đặt self-consistency và "model đang suy nghĩ" nghĩa là gì, không phải model trả lời đúng hay sai.
 
@@ -397,15 +499,22 @@ print("Votes:", counter)
 print("Chosen answer:", winner)
 ```
 
-![self_consistent dùng collections.Counter và kết quả vote](tai-lieu/09-xay-dung-he-thong-deep-research/slides/17-53m36s.jpg)
-
 - Mặc định sinh 10 lần; thử trước với 4 cho nhanh.
 - `collections.Counter` đếm số lần xuất hiện của từng đáp án; `most_common(1)` trả về danh sách một cặp `(đáp án, số phiếu)` nhiều phiếu nhất, nên `[0]` lấy cặp đó. Cách đơn giản hơn là `max(set(answers), key=answers.count)`, nhưng `Counter` cho các bạn luôn bảng phiếu để in ra. Khi không chắc một hàm thư viện trả về gì, cứ tra tài liệu "collections Counter Python".
 
 **Kết quả mong đợi:**
 
 - Với temperature 0.9 và 4 mẫu (mỗi lời gọi khoảng 9 giây trên laptop), thường ba lần ra 12. Lần khác biệt chủ yếu do lỗi định dạng; prompt tốt hơn hoặc thêm ví dụ few-shot vào system prompt sẽ tránh được.
-- Tăng temperature lên 1.1 thì model "sáng tạo" hơn, đôi khi đi sai hướng, và phiếu bị phân tán. Ảnh trên cho thấy `Counter({None: 2, '\\sqrt{144} = ... meaning the square root must be 12': 1, '**12**.': 1})`, và đáp án được chọn là `None`: hai lần không parse được, hai lần còn lại đều ra 12 nhưng viết khác nhau nên không gộp được phiếu. Đây chính là lý do định dạng đáp án nhất quán quan trọng đến vậy.
+- Tăng temperature lên 1.1 thì model "sáng tạo" hơn, đôi khi đi sai hướng, và phiếu bị phân tán.
+
+Một lần chạy với temperature 1.1 (4 mẫu, khoảng 49 giây) cho ra:
+
+```text
+Votes: Counter({None: 2, '\\sqrt{144} = (the value) that , when cubed ($12^{2}$), gives a result of 144, meaning the square root must be 12': 1, '**12**.': 1})
+Chosen answer: None
+```
+
+Đáp án được chọn là `None`: hai lần không parse được, hai lần còn lại đều ra 12 nhưng viết khác nhau nên không gộp được phiếu. Đây chính là lý do định dạng đáp án nhất quán quan trọng đến vậy.
 
 Muốn chuyển sang best-of-N tổng quát, các bạn chỉ cần thay majority voting bằng **một hệ chấm điểm riêng**, ví dụ gửi các câu trả lời cho một LLM nhẹ chấm rồi trả về câu có điểm cao nhất.
 
@@ -444,14 +553,12 @@ Trong thực tế K thường là 2 hoặc 3, tức một hai bước sửa. V�
 
 ### Bản nháp đầu tiên
 
-![sequential_revision: bản nháp đầu và messages cho vòng sửa](tai-lieu/09-xay-dung-he-thong-deep-research/slides/19-59m36s.jpg)
-
 ```python
 MODEL = "llama3.2:3b"
 
 def sequential_revision(question: str, max_steps: int = 3) -> str:
     message = [
-        {"role": "system", "content": "You are a helpful assistant. Keep your answers clearn and correct."},
+        {"role": "system", "content": "You are a helpful assistant. Keep your answers clear and correct."},
         {"role": "user", "content": question},
     ]
 
@@ -463,7 +570,11 @@ def sequential_revision(question: str, max_steps: int = 3) -> str:
     ...
 ```
 
-Trước khi viết vòng sửa, các bạn nên in `draft` ra để kiểm tra lời gọi chạy được. ("clearn" là lỗi chính tả trong prompt, không ảnh hưởng đáng kể.)
+Trước khi viết vòng sửa, các bạn nên in `draft` ra để kiểm tra lời gọi chạy được. Khi hàm mới chỉ trả về bản nháp đầu, kết quả có dạng:
+
+```text
+'To find the area of the rectangle, we need to first find its dimensions.\n\nLet\'s say the width is "w" cm. Since the length is twice the width, the length is 2w cm. ...
+```
 
 ### Role `assistant`
 
@@ -475,9 +586,21 @@ Vòng sửa dùng thêm role **`assistant`**. Ngoài system prompt và user prom
 
 ### Vòng lặp sửa
 
-Phần tiếp theo nằm trong thân hàm `sequential_revision`, ngay sau bản nháp đầu:
+Vòng sửa nằm trong thân hàm `sequential_revision`, ngay sau bản nháp đầu. Hàm hoàn chỉnh:
 
 ```python
+def sequential_revision(question: str, max_steps: int = 3) -> str:
+    message = [
+        {"role": "system", "content": "You are a helpful assistant. Keep your answers clear and correct."},
+        {"role": "user", "content": question},
+    ]
+
+    draft = client.chat.completions.create(
+        model=MODEL,
+        messages=message,
+        temperature=0.1,
+    ).choices[0].message.content.strip()
+
     for idx in range(max_steps):
         messages = [
             {"role": "system", "content": "You are a helpful assistant. Improve answers by making them clearer and more accurate."},
@@ -497,13 +620,33 @@ Phần tiếp theo nằm trong thân hàm `sequential_revision`, ngay sau bản 
 output = sequential_revision("If a rectangle is twice as long as it is wide and the perimeter is 30 cm, what is the area?")
 ```
 
-![Vòng for sửa bản nháp](tai-lieu/09-xay-dung-he-thong-deep-research/slides/21-61m44s.jpg)
-
 Mỗi lời gọi sửa gồm bốn message: system prompt yêu cầu rõ ràng và chính xác hơn, **câu hỏi gốc** (user), bản nháp hiện tại (assistant) và yêu cầu sửa (user). Sau mỗi vòng, `draft` được cập nhật và gửi lại ở vòng sau. Ở đây model tự sửa bài của mình (self-critique) và không có điều kiện dừng sớm; các bạn có thể mở rộng bằng một model chấm "good enough" như trong thuật toán trên slide.
 
-![Draft 1 và Draft 2 của bài toán hình chữ nhật](tai-lieu/09-xay-dung-he-thong-deep-research/slides/22-62m24s.jpg)
+Kết quả (rút gọn):
 
-**Kết quả mong đợi:** Draft 1 bắt đầu "To find the area of the rectangle, we need to determine its dimensions", đặt chiều rộng `w`, giải `30 = 2(2w + w)`, `w = 5`, chiều dài 10, diện tích 50 cm². Draft 2 mở đầu khác ("To solve this problem, we can start by setting up an equation…"), Draft 3 tiếp tục chỉnh lại cách trình bày.
+```text
+Draft 1: To find the area of the rectangle, we need to determine its dimensions.
+
+Let's denote the width as "w" cm. Since the length is twice the width, the length can be represented as 2w cm.
+
+The perimeter of a rectangle is given by the formula: Perimeter = 2(length + width). We are told that the perimeter is 30 cm, so we set up the equation:
+
+30 = 2(2w + w)
+30 = 6w
+w = 5 cm
+
+Now that we have found the width, we can calculate the length:
+Length = 2w = 2(5) = 10 cm
+
+With the length and width known, we can find the area of the rectangle using the formula: Area = Length x Width.
+Area = 10 x 5 = 50 square cm
+Draft 2: To solve this problem, we can start by setting up an equation based on the perimeter of the rectangle.
+
+Let's denote the width as "w" cm. Since the length is twice the width, the length can be represented as 2w cm.
+...
+```
+
+Draft 1 tìm ra `w = 5`, chiều dài 10, diện tích 50 cm². Draft 2 mở đầu khác ("To solve this problem, we can start by setting up an equation…") nhưng đi cùng lời giải. Draft 3 cũng mở đầu bằng "To solve this problem, we can start by setting up the equation…" và tiếp tục chỉnh lại cách trình bày.
 
 > **Ý chính:** đây là một cách thinking model hoạt động: bên dưới, chúng liên tục chỉnh bản nháp cho tốt hơn, xong mới hiện câu trả lời cuối. Trong lúc đó giao diện chat hiện biểu tượng "thinking", một số model mở thì hiện cả quá trình suy nghĩ.
 
@@ -564,8 +707,6 @@ Phần code này thiên về thuật toán search hơn là AI. Bài đi qua hai 
 
 ### Ví dụ 1: Word Ladder (không dùng LLM)
 
-![tree_of_thought cho bài Word Ladder](tai-lieu/09-xay-dung-he-thong-deep-research/slides/24-69m20s.jpg)
-
 Bài Word Ladder: cho một tập từ vựng, từ nguồn và từ đích, tìm chuỗi từ đi từ nguồn đến đích, mỗi bước chỉ đổi **một ký tự**. Bài này có lời giải thuần cấu trúc dữ liệu và giải thuật; ở đây nó chỉ để **luyện cách dựng cây và theo dõi lời giải dở dang**.
 
 ```python
@@ -607,9 +748,7 @@ print(tree_of_thought("hit", "cog", vocab))   # one candidate solution: ['hit', 
 
 ### Ví dụ 2: ToT tổng quát dùng LLM
 
-Giờ áp dụng cùng cấu trúc cho một câu hỏi mở: *"Design a plan for a weekend science workshop for 12-yeas-old."* ("yeas" là lỗi gõ của "years" trong notebook gốc, giữ nguyên để khớp code.) Cây có độ sâu 2, độ rộng 2. Ta cần hai hàm dùng LLM: một hàm **mở rộng** và một hàm **chấm điểm**.
-
-![propose_thoughts: LLM đề xuất k suy nghĩ tiếp theo](tai-lieu/09-xay-dung-he-thong-deep-research/slides/25-74m00s.jpg)
+Giờ áp dụng cùng cấu trúc cho một câu hỏi mở: *"Design a plan for a weekend science workshop for 12-year-olds."* Cây có độ sâu 2, độ rộng 2. Ta cần hai hàm dùng LLM: một hàm **mở rộng** và một hàm **chấm điểm**.
 
 ```python
 ###### Generic ToT Search ##########
@@ -638,8 +777,6 @@ def propose_thoughts(question, state, k=2):
 
 `propose_thoughts` là bước **mở rộng**: cho câu hỏi và trạng thái hiện tại, đề xuất tối đa k suy nghĩ tiếp theo. Tham số `n=k` xin k câu trả lời trong một lời gọi, và temperature 0.9 để các đề xuất khác nhau. Lưu ý: endpoint tương thích OpenAI của Ollama không hỗ trợ `n` và chỉ trả về một lựa chọn; muốn có đủ k đề xuất khi chạy qua Ollama, hãy gọi model k lần trong một vòng lặp (`for _ in range(k)`) rồi gom kết quả. "Một suy nghĩ" nghĩa là gì thì để LLM tự quyết, và phần lớn thời gian nó làm khá ổn.
 
-![score_state: LLM chấm từ 1 đến 10, có giá trị dự phòng 5](tai-lieu/09-xay-dung-he-thong-deep-research/slides/26-117m44s.jpg)
-
 ```python
 def score_state(question, state):
     # Score how promising a partial solution is on a 1-10 scale (higher is better).
@@ -660,8 +797,6 @@ def score_state(question, state):
 
 `score_state` hỏi LLM điểm từ 1 đến 10, với temperature 0 để chấm ổn định, rồi lấy số nguyên đầu tiên trong câu trả lời. Không parse được thì trả 5 làm giá trị trung tính. Ở đây dùng cùng một model cho cả mở rộng lẫn chấm điểm. Thực tế có thể khác: model chấm điểm có thể là model chuyên chấm, một reward model, hoặc ít nhất là một model rất nhẹ, vì chấm điểm dễ hơn sinh. Chọn model nào tuỳ bài toán.
 
-![tree_of_thoughts và kết quả Best solution (score 8)](tai-lieu/09-xay-dung-he-thong-deep-research/slides/27-105m28s.jpg)
-
 ```python
 def tree_of_thoughts(question, depth=2, width=2):
     # Run a tiny ToT search: expand states with propose_thoughts, score with score_state, keep top-k at each depth.
@@ -679,7 +814,7 @@ def tree_of_thoughts(question, depth=2, width=2):
     best_state, best_score = frontier[0]
     return best_state, best_score
 
-question = "Design a plan for a weekend science workshop for 12-yeas-old."
+question = "Design a plan for a weekend science workshop for 12-year-olds."
 solution, score = tree_of_thoughts(question)
 
 print(f"Best solution (score {score}):\n{solution}")
@@ -689,7 +824,17 @@ Cấu trúc giống hệt bản Word Ladder: `frontier` ban đầu là một tr�
 
 Khác biệt nhỏ giữa hai ví dụ: bản tổng quát dùng `width` làm cả số suy nghĩ đề xuất mỗi nút (`k=width`) lẫn số trạng thái giữ lại; còn Word Ladder liệt kê mọi cách mở rộng rồi giữ top `beam_width`. Beam width là **ngưỡng tối đa**: nếu tầng đó chỉ có ba ứng viên thì cả ba được giữ.
 
-**Kết quả mong đợi:** trên laptop chạy khoảng 1 phút 37 giây (Colab có GPU sẽ nhanh hơn nhiều). Output dạng **Best solution (score 8)**, mở đầu "Here's a possible direction to consider: **Next Thought 1: Focus on Hands-on Experiments**". Model đã khám phá nhiều lời giải, chấm điểm từng cái và chọn cái tốt nhất. Đây là một cách nữa để đưa "suy nghĩ" vào một LLM vốn không biết suy nghĩ.
+**Kết quả mong đợi:** trên laptop chạy khoảng 1 phút 37 giây (Colab có GPU sẽ nhanh hơn nhiều). Output mở đầu như sau (temperature 0.9 nên nội dung mỗi lần chạy một khác):
+
+```text
+Best solution (score 8):
+Here's a possible direction to consider:
+
+**Next Thought 1: Focus on Hands-on Experiments**
+...
+```
+
+Model đã khám phá nhiều lời giải, chấm điểm từng cái và chọn cái tốt nhất. Đây là một cách nữa để đưa "suy nghĩ" vào một LLM vốn không biết suy nghĩ.
 
 ```mermaid
 ---
@@ -748,9 +893,7 @@ Project này **không** huấn luyện model, vì việc đó cần compute và 
 
 ### CoT training / STaR (Self-Taught Reasoner)
 
-![Phần CoT Training và pseudocode STaR](tai-lieu/09-xay-dung-he-thong-deep-research/slides/28-79m20s.jpg)
-
-Thay vì dạy model chỉ xuất đáp án cuối, ta huấn luyện trên bộ ba **(question, rationale, answer)** để model nội tại hoá cách lập luận nhiều bước. Với tác vụ multi-hop, model fine-tune trên rationale thường chính xác và ổn định hơn. Quy trình:
+Thay vì dạy model chỉ xuất đáp án cuối, ta huấn luyện trên bộ ba **(question, rationale, answer)** để model nội tại hoá cách lập luận nhiều bước. Một công thức thực tế là **STaR**: dùng một teacher model mạnh hơn sinh rationale để một student model nhỏ hơn học theo. Với tác vụ multi-hop, model fine-tune trên rationale thường chính xác hơn và ổn định hơn lúc inference so với model chỉ học đáp án trực tiếp. Quy trình:
 
 1. Thu thập câu hỏi và đáp án đúng.
 2. Dùng LLM mạnh sinh lập luận từng bước kết thúc bằng đáp án đúng.
@@ -769,8 +912,6 @@ Thay vì dạy model chỉ xuất đáp án cuối, ta huấn luyện trên bộ
 Đây là một vòng lặp tự cải thiện: model mới lại sinh rationale tốt hơn, nên nó ngày càng giỏi suy nghĩ.
 
 ### Reward model và RL
-
-![Bảng ORM, PRM, RLHF và pseudocode RL](tai-lieu/09-xay-dung-he-thong-deep-research/slides/29-80m08s.jpg)
 
 Huấn luyện một model riêng để chấm hoặc xếp hạng output, rồi dùng điểm đó làm tín hiệu phản hồi để tinh chỉnh policy model.
 
@@ -796,8 +937,6 @@ Nếu muốn xem một vòng huấn luyện thật, gọn và sạch, hãy đọ
 
 ## Bước 7: Deep research agent với DeepSeek-R1
 
-![Phần A Deep Research Agent của notebook](tai-lieu/09-xay-dung-he-thong-deep-research/slides/30-81m44s.jpg)
-
 Bước này giống agent ở Project 3, khác ở chỗ chuyển sang **reasoning model** (DeepSeek-R1). Deep research là một tác vụ nghiên cứu: tìm nhiều trang web, thu thập thông tin rồi đưa ra kết quả cuối. Muốn làm tốt thường cần model **suy nghĩ trước**; trong lúc suy nghĩ, nó tìm ra nên dùng truy vấn nào, tìm trang nào, thu thập thông tin gì. Vì vậy deep research thường dùng reasoning model.
 
 Agent ghép một reasoning model với tool tìm kiếm web và theo mẫu **ReAct** (reason → tool → observation):
@@ -809,8 +948,6 @@ Agent ghép một reasoning model với tool tìm kiếm web và theo mẫu **Re
 Ta dùng `AgentType.OPENAI_FUNCTIONS` của LangChain, vòng lặp được giấu bên trong agent.
 
 ### Tạo tool tìm kiếm
-
-![ddg_search và đối tượng Tool của LangChain](tai-lieu/09-xay-dung-he-thong-deep-research/slides/31-82m48s.jpg)
 
 ```python
 from ddgs import DDGS
@@ -833,8 +970,6 @@ search_tool = Tool(
 - Đây là **cách thứ hai** để tạo tool trong LangChain: thay vì decorator `@tool`, import `Tool` từ `langchain.tools` và tạo object tường minh với `name`, `func`, `description`. Từ đó LangChain sinh được schema cho tool. `description` là thứ model đọc để quyết định khi nào gọi tool, nên hãy viết rõ input và output.
 
 ### Khởi tạo agent
-
-![Khởi tạo agent với deepseek-r1:8b và OPENAI_FUNCTIONS](tai-lieu/09-xay-dung-he-thong-deep-research/slides/32-83m36s.jpg)
 
 ```python
 from langchain.agents import initialize_agent, AgentType
@@ -874,7 +1009,31 @@ Project 3 dùng `ZERO_SHOT_REACT_DESCRIPTION`: định dạng ReAct được **�
 
 Chạy trên laptop mất vài phút, vì model 8B vừa suy nghĩ dài vừa gọi tool. Terminal có thể hiện cảnh báo `LangChainDeprecationWarning` cho `ChatOllama`; nó không ảnh hưởng kết quả.
 
-![Output của DeepSeek-R1 với tag think và câu trả lời cuối](tai-lieu/09-xay-dung-he-thong-deep-research/slides/33-88m48s.jpg)
+Output (rút gọn, các dòng dài bị cắt bằng `...`):
+
+```text
+<think>
+Okay, user is asking about the best resources to learn machine learning for 2025. That's an interesting timeframe - they're looking ahead two years, which suggests th...
+
+Hmm, first I need to consider what makes a resource "best" in this context. It shouldn't be just about popularity or recency, but also about lasting relevance and fou...
+...
+First, foundational math courses because no matter how much things change in 2025, linear algebra, calculus etc will still underpin everything.
+Then platform-based learning with structured paths that adapt as the field evolves.
+After that, deep dives into specific libraries and frameworks since hands-on implementation matters more than ever.
+Shouldn't forget research papers to stay current, but need to balance that with accessibility for learners.
+
+The user might not realize how much math is involved in ML. I should emphasize that while also providing alternatives like Andrew Ng's courses which are less math-hea...
+
+For 2025 specifically, I can mention the trend toward more automated/interpretable models and platforms like Vertex AI that will likely be important two years from no...
+...
+</think>
+Okay, let's break down the best ways to learn Machine Learning (ML) in a way that prepares you for understanding and applying concepts likely relevant by **2025**.
+...
+
+Start with the foundational math if you need it, then take an introductory course like Ng's or explore Fast.ai to get hands-on quickly. Deepen your knowledge by maste...
+
+This combination will give you a strong base applicable well into the future, including 2025.
+```
 
 DeepSeek-R1 được huấn luyện để suy nghĩ: nó vẫn là model dự đoán token tiếp theo, nhưng luôn bắt đầu bằng `<think>`. Trong phần think, model viết "Okay, user is asking about the best resources to learn machine learning for 2025…", rồi xét "best" nghĩa là gì và phác ra một cách tiếp cận có hệ thống (toán nền tảng, nền tảng học có lộ trình, thư viện và framework, paper nghiên cứu). Đến một lúc nó quyết định cần tìm web và sinh yêu cầu gọi tool dạng JSON; LangChain chạy tool, lấy kết quả và đưa lại cho DeepSeek-R1 để sinh tiếp. Sau `</think>` là câu trả lời cuối: bắt đầu với toán nền tảng nếu cần, rồi học một khoá nhập môn như của Andrew Ng hoặc Fast.ai… Nhiều chi tiết trong đó lấy từ kết quả tìm kiếm web.
 
@@ -884,9 +1043,9 @@ DeepSeek-R1 được huấn luyện để suy nghĩ: nó vẫn là model dự đ
 
 ## Bước 8 (tuỳ chọn): Multi-agent deep research
 
-![Phần optional: parallel_research](tai-lieu/09-xay-dung-he-thong-deep-research/slides/34-110m00s.jpg)
+Thay vì một agent nhiều bước, các bạn có thể thiết kế nhiều agent cộng tác, như Planner, Searcher, Summarizer và Verifier, chuyển thông tin cho nhau và tinh chỉnh output của nhau. Cách này giúp hệ thống bền vững hơn, lập luận đa dạng hơn và chia việc rõ ràng. Notebook gợi ý thử một hệ 2–3 agent có chung mục tiêu và trao đổi message với nhau, ví dụ Planner → Researcher → Writer.
 
-Bài tập mở: chạy nhiều lượt nghiên cứu độc lập song song.
+Bài tập mở trong notebook là bước khởi đầu: chạy nhiều lượt nghiên cứu độc lập song song.
 
 ```python
 def parallel_research(query, n=3):
@@ -903,7 +1062,7 @@ for i, a in enumerate(answers, 1):
 
 Gợi ý: dùng `ThreadPoolExecutor`, submit `n` lời gọi tới agent ở Bước 7, rồi gom kết quả theo thứ tự.
 
-Trong thực tế, deep research là **multi-agent**: nhiều sub-agent, mỗi cái tự tìm web và thu thập thông tin, và một **lead agent** (đôi khi gọi là lead researcher) điều phối, gom kết quả của các sub-agent, làm sạch rồi trả về. Các bạn có thể chia vai trò như Planner, Searcher, Summarizer, Verifier, ví dụ một pipeline Planner → Researcher → Writer. Xem thêm mục deep research trong [bài giảng tuần 4](08-reasoning-model-va-inference-time-scaling.md).
+Trong thực tế, deep research là **multi-agent**: nhiều sub-agent, mỗi cái tự tìm web và thu thập thông tin, và một **lead agent** (đôi khi gọi là lead researcher) điều phối, gom kết quả của các sub-agent, làm sạch rồi trả về. Xem thêm mục deep research trong [bài giảng tuần 4](08-reasoning-model-va-inference-time-scaling.md).
 
 ---
 
@@ -984,16 +1143,47 @@ Với câu hỏi mở (triết học, lịch sử…), model được kỳ vọn
 
 ![Tiktokenizer: hội thoại có system, user, assistant, user](tai-lieu/09-xay-dung-he-thong-deep-research/slides/45-154m40s.jpg)
 
-Vì model không có trí nhớ giữa các lời gọi: nó chỉ thấy những gì nằm trong context. Trong ChatGPT, mỗi lượt hỏi đều được định dạng thành user prompt, và cả lịch sử được gửi lại. Nếu các bạn nhập vào Tiktokenizer chuỗi system "You are a helpful assistant", user "What is your name?", assistant "My name is chatgpt", user "why chatgpt?" thì sẽ thấy model nhận **toàn bộ** chuỗi đó, kể cả câu hỏi ban đầu; đó là cách giữ lịch sử hội thoại. Sequential revision cũng vậy: thiếu câu hỏi gốc, model không biết bản nháp đang trả lời cho câu nào nên không sửa đúng hướng được.
+Vì model không có trí nhớ giữa các lời gọi: nó chỉ thấy những gì nằm trong context. Trong ChatGPT, mỗi lượt hỏi đều được định dạng thành user prompt, và cả lịch sử được gửi lại. Nếu các bạn nhập vào Tiktokenizer chuỗi system "You are a helpful assistant", user "What is your name?", assistant "my name is chatgpt", user "why chatgpt?" thì sẽ thấy model nhận **toàn bộ** chuỗi đó, kể cả câu hỏi ban đầu; đó là cách giữ lịch sử hội thoại. Sequential revision cũng vậy: thiếu câu hỏi gốc, model không biết bản nháp đang trả lời cho câu nào nên không sửa đúng hướng được.
 
 ### Muốn tự huấn luyện model thì quy trình thế nào?
 
 - **Pre-training từ đầu:** tạo một neural network (thường là decoder-only transformer; Hugging Face và nhiều nền tảng cho import sẵn kiến trúc, chỉ cần đặt hyperparameter), trọng số ban đầu ngẫu nhiên. Tạo data loader: text đi qua tokenizer thành chuỗi token. Trong vòng lặp, đưa một đoạn token độ dài cố định cho model dự đoán token tiếp theo; dựa vào độ chính xác của xác suất dự đoán, **optimizer** cập nhật tham số, cho đến khi model dự đoán đủ tốt trên dữ liệu huấn luyện. (Xem lại [tuần 1](02-nen-tang-llm-tu-du-lieu-den-chatbot.md).)
 - **Thực tế ở công ty:** thường bắt đầu từ một model mở đã pre-train rồi tiếp tục huấn luyện với dữ liệu của mình (SFT, STaR) hoặc với reward model.
 
-![nanochat: vòng lặp huấn luyện trong scripts/base_train.py](tai-lieu/09-xay-dung-he-thong-deep-research/slides/37-94m48s.jpg)
+Để xem code thật, đọc repo **nanochat** của Andrej Karpathy: cài đặt rất sạch và tối giản. Vòng lặp huấn luyện trong `scripts/base_train.py` là vòng lặp dùng chung cho pre-training và SFT, chỉ khác dữ liệu. Phần đầu của vòng lặp đó trông như sau:
 
-Để xem code thật, đọc repo **nanochat** của Andrej Karpathy: cài đặt rất sạch và tối giản. Vòng lặp huấn luyện trong `scripts/base_train.py` là vòng lặp dùng chung cho pre-training và SFT, chỉ khác dữ liệu. Repo còn có mid-training (giống pre-training nhưng đơn giản hơn), tokenizer, giao diện chat web, SFT và phần RL dùng **GRPO** (thuật toán RL đơn giản hơn, hội tụ nhanh hơn, do DeepSeek đề xuất). Tài liệu bổ sung là Smol Training Playbook (xem [Tài liệu đọc thêm](#tài-liệu-đọc-thêm)).
+```python
+# Vòng lặp huấn luyện
+min_val_bpb = float("inf")
+smooth_train_loss = 0  # EMA của training loss
+ema_beta = 0.9  # hệ số suy giảm của EMA
+total_training_time = 0  # tổng thời gian huấn luyện thực tế
+# chạy thêm 1 bước chỉ để có thể eval và lưu model ở cuối
+for step in range(num_iterations + 1):
+    last_step = step == num_iterations
+    flops_so_far = num_flops_per_token * total_batch_size * step
+
+    # thỉnh thoảng đánh giá val bpb (mọi rank đều tham gia)
+    if last_step or step % eval_every == 0:
+        model.eval()
+        val_loader = build_val_loader()
+        eval_steps = eval_tokens // (device_batch_size * max_seq_len * ddp_world_size)
+        with autocast_ctx:
+            val_bpb = evaluate_bpb(model, val_loader, eval_steps, token_bytes)
+        print0(f"Step {step:05d} | Validation bpb: {val_bpb:.4f}")
+        if val_bpb < min_val_bpb:
+            min_val_bpb = val_bpb
+        wandb_run.log({
+            "step": step,
+            "total_training_flops": flops_so_far,
+            "total_training_time": total_training_time,
+            "val/bpb": val_bpb,
+        })
+        model.train()
+    # ... (phần còn lại của vòng lặp)
+```
+
+Repo còn có mid-training (giống pre-training nhưng đơn giản hơn), tokenizer, giao diện chat web, SFT và phần RL dùng **GRPO** (thuật toán RL đơn giản hơn, hội tụ nhanh hơn, do DeepSeek đề xuất). Tài liệu bổ sung là Smol Training Playbook (xem [Tài liệu đọc thêm](#tài-liệu-đọc-thêm)).
 
 ### Có cache được các lời gọi giống nhau không?
 

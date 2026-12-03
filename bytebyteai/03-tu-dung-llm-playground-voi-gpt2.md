@@ -25,8 +25,6 @@ Trong bài này, các bạn sẽ đi qua notebook `llm_playground.ipynb` của P
 
 ## Mục tiêu
 
-![Mở đầu notebook Project 1 và các mục tiêu học](tai-lieu/03-tu-dung-llm-playground-voi-gpt2/slides/01-02m16s.jpg)
-
 Sau bài này, các bạn sẽ:
 
 - Hiểu tokenization: văn bản thô được chia thành chuỗi token rời rạc như thế nào, và vì sao LLM hiện đại dùng subword tokenizer.
@@ -64,8 +62,6 @@ print("torch", torch.__version__, "| transformers", transformers.__version__)
 
 Tokenization là bước chuyển văn bản thô thành dãy số. Nó có hai pha: **xây dựng** (hay "huấn luyện") tokenizer từ dữ liệu, và **dùng** tokenizer đó lúc inference. Chúng ta bắt đầu với loại đơn giản nhất: word-level tokenizer tách câu theo khoảng trắng, mỗi từ là một token.
 
-![Corpus nhỏ và khung code cho word-level tokenizer](tai-lieu/03-tu-dung-llm-playground-voi-gpt2/slides/02-07m28s.jpg)
-
 ### Tạo vocabulary từ corpus
 
 Corpus ở đây chỉ có 3 câu để dễ theo dõi. Trong thực tế, corpus là dữ liệu của cả Internet và vocabulary có hàng nghìn đến hàng trăm nghìn từ.
@@ -84,14 +80,15 @@ words = set()
 for doc in corpus:
     words.update(doc.lower().split())
 
-# Vocabulary = special tokens + các từ
-vocab = [PAD, UNK] + list(words)
+# Vocabulary = special tokens + các từ (sắp xếp để ID giống nhau mỗi lần chạy)
+vocab = [PAD, UNK] + sorted(words)
 
 # Hai từ điển hỗ trợ tra cứu hai chiều
 word2id = {w: i for i, w in enumerate(vocab)}
 id2word = {i: w for w, i in word2id.items()}
 
 print(f"Vocabulary size: {len(vocab)} words")   # 21
+print("First 15 vocab entries:", vocab[:15])
 ```
 
 Kết quả: vocabulary có 21 phần tử (2 special token và 19 từ khác nhau).
@@ -111,11 +108,15 @@ def decode(ids):
     # Bỏ [PAD] khi ghép lại thành câu
     return " ".join(id2word[i] for i in ids if i != word2id[PAD])
 
-ids = encode("The brown unicorn jumps")
-print(ids, "->", decode(ids))   # "unicorn" không có trong corpus nên thành [UNK]
-```
+# Demo
+sample = "The brown unicorn jumps"
+ids = encode(sample)
+recovered = decode(ids)
 
-![Kết quả encode/decode và hai hạn chế của word-level](tai-lieu/03-tu-dung-llm-playground-voi-gpt2/slides/03-09m52s.jpg)
+print("\nInput text :", sample)
+print("Token IDs  :", ids)
+print("Decoded    :", recovered)   # "unicorn" không có trong corpus nên thành [UNK]
+```
 
 ### Hai special token
 
@@ -142,6 +143,7 @@ vocab = special + letters
 
 char2id = {ch: idx for idx, ch in enumerate(vocab)}
 id2char = {idx: ch for ch, idx in char2id.items()}
+print(f"Vocabulary size: {len(vocab)}")   # 55
 
 def encode(text):
     return [char2id.get(ch, char2id[UNK]) for ch in text]
@@ -150,16 +152,34 @@ def decode(ids):
     # Không có khoảng trắng để tách, nên ghép bằng chuỗi rỗng
     return "".join(id2char[i] for i in ids if i != char2id[PAD])
 
-print(decode(encode("Hi how are you?")))   # "?" không có trong vocab nên thành [UNK]
+print(encode("Hi how are you?"))
+# [35, 10, 54, 9, 16, 24, 54, 2, 19, 6, 54, 26, 16, 22, 1]
+print(decode(encode("Hi how are you?")))   # Hi how are you[UNK]
+
+# Demo
+sample = "Hello"
+ids = encode(sample)
+recovered = decode(ids)
+
+print("\nInput text :", sample)
+print("Token IDs  :", ids)
+print("Decoded    :", recovered)
+```
+
+Kết quả:
+
+```text
+Input text : Hello
+Token IDs  : [35, 6, 13, 13, 16]
+Decoded    : Hello
 ```
 
 Những điểm cần để ý:
 
 - Vocabulary gồm 52 chữ cái hoa và thường, dấu cách `" "` và 2 special token. Nếu quên thêm dấu cách, mọi khoảng trắng sẽ bị decode thành `[UNK]`.
 - `decode` ghép bằng chuỗi rỗng `""` vì dấu cách đã là một token riêng.
-- Dấu `?` không có trong vocabulary nên thành `[UNK]`.
-
-![Kết quả character-level và phần mở đầu subword tokenization](tai-lieu/03-tu-dung-llm-playground-voi-gpt2/slides/04-46m24s.jpg)
+- Dấu `?` không có trong vocabulary nên thành `[UNK]` (ID 1, phần tử cuối của dãy ID ở trên).
+- ID đi theo thứ tự trong vocabulary: `[PAD]`=0, `[UNK]`=1, `a`–`z` là 2–27, `A`–`Z` là 28–53, dấu cách là 54. Vì vậy "H" có ID 35 và "e" có ID 6.
 
 **Hạn chế:** chuỗi token rất dài, vì mỗi ký tự là một token. LLM phải học quy luật trên những chuỗi rất dài nên kém hiệu quả và khó học hơn. Trong thực tế, cả word-level và character-level đều không được dùng cho LLM hiện đại.
 
@@ -181,8 +201,6 @@ Nếu các bạn mở trang [tiktokenizer](https://tiktokenizer.vercel.app) và 
 
 ### Thuật toán BPE
 
-![Các bước của thuật toán BPE và khung code](tai-lieu/03-tu-dung-llm-playground-voi-gpt2/slides/06-48m48s.jpg)
-
 1. Bắt đầu từ byte: mỗi ký tự là một token.
 2. Đếm mọi cặp token đứng cạnh nhau trong corpus lớn.
 3. Gộp cặp phổ biến nhất thành token mới.
@@ -195,42 +213,58 @@ Nếu các bạn mở trang [tiktokenizer](https://tiktokenizer.vercel.app) và 
 Các bạn không cần tự cài đặt BPE. Mỗi model mã nguồn mở trên Hugging Face đều đi kèm tokenizer đã dùng để huấn luyện nó.
 
 ```python
+# 1. Tải tokenizer BPE đã huấn luyện sẵn (GPT-2 dùng BPE)
+# Tham khảo: https://huggingface.co/docs/transformers/en/fast_tokenizers
 from transformers import AutoTokenizer
 
 bpe_tok = AutoTokenizer.from_pretrained("gpt2")
+print(bpe_tok)
 
+# 2. Encode / decode
 def encode(text):
     return bpe_tok.encode(text)
 
 def decode(ids):
     return bpe_tok.decode(ids)
 
+# 3. Demo
 sample = "Unbelievable tokenization powers! 🚀"
 ids = encode(sample)
-print("Token IDs :", ids)
-print("Tokens    :", bpe_tok.convert_ids_to_tokens(ids))
-print("Decoded   :", decode(ids))
+recovered = decode(ids)
+
+print("\nInput text :", sample)
+print("Token IDs  :", ids)
+print("Tokens     :", bpe_tok.convert_ids_to_tokens(ids))
+print("Decoded    :", recovered)
 ```
 
-![Cấu hình tokenizer GPT-2: vocab 50257, max length 1024](tai-lieu/03-tu-dung-llm-playground-voi-gpt2/slides/07-53m36s.jpg)
+Dòng `print(bpe_tok)` in ra cấu hình của tokenizer GPT-2:
 
-In `bpe_tok` ra, các bạn sẽ thấy cấu hình của tokenizer GPT-2:
+```text
+GPT2TokenizerFast(name_or_path='gpt2', vocab_size=50257, model_max_length=1024, is_fast=True, padding_side='right', truncation_side='right', ...
+    50256: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=True, special=True),
+```
 
 - `vocab_size=50257`, `model_max_length=1024`: GPT-2 được huấn luyện trên chuỗi dài tối đa 1024 token.
 - `padding_side='right'`: câu ngắn hơn được đệm `[PAD]` ở bên phải.
 - Special token `<|endoftext|>` có ID 50256.
 
-![Kết quả tách token bằng BPE và phần mở đầu tiktoken](tai-lieu/03-tu-dung-llm-playground-voi-gpt2/slides/08-56m48s.jpg)
+Phần demo in ra:
 
-Kết quả tách: `['Un', 'bel', 'iev', 'able', 'Ġtoken', 'ization', 'Ġpowers', '!', ...]`.
+```text
+Tokens     : ['Un', 'bel', 'iev', 'able', 'Ġtoken', 'ization', 'Ġpowers', '!', 'ĠðŁ', 'ļ', 'Ģ']
+Decoded    : Unbelievable tokenization powers! 🚀
+```
 
 - Ký tự `Ġ` biểu diễn **dấu cách** đứng trước token. Tokenizer ánh xạ mỗi byte sang một ký tự Unicode in được, nên khoảng trắng được hiển thị thành `Ġ`.
-- Emoji 🚀 bị tách thành nhiều token. Qua huấn luyện, model học được rằng tổ hợp ID đó mang nghĩa của emoji này.
+- Emoji 🚀 (cùng dấu cách đứng trước) bị tách thành 3 token: `'ĠðŁ'`, `'ļ'`, `'Ģ'`. Mỗi token là một mảnh byte của emoji, nên nhìn không có nghĩa gì. Qua huấn luyện, model học được rằng tổ hợp ID đó mang nghĩa của emoji này. Khi decode, các mảnh byte được ghép lại thành 🚀 như cũ.
 - Tokenizer mới hơn (`o200k_base`) tách khác: ví dụ "ievable" là một token thay vì hai ("iev" + "able").
 
 ### So sánh tokenizer cũ và mới bằng tiktoken
 
 ```python
+# Dùng gpt2 và cl100k_base để encode và decode câu sau
+# Tham khảo: https://github.com/openai/tiktoken
 import tiktoken
 
 sentence = "The 🌟 star-player scored 40 points!"
@@ -242,13 +276,27 @@ encodings = [
 for name, enc in encodings:
     print(f"\n=== {name} ===")
     print("Vocabulary size:", enc.n_vocab)
+
+    # Encode cùng một câu
     ids = enc.encode(sentence)
-    tokens = [enc.decode([i]) for i in ids]
+    tokens = [enc.decode([i]) for i in ids]   # decode từng ID một
     print(f"sentence splits into {len(ids)} tokens:")
     print(list(zip(tokens, ids)))
 ```
 
-![So sánh encoding gpt2 (50257) và cl100k_base (100277)](tai-lieu/03-tu-dung-llm-playground-voi-gpt2/slides/09-60m40s.jpg)
+Dãy ID mà hai encoding trả về cho cùng câu trên:
+
+```text
+=== gpt2 ===
+Vocabulary size: 50257
+[464, 12520, 234, 253, 3491, 12, 7829, 7781, 2319, 2173, 0]
+
+=== cl100k_base ===
+Vocabulary size: 100277
+[791, 11410, 234, 253, 6917, 43467, 16957, 220, 1272, 3585, 0]
+```
+
+Cả hai đều tách câu thành 11 token, nhưng phần lớn ID khác nhau. Cùng một câu, đổi tokenizer là đổi luôn dãy số mà model nhìn thấy.
 
 | Encoding | Dùng cho | Vocabulary size |
 |---|---|---|
@@ -281,8 +329,6 @@ Kích thước ma trận trọng số do số input và số output quyết đ�
 
 ### Tự viết một linear layer
 
-![Tự viết class Linear và dùng nn.Linear](tai-lieu/03-tu-dung-llm-playground-voi-gpt2/slides/11-66m40s.jpg)
-
 ```python
 import torch
 import torch.nn as nn
@@ -299,6 +345,12 @@ class Linear(nn.Module):
         return torch.matmul(x, self.weight.t()) + self.bias
 
 linear = Linear(3, 4)
+print(linear.weight)     # ma trận 4 x 3 khởi tạo ngẫu nhiên, mỗi lần chạy một khác
+# tensor([[ 0.5303,  1.2929,  0.4406],
+#         [ 1.2159,  2.6542,  1.3860],
+#         [-0.3636, -0.1298,  0.3892],
+#         [ 0.1088,  0.6094, -1.4700]])
+
 x = torch.randn(1, 3)
 print(linear(x).shape)   # torch.Size([1, 4])
 ```
@@ -315,6 +367,7 @@ Trong thực tế các bạn không bao giờ cần tự viết, chỉ cần g�
 ```python
 lin = nn.Linear(3, 2)
 x = torch.tensor([1.0, -1.0, 0.5])
+print("Input  :", x)
 print("Weights:", lin.weight)
 print("Bias   :", lin.bias)
 print("Output :", lin(x))
@@ -326,9 +379,8 @@ print("Output :", lin(x))
 
 ### Tải model và in cấu trúc
 
-![Tải GPT-2 và in các thành phần của block đầu tiên](tai-lieu/03-tu-dung-llm-playground-voi-gpt2/slides/12-144m48s.jpg)
-
 ```python
+import torch
 from transformers import GPT2LMHeadModel
 
 # GPT-2 nhỏ nhất: 124 triệu tham số, 12 block
@@ -353,12 +405,12 @@ Trong cấu trúc của GPT-2, các bạn sẽ thấy:
 
 ### Cho dữ liệu đi qua một block
 
-![Forward pass qua block đầu tiên với 8 token ngẫu nhiên](tai-lieu/03-tu-dung-llm-playground-voi-gpt2/slides/13-75m28s.jpg)
-
 ```python
 seq_len = 8
 # ID ngẫu nhiên, nhưng phải nằm trong khoảng [0, vocab_size)
 dummy_tokens = torch.randint(0, gpt2.config.vocab_size, (1, seq_len))
+print(dummy_tokens)
+# tensor([[28522, 13031, 43549, 42227, 49279, 41294,  8107, 20048]])  (mỗi lần chạy một khác)
 
 with torch.no_grad():
     # Embedding của token + embedding của vị trí, giống cách GPT-2 làm
@@ -416,20 +468,20 @@ flowchart BT
 
 Khi đưa một chuỗi token qua LLM, các bạn nhận về tensor **logits** có shape `(batch_size, seq_len, vocab_size)`. Áp dụng `softmax` lên chiều cuối sẽ biến logits thành xác suất trên toàn bộ vocabulary.
 
-![Code dự đoán token tiếp theo, logits shape (1, 3, 50257)](tai-lieu/03-tu-dung-llm-playground-voi-gpt2/slides/16-79m28s.jpg)
-
 ```python
 import torch.nn.functional as F
 from transformers import GPT2TokenizerFast
 
 tokenizer = GPT2TokenizerFast.from_pretrained("gpt2")
 
+# Tokenize câu đầu vào
 text = "Hello my name"
 input_ids = tokenizer(text, return_tensors="pt").input_ids   # shape (1, seq_len)
 
+# Đưa dãy ID vào GPT-2 để lấy logits
 with torch.no_grad():                    # đang inference, không cần tính gradient
     logits = gpt2(input_ids).logits
-print("Logits shape:", logits.shape)     # (1, 3, 50257)
+print("Logits shape :", logits.shape)    # torch.Size([1, 3, 50257])
 
 # Chỉ lấy vector của token cuối cùng, rồi softmax để ra xác suất
 probs = F.softmax(logits[0, -1], dim=-1)   # (vocab_size,)
@@ -453,8 +505,6 @@ for idx, p in zip(topk.indices.tolist(), topk.values.tolist()):
 
 Ở bước 6, chúng ta tự lấy logits, softmax và top-k để đoán **một** token. Sinh văn bản là lặp lại việc đó: chọn một token, nối vào input, đoán tiếp. Hugging Face gói tất cả vào hàm `generate`, chúng ta chỉ cần truyền tham số.
 
-![Hàm generate với ba chiến lược greedy, top-k, top-p](tai-lieu/03-tu-dung-llm-playground-voi-gpt2/slides/17-140m16s.jpg)
-
 ```python
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
@@ -469,7 +519,7 @@ for key, mid in MODELS.items():
         tok.pad_token = tok.eos_token
     mdl.config.pad_token_id = tok.pad_token_id
     tokenizers[key], models[key] = tok, mdl
-    print(f"Loaded {mid} as {key}")
+    print(f"Loaded {mid} as {key}")   # Loaded gpt2 as gpt2
 
 def generate(model_key, prompt, strategy="greedy", max_new_tokens=100):
     tok, mdl = tokenizers[model_key], models[model_key]
@@ -492,7 +542,7 @@ for prompt in tests:
 Các dòng quan trọng:
 
 - `MODELS`: từ điển key → tên model trên Hugging Face. Model và tokenizer luôn được tải theo cặp.
-- `device`: dùng `cuda` nếu có GPU NVIDIA, `mps` nếu là Mac Apple Silicon, còn lại dùng `cpu`.
+- `device`: dùng `cuda` nếu có GPU NVIDIA, `mps` nếu là Mac Apple Silicon, còn lại dùng `cpu`. Notebook gốc dùng `cuda`, nếu không có thì `cpu`. Khi demo trên Mac, giảng viên đổi sang `mps`. Code ở trên gộp cả ba lựa chọn.
 - `tok.pad_token = tok.eos_token`: GPT-2 không có pad token riêng nên dùng tạm token kết thúc.
 - `strategy` quyết định cách chọn token ở mỗi bước:
   - **Greedy** (`do_sample=False`): luôn chọn token có xác suất cao nhất, cho kết quả cố định.
@@ -502,8 +552,6 @@ Các dòng quan trọng:
 - Danh sách tham số đầy đủ có trong tài liệu [Text generation của Hugging Face](https://huggingface.co/docs/transformers/main_classes/text_generation).
 
 Kết quả mong đợi: GPT-2 chỉ **viết tiếp** câu, ví dụ "Once upon a time, the world was a place of great beauty and great danger…".
-
-![Phần Try It Yourself của notebook](tai-lieu/03-tu-dung-llm-playground-voi-gpt2/slides/18-86m32s.jpg)
 
 **Tự thử:** sửa danh sách `tests`, đổi chiến lược (`greedy`, `top_k`, `top_p`; muốn thử beam search thì tự thêm một nhánh `elif strategy == "beam": gen_args.update(dict(do_sample=False, num_beams=5))`), chỉnh temperature trong khoảng 0.2–2.0 và các ngưỡng k, p. Mình đặc biệt khuyên các bạn so sánh cùng một prompt với `greedy` và `top_p` (0.9).
 
@@ -544,9 +592,31 @@ for prompt, strategy in tests:
         print(generate(key, prompt, strategy, 80))
 ```
 
-![Kết quả Qwen3-0.6B với greedy và top-k](tai-lieu/03-tu-dung-llm-playground-voi-gpt2/slides/19-89m20s.jpg)
+Kết quả khi chạy với Qwen3-0.6B (cắt bớt):
 
-Kết quả với Qwen3-0.6B:
+```text
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+== QWEN | greedy ==
+Once upon a time, there were 3000 people in a town. The number of people who are in the town is 3000. The number of people who are in the town is 3000. The ...
+
+== QWEN | top_k ==
+What is 2+2? What is 2+2?
+
+**Solve this puzzle!**
+
+2 + 2 = ?
+
+**What is 2 + 2 + 2?**
+
+**Solve this puzzle!**
+
+2 + 2 + 2 = ?
+```
+
+Dòng cảnh báo đầu tiên đến từ lượt greedy: model có sẵn cấu hình sampling mặc định (`temperature`, `top_p`, `top_k`), nhưng greedy không lấy mẫu nên các tham số này bị bỏ qua. Có thể mặc kệ cảnh báo này.
+
+Nhận xét:
 
 - Văn bản mạch lạc hơn GPT-2 rõ rệt.
 - Nhưng hàm `generate()` đưa prompt thô vào model mà không bọc bằng chat template, nên model vẫn viết tiếp chứ không trả lời. Với greedy, model lặp lại "The number of people who are in the town is 3000…". Với "What is 2+2?", model tự viết thêm các câu đố "Solve this puzzle!".
@@ -604,7 +674,7 @@ display(ui)
 
 Những gì các bạn sẽ quan sát được:
 
-- **GPT-2 + greedy** dễ bị **kẹt trong vòng lặp**: "I'm not sure if you are aware of it…" lặp đi lặp lại. Đây là lỗi điển hình của greedy decoding. Đổi sang top-k thì đỡ lặp.
+- **GPT-2 + greedy** dễ bị **kẹt trong vòng lặp**: "I'm not sure if you're aware of it." lặp đi lặp lại. Đây là lỗi điển hình của greedy decoding. Đổi sang top-k thì đỡ lặp.
 - **Gemma-3-270M** cho câu có nghĩa hơn, nhưng vẫn chỉ viết tiếp vì không phải bản chat.
 - **Temperature thấp:** kết quả ổn định, dễ đoán. **Temperature cao:** sáng tạo hơn, nhưng quá cao (ví dụ 1.9) thì câu không còn nghĩa.
 
@@ -651,17 +721,25 @@ Giống mọi tham số khác: ban đầu là số ngẫu nhiên. Mỗi bước 
 
 ### Huấn luyện (pre-training, fine-tuning) trông như thế nào trong code?
 
-![Pseudocode vòng lặp huấn luyện và ví dụ một batch](tai-lieu/03-tu-dung-llm-playground-voi-gpt2/slides/25-110m00s.jpg)
-
 Ở dạng pseudocode:
 
 ```python
+# Cần có: tokenizer, dữ liệu Internet, model
+
+# Huấn luyện
 ids = tokenizer(internet_data)        # dãy ID dài khoảng 15 nghìn tỷ
-for batch_ids in ids:                 # mỗi lần lấy một đoạn, ví dụ 1000 ID
+for batch_ids in ids:                 # mỗi lần lấy một đoạn, ví dụ 1000 ID: [1, 4, 5, 3, ...]
     out = model(batch_ids)
     loss = loss_fn(out, gt)           # gt: token đúng tiếp theo (ground truth)
     loss.backward()                   # tính gradient cho mọi tham số
     optimizer.step()                  # cập nhật tham số
+
+# Ví dụ một batch: các câu không cần liên quan đến nhau
+[
+    "hi how are",
+    "today's podcast is about",
+    "let me share the cooking ...",
+]
 ```
 
 - Về ý tưởng chỉ có vậy. Cái khó nằm ở **quy mô**: tránh bug, huấn luyện phân tán, độ chính xác số (precision)…

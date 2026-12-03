@@ -58,11 +58,11 @@ Phần lớn tài liệu AI rơi vào một trong hai thái cực:
 
 | Math-heavy | Shallow |
 |---|---|
-| Quá nhiều chi tiết, quá nhiều lý thuyết | Thiếu chi tiết quan trọng |
-| Không phải lúc nào cũng thực tế | Quá nông |
-| Hợp với người làm nghiên cứu, học thuật | Không đủ để tự xây được gì |
+| Chi tiết không cần thiết | Thiếu chi tiết quan trọng |
+| Quá nhiều lý thuyết | Quá nông |
+| Không phải lúc nào cũng thực tế | Không đủ để tự xây được gì |
 
-- Một khoá lý thuyết dài vài chục giờ có thể rất hay, nhưng phần lớn nội dung không được dùng trong thực tế, thậm chí không khả thi để triển khai ở quy mô lớn.
+- Nội dung nặng toán là tài liệu tốt cho người làm nghiên cứu hay theo con đường học thuật, nhưng không hẳn giúp được việc xây một công cụ AI. Một khoá lý thuyết dài vài chục giờ có thể rất hay, nhưng phần lớn nội dung không được dùng trong thực tế, thậm chí không khả thi để triển khai ở quy mô lớn.
 - Nội dung quá nông thì biến các bạn thành **AI user** chứ không phải **AI builder**: biết gọi API để lấy câu trả lời từ LLM, nhưng không biết bên trong LLM hoạt động thế nào, nên không biết cách chọn, ghép hay tuỳ biến các thành phần, ví dụ khi cần dựng một chatbot cho một use case cụ thể.
 
 Khoá học đi theo hướng ngược lại: bắt đầu từ một bộ nội dung đầy đủ những gì một AI engineer cần biết, rồi bỏ đi những chi tiết không trực tiếp giúp các bạn xây được gì hoặc không dùng trong thực tế. Mục tiêu là cân bằng giữa học và làm (*balance between learning and doing*). Ở những chỗ đáng đào sâu hơn, tài liệu luôn có link đến paper kỹ thuật hoặc tài nguyên ngoài để các bạn tự đọc thêm.

@@ -88,16 +88,14 @@ Khi chuyển sang code, các bạn không cần tự cài DiT hay vòng lặp di
 
 ## Hệ thống các bạn sẽ xây
 
-![Trang GitHub của Project 5: mục tiêu học và lộ trình](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/03-05m52s.jpg)
-
-Project gồm bốn phần:
+Đây là project cuối của khoá. Mục tiêu là hiểu cách ghép nhiều loại model vào chung một hệ thống routing, hệ thống này tự quyết định dùng modality nào dựa trên ý định của người dùng. Project gồm bốn phần:
 
 - Dùng model **text-to-image** để sinh ảnh từ văn bản.
 - Sinh đoạn clip ngắn bằng model **text-to-video**.
 - Xây một **multi-modal agent** trả lời câu hỏi thông thường và điều hướng các yêu cầu sinh media.
 - Xây giao diện **Gradio** đơn giản để tương tác với agent.
 
-Lộ trình: 1. Environment setup, 2. Text-to-Image, 3. Text-to-Video, 4. Multimodal Agent, 5. Gradio UI. Hai phần text-to-image và text-to-video chủ yếu là thử các hyperparameter để thấy chúng tạo khác biệt gì; phần agent ghép tất cả lại với một **router** là một LLM nhẹ.
+Lộ trình: 1. Environment setup, 2. Text-to-Image, 3. Text-to-Video, 4. Multimodal Agent, 5. Gradio UI, 6. Celebrate. Hai phần text-to-image và text-to-video chủ yếu là thử các hyperparameter để thấy chúng tạo khác biệt gì; phần agent ghép tất cả lại với một **router** là một LLM nhẹ.
 
 Nếu các bạn dùng ChatGPT, các bạn đã gặp cơ chế này:
 
@@ -113,9 +111,7 @@ Nếu các bạn yêu cầu "generate a video of a dog", ChatGPT sẽ trả lờ
 
 ## Bước 1: Thiết lập môi trường trên Google Colab
 
-![Phần 1 - Environment Setup của notebook trên Colab](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/06-08m40s.jpg)
-
-Các bước:
+Model text-to-image và text-to-video tốn nhiều tính toán và chạy tốt nhất trên GPU, nên notebook nên chạy trên Google Colab hoặc một môi trường khác có GPU. Mọi model đều được tải từ Hugging Face, nên cần xác thực. Các bước:
 
 1. Mở notebook trong Google Colab.
 2. Tạo tài khoản Hugging Face, vào **Access Tokens** (`huggingface.co/settings/tokens`) và tạo token.
@@ -124,9 +120,15 @@ Các bước:
 
 **Chọn model trên Hugging Face.** Tìm "text to image models" trên Hugging Face sẽ ra rất nhiều model. Mình khuyên các bạn thử vài model: FLUX (đặc biệt các bản mới) rất tốt, các model của Qwen cũng rất mạnh, Stable Diffusion, và nhiều model khá độc đáo khác. Mỗi trang model có hướng dẫn và model ID để dùng. Một số model yêu cầu đăng nhập và chấp nhận điều khoản, nên các bạn cần token.
 
-![Đăng nhập Hugging Face, import thư viện và kiểm tra GPU](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/07-11m36s.jpg)
+Đăng nhập Hugging Face:
 
-Đăng nhập bằng `from huggingface_hub import login` rồi `login(token="hf_...")` với token của các bạn. Tốt hơn nữa, đừng viết token thẳng vào notebook (nhất là khi chia sẻ notebook): lưu nó vào mục **Secrets** của Colab với tên `HF_TOKEN`, thư viện Hugging Face sẽ tự đọc.
+```python
+from huggingface_hub import login
+
+login(token="hf_...")   # thay bằng token của các bạn
+```
+
+Tốt hơn nữa, đừng viết token thẳng vào notebook (nhất là khi chia sẻ notebook): lưu nó vào mục **Secrets** của Colab với tên `HF_TOKEN`, thư viện Hugging Face sẽ tự đọc.
 
 Tiếp theo, import thư viện và kiểm tra GPU:
 
@@ -179,8 +181,6 @@ Nếu load SDXL theo cách mặc định trên GPU miễn phí, các bạn gần
 
 ### Code load model
 
-![Load SDXL với float16, variant fp16 và attention slicing](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/17-41m20s.jpg)
-
 ```python
 from diffusers import DiffusionPipeline
 # Define the Stable Diffusion XL model ID from Hugging Face and load the pre-trained model
@@ -195,15 +195,43 @@ pipe_img.enable_attention_slicing()
 - Mặc định model nằm trên CPU nên rất chậm; `.to('cuda')` chuyển model sang GPU nếu có, nếu không thì dùng CPU.
 - `enable_attention_slicing()` tính attention theo từng phần nhỏ thay vì một lần, giảm bộ nhớ đỉnh đổi lại chậm hơn một chút.
 
-> *Lưu ý:* nếu output báo `Keyword arguments {'dtype': torch.float16} are not expected by StableDiffusionXLPipeline and will be ignored.`, phiên bản `diffusers` của các bạn đang **bỏ qua** `dtype` và model vẫn load ở float32, rất dễ hết bộ nhớ. Khi đó hãy dùng tên tham số `torch_dtype=torch.float16`. Điều tương tự áp dụng cho ô load model text-to-video ở Bước 5.
+Output của ô này trong buổi học:
+
+```text
+/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_auth.py:94: UserWarning:
+The secret `HF_TOKEN` does not exist in your Colab secrets.
+...
+Please note that authentication is recommended but still optional to access public models or datasets.
+  warnings.warn(
+Keyword arguments {'dtype': torch.float16} are not expected by StableDiffusionXLPipeline and will be ignored.
+Loading pipeline components...: 43%  3/7
+```
+
+Cảnh báo `HF_TOKEN` chỉ báo rằng Colab Secrets chưa có token; notebook đã đăng nhập bằng `login()` nên vẫn chạy được.
+
+> *Lưu ý:* dòng `Keyword arguments {'dtype': torch.float16} are not expected by StableDiffusionXLPipeline and will be ignored.` nghĩa là phiên bản `diffusers` đang **bỏ qua** `dtype` và model vẫn load ở float32, rất dễ hết bộ nhớ. Nếu gặp cảnh báo này, hãy dùng tên tham số `torch_dtype=torch.float16`. Điều tương tự áp dụng cho ô load model text-to-video ở Bước 5.
 
 ### Pipeline tải về những gì
 
-![Pipeline đang tải các thành phần: text encoder, tokenizer, config, safetensors](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/09-16m56s.jpg)
+Lần load đầu khá lâu vì model có hàng tỉ tham số. Trong buổi học, lần chạy đầu tiên load theo cách mặc định (`DiffusionPipeline.from_pretrained(model_id).to(...)`, chưa có float16) và in ra tiến trình tải từng file:
 
-Lần load đầu khá lâu vì model có hàng tỉ tham số. Pipeline tải về:
+```text
+model_index.json: 100%                        609/609
+Fetching 19 files:  21%                       4/19
+text_encoder/model.safetensors: 100%          492M/492M
+tokenizer_config.json: 100%                   737/737
+text_encoder_2/model.safetensors:  98%        2.71G/2.78G
+config.json: 100%                             575/575
+merges.txt:                                   525k/?
+special_tokens_map.json: 100%                 472/472
+vocab.json:                                   1.06M/?
+scheduler_config.json: 100%                   479/479
+...
+```
 
-- **Text encoder** và tokenizer của nó: mô tả văn bản đi qua text encoder (thường được huấn luyện riêng) thành một chuỗi vector. Chuỗi vector này cùng với nhiễu đi vào diffusion model; đó là cách văn bản điều khiển việc sinh ảnh (xem [mục 10 bài giảng tuần 5](10-mo-hinh-sinh-anh-va-video-diffusion-dit.md#10-bước-2-kiến-trúc-u-net-và-dit)).
+Pipeline tải về:
+
+- **Text encoder** và tokenizer của nó (SDXL có hai text encoder, `text_encoder` và `text_encoder_2`): mô tả văn bản đi qua text encoder (thường được huấn luyện riêng) thành một chuỗi vector. Chuỗi vector này cùng với nhiễu đi vào diffusion model; đó là cách văn bản điều khiển việc sinh ảnh (xem [mục 10 bài giảng tuần 5](10-mo-hinh-sinh-anh-va-video-diffusion-dit.md#10-bước-2-kiến-trúc-u-net-và-dit)).
 - Các file **config** chứa hyperparameter của model.
 - Các file **safetensors** chứa trọng số thật, cần khoảng 10 GB dung lượng.
 
@@ -211,11 +239,9 @@ Lần load đầu khá lâu vì model có hàng tỉ tham số. Pipeline tải v
 
 ## Bước 3: Sinh ảnh đầu tiên
 
-![Phần 2.2 Generate an image và 2.3 Experimenting with inference steps](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/10-19m44s.jpg)
-
 ```python
 # Generate and display an image from a text prompt using the loaded pipeline
-prompt = 'cinematic photograph of a futuristic neon cityscape at dusk, 35mm lens'
+prompt = "cinematic photograph of a futuristic neon cityscape at dusk, 35mm lens"
 image = pipe_img(prompt).images[0]
 image
 ```
@@ -252,19 +278,17 @@ Nhiều bước hơn thì sai số thấp hơn, nhưng có **đánh đổi giữ
 
 Số bước càng tăng thì ảnh càng đẹp; càng giảm thì ảnh kém hơn nhưng sinh nhanh hơn. Notebook gợi ý thử 10, 25 và 50 bước; ví dụ dưới dùng 5, 15 và 30 để chạy nhanh hơn. Phần vẽ hình đã có sẵn, các bạn chỉ cần cài phần lõi.
 
-![Code thí nghiệm với steps_list = [5, 15, 30]](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/13-52m48s.jpg)
-
 ```python
 import matplotlib.pyplot as plt
 
-# Generate an image for different values of num_inference_steps (e.g., 10, 25, 50)
+# Generate an image for different values of num_inference_steps (e.g., 10, 25, 50) and compare sharpness and detail
 images = []
 
 prompt = "cinematic photograph of a futuristic neon cityscape at dusk, 35mm lens"
 steps_list = [5, 15, 30]  # try changing these values
 
 for steps in steps_list:
-    image = pipe_img(prompt=prompt, num_inference_steps=steps, guidance_scale=7.5)
+    image = pipe_img(prompt=prompt, num_inference_steps=steps, guidance_scale=7.5).images[0]
     images.append((steps, image))
 
 # Plot results side-by-side
@@ -280,7 +304,7 @@ plt.show()
 
 - `num_inference_steps` là tham số `diffusers` cung cấp để điều khiển số bước khử nhiễu.
 - `guidance_scale` điều khiển mức độ bám theo prompt; muốn hiểu "guidance" là gì, hãy đọc paper **Classifier-Free Diffusion Guidance**.
-- *Lưu ý:* dòng `image = pipe_img(...)` ở đây chưa có `.images[0]` như Bước 3, nên `image` là object output chứ không phải ảnh và `plt.imshow` sẽ lỗi. Khi chạy, các bạn thêm `.images[0]` vào cuối lời gọi.
+- Nhớ lấy `.images[0]` như ở Bước 3. Thiếu nó thì `image` là object output chứ không phải ảnh, và `plt.imshow` sẽ báo lỗi.
 - Tên tham số thay đổi theo phiên bản và công cụ. Cách tốt nhất là tra tài liệu, không cần thuộc lòng.
 - Phần 2.4 (tuỳ chọn) trực quan hoá quá trình khử nhiễu qua cả 50 bước; logic giống hệt, chỉ là lưu lại ảnh ở từng bước.
 
@@ -333,8 +357,6 @@ Khác biệt chính giữa model text-to-image và text-to-video nằm ở **pat
 
 Hugging Face có nhiều model text-to-video (CogVideo là một lựa chọn rất tốt). Project dùng `damo-vilab/text-to-video-ms-1.7b`. Model T2V mở rộng ý tưởng diffusion từ ảnh tĩnh sang chuỗi chuyển động: thay vì một khung hình, nó tạo một loạt khung hình liên tục thể hiện chuyển động khớp với prompt. Các model này nặng hơn và thường chỉ sinh clip ngắn (khoảng 2–10 giây).
 
-![Phần 3 - Text-to-Video và ô load model](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/21-57m12s.jpg)
-
 Đặt việc load model, vốn rất tốn thời gian, vào **một ô riêng**:
 
 ```python
@@ -344,6 +366,16 @@ video_model_id = 'damo-vilab/text-to-video-ms-1.7b'
 
 # Load the model with FP16 precision for efficiency
 pipe_vid = DiffusionPipeline.from_pretrained(video_model_id, dtype=torch.float16, variant='fp16')
+```
+
+Phần cuối output khi load:
+
+```text
+unet/diffusion_pytorch_model.fp16.safetensors: 100%   2.82G/2.82G
+config.json: 100%                                     657/657
+Keyword arguments {'dtype': torch.float16} are not expected by TextToVideoSDPipeline and will be ignored.
+Loading pipeline components...: 100%                  5/5
+The TextToVideoSDPipeline has been deprecated and will not receive bug fixes or feature ...
 ```
 
 Ô tiếp theo cấu hình scheduler và tiết kiệm bộ nhớ:
@@ -363,8 +395,6 @@ pipe_vid.enable_model_cpu_offload()
 
 ### Sinh một clip
 
-![Ô 3.2 Generate a clip](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/22-63m36s.jpg)
-
 ```python
 # Step 1: Write a text prompt describing the video you want to generate
 # Step 2: Run the text-to-video pipeline with your chosen prompt
@@ -373,7 +403,12 @@ vid_frames = pipe_vid(prompt, num_frames=16, num_inference_steps=25).frames[0]
 print(vid_frames.shape)
 ```
 
-![Kết quả: 25 bước trong khoảng 1 phút, shape (16, 256, 256, 3)](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/23-65m44s.jpg)
+Kết quả:
+
+```text
+100%  25/25 [01:00<00:00, 2.42s/it]
+(16, 256, 256, 3)
+```
 
 - Sinh 16 khung hình với 25 bước suy luận.
 - Tuỳ thứ pipeline trả về mà cần lấy đúng phần khung hình, ở đây là `.frames[0]`.
@@ -381,7 +416,7 @@ print(vid_frames.shape)
 
 ### Xem một khung hình
 
-![Ô 3.3 Frame inspection: giá trị pixel trong khoảng 0–1](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/24-66m48s.jpg)
+Trước khi xuất cả video, hãy xem thử một khung hình để kiểm tra màu sắc, độ phân giải và vị trí của chủ thể.
 
 ```python
 import numpy as np
@@ -393,11 +428,22 @@ from PIL import Image
 Image.fromarray(np.array(vid_frames[0] * 255, dtype=np.uint8))
 ```
 
-In `vid_frames[0]` ra, các bạn chỉ thấy một mảng số thực: giá trị pixel trong khoảng **0 đến 1**. Hầu hết thư viện hiển thị ảnh cần giá trị trong khoảng **0 đến 255**, nên nhân với 255 và đổi sang `uint8`. Kết quả là khung hình đầu tiên: phi hành gia trên sao Hoả.
+In `vid_frames[0]` ra, các bạn chỉ thấy một mảng số thực, giá trị pixel nằm trong khoảng **0 đến 1** (giá trị cụ thể mỗi lần sinh một khác):
+
+```text
+array([[[0.5129277 , 0.45824248, 0.42858395],
+        [0.50836444, 0.45331785, 0.42652667],
+        [0.511701  , 0.45868906, 0.42672703],
+        ...,
+        [0.46434355, 0.40114743, 0.37109554],
+        [0.46416244, 0.41131392, 0.3773444 ],
+        [0.4674205 , 0.41646492, 0.3856267 ]],
+       ...
+```
+
+Hầu hết thư viện hiển thị ảnh cần giá trị trong khoảng **0 đến 255**, nên nhân với 255 và đổi sang `uint8`. Kết quả là khung hình đầu tiên: phi hành gia trên sao Hoả.
 
 ### Xuất MP4 và xem video
-
-![Ô 3.4 export_to_video và ô 3.5 Video inspection](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/25-68m56s.jpg)
 
 ```python
 # Step 1: Use diffusers.utils.export_to_video to write vid_frames to an MP4
@@ -407,6 +453,8 @@ video_path = export_to_video(vid_frames)
 video_path
 # '/tmp/tmpj67nim8j.mp4'
 ```
+
+Sau đó phát video ngay trong notebook để kiểm tra chuyển động và độ nhất quán giữa các khung hình:
 
 ```python
 # Display the saved MP4 inline
@@ -431,8 +479,6 @@ Phần 3.6 (tuỳ chọn): tăng `num_frames` hoặc giảm `num_inference_steps
 
 Giờ các bạn ghép mọi thứ thành một hệ thống: nhận yêu cầu của người dùng và xác định cần trả lời bằng văn bản hay cần sinh ảnh hoặc video. Thành phần còn thiếu là **một LLM quyết định loại của truy vấn**, chính là mẫu routing dùng LLM router ở [tuần 3](06-ai-agent-workflow-tool-calling-va-mcp.md#routing). LLM này đồng thời trả lời các câu hỏi thông thường.
 
-![Load google/gemma-3-1b-it bằng transformers](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/27-72m40s.jpg)
-
 Dùng một LLM nhỏ, `gemma-3-1b-it` (bản instruction-tuned), làm "bộ não chat" mặc định; giữ logic load đơn giản để sau này đổi sang model chat nhỏ gọn khác dễ dàng.
 
 ```python
@@ -456,8 +502,6 @@ gemma_llm = pipeline("text-generation", model=model, tokenizer=tokenizer)
 
 ## Bước 8: Viết các hàm trợ giúp
 
-![generate_media và llm_generate](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/28-76m24s.jpg)
-
 ```python
 def generate_media(prompt: str, mode: str):
     # Produce either an image or a short video clip from a text prompt.
@@ -480,8 +524,6 @@ def llm_generate(prompt, max_new_tokens=64, temperature=0.7):
 ---
 
 ## Bước 9: Router phân loại yêu cầu
-
-![classify_prompt: system prompt và messages](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/29-78m32s.jpg)
 
 Hàm `classify_prompt` làm năm việc: (1) viết system prompt giải thích cách phân loại yêu cầu (qa, image, video); (2) định dạng message của system và người dùng làm đầu vào cho LLM; (3) sinh câu trả lời bằng `llm_generate()` và phân tích bằng regex; (4) trích hai trường `"type"` và `"expanded_prompt"`; (5) trả về dict kết quả, hoặc mặc định `{"type": "qa"}` khi thất bại.
 
@@ -511,7 +553,7 @@ def classify_prompt(prompt: str):
     ]
 
     response = llm_generate(messages, temperature=0.2)
-    match = re.search(r'"type"\s*:\s*"([^"]+)"\s*,\s*"expanded_prompt"\s*:\s*"([^"]+)"', response)
+    match = re.search(r'"type"\s*:\s*"([^"]+)"\s*,\s*"expanded_prompt"\s*:\s*"([^"]+)', response)
     if match:
         try:
             result = {
@@ -525,18 +567,14 @@ def classify_prompt(prompt: str):
     return {"type": "qa"}
 ```
 
-![Phần cuối của classify_prompt: regex và fallback](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/30-79m36s.jpg)
-
 - System prompt nói rất rõ vai trò (routing assistant), ba loại cần phân biệt và **định dạng trả lời bắt buộc**. Với yêu cầu ảnh hoặc video, model còn viết lại prompt chi tiết, sống động hơn (`expanded_prompt`), giúp model diffusion cho kết quả tốt hơn.
 - Message người dùng chính là prompt cần phân loại.
 - Temperature thấp (0.2) vì phân loại cần ổn định, không cần sáng tạo.
-- Regex trích loại (`qa`, `image`, `video`) và prompt mở rộng từ câu trả lời. Không trích được thì **fallback** về `qa`: hệ thống luôn trả lời được thay vì hỏng.
+- Regex trích loại (`qa`, `image`, `video`) và prompt mở rộng từ câu trả lời. Regex không đòi dấu `"` đóng sau `expanded_prompt`, nên vẫn trích được khi câu trả lời bị cắt ngang do chạm giới hạn `max_new_tokens=64`. Không trích được thì **fallback** về `qa`: hệ thống luôn trả lời được thay vì hỏng.
 
 ---
 
 ## Bước 10: Ghép thành multimodal agent
-
-![multimodal_agent: phân loại rồi điều hướng](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/31-81m12s.jpg)
 
 Agent nhận một prompt, gửi cho `classify_prompt` để biết loại tác vụ, rồi gọi module tương ứng: QA dùng LLM chat, image dùng model text-to-image, video dùng model text-to-video.
 
@@ -574,8 +612,6 @@ def multimodal_agent(user_prompt: str):
 
 ## Bước 11: Chạy thử agent
 
-![Ô 4.4 Test the agent với ba prompt](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/32-82m48s.jpg)
-
 ```python
 from diffusers.utils import export_to_video
 from IPython.display import display, Video
@@ -601,14 +637,22 @@ for p in [
 ```
 
 - Kết quả là chuỗi thì đó là câu trả lời Q&A, in ra. Ngược lại là media: có phương thức `save` thì là ảnh PIL, hiển thị luôn; còn lại là khung hình video, xuất ra MP4 rồi nhúng vào notebook.
-- Nếu GPU không đủ bộ nhớ để giữ cả hai model ảnh và video, các bạn có thể tạm bỏ prompt của loại model chưa load khỏi danh sách.
+- Nếu GPU không đủ bộ nhớ để giữ cả hai model ảnh và video, các bạn có thể tạm bỏ prompt của loại model chưa load khỏi danh sách. Trong buổi học, SDXL chưa được load nên prompt sinh ảnh đã bị bỏ, chỉ còn hai prompt.
+- Sau đó hãy thay các prompt mẫu bằng prompt của các bạn và kiểm tra agent có chọn đúng nhánh xử lý không.
 
-![Kết quả: câu trả lời Reykjavík và video máy bay giấy](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/33-85m20s.jpg)
+Kết quả trong buổi học:
 
-Kết quả mong đợi:
+```text
+PROMPT: What's the capital of Iceland?
+The capital of Iceland is **Reykjavík**.
+100%  25/25 [01:09<00:00, 2.60s/it]
 
-- "What's the capital of Iceland?" được trả lời rất nhanh: `The capital of Iceland is **Reykjavík**.`
-- Prompt video được nhận diện đúng là yêu cầu sinh video, chuyển đến model video, chạy 25 bước khử nhiễu (khoảng 1 phút) rồi xuất ra một file `/tmp/....mp4`.
+PROMPT: Create a short video of a paper plane folding itself
+video path: /tmp/tmpz2jd0y_e.mp4
+```
+
+- "What's the capital of Iceland?" được trả lời rất nhanh.
+- Prompt video được nhận diện đúng là yêu cầu sinh video, chuyển đến model video, chạy 25 bước khử nhiễu (khoảng 1 phút) rồi xuất ra file MP4; video được nhúng ngay dưới đường dẫn.
 
 Người dùng chỉ viết yêu cầu bằng văn bản; agent tự xác định bản chất yêu cầu và model cần dùng. Video chưa đẹp, nhưng việc **cả hệ thống chạy được từ đầu đến cuối** mới là phần khó nhất.
 
@@ -616,7 +660,7 @@ Người dùng chỉ viết yêu cầu bằng văn bản; agent tự xác địn
 
 ## Bước 12: Giao diện Gradio
 
-![Ô 5 - Interactive Web UI với Gradio](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/34-85m36s.jpg)
+Phần cuối dựng một giao diện web Gradio đơn giản để các bạn (hoặc người dùng) dùng agent ngay trên trình duyệt.
 
 ```python
 import gradio as gr
@@ -647,11 +691,9 @@ demo.launch()
 
 ![Giao diện Multimodal Agent chạy trên link gradio.live](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/35-86m00s.jpg)
 
-Trên Colab, Gradio tự đặt `share=True` và tạo một public URL dạng `*.gradio.live` (hết hạn sau 1 tuần). Giao diện có ô nhập "Ask or create...", nút Submit và các vùng Image, Video để hiển thị kết quả.
+Trên Colab, Gradio tự đặt `share=True` và tạo một public URL dạng `*.gradio.live` (hết hạn sau 1 tuần). Giao diện có ô nhập "Ask or create...", nút Submit và các vùng Image, Video để hiển thị kết quả. Mở link đó là các bạn sinh được ảnh và video ngay trên trình duyệt.
 
-![Phần Congratulations cuối notebook](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/36-86m24s.jpg)
-
-Gợi ý mở rộng: thử các model T2I, T2V khác; làm hệ thống hiệu quả hơn, ví dụ **dùng một LLM nhẹ riêng cho routing và một LLM mạnh hơn cho QA**. Đây chỉ là prototype, nhưng phần lõi giống hệ thống thật; phần còn lại là tối ưu hiệu năng, dọn code và có **cơ chế fallback** cho mọi tình huống có thể xảy ra.
+Notebook kết thúc với phần Congratulations: các bạn đã xây xong một multi-modal agent hiểu nhiều loại yêu cầu và điều hướng chúng đến đúng model. Gợi ý mở rộng: thử các model T2I, T2V khác; làm hệ thống hiệu quả hơn, ví dụ **dùng một LLM nhẹ riêng cho routing và một LLM mạnh hơn cho QA**. Đây chỉ là prototype, nhưng các kỹ thuật này chính là nền của nhiều agent và chatbot trong production; phần còn lại là tối ưu hiệu năng, dọn code và có **cơ chế fallback** cho mọi tình huống có thể xảy ra.
 
 ---
 
@@ -696,13 +738,11 @@ Mỗi prompt không cần số bước khác nhau. Nếu model cho ảnh tốt �
 
 ### Pipeline của Hugging Face làm gì, model làm gì?
 
-![Mã giả ImageGenerationPipeline](tai-lieu/11-xay-dung-agent-da-phuong-thuc-sinh-anh-video/slides/44-123m52s.jpg)
-
 ```python
 class ImageGenerationPipeline():
     def __init__(self, model_id):
         # load model
-        self.model = ....
+        self.model = ...
         self.num_inference_steps = 25
     def __call__(self, prompt, num_inference_steps):
         # generate image
