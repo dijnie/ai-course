@@ -66,7 +66,7 @@ Cùng một engine chạy trên nhiều giao diện. Các file `CLAUDE.md`, sett
 | Giao diện | Dùng khi nào | Cách bắt đầu |
 |---|---|---|
 | Terminal (CLI) | Bản đầy đủ tính năng nhất. Bài này dùng CLI | Cài rồi chạy `claude` trong thư mục project |
-| VS Code | Muốn xem diff ngay trong editor, bôi chọn code để hỏi | Cài extension **Claude Code** (mã `anthropic.claude-code`, cần VS Code 1.94 trở lên). Extension này cũng cài được trong Cursor |
+| VS Code | Muốn xem diff ngay trong editor, bôi chọn code để hỏi | Cài extension **Claude Code** (mã `anthropic.claude-code`, cần VS Code 1.94 trở lên) |
 | JetBrains | Dùng IntelliJ IDEA, PyCharm, WebStorm | Cài plugin Claude Code từ Marketplace, cần cài CLI riêng |
 | Desktop app | Chạy nhiều phiên cạnh nhau, xem diff trực quan, không cần terminal | Tải ứng dụng Claude, đăng nhập, mở tab **Code** |
 | Web | Giao việc chạy dài trên cloud, làm với repo không có trên máy | Vào [claude.ai/code](https://claude.ai/code) và nối tài khoản GitHub |
@@ -489,6 +489,8 @@ Khi plan xong, Claude trình bày và hỏi cách đi tiếp:
 | **Yes, and use auto mode** (hoặc **Yes, auto-accept edits** nếu tài khoản không có auto mode) | Duyệt plan, Claude bắt đầu làm và không hỏi từng thay đổi |
 | **Yes, manually approve edits** | Duyệt plan, nhưng các bạn duyệt từng lần sửa file |
 | **No, keep planning** | Ở lại plan mode, các bạn nói cần đổi gì |
+
+![Bản thiết kế đang được khoanh chỗ sửa bằng bút chì, búa, cưa và bay nằm yên trên hộp đồ nghề đóng chốt, con dấu duyệt chờ bên cạnh](hinh/07-plan-mode.webp)
 
 Trước khi duyệt, nhấn `Ctrl+G` để mở bản plan trong editor mặc định và sửa trực tiếp. Duyệt xong thì phiên rời plan mode. Muốn lập plan lần nữa, nhấn `Shift+Tab` hoặc gõ `/plan` ở prompt kế tiếp.
 

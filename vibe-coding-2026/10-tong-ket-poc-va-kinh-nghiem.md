@@ -39,7 +39,7 @@ Sau bài này, các bạn sẽ:
 ## Chuẩn bị
 
 - Kiến thức của các bài trước, đặc biệt là [Bài 2](02-coding-agent-va-cach-giao-viec.md) (giao việc cho coding agent), [Bài 3](03-context-engineering-cho-du-an.md) (context) và [Bài 5](05-kien-truc-code-va-rules.md) (rule).
-- Một AI coding agent bất kỳ. Các bước trong bài viết theo **Claude Code** với model **Claude Sonnet 5.5** (cài đặt xem [Bài 7](07-claude-code-co-ban.md)); các bạn dùng Cursor, Codex hay công cụ khác đều làm lại được, vì prompt không phụ thuộc công cụ.
+- Một AI coding agent bất kỳ. Các bước trong bài viết theo **Claude Code** với model **Claude Sonnet 5.5** (cài đặt xem [Bài 7](07-claude-code-co-ban.md)); các bạn dùng Codex hay công cụ khác đều làm lại được, vì prompt không phụ thuộc công cụ.
 - Một tài khoản **OpenRouter** và một API key để POC gọi LLM thật. OpenRouter là cổng trung gian: một API key gọi được model của nhiều hãng, đổi model chỉ là đổi một chuỗi tên. Các đường gọi model qua API đã được giới thiệu ở [Bài 0](00-gioi-thieu-khoa-hoc.md).
 - Node.js bản LTS (hoặc môi trường chạy của ngôn ngữ mà các bạn để AI chọn cho backend).
 
@@ -288,6 +288,8 @@ Vài điểm cần nhớ:
 ## Ba điều kiện để AI sửa được lỗi
 
 Khi AI sinh code bị lỗi và sửa mãi không được, nhất là với ngôn ngữ mình không rành, thì xử lý thế nào? Vấn đề này gồm ba thứ.
+
+![Chiếc ghế ba chân đỡ laptop, mỗi chân gắn một biểu tượng: người biết code, model mạnh và bàn tay đưa đủ context](hinh/10-ba-dieu-kien.webp)
 
 ```mermaid
 flowchart TB

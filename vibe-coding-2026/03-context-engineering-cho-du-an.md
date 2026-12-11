@@ -44,7 +44,7 @@ Sau bài này, các bạn sẽ:
 ## Chuẩn bị
 
 - Kiến thức của hai bài trước: token và context window ở [Bài 1](01-llm-va-prompting-co-ban.md), vòng lặp agent và các thói quen cơ bản (Git, hội thoại mới cho việc mới) ở [Bài 2](02-coding-agent-va-cach-giao-viec.md).
-- Một coding agent bất kỳ. Các ví dụ trong bài nêu cụ thể cách làm với **Cursor**, **Claude Code** và **Codex**, nhưng toàn bộ kỹ thuật chỉ dựa trên file Markdown nên dùng được ở công cụ khác.
+- **Claude Code** chạy trong terminal, ví dụ terminal tích hợp của VS Code (cài đặt xem [Bài 7](07-claude-code-co-ban.md)). Các ví dụ trong bài làm với Claude Code; chỗ nào **Codex** khác, bài ghi chú ngắn. Toàn bộ kỹ thuật chỉ dựa trên file Markdown nên dùng được ở công cụ khác.
 - Một source code để thực hành. Dự án mẫu của bài là một backend NestJS; các bạn có thể dùng bất kỳ source code nào của mình.
 - Git trong project, để lưu trạng thái trước khi cho agent chạy thử và bỏ kết quả đi khi cần.
 - Tuỳ chọn cho nửa sau của bài: tài khoản một công cụ nghiên cứu (ví dụ [Manus](https://manus.im/) hoặc Research mode của Perplexity đã dùng ở Bài 1) và một công cụ làm slide (ví dụ [Gamma](https://gamma.app/)). Không có tài khoản, các bạn vẫn làm được Demo 5 và Demo 6 với một file plan Markdown tự viết hoặc nhờ chatbot viết.
@@ -90,22 +90,7 @@ Việc đầu tiên, trước cả khi prompt, là khai báo những gì agent k
 - Các thư mục và file sinh ra tự động, thư viện cài về. Chúng rất nhiều, đọc vào chỉ tốn token.
 - Các file biến môi trường `.env` và những nơi chứa thông tin nhạy cảm.
 
-Mỗi công cụ có cơ chế riêng. Hai ví dụ:
-
-**Cursor** dùng file `.cursorignore` ở thư mục gốc, cú pháp giống `.gitignore`. Cursor đã tự bỏ qua những gì có trong `.gitignore` và một danh sách mặc định (gồm `.env*`, các file lock, `node_modules/`, `.git/`, file nhị phân và media), nên `.cursorignore` chủ yếu dùng để chặn thêm những thứ riêng của dự án:
-
-```gitignore
-# Thư viện và file sinh tự động
-dist/
-coverage/
-*.log
-
-# Dữ liệu và tài liệu nội bộ agent không cần
-fixtures/large/
-secrets/
-```
-
-**Claude Code** dùng deny rule cho tool `Read` trong file `.claude/settings.json` của project:
+Trong Claude Code, cả hai nhóm đều được chặn bằng deny rule cho tool `Read` trong file `.claude/settings.json` của project. Đường dẫn viết theo cú pháp của `.gitignore`, và Claude Code cố gắng áp rule này cho cả các tool tìm kiếm như Grep, Glob:
 
 ```json
 {
@@ -113,15 +98,19 @@ secrets/
     "deny": [
       "Read(./.env)",
       "Read(./.env.*)",
-      "Read(./secrets/**)"
+      "Read(./secrets/**)",
+      "Read(./dist/**)",
+      "Read(./coverage/**)",
+      "Read(./fixtures/large/**)",
+      "Read(*.log)"
     ]
   }
 }
 ```
 
-Với công cụ khác, các bạn tìm mục "ignore files" hoặc "permissions" trong tài liệu của công cụ đó. Tài liệu tham khảo: [Ignore files của Cursor](https://cursor.com/docs/context/ignore-files), [Configure permissions của Claude Code](https://code.claude.com/docs/en/permissions).
+Với công cụ khác, các bạn tìm mục "ignore files" hoặc "permissions" trong tài liệu của công cụ đó. Tài liệu tham khảo: [Configure permissions của Claude Code](https://code.claude.com/docs/en/permissions).
 
-> **Lưu ý:** File ignore và deny rule không phải lớp bảo mật tuyệt đối. Tài liệu của Cursor ghi rõ lệnh chạy trong terminal và tool của MCP server không bị `.cursorignore` chặn. Tài liệu của Claude Code cũng ghi deny rule chỉ áp dụng cho các tool đọc file và những lệnh shell nó nhận diện được; một script Python hay Node tự mở file thì không bị chặn. Ngoài ra, Claude Code không đọc file `.claudeignore`, nên đừng đặt hy vọng vào tên file đó. Secret thật không nên nằm ở nơi agent có thể chạy lệnh.
+> **Lưu ý:** Deny rule không phải lớp bảo mật tuyệt đối. Tài liệu của Claude Code ghi rõ deny rule chỉ áp dụng cho các tool đọc file và những lệnh shell nó nhận diện được; một script Python hay Node tự mở file thì không bị chặn. Ngoài ra, Claude Code không đọc file `.claudeignore`, nên đừng đặt hy vọng vào tên file đó. Secret thật không nên nằm ở nơi agent có thể chạy lệnh.
 
 ---
 
@@ -136,7 +125,7 @@ Với công cụ khác, các bạn tìm mục "ignore files" hoặc "permissions
    Implement a new module for user. CRUD API.
    ```
 
-3. Quan sát agent chạy, và để ý chỉ số context của công cụ (nhiều editor hiển thị nó ngay cạnh khung chat; Claude Code có lệnh `/context`).
+3. Quan sát agent chạy, và để ý mức context đã dùng: trong Claude Code, gõ lệnh `/context` để xem context đang bị chiếm bởi những gì.
 4. Khi agent bắt đầu sinh code thì dừng lại, ghi lại số file nó đã đọc và mức context đã dùng, rồi bỏ thay đổi bằng Git.
 
 Điều các bạn sẽ thấy: agent đi đọc gần hết các file của module `todo` và phần shared, và ở lần đầu nó thường **đọc full từng file**. Sau đó nó mới bắt đầu tạo error, entity và các file khác. Với model mạnh và source code nhỏ, kết quả vẫn khá đúng hướng, nhưng context đã tăng đáng kể trước khi có dòng code nào.
@@ -174,6 +163,8 @@ flowchart LR
 | Kết quả tool | Agent tự quyết định gọi | Phần tốn nhất. Mỗi lần đọc file, search, chạy test đều đổ thêm token |
 | Token output | Model sinh ra | Phân tích, code, bản tóm tắt thay đổi |
 
+![Hộp kính kích thước cố định chứa các lớp giấy: lớp nạp sẵn, một lát mỏng là prompt, đống kết quả tool cao nhất, lớp code sinh ra và phần còn trống](hinh/03-context-window.webp)
+
 Để có một mốc cụ thể, các bạn xem ví dụ minh hoạ trong trang [Explore the context window](https://code.claude.com/docs/en/context-window) của tài liệu Claude Code. Trong phiên ví dụ đó, trước khi người dùng gõ chữ nào, context đã có: system prompt 4.200 token, auto memory 680, thông tin môi trường 280, tên các tool MCP 120, mô tả skill 450, `CLAUDE.md` cá nhân 320 và `CLAUDE.md` của project 1.800. Cộng lại là 7.850 token. Prompt đầu tiên chỉ có 45 token, còn bốn lần đọc file ngay sau đó tốn 2.400 + 1.100 + 1.800 + 1.600 = 6.900 token. Tài liệu ghi rõ đây là số minh hoạ, nhưng tỉ lệ thì đúng với thực tế: prompt của các bạn gần như không đáng kể so với kết quả tool.
 
 Về giới hạn: bảng model của Anthropic ghi cả bốn model Claude hiện hành (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5) đều có context window 1M token, và trang model của Google ghi dòng Gemini 4 cũng 1M. Con số áp dụng cho các bạn còn tuỳ công cụ và gói đang dùng, nên cách chắc nhất là nhìn chỉ số mà công cụ hiển thị. Nguồn: [Models overview của Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview), [trang model của Gemini](https://ai.google.dev/gemini-api/docs/models).
@@ -197,7 +188,7 @@ Các triệu chứng quen thuộc, đặc biệt với những ai ngồi prompt 
 
 ### Công cụ làm gọn lịch sử như thế nào
 
-Bản thân model không tự quên. Mỗi lượt, công cụ gửi lại toàn bộ lịch sử hội thoại cho model, và nếu lịch sử vượt giới hạn thì request không chạy được. Vì vậy chính công cụ phải làm gọn lịch sử trước khi gửi, thường bằng cách tóm tắt phần cũ thành một đoạn ngắn. Claude Code gọi việc này là compaction, Cursor gọi là summarization.
+Bản thân model không tự quên. Mỗi lượt, công cụ gửi lại toàn bộ lịch sử hội thoại cho model, và nếu lịch sử vượt giới hạn thì request không chạy được. Vì vậy chính công cụ phải làm gọn lịch sử trước khi gửi, thường bằng cách tóm tắt phần cũ thành một đoạn ngắn. Claude Code gọi việc này là compaction.
 
 ```mermaid
 flowchart TB
@@ -256,9 +247,9 @@ Các bạn không cần nghĩ ra một cơ chế riêng để đưa nó vào con
 
 | File | Công cụ đọc | Cách nạp |
 |---|---|---|
-| `AGENTS.md` | Định dạng mở, do Agentic AI Foundation thuộc Linux Foundation quản lý. Trang [agents.md](https://agents.md/) liệt kê Codex, Cursor, GitHub Copilot coding agent, VS Code, Zed, Devin, Jules, opencode và nhiều công cụ khác | Tự nạp ở đầu phiên. Là Markdown thuần, không có trường bắt buộc. Có thể đặt thêm trong thư mục con; file gần với chỗ đang làm việc nhất được ưu tiên |
+| `AGENTS.md` | Định dạng mở, do Agentic AI Foundation thuộc Linux Foundation quản lý. Trang [agents.md](https://agents.md/) liệt kê Codex, GitHub Copilot coding agent, VS Code, Zed, Devin, Jules, opencode và nhiều công cụ khác | Tự nạp ở đầu phiên. Là Markdown thuần, không có trường bắt buộc. Có thể đặt thêm trong thư mục con; file gần với chỗ đang làm việc nhất được ưu tiên |
 | `CLAUDE.md` | Claude Code | Tự nạp ở đầu phiên. Lệnh `/init` cho Claude phân tích codebase và sinh bản đầu tiên. Hỗ trợ import file khác bằng cú pháp `@đường/dẫn` |
-| Rule của editor | Ví dụ Cursor: các file `.mdc` trong `.cursor/rules/`. Claude Code: các file trong `.claude/rules/` | Nạp luôn hoặc nạp theo điều kiện (theo đường dẫn file, theo mô tả). Dạy kỹ ở [Bài 5](05-kien-truc-code-va-rules.md) |
+| Rule theo chủ đề | Claude Code: các file Markdown trong `.claude/rules/` | Nạp ở đầu phiên, hoặc chỉ nạp khi Claude đọc hay sửa file khớp trường `paths` trong frontmatter của rule. Dạy kỹ ở [Bài 5](05-kien-truc-code-va-rules.md) |
 
 Một điểm tiện: Claude Code đọc thẳng `AGENTS.md` khi project không có `CLAUDE.md`, nên các bạn chỉ cần **một file `AGENTS.md`** là dùng được ở hầu hết công cụ. Chi tiết ở trang [How Claude remembers your project](https://code.claude.com/docs/en/memory#agents-md).
 
@@ -266,7 +257,7 @@ Một điểm tiện: Claude Code đọc thẳng `AGENTS.md` khi project không 
 
 ### Hai lớp: phần luôn nạp và phần nạp theo nhu cầu
 
-Các file trên được nạp ở **mọi phiên**, kể cả khi các bạn chỉ nhờ agent sửa một lỗi chính tả. Vì vậy chúng càng phải ngắn. Tài liệu Claude Code khuyên giữ mỗi file `CLAUDE.md` dưới 200 dòng, vì file dài hơn vừa tốn context vừa làm agent tuân thủ kém đi. Tài liệu Cursor khuyên mỗi rule dưới 500 dòng và nên trỏ tới file thay vì chép nội dung vào. Codex gộp các file `AGENTS.md` từ gốc project xuống thư mục hiện tại và mặc định dừng ở 32 KiB.
+Các file trên được nạp ở **mọi phiên**, kể cả khi các bạn chỉ nhờ agent sửa một lỗi chính tả. Vì vậy chúng càng phải ngắn. Tài liệu Claude Code khuyên giữ mỗi file `CLAUDE.md` dưới 200 dòng, vì file dài hơn vừa tốn context vừa làm agent tuân thủ kém đi. Codex gộp các file `AGENTS.md` từ gốc project xuống thư mục hiện tại và mặc định dừng ở 32 KiB.
 
 Từ đó có cách tổ chức hai lớp mà bài này dùng xuyên suốt:
 
@@ -289,6 +280,8 @@ flowchart TB
 
 - **Lớp 1** là file agent tự nạp. Nó chứa những gì đúng với mọi task: dự án là gì, chạy lệnh nào để build và test, vài rule không được vi phạm, và một danh sách "làm việc gì thì đọc file nào".
 - **Lớp 2** là thư mục **`ai-doc`**, chứa toàn bộ tài liệu phục vụ việc làm với AI: master context chi tiết, template, workflow, task. Agent chỉ mở file trong đây khi task cần.
+
+![Cuốn sổ mỏng luôn mở trên bàn có các tab nối dây tới tủ thẻ phía sau, chỉ một ngăn được kéo ra theo nhu cầu](hinh/03-hai-lop-context.webp)
 
 Với dự án nhỏ, các bạn có thể gộp cả master context vào `AGENTS.md` miễn là file vẫn ngắn. Khi nó dài ra, hãy chuyển phần chi tiết sang `ai-doc/master-context.md` và để lại một dòng trỏ tới. Vì `ai-doc` chỉ là thư mục Markdown, nó dùng lại được nguyên vẹn khi các bạn đổi công cụ.
 
@@ -544,7 +537,7 @@ open issues, and the files involved. No code.
 
 ### Lệnh có sẵn của công cụ
 
-Nhiều công cụ có lệnh riêng cho việc này. Trong Claude Code, `/compact` thay hội thoại bằng một bản tóm tắt và nhận thêm chỉ dẫn về thứ cần giữ (ví dụ `/compact focus on the auth bug fix`), `/clear` xoá context khi chuyển sang việc không liên quan; [Bài 7](07-claude-code-co-ban.md) dạy kỹ nhóm lệnh này. Cursor có lệnh `/summarize` và cũng tự tóm tắt khi hội thoại dài.
+Nhiều công cụ có lệnh riêng cho việc này. Trong Claude Code, `/compact` thay hội thoại bằng một bản tóm tắt và nhận thêm chỉ dẫn về thứ cần giữ (ví dụ `/compact focus on the auth bug fix`), `/clear` xoá context khi chuyển sang việc không liên quan; [Bài 7](07-claude-code-co-ban.md) dạy kỹ nhóm lệnh này. Khi context gần đầy, Claude Code cũng tự compact mà không cần các bạn gõ lệnh.
 
 > **Lưu ý:** Tóm tắt tự động luôn là một sự đánh đổi: context ngắn lại nhưng mất chi tiết, nhất là code snippet. Vì vậy những quy ước mà agent phải nhớ suốt dự án không nên chỉ tồn tại trong hội thoại. Hãy ghi chúng vào `AGENTS.md` hoặc master context, nơi công cụ nạp lại nguyên văn.
 
@@ -581,7 +574,7 @@ Có hai cách để "nạp theo nhu cầu", và các bạn nên hiểu điểm y
 |---|---|---|---|
 | Con trỏ bằng lời trong `AGENTS.md` ("nếu sinh form thì đọc file X") | Agent tự quyết định mở file | Chạy ở mọi công cụ, chỉ là Markdown | Phụ thuộc vào việc agent có chịu mở file hay không |
 | Import `@đường/dẫn` trong `CLAUDE.md` | File được nạp cùng lúc với `CLAUDE.md` | Chắc chắn có trong context | Không tiết kiệm context, vì nạp ở mọi phiên |
-| Rule có điều kiện của công cụ (Cursor: "Apply to Specific Files", "Apply Intelligently"; Claude Code: rule có trường `paths`) | Công cụ tự nạp khi file đang làm việc khớp mẫu đường dẫn, hoặc khi mô tả của rule khớp task | Tự động, không phụ thuộc agent nhớ | Gắn với từng công cụ |
+| Rule có điều kiện của công cụ (Claude Code: rule trong `.claude/rules/` có trường `paths`) | Claude Code tự nạp rule khi Claude đọc hoặc sửa một file khớp mẫu đường dẫn | Tự động, không phụ thuộc agent nhớ | Gắn với từng công cụ |
 
 Bài này dùng cách thứ nhất vì nó đơn giản và mang đi được. Cách thứ ba là nội dung của [Bài 5](05-kien-truc-code-va-rules.md).
 
@@ -713,7 +706,7 @@ Quay lại coding agent với file plan tổng vừa có.
 
 1. Tạo thư mục `ai-doc` trong project mới, đưa file plan vào và đặt lại tên cho gọn, ví dụ `master-implement-plan.md`.
 2. Xoá phần danh sách link tham khảo ở cuối file, để agent không bị loãng hoặc đi đọc các link đó. Nếu muốn giữ nguồn, chuyển chúng sang một file riêng.
-3. Mở preview Markdown của editor để đọc file cho dễ (trong VS Code và các editor xây trên nền VS Code là `Ctrl+Shift+V`, trên macOS là `Shift+Cmd+V`).
+3. Mở preview Markdown của editor để đọc file cho dễ (trong VS Code là `Ctrl+Shift+V`, trên macOS là `Shift+Cmd+V`).
 
 > **Lưu ý:** Đừng lấy nguyên file plan tổng này rồi bảo agent implement. Agent sẽ chạy rất lâu và sai rất nhiều, vì plan tổng nói về mọi thứ ở mức khái quát và không đủ chi tiết cho bất kỳ phần nào. File này mang vào chỉ để tổ chức lại.
 
@@ -958,7 +951,7 @@ Các bài tập dùng một source code bất kỳ của các bạn và một co
 - Context dài làm model kém đi: **sai stack, lặp giải pháp cũ, quên yêu cầu**. Khi gần hết chỗ, công cụ tóm tắt phần cũ và chi tiết bị mất. Cửa sổ 1M token không xoá được hai chuyện này.
 - **Context engineering** là các kỹ thuật quản lý context sao cho **ngắn gọn, đúng, đủ**.
 - **Chỉ dẫn nằm trong file bền hơn chỉ dẫn nằm trong hội thoại**, vì công cụ nạp lại file nguyên văn.
-- **Master context** mô tả project structure, layer, convention, rule, kèm snippet, được lập bằng cách cho agent phân tích một module mẫu tốt. Nó được nối vào các file agent tự nạp: `AGENTS.md` (định dạng mở, nhiều công cụ đọc), `CLAUDE.md` (Claude Code), rule của editor ([Bài 5](05-kien-truc-code-va-rules.md)).
+- **Master context** mô tả project structure, layer, convention, rule, kèm snippet, được lập bằng cách cho agent phân tích một module mẫu tốt. Nó được nối vào các file agent tự nạp: `AGENTS.md` (định dạng mở, nhiều công cụ đọc), `CLAUDE.md` (Claude Code), rule trong `.claude/rules/` ([Bài 5](05-kien-truc-code-va-rules.md)).
 - **Hai lớp:** `AGENTS.md` ngắn, luôn nạp; thư mục `ai-doc` chứa master context chi tiết, template, workflow, task và chỉ được đọc khi task cần.
 - Quy trình cho dự án có sẵn: dọn context → prompt phân tích → bổ sung phần shared và snippet → viết `AGENTS.md` → hội thoại mới → implement → đọc kỹ kết quả → sai thì sửa code và **cập nhật master context**.
 - Trong phiên dài: **prompt summary**, ghi handoff ra file rồi mở hội thoại mới, hoặc dùng lệnh tóm tắt của công cụ.

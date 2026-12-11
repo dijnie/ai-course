@@ -53,7 +53,7 @@ Sau bài này, các bạn sẽ:
 
 Cả hai đều là một vòng lặp gọi model kèm tool. Điểm khác nằm ở cách chúng tồn tại và cách các bạn giao việc.
 
-| Tiêu chí | Coding agent (Claude Code, Codex, Cursor...) | Trợ lý tự chủ (OpenClaw, Hermes Agent...) |
+| Tiêu chí | Coding agent (Claude Code, Codex...) | Trợ lý tự chủ (OpenClaw, Hermes Agent...) |
 |---|---|---|
 | Vòng đời | Sống theo phiên: các bạn mở, giao việc, đóng | Một tiến trình nền chạy liên tục, kể cả khi các bạn không ngồi ở máy |
 | Nơi nhận việc | Terminal hoặc editor, trong một thư mục project | Kênh chat (Telegram, Slack, WhatsApp...), giao diện web, hoặc tự chạy theo lịch |
@@ -64,6 +64,8 @@ Cả hai đều là một vòng lặp gọi model kèm tool. Điểm khác nằm
 | Rủi ro chính | Sửa hỏng code (có Git để quay lại) | Hành động thật ngoài đời: gửi mail, đăng bài, xoá dữ liệu, lộ credential |
 
 Ranh giới này không cứng. Hermes Agent có giao diện terminal và làm được việc code; OpenClaw có lệnh mở Claude Code gắn vào một phiên của nó; MausBot chạy hẳn trên các CLI coding agent. Cách nghĩ thực dụng: coding agent là người thợ các bạn ngồi cạnh và giám sát, còn trợ lý tự chủ là người trực ca nhận việc qua tin nhắn. Việc cần các bạn nhìn từng diff thì giao cho coding agent. Việc lặp lại, không gấp, kết quả chỉ cần đọc (tổng hợp, theo dõi, nhắc việc, báo cáo) thì hợp với trợ lý.
+
+![Ban ngày một người ngồi cạnh laptop soát từng dòng diff, ban đêm chiếc ghế trống còn điện thoại vẫn sáng tin nhắn và báo cáo bay đi](hinh/06-tho-va-truc-ca.webp)
 
 ```mermaid
 flowchart LR
@@ -705,7 +707,7 @@ Lệnh này rà các cấu hình nguy hiểm: ai nhắn được cho bot, tool n
 
 ## Câu hỏi thường gặp
 
-**Đã có Claude Code hay Cursor rồi, có cần thêm một trợ lý tự chủ không?**
+**Đã có Claude Code rồi, có cần thêm một trợ lý tự chủ không?**
 Không bắt buộc. Việc viết và sửa code cần các bạn xem diff thì coding agent vẫn là công cụ đúng. Trợ lý tự chủ có ích khi các bạn có những việc lặp lại, không gấp, kết quả chỉ cần đọc: báo cáo repository mỗi sáng, theo dõi một trang tài liệu, nhắc việc, gom ghi chú. Giá trị lớn nhất của bài này đối với người chỉ dùng coding agent là hiểu cỗ máy bên trong.
 
 **Memory của agent thực chất là gì?**

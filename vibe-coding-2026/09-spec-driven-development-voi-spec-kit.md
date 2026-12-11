@@ -53,6 +53,8 @@ Ví dụ câu "làm trang flash sale có đếm ngược" để ngỏ rất nhi�
 
 Spec-driven development đảo thứ tự lại: các quyết định được viết ra và duyệt **trước** khi có code.
 
+![Bên trái căn nhà xây ngay bị lệch và phải tháo làm lại, bên phải bản vẽ được sửa trước rồi căn nhà đứng thẳng và đủ cửa](hinh/09-spec-truoc.webp)
+
 ```mermaid
 flowchart TB
     subgraph A["Prompt rồi code luôn"]
@@ -150,7 +152,7 @@ Các bạn có thể tự giải quyết bằng cách viết bốn prompt trên 
 - **Specify CLI**, lệnh `specify` chạy trong terminal. Việc chính của nó là chép một bộ file vào project của các bạn.
 - **Bộ file được chép vào**: các prompt dài viết theo từng bước, các template cho spec, plan, tasks, và vài script phụ trợ.
 
-Điều cần nhớ nhất: Spec Kit **không phải là agent và cũng không phải là AI**. Nó không gọi model nào. Mọi việc suy nghĩ và viết code vẫn do coding agent của các bạn làm; Spec Kit chỉ cung cấp cho agent đó một quy trình đã viết sẵn. Vì chỉ là prompt và template, nó dùng được với hầu hết coding agent: tài liệu liệt kê hơn 40 integration, trong đó có Claude Code, Cursor, GitHub Copilot, Codex CLI, opencode và Devin for Terminal.
+Điều cần nhớ nhất: Spec Kit **không phải là agent và cũng không phải là AI**. Nó không gọi model nào. Mọi việc suy nghĩ và viết code vẫn do coding agent của các bạn làm; Spec Kit chỉ cung cấp cho agent đó một quy trình đã viết sẵn. Vì chỉ là prompt và template, nó dùng được với hầu hết coding agent: tài liệu liệt kê hơn 40 integration, trong đó có Claude Code, GitHub Copilot, Codex CLI, opencode và Devin for Terminal.
 
 Mở một file skill mà Spec Kit cài vào, các bạn sẽ gặp lại đúng những thứ đã học ở Bài 8:
 
@@ -214,7 +216,7 @@ specify init --here --integration claude
 | `--non-interactive` | Không hỏi gì cả, dùng giá trị mặc định. Dành cho CI hoặc khi để một agent chạy lệnh này. |
 | `--ignore-agent-tools` | Bỏ qua bước kiểm tra coding agent đã được cài trên máy hay chưa. |
 
-Khoá của một số integration phổ biến: `claude` (Claude Code), `cursor-agent` (Cursor), `copilot` (GitHub Copilot), `codex` (Codex CLI), `opencode`, `devin` (Devin for Terminal). Danh sách đầy đủ nằm ở [trang integration](https://github.github.io/spec-kit/integrations/index.html); trong một project đã khởi tạo, các bạn xem bằng `specify integration list`.
+Khoá của một số integration phổ biến: `claude` (Claude Code), `copilot` (GitHub Copilot), `codex` (Codex CLI), `opencode`, `devin` (Devin for Terminal). Danh sách đầy đủ nằm ở [trang integration](https://github.github.io/spec-kit/integrations/index.html); trong một project đã khởi tạo, các bạn xem bằng `specify integration list`.
 
 > **Lưu ý:** Khi thêm Spec Kit vào một project đã có code, các bạn commit hết thay đổi trước rồi mới chạy `specify init --here --force --integration <khoá>`. `--force` có thể ghi đè các file trùng đường dẫn với file mà Spec Kit quản lý. Lệnh không đụng tới phần code còn lại và cũng không tự viết spec cho những gì đã có. Xem [hướng dẫn cho project có sẵn](https://github.github.io/spec-kit/how-to/existing-projects.html).
 
@@ -248,7 +250,7 @@ flash-sale/
 
 Hai nơi cần phân biệt:
 
-- `.claude/skills/` là phần dành riêng cho Claude Code. Với agent khác, thư mục này đổi theo agent đó, ví dụ `.cursor/skills/`, `.github/skills/`, `.agents/skills/`.
+- `.claude/skills/` là phần dành riêng cho Claude Code. Với agent khác, thư mục này đổi theo agent đó, ví dụ `.github/skills/` cho GitHub Copilot hay `.agents/skills/` cho Codex CLI.
 - `.specify/` là phần dùng chung cho mọi agent.
 
 Khi bắt đầu làm tính năng đầu tiên, sẽ có thêm thư mục `specs/` ở gốc project. Mỗi tính năng nằm trong một thư mục đánh số:
@@ -273,7 +275,7 @@ Tên thư mục gồm số thứ tự ba chữ số và một tên ngắn do age
 
 ## Các lệnh của Spec Kit
 
-Toàn bộ quy trình gồm sáu lệnh chính và ba lệnh tuỳ chọn. Tất cả đều được gõ **trong khung chat của coding agent**, không phải trong terminal. Chỉ việc cài đặt và khởi tạo mới dùng terminal.
+Toàn bộ quy trình gồm sáu lệnh chính và ba lệnh tuỳ chọn. Tất cả đều được gõ **trong phiên của coding agent** (với Claude Code là ô nhập prompt sau khi chạy `claude`), không phải gõ vào shell. Chỉ việc cài đặt và khởi tạo mới gõ thẳng vào shell.
 
 ```mermaid
 flowchart LR
@@ -309,7 +311,6 @@ Các bước giống nhau ở mọi agent, nhưng cách gõ thì khác:
 | Coding agent | Cách gọi | Nơi cài |
 |---|---|---|
 | Claude Code | `/speckit-specify` | `.claude/skills/speckit-specify/SKILL.md` |
-| Cursor | `/speckit-specify` | `.cursor/skills/speckit-specify/SKILL.md` |
 | GitHub Copilot | `/speckit-specify` | `.github/skills/speckit-specify/SKILL.md` |
 | Devin for Terminal | `/speckit-specify` | `.devin/skills/speckit-specify/SKILL.md` |
 | Codex CLI | `$speckit-specify` | `.agents/skills/speckit-specify/SKILL.md` |
@@ -599,9 +600,9 @@ Cách dùng thực tế nhất, theo mình, là **lấy ý tưởng trước, l�
 
 ## Lỗi thường gặp và mẹo
 
-- **Gõ lệnh Spec Kit vào terminal.** `/speckit-specify` là skill của coding agent, gõ trong khung chat. Terminal chỉ dùng cho `specify init` và các lệnh quản lý.
+- **Gõ lệnh Spec Kit vào shell.** `/speckit-specify` là skill của coding agent, gõ trong phiên Claude Code sau khi chạy `claude`. Shell chỉ dùng cho `specify init` và các lệnh quản lý.
 - **Gõ `/speckit` mà không thấy lệnh nào.** Kiểm tra các bạn đã mở Claude Code đúng thư mục project (nơi có `.claude/skills/`) chưa. Nếu vừa khởi tạo khi Claude Code đang mở, chạy `/reload-skills` hoặc thoát ra mở lại.
-- **Dùng sai cú pháp của agent khác.** Claude Code, Cursor và GitHub Copilot dùng `/speckit-specify`, Codex CLI dùng `$speckit-specify`, tài liệu tham chiếu viết `/speckit.specify`. Xem bảng ở phần [Các lệnh của Spec Kit](#các-lệnh-của-spec-kit).
+- **Dùng sai cú pháp của agent khác.** Claude Code và GitHub Copilot dùng `/speckit-specify`, Codex CLI dùng `$speckit-specify`, tài liệu tham chiếu viết `/speckit.specify`. Xem bảng ở phần [Các lệnh của Spec Kit](#các-lệnh-của-spec-kit).
 - **Đưa tech stack vào bước specify.** Spec bị lẫn chi tiết kỹ thuật sẽ trượt chính checklist của Spec Kit, và các bạn mất lợi ích "đổi công nghệ chỉ cần làm lại từ plan". Công nghệ để dành cho `/speckit-plan`.
 - **Không đọc spec trước khi chạy plan.** Sai ở spec sẽ nhân lên qua plan, tasks rồi tới code. Tối thiểu hãy đọc user story và phần Assumptions.
 - **Để AI cài thư viện theo trí nhớ.** Đưa link tài liệu cài đặt hoặc dùng Context7 ngay ở bước plan, và kiểm tra file cấu hình ngay sau phase Setup.

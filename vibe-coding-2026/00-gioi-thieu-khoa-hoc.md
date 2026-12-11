@@ -2,7 +2,7 @@
 
 [Mục lục](README.md) · [Bài tiếp →](01-llm-va-prompting-co-ban.md)
 
-Nếu giao cùng một yêu cầu cho chatbot và cho một agent đang mở repo, vì sao chỉ một bên có thể sửa file và chạy test? Bài đầu giúp các bạn nhận ra khác biệt đó, chọn công cụ cho công việc của mình và đọc bảng giá trước khi quyết định trả tiền.
+Nếu giao cùng một yêu cầu cho chatbot và cho một agent đang mở repo, vì sao chỉ một bên có thể sửa file và chạy test? Bài đầu giúp các bạn nhận ra khác biệt đó, hiểu vì sao khoá học chọn Claude Code bản CLI làm công cụ chính, biết còn những công cụ nào khác và đọc bảng giá trước khi quyết định trả tiền.
 
 ## Mục lục
 
@@ -11,8 +11,8 @@ Nếu giao cùng một yêu cầu cho chatbot và cho một agent đang mở rep
 - [Khoá học này dành cho ai](#khoá-học-này-dành-cho-ai)
 - [Lộ trình khoá học](#lộ-trình-khoá-học)
 - [Bức tranh công cụ AI cho lập trình](#bức-tranh-công-cụ-ai-cho-lập-trình)
-- [AI editor](#ai-editor)
 - [Coding agent dạng CLI](#coding-agent-dạng-cli)
+- [AI editor](#ai-editor)
 - [Công cụ nghiên cứu và trình bày](#công-cụ-nghiên-cứu-và-trình-bày)
 - [Vì sao cùng một model mà mỗi công cụ chạy khác nhau](#vì-sao-cùng-một-model-mà-mỗi-công-cụ-chạy-khác-nhau)
 - [Các đường gọi model qua API](#các-đường-gọi-model-qua-api)
@@ -29,7 +29,8 @@ Nếu giao cùng một yêu cầu cho chatbot và cho một agent đang mở rep
 Sau bài này, các bạn sẽ:
 
 - Biết khoá học hướng tới ai, mục tiêu đầu ra là gì và các bài đi theo trình tự nào.
-- Nắm được ba nhóm công cụ AI cho lập trình: AI editor, coding agent dạng CLI, công cụ nghiên cứu và trình bày.
+- Biết công cụ chính của khoá là Claude Code bản CLI chạy trong terminal (thường là terminal tích hợp của VS Code), và Codex CLI là phương án thay thế.
+- Nắm được ba nhóm công cụ AI cho lập trình: coding agent dạng CLI, AI editor, công cụ nghiên cứu và trình bày.
 - Đọc được một bảng giá công cụ AI: gói cước cố định hay trả theo token, đơn vị hạn mức là gì, bao lâu thì làm mới.
 - Giải thích được vì sao cùng một model nhưng chạy trong một chatbot, một AI editor và một coding agent chính hãng lại cho kết quả khác nhau.
 - Tính được chi phí của một task khi gọi model qua API key.
@@ -38,8 +39,8 @@ Sau bài này, các bạn sẽ:
 ## Chuẩn bị
 
 - Biết lập trình ở mức cơ bản trở lên. Khoá học không yêu cầu stack cụ thể.
-- **VS Code** và **Git**. Gần như mọi công cụ trong khoá đều chạy được cạnh VS Code.
-- Quyền dùng một coding agent từ Bài 2. Các bạn có thể bắt đầu bằng hạn mức miễn phí hoặc tài khoản được cấp. Trước [Bài 2](02-coding-agent-va-cach-giao-viec.md), dùng mục [Chọn công cụ theo túi tiền](#chọn-công-cụ-theo-túi-tiền) để chọn agent phù hợp với thời gian thực hành.
+- **VS Code** và **Git**. VS Code là editor để các bạn đọc code và xem diff; agent chạy trong terminal tích hợp của VS Code, ngay cạnh code.
+- Một tài khoản dùng được **Claude Code** từ [Bài 2](02-coding-agent-va-cach-giao-viec.md): gói Claude trả tiền (từ Pro) hoặc tài khoản Console trả theo token. Nếu các bạn đã trả tiền ChatGPT Plus trở lên thì Codex CLI là phương án thay thế. Trước Bài 2, dùng mục [Chọn công cụ theo túi tiền](#chọn-công-cụ-theo-túi-tiền) để chọn gói phù hợp với thời gian thực hành.
 
 ---
 
@@ -47,7 +48,7 @@ Sau bài này, các bạn sẽ:
 
 Khoá học dành cho lập trình viên muốn dùng AI để làm việc phát triển phần mềm hằng ngày nhanh hơn và chắc hơn. Có ba điểm các bạn cần nắm rõ ngay từ đầu.
 
-**Kỹ thuật trong khoá không phụ thuộc vào công cụ.** Prompting, context engineering, rule, MCP, cách chia task đều là kỹ năng dùng được với mọi coding agent. Các bạn học bằng công cụ này rồi chuyển sang công cụ khác vẫn áp dụng được. Riêng [Bài 7](07-claude-code-co-ban.md) và [Bài 8](08-claude-code-skills-subagent-hooks.md) đi sâu vào một công cụ cụ thể là Claude Code, vì đây là nơi nhiều khái niệm (skills, subagent, hooks) được hiện thực đầy đủ nhất để học.
+**Công cụ chính là Claude Code bản CLI, còn kỹ thuật thì không phụ thuộc vào công cụ.** Từ [Bài 2](02-coding-agent-va-cach-giao-viec.md), các demo chạy bằng Claude Code trong terminal, thường là terminal tích hợp của VS Code, còn VS Code đóng vai editor để đọc code và xem diff. Mình chọn Claude Code vì đây là agent do chính hãng làm model phát hành, và vì nhiều khái niệm của khoá (master context `CLAUDE.md`, rule, MCP, skills, subagent, hooks) được hiện thực đầy đủ trong đó. Dù vậy, prompting, context engineering, rule, MCP, cách chia task đều là kỹ năng dùng được với mọi coding agent. Codex CLI của OpenAI là phương án thay thế gần nhất và được nhắc tới ở những chỗ cần so sánh. [Bài 7](07-claude-code-co-ban.md) và [Bài 8](08-claude-code-skills-subagent-hooks.md) đi sâu vào riêng Claude Code: cài đặt, permission, plan mode, skills, subagent và hooks.
 
 **Đây không phải khoá dạy người chưa biết code làm ra sản phẩm bằng vài câu chat.** Cách làm trong khoá vẫn là "vibe coding" theo nghĩa các bạn mô tả việc cần làm và để agent viết code. Nhưng mình không muốn các bạn hiểu rằng chỉ cần chat với agent là có sản phẩm chỉn chu từ đầu tới cuối. Với người đã biết code, đôi khi chỉ cần vài từ khoá hay một hướng đi là đủ để prompt tiếp, và các bạn đọc được code để biết agent đang làm đúng hay sai. Với người chưa biết code, khoảng cách đó rất lớn, và khoá này không lấp khoảng cách đó.
 
@@ -65,16 +66,16 @@ Người học khoá này thường đang dùng AI ở những mức rất khác
 
 ## Lộ trình khoá học
 
-Khoá học gồm 11 bài, đi từ nền tảng (model sinh văn bản thế nào) tới công cụ (coding agent, MCP, Claude Code) rồi tới quy trình làm một dự án (context, kiến trúc, spec, POC).
+Khoá học gồm 11 bài, đi từ nền tảng (model sinh văn bản thế nào) tới công cụ (coding agent, MCP, Claude Code) rồi tới quy trình làm một dự án (context, kiến trúc, spec, POC). Từ Bài 2 trở đi, công cụ thực hành xuyên suốt là Claude Code bản CLI.
 
 | Bài | Nội dung chính |
 |---|---|
 | [Bài 0](00-gioi-thieu-khoa-hoc.md) | Khoá học dành cho ai, lộ trình, bức tranh công cụ AI coding, cách chọn công cụ theo túi tiền, AI làm tốt gì và dở gì |
 | [Bài 1](01-llm-va-prompting-co-ban.md) | LLM sinh token thế nào, context window, prompt engineering, từ chatbot đến agent, thực hành với LM Studio |
-| [Bài 2](02-coding-agent-va-cach-giao-viec.md) | Agent khác chat ở đâu, vòng lặp agent, chi phí, dựng app chat và landing page bằng agent, thói quen cơ bản khi giao việc |
+| [Bài 2](02-coding-agent-va-cach-giao-viec.md) | Agent khác chat ở đâu, vòng lặp agent, chi phí, dựng app chat bằng Claude Code CLI và một landing page, thói quen cơ bản khi giao việc |
 | [Bài 3](03-context-engineering-cho-du-an.md) | Context engineering, master context (`AGENTS.md`, `CLAUDE.md`), thư mục `ai-doc`, quy trình nghiên cứu, lập plan và chia task |
-| [Bài 4](04-mcp-noi-agent-voi-cong-cu.md) | MCP là gì, cài MCP server đầu tiên, tự viết MCP server cho MySQL, an toàn và tiết kiệm context |
-| [Bài 5](05-kien-truc-code-va-rules.md) | Vì sao kiến trúc code quan trọng với AI, hexagonal architecture, rule, `AGENTS.md` và Agent Skills |
+| [Bài 4](04-mcp-noi-agent-voi-cong-cu.md) | MCP là gì, cài MCP server đầu tiên vào Claude Code, tự viết MCP server cho MySQL, an toàn và tiết kiệm context |
+| [Bài 5](05-kien-truc-code-va-rules.md) | Vì sao kiến trúc code quan trọng với AI, hexagonal architecture, rule với `CLAUDE.md` và `.claude/rules`, `AGENTS.md` và Agent Skills |
 | [Bài 6](06-tro-ly-ai-tu-chu-openclaw-hermes.md) | OpenClaw, Hermes Agent, Grok Bot và MausBot. Thử memory qua hai phiên, nối Telegram và đặt lịch tổng hợp hoạt động của repo |
 | [Bài 7](07-claude-code-co-ban.md) | Cài đặt và đăng nhập Claude Code, permission, plan mode, quản lý context, dựng frontend một mạng xã hội nhỏ |
 | [Bài 8](08-claude-code-skills-subagent-hooks.md) | Skills, subagent, hooks, plugin, sinh backend NestJS và MySQL cho project của Bài 7 |
@@ -120,7 +121,7 @@ Vài ghi chú để các bạn sắp xếp thời gian:
 - Bài 1 tới Bài 5 nên học đúng thứ tự, vì bài sau dùng lại khái niệm của bài trước.
 - [Bài 6](06-tro-ly-ai-tu-chu-openclaw-hermes.md) dành cho người muốn trợ lý nhận việc qua tin nhắn hoặc chạy theo lịch. Các bạn có thể quay lại bài này sau khi làm xong Mini Social.
 - [Bài 7](07-claude-code-co-ban.md) và [Bài 8](08-claude-code-skills-subagent-hooks.md) dùng chung một project (frontend ở Bài 7, backend ở Bài 8), nên các bạn học liền nhau.
-- Các bạn muốn dùng Claude Code ngay từ Bài 2 cũng được: phần cài đặt nằm ở Bài 7 và đọc trước không cần kiến thức của các bài giữa.
+- Claude Code được dùng từ Bài 2. Hướng dẫn cài đặt và đăng nhập đầy đủ nằm ở [Bài 7](07-claude-code-co-ban.md); các bạn đọc trước phần đó được vì nó không cần kiến thức của các bài giữa.
 
 ---
 
@@ -130,15 +131,15 @@ Công cụ AI ra đời rất nhiều, nên không thể và không cần học 
 
 | Nhóm | Công cụ tiêu biểu | Vai trò |
 |---|---|---|
-| AI editor | Cursor, Devin Desktop, Trae, Kiro, Antigravity, VS Code với GitHub Copilot | Editor có sẵn agent và auto complete |
 | Coding agent dạng CLI | Claude Code, Codex, Antigravity CLI, Cline, Warp | Agent chạy trong terminal, đọc và sửa project, chạy lệnh |
+| AI editor | VS Code với GitHub Copilot, Devin Desktop, Trae, Kiro, Antigravity | Editor có sẵn agent và auto complete |
 | Nghiên cứu và trình bày | Perplexity, Manus, Genspark | Tìm và tổng hợp nguồn, dựng slide |
 | Cổng gọi model qua API | API của từng hãng, Amazon Bedrock, OpenRouter | Lấy API key để chương trình gọi model |
 
 ```mermaid
 flowchart LR
-    DEV["Lập trình viên"] --> ED["AI editor<br/>viết code trong editor"]
-    DEV --> CLI["Coding agent dạng CLI<br/>giao task trong terminal"]
+    DEV["Lập trình viên"] --> CLI["Coding agent dạng CLI<br/>Claude Code, Codex<br/>công cụ chính của khoá"]
+    DEV --> ED["AI editor<br/>viết code trong editor"]
     DEV --> RS["Công cụ nghiên cứu<br/>tìm giải pháp, dựng slide"]
     ED --> M["Model<br/>Claude, GPT, Gemini..."]
     CLI --> M
@@ -147,7 +148,11 @@ flowchart LR
     API --> M
 ```
 
+![AI editor, terminal, công cụ nghiên cứu và một app tự viết cầm API key đều nối dây về cùng một khối model ở giữa](hinh/00-ban-do-cong-cu.webp)
+
 Ranh giới giữa các nhóm khá mờ: nhiều hãng phát hành cùng một agent dưới cả dạng CLI, extension cho editor, ứng dụng desktop và bản chạy trên web. Cách chia ở trên dựa vào nơi các bạn ngồi làm việc nhiều nhất với công cụ đó.
+
+Khoá học dùng nhóm thứ nhất: Claude Code bản CLI là công cụ chính, Codex CLI là phương án thay thế. VS Code vẫn có mặt, nhưng trong vai editor để đọc code, xem diff và chứa terminal nơi agent chạy. Các nhóm còn lại được điểm qua để các bạn biết còn những gì, nhất là khi công ty cấp sẵn một công cụ trong số đó.
 
 ### Thuật ngữ dùng trong bài
 
@@ -176,68 +181,14 @@ Trước khi đi vào từng công cụ, các bạn cần một khung để đ�
 
 ---
 
-## AI editor
-
-AI editor là editor (đa số dựng trên nền VS Code) có sẵn hai thứ: **auto complete** bằng AI khi các bạn gõ, và một **agent** nhận prompt rồi tự đọc, sửa nhiều file, chạy lệnh. Nhóm này hợp với người muốn vừa tự viết code vừa giao việc cho agent trong cùng một cửa sổ.
-
-| Công cụ | Hãng | Gói miễn phí | Gói trả tiền thấp nhất | Cách tính hạn mức |
-|---|---|---|---|---|
-| Cursor | Cursor | Có, lượng dùng giới hạn | Plus 8 USD mỗi tháng | Một quỹ dùng làm mới theo tuần |
-| Devin Desktop | Cognition | Có, quota nhẹ cho agent | Pro 20 USD mỗi tháng | Làm mới theo ngày và theo tuần |
-| Trae | ByteDance | Có, lượng dùng giới hạn | Pro 20 USD mỗi tháng | Lượng dùng quy ra USD mỗi tháng |
-| Kiro | AWS | Có, 50 credit mỗi tháng | Pro 20 USD mỗi tháng | Credit theo tháng |
-| Antigravity | Google | Có, cho cá nhân | Qua gói Google AI Pro | Miễn phí làm mới theo tuần, gói trả tiền mỗi 5 tiếng kèm giới hạn tuần |
-| GitHub Copilot trong VS Code | GitHub | Có | Pro 10 USD mỗi tháng | GitHub AI Credits theo tháng |
-
-Nguồn của bảng: [Cursor pricing](https://cursor.com/docs/account/pricing), [Devin pricing](https://devin.ai/pricing), [Trae pricing](https://www.trae.ai/pricing), [Kiro pricing](https://kiro.dev/pricing/), [Antigravity pricing](https://antigravity.google/pricing), [Plans for GitHub Copilot](https://docs.github.com/en/copilot/get-started/plans).
-
-### Cursor
-
-Cursor là AI editor được biết tới nhiều nhất, nổi tiếng với auto complete bằng phím Tab. Điều cần hiểu nhất ở Cursor là bảng giá chia model làm hai loại:
-
-- **Model của Cursor** (dòng Composer và Grok): nằm trong quỹ dùng của gói, quỹ này làm mới theo tuần. Gói Plus chỉ có nhóm model này.
-- **Model của hãng khác** (Claude, GPT, Gemini): có từ gói Premium 30 USD trở lên, và không nằm trong quỹ tuần. Chúng được tính theo giá API niêm yết và trừ vào **credit nạp trước**.
-
-Hệ quả thực tế: nếu các bạn mua Cursor chủ yếu để chạy Claude hay GPT, tiền thật sự các bạn trả là tiền token theo giá API, cộng thêm phí gói.
-
-> **Lưu ý:** Với kiểu "credit nạp trước" và tự nạp thêm (auto top-up), các bạn đặt giới hạn chi ngay từ ngày đầu. Một task agent dài trên model đắt có thể tiêu vài USD mà các bạn không để ý.
-
-### Devin Desktop
-
-Devin Desktop là AI editor của Cognition, hãng làm agent Devin. Gói Free có quota nhẹ cho agent kèm Tab completion và inline edit không giới hạn; gói Pro mở các model hàng đầu của nhiều hãng. Hạn mức của gói trả tiền tự làm mới theo ngày và theo tuần, mức tiêu hao của mỗi tin nhắn tuỳ model và độ phức tạp của task. Theo kinh nghiệm của mình, dòng editor này hợp với việc sinh code frontend, đặc biệt là website.
-
-### Trae
-
-Trae là AI editor của ByteDance. Gói Free chỉ có chế độ tự chọn model với lượng dùng giới hạn; gói Pro kèm một lượng dùng quy ra USD mỗi tháng và auto complete không giới hạn. Trae có đủ agent và MCP, nên với các tác vụ thông thường nó không thua các editor khác bao nhiêu.
-
-### Kiro
-
-Kiro là công cụ của AWS, có bản IDE, bản CLI và bản web. Gói Free có 50 credit mỗi tháng. Nếu công ty các bạn làm việc trên AWS và cấp công cụ AI theo tài khoản AWS, nhiều khả năng đây là thứ các bạn được dùng.
-
-### Antigravity
-
-Antigravity là bộ công cụ agent của Google, gồm IDE, CLI và extension. Cá nhân dùng được không cần subscription, với một quota agent cơ bản làm mới theo tuần; các gói Google AI Pro và Ultra có quota cao hơn, làm mới mỗi 5 tiếng. Đây là đường chính thức để dùng các model Gemini cho việc code.
-
-### GitHub Copilot trong VS Code
-
-Copilot là lựa chọn ít tốn công nhất nếu các bạn đang dùng VS Code và GitHub: cài extension, đăng nhập là có auto complete, chat và agent. Hạn mức tính bằng **GitHub AI Credits**.
-
-- **Copilot Free:** auto complete giới hạn 2.000 lượt mỗi tháng, chỉ có chế độ tự chọn model.
-- **Copilot Student:** miễn phí cho sinh viên đã xác minh, cũng chỉ có chế độ tự chọn model.
-- **Copilot Pro:** 10 USD mỗi tháng, chọn được model.
-
-Với nhu cầu cơ bản và với sinh viên, Copilot là điểm bắt đầu hợp lý.
-
----
-
 ## Coding agent dạng CLI
 
-Coding agent dạng CLI chạy trong terminal, ngay tại thư mục project. Các bạn gõ yêu cầu, agent tự đọc code, sửa file, chạy lệnh build và test, rồi báo lại. Nhóm này có ba agent do chính hãng làm model phát hành, và vài công cụ độc lập.
+Coding agent dạng CLI chạy trong terminal, ngay tại thư mục project. Các bạn gõ yêu cầu, agent tự đọc code, sửa file, chạy lệnh build và test, rồi báo lại. Nhóm này có ba agent do chính hãng làm model phát hành, và vài công cụ độc lập. Đây là nhóm công cụ khoá học dùng: Claude Code là công cụ chính, Codex là phương án thay thế.
 
 | Công cụ | Hãng | Dùng bằng tài khoản nào | Ghi chú |
 |---|---|---|---|
 | Claude Code | Anthropic | Gói Claude Pro, Max, Ultra, Team, Enterprise, hoặc tài khoản Console trả theo token | Gói Free của Claude không kèm Claude Code |
-| Codex | OpenAI | Mọi gói ChatGPT, kể cả Free; hoặc API key | API key chủ yếu dành cho tự động hoá như CI |
+| Codex | OpenAI | Gói ChatGPT từ Plus trở lên cho bản CLI; hoặc API key | Gói Free và Go chỉ dùng Codex trong ứng dụng desktop. API key chủ yếu dành cho tự động hoá như CI |
 | Antigravity CLI | Google | Tài khoản Google; quota cao hơn với Google AI Pro, Ultra | Lệnh `agy` |
 | Cline | Cline | Tài khoản Cline hoặc API key của các bạn | Chạy trong VS Code, JetBrains và terminal |
 | Warp | Warp | Gói Free cho phép gắn API key riêng; gói Build 20 USD kèm lượng dùng | Terminal có agent tích hợp |
@@ -246,7 +197,9 @@ Nguồn của bảng: [Claude Code overview](https://code.claude.com/docs/en/ove
 
 ### Claude Code
 
-Claude Code là coding agent của Anthropic. Đây là công cụ mình dùng nhiều nhất, và là công cụ được dạy kỹ nhất trong khoá. Nó chạy trên nhiều bề mặt: terminal, extension cho VS Code và JetBrains, ứng dụng desktop và bản web; tất cả dùng chung một engine nên cấu hình của project áp dụng ở mọi nơi.
+Claude Code là coding agent của Anthropic. Đây là công cụ mình dùng nhiều nhất, và là công cụ chính của khoá: từ Bài 2 trở đi, các demo đều chạy bằng Claude Code. Nó có nhiều bề mặt: terminal, extension cho VS Code và JetBrains, ứng dụng desktop và bản web; tất cả dùng chung một engine nên cấu hình của project áp dụng ở mọi nơi.
+
+Khoá học dùng **bản CLI**: các bạn mở thư mục project trong VS Code, mở terminal tích hợp rồi gõ `claude`. Agent làm việc trong terminal, còn các bạn đọc code và xem diff trong editor ngay bên cạnh. Cách làm này giống nhau trên mọi hệ điều hành, và thao tác với agent không đổi dù các bạn mở terminal trong VS Code hay một cửa sổ terminal riêng.
 
 Cách trả tiền có hai đường:
 
@@ -273,7 +226,9 @@ Phần cài đặt, đăng nhập và cách kiểm tra mình đang dùng subscri
 
 ### Codex
 
-Codex là coding agent của OpenAI, có bản CLI, extension cho IDE, ứng dụng desktop và bản chạy trên cloud. Điểm đáng chú ý về chi phí: Codex đi kèm các gói ChatGPT, từ Free, Go (8 USD), Plus (20 USD) tới Pro (từ 100 USD). Hạn mức tính theo chu kỳ 5 tiếng và có thể kèm giới hạn theo tuần; trang giá chỉ đưa ra con số ước lượng và nói rõ đó không phải hạn mức cố định. Nếu các bạn đã trả tiền ChatGPT thì các bạn đã có sẵn một coding agent để học khoá này.
+Codex là coding agent của OpenAI và là phương án thay thế của khoá. Codex có bản CLI, extension cho IDE, ứng dụng desktop và bản chạy trên cloud; bản CLI làm việc trong terminal giống Claude Code, nên phần lớn thao tác trong bài các bạn làm lại được với Codex, chỉ khác tên lệnh và tên file cấu hình.
+
+Về chi phí, Codex đi kèm các gói ChatGPT, nhưng không phải gói nào cũng có bản CLI. Theo trang giá, gói Free và Go (8 USD) chỉ dùng Codex trong ứng dụng desktop và đang được mở dần; từ gói Plus (20 USD) mới có Codex trên web, CLI, extension cho IDE và iOS; gói Pro có các mức 100, 200 và 500 USD. Với gói Plus, hạn mức tính theo chu kỳ 5 tiếng và có thể kèm giới hạn theo tuần; trang giá chỉ đưa ra con số ước lượng và nói rõ đó không phải hạn mức cố định. Gói Pro hiện không có giới hạn 5 tiếng. Nếu các bạn đã trả tiền ChatGPT Plus thì các bạn đã có sẵn một coding agent dạng CLI để học khoá này.
 
 ### Antigravity CLI
 
@@ -294,6 +249,50 @@ Start the PostgreSQL container in Docker
 Agent đề xuất câu lệnh cụ thể rồi chờ các bạn duyệt. Gói Free không kèm lượng AI hằng tháng: các bạn gắn API key của mình hoặc mua lượng dùng khi cần.
 
 > **Lưu ý:** Với mọi agent chạy được lệnh trong terminal, các bạn đọc câu lệnh trước khi cho chạy, nhất là lệnh xoá, ghi đè dữ liệu hoặc đụng tới Git. Cách đặt quyền cho agent được nói ở [Bài 2](02-coding-agent-va-cach-giao-viec.md) và [Bài 7](07-claude-code-co-ban.md).
+
+---
+
+## AI editor
+
+AI editor là editor (đa số dựng trên nền VS Code) có sẵn hai thứ: **auto complete** bằng AI khi các bạn gõ, và một **agent** nhận prompt rồi tự đọc, sửa nhiều file, chạy lệnh. Nhóm này hợp với người muốn vừa tự viết code vừa giao việc cho agent trong cùng một cửa sổ.
+
+Khoá học không dùng nhóm này làm công cụ chính. Các bạn dùng VS Code bình thường làm editor và chạy Claude Code trong terminal tích hợp của nó. Phần dưới chỉ là bức tranh ngắn về những gì đang có, để các bạn biết khi gặp hoặc khi công ty cấp sẵn.
+
+| Công cụ | Hãng | Gói miễn phí | Gói trả tiền thấp nhất | Cách tính hạn mức |
+|---|---|---|---|---|
+| GitHub Copilot trong VS Code | GitHub | Có | Pro 10 USD mỗi tháng | GitHub AI Credits theo tháng |
+| Devin Desktop | Cognition | Có, quota nhẹ cho agent | Pro 20 USD mỗi tháng | Làm mới theo ngày và theo tuần |
+| Trae | ByteDance | Có, lượng dùng giới hạn | Pro 20 USD mỗi tháng | Lượng dùng quy ra USD mỗi tháng |
+| Kiro | AWS | Có, 50 credit mỗi tháng | Pro 20 USD mỗi tháng | Credit theo tháng |
+| Antigravity | Google | Có, cho cá nhân | Qua gói Google AI Pro | Miễn phí làm mới theo tuần, gói trả tiền mỗi 5 tiếng kèm giới hạn tuần |
+
+Nguồn của bảng: [Plans for GitHub Copilot](https://docs.github.com/en/copilot/get-started/plans), [Devin pricing](https://devin.ai/pricing), [Trae pricing](https://www.trae.ai/pricing), [Kiro pricing](https://kiro.dev/pricing/), [Antigravity pricing](https://antigravity.google/pricing).
+
+### GitHub Copilot trong VS Code
+
+Copilot là lựa chọn ít tốn công nhất nếu các bạn đang dùng VS Code và GitHub: cài extension, đăng nhập là có auto complete, chat và agent. Vì khoá học vốn dùng VS Code làm editor, Copilot đi cùng Claude Code được: Copilot gợi ý code khi các bạn tự gõ, còn task nhiều bước thì giao cho Claude Code trong terminal. Hạn mức tính bằng **GitHub AI Credits**.
+
+- **Copilot Free:** auto complete giới hạn 2.000 lượt mỗi tháng, chỉ có chế độ tự chọn model.
+- **Copilot Student:** miễn phí cho sinh viên đã xác minh, cũng chỉ có chế độ tự chọn model.
+- **Copilot Pro:** 10 USD mỗi tháng, chọn được model.
+
+Với nhu cầu cơ bản và với sinh viên, Copilot là điểm bắt đầu hợp lý.
+
+### Devin Desktop
+
+Devin Desktop là AI editor của Cognition, hãng làm agent Devin. Gói Free có quota nhẹ cho agent kèm Tab completion và inline edit không giới hạn; gói Pro mở các model hàng đầu của nhiều hãng. Hạn mức của gói trả tiền tự làm mới theo ngày và theo tuần, mức tiêu hao của mỗi tin nhắn tuỳ model và độ phức tạp của task. Theo kinh nghiệm của mình, dòng editor này hợp với việc sinh code frontend, đặc biệt là website.
+
+### Trae
+
+Trae là AI editor của ByteDance. Gói Free chỉ có chế độ tự chọn model với lượng dùng giới hạn; gói Pro kèm một lượng dùng quy ra USD mỗi tháng và auto complete không giới hạn. Trae có đủ agent và MCP, nên với các tác vụ thông thường nó không thua các editor khác bao nhiêu.
+
+### Kiro
+
+Kiro là công cụ của AWS, có bản IDE, bản CLI và bản web. Gói Free có 50 credit mỗi tháng. Nếu công ty các bạn làm việc trên AWS và cấp công cụ AI theo tài khoản AWS, nhiều khả năng đây là thứ các bạn được dùng.
+
+### Antigravity
+
+Antigravity là bộ công cụ agent của Google, gồm IDE, CLI và extension. Cá nhân dùng được không cần subscription, với một quota agent cơ bản làm mới theo tuần; các gói Google AI Pro và Ultra có quota cao hơn, làm mới mỗi 5 tiếng. Đây là đường chính thức để dùng các model Gemini cho việc code.
 
 ---
 
@@ -336,11 +335,13 @@ Cả hai tính theo credit và đổi gói cước thường xuyên, nên các b
 
 Nhiều công cụ cho các bạn chọn cùng một model, ví dụ một model Claude hay GPT. Vậy dùng model đó trong một chatbot, trong một AI editor và trong coding agent chính hãng có khác gì nhau không? Câu trả lời là **có khác, và nhiều khi khác rất xa**. Model chỉ là một thành phần. Có bốn yếu tố tạo ra khác biệt.
 
+![Ba chiếc xe từ xe đẩy, ô tô nhỏ tới xe xưởng đầy đồ nghề, cùng lắp một động cơ giống hệt nhau](hinh/00-cung-mot-model.webp)
+
 **1. System prompt.** Mỗi sản phẩm có bộ system prompt riêng để định hướng model. Một chatbot đa dụng có system prompt cho các tác vụ chung, nên hỏi đáp thì ổn nhưng viết code sẽ yếu hơn một công cụ có system prompt viết riêng cho việc lập trình.
 
 **2. Context.** Chatbot không nhìn thấy source code của các bạn, trừ phần các bạn dán vào. AI editor và coding agent thì đọc được project, và mỗi sản phẩm tự quyết định đọc cái gì, đọc bao nhiêu, tìm file liên quan bằng cách nào. Cùng một câu hỏi, công cụ tìm đúng ba file liên quan sẽ trả lời tốt hơn hẳn công cụ chỉ nhìn file đang mở.
 
-**3. Ngân sách token và mức suy nghĩ.** Mỗi sản phẩm tự chọn cho model suy nghĩ (thinking) nhiều hay ít, đưa bao nhiêu context vào mỗi lượt, và cắt hoặc tóm tắt lịch sử hội thoại khi nào. Các lựa chọn này gắn với bài toán chi phí: một gói giá cố định khiến nền tảng có lý do tiết kiệm token. Các bạn nên đọc ý này như một động cơ kinh tế có thật, không phải bằng chứng rằng một sản phẩm cụ thể cố tình làm model yếu đi; tài liệu giá của Cursor chẳng hạn ghi rõ request không bao giờ bị hạ chất lượng hay tốc độ. Cách kiểm chứng duy nhất đáng tin là tự so sánh trên việc của mình (xem [Bài tập thực hành](#bài-tập-thực-hành)).
+**3. Ngân sách token và mức suy nghĩ.** Mỗi sản phẩm tự chọn cho model suy nghĩ (thinking) nhiều hay ít, đưa bao nhiêu context vào mỗi lượt, và cắt hoặc tóm tắt lịch sử hội thoại khi nào. Các lựa chọn này gắn với bài toán chi phí: một gói giá cố định khiến nền tảng có lý do tiết kiệm token. Các bạn nên đọc ý này như một động cơ kinh tế có thật, không phải bằng chứng rằng một sản phẩm cụ thể cố tình làm model yếu đi. Cách kiểm chứng duy nhất đáng tin là tự so sánh trên việc của mình (xem [Bài tập thực hành](#bài-tập-thực-hành)).
 
 **4. Thiết kế agent.** Đây là yếu tố khác biệt lớn nhất. Cùng là coding agent, nhưng cách thiết kế vòng lặp và bộ tool quyết định agent làm việc kỹ tới đâu. Lấy ví dụ một prompt đơn giản là viết một API mới cho backend:
 
@@ -415,7 +416,7 @@ Vài điểm cần biết:
 
 Các bạn không cần nhiều công cụ để học khoá này. Nguyên tắc của mình:
 
-1. **Bắt đầu bằng thứ miễn phí.** Hầu hết công cụ ở trên có gói miễn phí đủ để học các bài đầu.
+1. **Bắt đầu bằng thứ miễn phí.** Bài 0 và Bài 1 chỉ cần LM Studio và các gói miễn phí. Từ Bài 2, các demo dùng Claude Code, nên tới lúc đó các bạn mới cần quyết định trả tiền.
 2. **Mỗi lúc chỉ trả tiền cho một công cụ.** Dùng tới khi thấy rõ nó thiếu gì rồi mới đổi.
 3. **Trả theo tháng, không trả theo năm.** Công cụ AI đổi quá nhanh; gói năm khoá các bạn vào một lựa chọn mà vài tháng sau có thể không còn tối ưu.
 4. **Đọc kỹ điều gì xảy ra khi hết hạn mức** và đặt giới hạn chi ở mọi chỗ có tự động tính thêm tiền.
@@ -423,21 +424,20 @@ Các bạn không cần nhiều công cụ để học khoá này. Nguyên tắc
 ```mermaid
 flowchart TD
     S{"Các bạn sẵn sàng trả<br/>bao nhiêu mỗi tháng?"}
-    S -- "0 USD" --> F1{"Là sinh viên<br/>đã xác minh?"}
-    F1 -- "Có" --> F2["Copilot Student trong VS Code"]
-    F1 -- "Không" --> F3["Gói miễn phí của Codex, Antigravity,<br/>Copilot Free hoặc một AI editor"]
     S -- "Khoảng 20 USD" --> P1{"Đã có sẵn<br/>ChatGPT Plus?"}
-    P1 -- "Có" --> P2["Dùng Codex đi kèm gói"]
-    P1 -- "Không" --> P3["Claude Pro để dùng Claude Code,<br/>hoặc gói Pro của một AI editor"]
+    P1 -- "Không" --> P3["Claude Pro để dùng Claude Code CLI,<br/>công cụ chính của khoá"]
+    P1 -- "Có" --> P2["Dùng Codex CLI đi kèm gói,<br/>làm lại demo theo cách tương đương"]
+    S -- "0 USD" --> F1["Antigravity CLI hoặc Cline với model<br/>trong LM Studio để tập giao việc,<br/>Copilot Free hoặc Student trong VS Code"]
     S -- "Công ty trả" --> C1["Dùng công cụ công ty cấp,<br/>hỏi rõ chính sách dữ liệu"]
 ```
 
 Gợi ý theo hoàn cảnh:
 
-- **Sinh viên, nhu cầu chưa phức tạp:** Copilot Student trong VS Code cho việc hằng ngày, kèm gói miễn phí của một coding agent (Codex hoặc Antigravity) để tập giao việc cho agent.
-- **Chưa muốn trả tiền:** dùng các gói miễn phí ở trên, cộng với model chạy trên máy trong LM Studio để luyện prompt không giới hạn.
-- **Có khoảng 20 USD mỗi tháng và muốn chuyên về code:** mình nghiêng về gói Claude Pro để dùng Claude Code, cũng vì hai bài chuyên sâu của khoá dùng công cụ này. Nếu các bạn đã trả tiền ChatGPT Plus thì dùng luôn Codex đi kèm, không cần mua thêm.
-- **Thích làm việc trong editor và hay đổi model:** một AI editor. Các bạn đọc kỹ phần model của hãng khác được tính tiền thế nào trước khi chọn gói.
+- **Muốn theo sát demo của khoá:** gói Claude Pro để dùng Claude Code CLI. Đây là lựa chọn mình khuyên, vì từ Bài 2 trở đi các demo đều chạy bằng công cụ này.
+- **Đã trả tiền ChatGPT Plus trở lên:** dùng luôn Codex CLI đi kèm, không cần mua thêm. Các bạn làm lại demo theo cách tương đương; tên lệnh và tên file cấu hình khác Claude Code một chút.
+- **Sinh viên, chưa muốn trả tiền:** Copilot Student trong VS Code cho việc hằng ngày, kèm Antigravity CLI (miễn phí cho cá nhân) để tập giao việc cho agent trong terminal. Khi muốn theo sát các demo bằng Claude Code thì cân nhắc gói Claude Pro trong một tháng.
+- **Chưa muốn trả tiền:** dùng các gói miễn phí ở trên, cộng với model chạy trên máy trong LM Studio để luyện prompt không giới hạn. Cline gắn với LM Studio cho các bạn một coding agent không tốn tiền token, dù model nhỏ trên máy làm được ít hơn nhiều.
+- **Đã quen một AI editor:** vẫn giữ editor đó để gõ code, và chạy Claude Code trong terminal tích hợp của nó cho các task nhiều bước.
 - **Tự viết ứng dụng gọi model hoặc cần thử nhiều model:** API key chính hãng cho sản phẩm thật, OpenRouter để chỉ phải nạp tiền một nơi khi thử nghiệm.
 - **Công ty cấp công cụ:** dùng công cụ đó cho code của công ty. Đừng đưa source code của công ty vào tài khoản cá nhân khi chưa được phép.
 
@@ -508,7 +508,7 @@ Cách làm thực tế khi phải code theo thiết kế: để AI dựng layout
 
    - Kiểm tra: tải xong, các bạn load model trong tab chat và gửi thử một câu. Model trả lời được là máy đã sẵn sàng. Model 1B rất nhỏ nên trả lời sai hoặc ngô nghê là bình thường; mục đích của nó là để quan sát và luyện prompt, không phải để viết code. Nguồn: [Gemma 3 1B trên LM Studio](https://lmstudio.ai/models/google/gemma-3-1b).
 3. **Cài VS Code và Git** nếu máy chưa có.
-4. **Tạo tài khoản miễn phí** ở một công cụ nghiên cứu (ví dụ Perplexity) và một coding agent có gói miễn phí, để tới bài nào cần là dùng được ngay.
+4. **Tạo tài khoản** ở một công cụ nghiên cứu (ví dụ Perplexity, gói miễn phí là đủ) và quyết định trước gói dùng Claude Code (hoặc Codex CLI nếu đã có ChatGPT Plus), vì [Bài 2](02-coding-agent-va-cach-giao-viec.md) bắt đầu dùng agent.
 5. **Nghĩ một ý tưởng project** để làm xuyên suốt khoá: chatbot, ứng dụng sinh ảnh, công cụ phân tích văn bản, hoặc một công cụ nội bộ các bạn đang cần. Chọn đề tài đủ nhỏ để một người hoặc một nhóm ba bốn người làm được.
 
 ---
@@ -538,7 +538,7 @@ Cách làm thực tế khi phải code theo thiết kế: để AI dựng layout
 Các bạn vẫn theo được các bài đầu, nhưng từ [Bài 3](03-context-engineering-cho-du-an.md) trở đi các bạn cần đọc được code để biết agent làm đúng hay sai. Khoá học được thiết kế cho người đã biết lập trình ở mức cơ bản.
 
 **Có bắt buộc phải mua subscription để học không?**
-Không. Các bài đầu làm được với LM Studio và các gói miễn phí. Riêng [Bài 7](07-claude-code-co-ban.md) và [Bài 8](08-claude-code-skills-subagent-hooks.md) cần một tài khoản dùng được Claude Code, tức một gói Claude trả tiền hoặc tài khoản Console trả theo token.
+Bài 0 và Bài 1 làm được với LM Studio và các gói miễn phí. Từ [Bài 2](02-coding-agent-va-cach-giao-viec.md), các demo dùng Claude Code, nên các bạn cần một gói Claude trả tiền (từ Pro) hoặc tài khoản Console trả theo token. Nếu đã có ChatGPT Plus trở lên, các bạn theo được bằng Codex CLI. Không muốn trả tiền thì các bạn vẫn học được phần kỹ thuật với Antigravity CLI hoặc Cline gắn model trong LM Studio, nhưng phải tự chuyển các bước demo sang công cụ đó.
 
 **Dùng một model trong AI editor có khác dùng chính model đó trong agent chính hãng không?**
 Có. Model giống nhau nhưng system prompt, cách cấp context, ngân sách token và thiết kế vòng lặp agent khác nhau, nên kết quả khác nhau. Xem mục [Vì sao cùng một model mà mỗi công cụ chạy khác nhau](#vì-sao-cùng-một-model-mà-mỗi-công-cụ-chạy-khác-nhau).
@@ -547,19 +547,22 @@ Có. Model giống nhau nhưng system prompt, cách cấp context, ngân sách t
 Có, nếu các bạn cần trải nghiệm trong editor, auto complete tốt và khả năng đổi qua lại giữa model của nhiều hãng. Chúng không kém, chỉ là một lựa chọn với ưu nhược điểm khác.
 
 **Đã dùng một AI editor rồi, có dùng thêm Claude Code hoặc Codex được không?**
-Được. Cả hai đều có extension chạy trong VS Code và các editor dựng trên nền VS Code, nên các bạn dùng agent chính hãng cho task lớn và giữ editor quen thuộc cho việc gõ code hằng ngày. Chỉ cần nhớ nguyên tắc mỗi lúc trả tiền cho một công cụ, trừ khi các bạn thấy rõ lợi ích của cái thứ hai.
+Được. Bản CLI của cả hai chạy trong terminal, nên các bạn mở terminal tích hợp của editor quen thuộc rồi chạy agent ở đó: agent chính hãng lo task lớn, editor quen thuộc lo việc gõ code hằng ngày. Chỉ cần nhớ nguyên tắc mỗi lúc trả tiền cho một công cụ, trừ khi các bạn thấy rõ lợi ích của cái thứ hai.
 
 **Subscription hay API key lợi hơn?**
 Code hằng ngày thì subscription thường lợi hơn, vì một task agent tiêu rất nhiều token. API key hợp với ứng dụng tự viết, với việc dùng ít và không đều, và với tự động hoá như CI.
 
+**Vì sao khoá học chọn Claude Code bản CLI?**
+Claude Code là agent do chính hãng làm model phát hành, và các khái niệm của khoá (`CLAUDE.md`, rule, MCP, skills, subagent, hooks) đều có sẵn trong đó để thực hành. Bản CLI chạy trong bất kỳ terminal nào, nên các bạn giữ VS Code làm editor và không bị gắn vào một editor riêng.
+
 **Claude Code được dạy ở bài nào?**
-Cài đặt và cách dùng cơ bản ở [Bài 7](07-claude-code-co-ban.md), phần nâng cao ở [Bài 8](08-claude-code-skills-subagent-hooks.md). Các bạn muốn dùng sớm thì đọc trước phần cài đặt của Bài 7.
+Claude Code được dùng xuyên suốt từ [Bài 2](02-coding-agent-va-cach-giao-viec.md). Cài đặt, đăng nhập và cách dùng cơ bản được hướng dẫn đầy đủ ở [Bài 7](07-claude-code-co-ban.md), phần nâng cao ở [Bài 8](08-claude-code-skills-subagent-hooks.md). Các bạn đọc trước phần cài đặt của Bài 7 được, vì nó không cần kiến thức của các bài giữa.
 
 **Sinh viên nên dùng gì?**
-Copilot Student trong VS Code cho nhu cầu cơ bản, kèm gói miễn phí của một coding agent để tập giao việc. Khi có dự án nghiêm túc hơn thì cân nhắc một gói khoảng 20 USD.
+Copilot Student trong VS Code cho nhu cầu cơ bản, kèm Antigravity CLI miễn phí để tập giao việc cho agent. Khi theo các demo dùng Claude Code hoặc có dự án nghiêm túc hơn thì cân nhắc gói Claude Pro khoảng 20 USD.
 
 **Công ty chỉ cho dùng một công cụ nhất định thì sao?**
-Kỹ thuật trong khoá không phụ thuộc công cụ, nên các bạn áp dụng được với công cụ công ty cấp. Các bài riêng về Claude Code thì các bạn thực hành bằng project cá nhân. Nếu công ty làm việc trên AWS, các bạn hỏi thử về Amazon Bedrock hoặc Kiro.
+Kỹ thuật trong khoá không phụ thuộc công cụ, nên các bạn áp dụng được với công cụ công ty cấp. Các demo dùng Claude Code thì các bạn thực hành bằng project cá nhân. Nếu công ty làm việc trên AWS, các bạn hỏi thử về Amazon Bedrock hoặc Kiro.
 
 **Model chạy trên máy trong LM Studio có thay được các model trả tiền không?**
 Với việc luyện prompt và hiểu cơ chế thì được. Với việc viết code thật thì model nhỏ chạy trên máy cá nhân còn cách khá xa các model hàng đầu. Các bạn dùng nó để học, không dùng để đánh giá năng lực của AI.
@@ -577,7 +580,7 @@ Mình coi AI là một công cụ, bước tiếp theo sau auto complete. Việc
 
 3. **Tính tiền theo token.** Với giá 2 USD input và 10 USD output cho 1 triệu token, tính chi phí của một task agent gồm 12 lượt gọi, mỗi lượt trung bình 30.000 token input và 1.500 token output (bỏ qua prompt caching). Sau đó ước lượng 20 USD chạy được bao nhiêu task như vậy. **Tiêu chí đạt:** kết quả khớp đáp án sau: mỗi lượt 0,06 + 0,015 = 0,075 USD; cả task 0,90 USD; 20 USD được khoảng 22 task.
 
-4. **Cùng model, khác công cụ.** Chọn một repo nhỏ của các bạn và một task rõ ràng (ví dụ thêm một hàm validate có kèm test). Giao đúng một prompt đó cho hai công cụ đang có, ví dụ một chatbot trên web và một coding agent có gói miễn phí; nếu được thì chọn cùng một model. So sánh theo bốn yếu tố của mục [Vì sao cùng một model mà mỗi công cụ chạy khác nhau](#vì-sao-cùng-một-model-mà-mỗi-công-cụ-chạy-khác-nhau). **Tiêu chí đạt:** một ghi chú ngắn trả lời được ba câu bằng quan sát cụ thể: công cụ nào tự đọc code liên quan, công cụ nào tự chạy lint, build hoặc test, và kết quả nào chạy được ngay mà không phải sửa tay.
+4. **Cùng model, khác công cụ.** Chọn một repo nhỏ của các bạn và một task rõ ràng (ví dụ thêm một hàm validate có kèm test). Giao đúng một prompt đó cho hai công cụ đang có, ví dụ một chatbot trên web và Claude Code (hoặc Codex CLI); nếu được thì chọn cùng một model. So sánh theo bốn yếu tố của mục [Vì sao cùng một model mà mỗi công cụ chạy khác nhau](#vì-sao-cùng-một-model-mà-mỗi-công-cụ-chạy-khác-nhau). **Tiêu chí đạt:** một ghi chú ngắn trả lời được ba câu bằng quan sát cụ thể: công cụ nào tự đọc code liên quan, công cụ nào tự chạy lint, build hoặc test, và kết quả nào chạy được ngay mà không phải sửa tay.
 
 5. **Thử ranh giới của AI.** Trong một công cụ có gói miễn phí, yêu cầu AI dựng một landing page tự do cho ý tưởng project của các bạn, chỉ mô tả ý và bố cục. Sau đó chọn một trang web có thật mà các bạn thích và yêu cầu AI dựng lại cho thật giống từ một ảnh chụp màn hình. **Tiêu chí đạt:** các bạn liệt kê được ít nhất năm điểm lệch cụ thể ở lượt thứ hai (khoảng cách, font, màu, hover, responsive) và nêu được vì sao lượt thứ nhất không có khái niệm "lệch".
 
@@ -587,13 +590,14 @@ Mình coi AI là một công cụ, bước tiếp theo sau auto complete. Việc
 
 - **Khoá học** dành cho người đã biết code, muốn dùng AI để làm phần mềm nhanh và chắc hơn. Kỹ thuật trong khoá không phụ thuộc công cụ. Mục tiêu: hoàn thành một project nhỏ với phần lớn code do AI viết.
 - **Lộ trình 11 bài:** LLM và prompting → coding agent → context engineering → MCP → kiến trúc code và rules → Trợ lý AI tự chủ → Claude Code cơ bản → skills, subagent, hooks → spec-driven development → tổng kết POC và kinh nghiệm.
-- **Ba nhóm công cụ:** AI editor (Cursor, Devin Desktop, Trae, Kiro, Antigravity, Copilot trong VS Code), coding agent dạng CLI (Claude Code, Codex, Antigravity CLI, Cline, Warp), công cụ nghiên cứu và trình bày (Perplexity, Manus, Genspark).
+- **Công cụ chính của khoá:** Claude Code bản CLI, chạy trong terminal tích hợp của VS Code; Codex CLI là phương án thay thế.
+- **Ba nhóm công cụ:** coding agent dạng CLI (Claude Code, Codex, Antigravity CLI, Cline, Warp), AI editor (Copilot trong VS Code, Devin Desktop, Trae, Kiro, Antigravity), công cụ nghiên cứu và trình bày (Perplexity, Manus, Genspark).
 - **Đọc bảng giá bằng bốn câu hỏi:** trả kiểu gì, đơn vị hạn mức là gì, bao lâu làm mới, hết hạn mức thì sao. Con số giữa các hãng không so trực tiếp được.
 - **Cùng model, khác kết quả** vì bốn yếu tố: system prompt, context, ngân sách token và mức thinking, thiết kế vòng lặp agent. Muốn thấy đúng năng lực của model thì dùng API key hoặc agent chính hãng.
 - **Claude Code** dùng bằng gói Claude trả tiền hoặc tài khoản Console; hạn mức của gói Pro và Max có hai lớp (phiên 5 tiếng và theo tuần) và dùng chung với ứng dụng chat. Cài đặt và đăng nhập ở [Bài 7](07-claude-code-co-ban.md).
 - **API key** tính tiền theo token input và output. Một task agent gồm nhiều lượt nên tốn hơn các bạn tưởng; code hằng ngày thì subscription thường lợi hơn.
 - **Đường API:** key chính hãng cho production, Bedrock cho doanh nghiệp trên AWS, OpenRouter để thử nhiều model, LM Studio để gọi model trên máy. Không gửi code công ty qua dịch vụ trung gian giá rẻ.
-- **Chọn công cụ:** bắt đầu bằng thứ miễn phí, mỗi lúc trả tiền cho một công cụ, trả theo tháng, đặt giới hạn chi, không mua tài khoản dùng chung.
+- **Chọn công cụ:** gói Claude Pro để theo sát demo, Codex CLI nếu đã có ChatGPT Plus; bắt đầu bằng thứ miễn phí, mỗi lúc trả tiền cho một công cụ, trả theo tháng, đặt giới hạn chi, không mua tài khoản dùng chung.
 - **AI giỏi** làm theo mẫu trong codebase, theo tài liệu và ví dụ, với công nghệ phổ biến, và sinh giao diện tự do. **AI dở** ở việc khớp chính xác một thiết kế, việc nặng về logic không có cách kiểm chứng, và việc thiếu context. Luôn đòi bằng chứng trước khi tin "đã hoàn thành".
 - **Chuẩn bị cho bài sau:** cài LM Studio, tải Gemma 3 bản 1B, cài VS Code và Git, nghĩ ý tưởng project.
 

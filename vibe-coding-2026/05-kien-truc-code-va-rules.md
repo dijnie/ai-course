@@ -2,7 +2,7 @@
 
 [← Bài trước](04-mcp-noi-agent-voi-cong-cu.md) · [Mục lục](README.md) · [Bài tiếp →](06-tro-ly-ai-tu-chu-openclaw-hermes.md)
 
-Bài này có hai nửa nối với nhau bằng một ý chung: **cho agent đúng thứ nó cần đọc, vào đúng lúc nó cần**. Nửa đầu nhìn kiến trúc code (hexagonal, cách chia module) dưới góc độ đó: source code tổ chức tốt thì agent tự tìm được đúng file. Nửa sau nói về những chỉ dẫn các bạn viết cho agent: **rule** của AI editor, file **AGENTS.md** dùng chung giữa các agent, và **Agent Skills**. Ba thứ này khác nhau ở thời điểm được nạp vào context, và chọn đúng loại là một quyết định về context chứ không phải về sở thích. Cuối bài là hai demo viết và tách tài liệu OpenAPI để các bạn thấy kiến trúc và rule phối hợp với nhau thế nào.
+Bài này có hai nửa nối với nhau bằng một ý chung: **cho agent đúng thứ nó cần đọc, vào đúng lúc nó cần**. Nửa đầu nhìn kiến trúc code (hexagonal, cách chia module) dưới góc độ đó: source code tổ chức tốt thì agent tự tìm được đúng file. Nửa sau nói về những chỉ dẫn các bạn viết cho agent: **rule** của coding agent (bài này dùng `CLAUDE.md` và thư mục `.claude/rules/` của Claude Code), file **AGENTS.md** dùng chung giữa các agent, và **Agent Skills**. Ba thứ này khác nhau ở thời điểm được nạp vào context, và chọn đúng loại là một quyết định về context chứ không phải về sở thích. Cuối bài là hai demo viết và tách tài liệu OpenAPI để các bạn thấy kiến trúc và rule phối hợp với nhau thế nào.
 
 ## Mục lục
 
@@ -13,9 +13,9 @@ Bài này có hai nửa nối với nhau bằng một ý chung: **cho agent đú
 - [Tổ chức một module trong thực tế](#tổ-chức-một-module-trong-thực-tế)
 - [Master context có link file](#master-context-có-link-file)
 - [Rule là gì và quan hệ với system prompt](#rule-là-gì-và-quan-hệ-với-system-prompt)
-- [Rule trong Cursor](#rule-trong-cursor)
-- [Bốn kiểu áp dụng project rule](#bốn-kiểu-áp-dụng-project-rule)
-- [User rule và bộ rule mình đang dùng](#user-rule-và-bộ-rule-mình-đang-dùng)
+- [Rule trong Claude Code](#rule-trong-claude-code)
+- [Claude Code nạp chỉ dẫn theo những cách nào](#claude-code-nạp-chỉ-dẫn-theo-những-cách-nào)
+- [Chỉ dẫn cá nhân và bộ rule mình đang dùng](#chỉ-dẫn-cá-nhân-và-bộ-rule-mình-đang-dùng)
 - [AGENTS.md chuẩn chung giữa các agent](#agentsmd-chuẩn-chung-giữa-các-agent)
 - [Agent Skills](#agent-skills)
 - [Khi nào dùng cái nào](#khi-nào-dùng-cái-nào)
@@ -33,18 +33,18 @@ Sau bài này, các bạn sẽ:
 - Hiểu vì sao chia file nhỏ, mỗi file một nhiệm vụ, giúp coding agent làm việc tốt hơn, và nắm ý chính của hexagonal architecture: lõi bên trong, adapter bên ngoài, dependency hướng vào tâm.
 - Giữ được master context ngắn bằng kỹ thuật ghi tên pattern rồi link sang file, thay vì chép nội dung.
 - Hiểu rule thực chất là phần chỉ dẫn các bạn được viết thêm bên cạnh system prompt của hãng, và vì sao rule dài gây hại cho context.
-- Viết được project rule cho Cursor (file `.mdc`, ba trường frontmatter, bốn kiểu áp dụng), phân biệt project rule, user rule và team rule.
-- Viết được một file `AGENTS.md` dùng chung cho nhiều agent, và một Agent Skill theo chuẩn mở.
-- Chọn đúng cơ chế cho từng loại chỉ dẫn: luôn bật, gắn theo file, hay chỉ nạp khi cần.
+- Viết được chỉ dẫn cho Claude Code: `CLAUDE.md` ở ba phạm vi (user, project, local), rule trong `.claude/rules/` có và không có trường `paths`, import file bằng `@`, và biết cách kiểm tra một rule đã được nạp hay chưa.
+- Viết được một file `AGENTS.md` dùng chung cho nhiều agent, và một Agent Skill theo chuẩn mở, hiểu vì sao skill là cơ chế "agent tự quyết định nạp dựa trên mô tả".
+- Chọn đúng cơ chế cho từng loại chỉ dẫn: luôn nạp, gắn theo file, hay chỉ nạp khi cần.
 - Dùng rule gắn theo đường dẫn để agent viết, tách và cập nhật tài liệu OpenAPI.
 
 ## Chuẩn bị
 
 - Kiến thức các bài trước: context window và master context ([Bài 3](03-context-engineering-cho-du-an.md)), MCP và đặc biệt là vai trò của description ([Bài 4](04-mcp-noi-agent-voi-cong-cu.md)).
-- **Cursor** đã đăng nhập. Phần rule của bài bám theo [tài liệu Rules của Cursor](https://cursor.com/docs/rules). Nếu các bạn dùng công cụ khác, bảng ở phần [Khi nào dùng cái nào](#khi-nào-dùng-cái-nào) chỉ ra cơ chế tương đương.
+- **Claude Code** đã cài và đăng nhập. Cách cài tối thiểu nằm ở bước 2 của demo 1 trong [Bài 2](02-coding-agent-va-cach-giao-viec.md); phần đầy đủ ở [Bài 7](07-claude-code-co-ban.md#cài-đặt-và-đăng-nhập). Bài này chỉ cần biết ba thao tác: mở terminal (mình dùng terminal tích hợp của VS Code), `cd` vào thư mục project rồi gõ `claude` để mở phiên, và gõ `/clear` để bắt đầu lại với context trống. Phần rule bám theo [tài liệu Memory của Claude Code](https://code.claude.com/docs/en/memory). Nếu các bạn dùng công cụ khác, bảng ở phần [Khi nào dùng cái nào](#khi-nào-dùng-cái-nào) chỉ ra cơ chế tương đương.
 - Một project backend có ít nhất hai module. Ví dụ trong bài dùng một project NestJS với TypeORM, có module `todo` và `user`. Chưa có thì các bạn nhờ agent dựng một project như vậy bằng prompt ở đầu [Demo 1](#demo-1-viết-openapi-doc-với-project-rule).
 - Git đã khởi tạo trong project, để xem diff và quay lui sau mỗi lượt agent chạy.
-- Một extension xem trước tài liệu OpenAPI trong editor. Các bạn tìm chữ "OpenAPI" hoặc "Swagger" trong kho extension và chọn một cái có lượt cài cao.
+- Một extension xem trước tài liệu OpenAPI trong VS Code. Các bạn tìm chữ "OpenAPI" hoặc "Swagger" trong kho extension và chọn một cái có lượt cài cao.
 
 ---
 
@@ -59,7 +59,9 @@ Theo kinh nghiệm của mình, thứ hỗ trợ agent nhiều nhất chưa hẳ
 | Một class service lớn, nhiều method, file dài vài trăm đến cả nghìn dòng | Agent phải đọc rất nhiều mới biết trong file có gì. Dù chỉ sửa một luồng, nó vẫn phải lội qua toàn bộ file. |
 | Mỗi luồng nghiệp vụ một file ngắn, tên file nói rõ nhiệm vụ | Agent nhìn tên file là biết cần đọc file nào, nạp đúng phần context cần thiết. |
 
-Công cụ tìm kiếm trong codebase của editor giúp agent tìm ra file nhanh, nhưng không giúp gì khi file quá lớn: tìm ra rồi thì agent vẫn phải đọc. Một file nghìn dòng được đọc ba lần trong một phiên là ba lần chiếm chỗ trong context.
+![Một cuốn sách nghìn trang dày cộm bên trái, bên phải là ngăn thẻ mỏng và kính lúp nhấc đúng một thẻ ra](hinh/05-file-nho.webp)
+
+Các tool tìm kiếm của agent (tìm theo tên file, grep theo nội dung) giúp nó tìm ra file nhanh, nhưng không giúp gì khi file quá lớn: tìm ra rồi thì agent vẫn phải đọc. Một file nghìn dòng được đọc ba lần trong một phiên là ba lần chiếm chỗ trong context.
 
 Dùng AI vì vậy không cần mẹo gì cầu kỳ. Source code tổ chức tốt thì agent làm việc ổn, và phần còn lại của bài chỉ là cách tổ chức cho tốt.
 
@@ -126,6 +128,8 @@ Mũi tên "dependencies go inward" trên hình chính là **nguyên lý dependen
 
 - **Cách thông thường:** viết tầng database trước, rồi tầng bên trong import vào dùng. Tầng bên trong lệ thuộc tầng bên ngoài.
 - **Cách của hexagonal:** viết phần bên trong trước và khai báo interface. Tầng bên ngoài khi viết bắt buộc phải implement interface của bên trong. Sự lệ thuộc bị đảo lại.
+
+![Khối lục giác chứa bánh răng nghiệp vụ, các adapter như trình duyệt, terminal, hàng đợi, database, search, SMS cắm vào các ổ trên cạnh lục giác, mũi tên hướng vào tâm](hinh/05-hexagonal.webp)
 
 Với agent, lợi ích là ranh giới rõ: khi các bạn giao "đổi cách lưu todo sang một bảng khác", agent chỉ cần đọc interface và một file repository, không phải đọc service.
 
@@ -218,7 +222,7 @@ Mình dùng cách thứ hai trong công việc hằng ngày. Một đoạn maste
 
 Mỗi dòng chỉ tốn vài chục token nhưng đủ để agent biết pattern nào tồn tại và phải mở file nào khi cần. Tên pattern càng rõ thì agent càng chọn đúng file. Thư mục `ai-doc` là thư mục tài liệu cho agent đã lập ở Bài 3; các bạn đặt file pattern ở đâu cũng được, miễn đường dẫn trong master context đúng.
 
-> **Lưu ý:** Hãy viết đường dẫn dạng chữ thường trong backtick như trên. Một số công cụ có cú pháp `@đường-dẫn` với ý nghĩa riêng: trong rule của Cursor, `@file` chỉ báo cho agent biết nơi cần đọc và nội dung không bị chèn vào prompt; còn trong `CLAUDE.md` của Claude Code, `@path` là lệnh import, nội dung file được nạp ngay từ đầu phiên. Dùng nhầm cú pháp import cho mọi pattern thì các bạn quay lại đúng vấn đề muốn tránh: nạp tất cả vào mọi phiên.
+> **Lưu ý:** Hãy viết đường dẫn dạng chữ thường trong backtick như trên. Trong `CLAUDE.md` của Claude Code, `@đường/dẫn` đứng ngoài backtick là lệnh **import**: nội dung file được nạp ngay từ đầu phiên. Đường dẫn nằm trong backtick thì Claude Code để nguyên là chữ. Dùng cú pháp import cho mọi pattern thì các bạn quay lại đúng vấn đề muốn tránh: nạp tất cả vào mọi phiên.
 
 Kỹ thuật này là hạt nhân của mọi thứ ở nửa sau bài: ghi ít ở chỗ luôn được nạp, để phần chi tiết ở chỗ chỉ được đọc khi cần.
 
@@ -233,13 +237,13 @@ Mỗi coding agent có một system prompt điều khiển hành vi, và context
 ```mermaid
 flowchart TB
     A["System prompt của hãng<br/>(cách dùng tool, hành vi agentic)"]
-    B["Chỉ dẫn của các bạn<br/>(rule, AGENTS.md, mô tả của các skill)"]
+    B["Chỉ dẫn của các bạn<br/>(CLAUDE.md, rule, AGENTS.md, mô tả của các skill)"]
     C["Hội thoại: prompt, file đính kèm, kết quả tool"]
     A --> B --> C
 ```
 
 - **Lớp trên cùng** do hãng viết và các bạn không sửa được.
-- **Lớp chỉ dẫn** là phần các bạn được phép viết. Công cụ đặt nó ở đầu context, cùng chỗ với system prompt.
+- **Lớp chỉ dẫn** là phần các bạn được phép viết. Công cụ đặt nó ở đầu context, ngay sau system prompt. Claude Code chẳng hạn gửi nội dung `CLAUDE.md` thành một tin nhắn đứng ngay sau system prompt, chứ không chèn vào chính system prompt.
 
 Hai lớp cùng bản chất, khác nhau ở **mức ưu tiên**. System prompt của hãng mạnh nhất, nên có những trường hợp agent không tuân thủ rule của các bạn. Rule là lời hướng dẫn, không phải cơ chế cưỡng chế: thứ gì bắt buộc phải đúng (không commit secret, test phải pass) thì cần một lớp kiểm tra thật như lint, test hay CI.
 
@@ -249,49 +253,62 @@ Mặt trái cũng từ đó mà ra: rule **làm dày context ở mọi lượt g
 
 ---
 
-## Rule trong Cursor
+## Rule trong Claude Code
 
-Cursor có bốn nguồn chỉ dẫn, theo [tài liệu chính thức](https://cursor.com/docs/rules):
+Claude Code không có một loại file riêng tên là "rule". Chỉ dẫn của các bạn nằm trong các file Markdown thường, và **vị trí của file** quyết định ai thấy nó và nó được nạp lúc nào. Theo [tài liệu chính thức](https://code.claude.com/docs/en/memory), có các nguồn sau:
 
-| Loại | Phạm vi | Nơi lưu | Ai quản lý |
+| Nguồn | Vị trí | Phạm vi | Ai quản lý |
 |---|---|---|---|
-| **Project Rules** | Một project | File `.mdc` trong `.cursor/rules/`, nằm trong Git | Cả team, qua code review |
-| **User Rules** | Mọi project trên máy các bạn | Trang **Customize → Rules** của Cursor | Cá nhân |
-| **Team Rules** | Mọi thành viên của tổ chức | Dashboard của Cursor, có ở gói Team và Enterprise | Admin |
-| **AGENTS.md** | Một project hoặc một thư mục | File Markdown ở gốc project hoặc thư mục con | Cả team |
+| **Project** | `./CLAUDE.md` hoặc `./.claude/CLAUDE.md` | Một project | Cả team, qua Git và code review |
+| **Project rule** | Các file `.md` trong `.claude/rules/` | Một project, có thể gắn theo đường dẫn | Cả team, qua Git |
+| **Local** | `./CLAUDE.local.md`, thêm vào `.gitignore` | Một project, chỉ trên máy các bạn | Cá nhân |
+| **User** | `~/.claude/CLAUDE.md` và các file trong `~/.claude/rules/` | Mọi project trên máy các bạn | Cá nhân |
+| **Managed policy** | `/etc/claude-code/CLAUDE.md` (Linux, WSL), `/Library/Application Support/ClaudeCode/CLAUDE.md` (macOS), `C:\Program Files\ClaudeCode\CLAUDE.md` (Windows) | Mọi người dùng trên máy | Bộ phận IT, triển khai bằng công cụ quản lý máy |
+| **AGENTS.md** | `./AGENTS.md` | Một project | Cả team. Claude Code chỉ đọc khi project không có `CLAUDE.md`, xem [phần AGENTS.md](#agentsmd-chuẩn-chung-giữa-các-agent) |
 
-Khi các nguồn cùng áp dụng, Cursor gộp tất cả lại. Nếu chúng mâu thuẫn, thứ tự ưu tiên là **Team Rules, rồi Project Rules, rồi User Rules**. Admin còn có thể đánh dấu một team rule là bắt buộc; khi đó thành viên không tắt được nó.
+Bài 7 có giải thích chi tiết hơn ở phần [Các phạm vi của CLAUDE.md](07-claude-code-co-ban.md#các-phạm-vi-của-claudemd). Ba điều cần nắm ngay cho bài này:
 
-Rule chỉ tác động tới Agent (khung chat). Tính năng gợi ý khi gõ (Cursor Tab) không đọc rule.
+- **Các file được nối vào nhau, không file nào ghi đè file nào.** Claude Code đọc từ rộng tới hẹp: managed, user, project, rồi local, nên chỉ dẫn của project đứng sau chỉ dẫn của user trong context. Không có quy tắc "file đứng sau thắng". Nếu hai file mâu thuẫn, Claude có thể theo bất kỳ bên nào, nên việc của các bạn là giữ chúng nhất quán.
+- **`CLAUDE.md` ở thư mục làm việc và các thư mục cha được nạp lúc mở phiên.** `CLAUDE.md` đặt trong thư mục con chỉ được nạp khi Claude đọc hoặc sửa file trong thư mục con đó. Vì vậy các bạn nên chạy `claude` từ gốc project.
+- **Managed policy là chỗ của quy định tổ chức.** Người dùng không loại riêng file này ra được như với các file `CLAUDE.md` khác, nhưng nó vẫn chỉ là lời dặn. Thứ cần cưỡng chế thật thì đặt vào managed settings (ví dụ `permissions.deny`), không đặt vào `CLAUDE.md`.
 
 ### Tạo một project rule
 
-Có hai cách:
+Rule chỉ là một file Markdown, nên tạo bằng tay là nhanh nhất. Ở gốc project, trong terminal:
 
-1. Trong khung chat của Agent, gõ `/create-rule` rồi mô tả rule các bạn muốn. Agent viết file và lưu vào `.cursor/rules/`.
-2. Mở **Customize** ở thanh bên, vào **Rules**, bấm **Add Rule**.
+```bash
+mkdir -p .claude/rules
+touch .claude/rules/openapi.md
+```
 
-Các bạn cũng có thể tự tạo file bằng tay, vì rule chỉ là một file văn bản. Thư mục `.cursor` chính là thư mục chứa `mcp.json` các bạn đã gặp ở Bài 4. Rule có thể chia thư mục con, ví dụ `.cursor/rules/backend/openapi.mdc`.
+Rồi mở file trong VS Code để viết nội dung. Các bạn cũng có thể nhờ Claude viết, ví dụ gõ trong phiên Claude Code `Create a rule in .claude/rules/openapi.md for writing OpenAPI docs in docs/`, rồi đọc lại file nó tạo trước khi commit.
 
-> **Lưu ý:** Project rule phải có đuôi `.mdc`. Một file `.md` thường đặt trong `.cursor/rules/` bị bỏ qua vì không có frontmatter. Đây là lý do phổ biến nhất khiến rule "không ăn" khi các bạn tự tạo file bằng tay.
+Vài điều về thư mục này:
+
+- Claude Code tìm mọi file `.md` trong `.claude/rules/`, kể cả trong thư mục con, nên các bạn chia được thành `.claude/rules/backend/openapi.md`, `.claude/rules/frontend/forms.md`.
+- Mỗi file một chủ đề, tên file nói rõ chủ đề (`testing.md`, `openapi.md`).
+- Rule cá nhân dùng cho mọi project đặt ở `~/.claude/rules/`.
+- Với `CLAUDE.md` có thêm hai lối tắt: `/init` sinh bản đầu từ codebase, còn `/memory` liệt kê các file `CLAUDE.md` của phạm vi user và project, chọn một file là mở nó trong editor (file chưa có thì được tạo). Cả hai được giải thích kỹ ở [Bài 7](07-claude-code-co-ban.md#claudemd-và-memory).
+
+> **Lưu ý:** Chỉ file đuôi `.md` nằm trong `.claude/rules/` mới được nhận. File đặt sai chỗ, ví dụ `.claude/openapi.md` hay `rules/openapi.md` ở gốc project, thì Claude Code không đọc, và cũng không báo gì. Đây là lý do phổ biến nhất khiến rule "không ăn" khi các bạn tự tạo file bằng tay.
 
 ### Cấu tạo của một file rule
 
-File `.mdc` là Markdown có thêm khối **frontmatter** ở đầu (phần nằm giữa hai dòng `---`). Frontmatter có ba trường, và tổ hợp của chúng quyết định kiểu áp dụng:
+Rule là Markdown, có thể có thêm khối **frontmatter** ở đầu file (phần nằm giữa hai dòng `---`). Frontmatter của rule chỉ có **một** trường:
 
 | Trường | Ý nghĩa |
 |---|---|
-| `description` | Mô tả ngắn rule dùng để làm gì. Agent đọc mô tả này khi phải tự quyết định có dùng rule hay không. |
-| `globs` | Pattern đường dẫn file, nhiều pattern cách nhau bằng dấu phẩy. Rule được nạp khi agent làm việc với file khớp pattern. |
-| `alwaysApply` | `true` thì rule luôn được nạp; khi đó `globs` và `description` bị bỏ qua. |
+| `paths` | Danh sách glob pattern, viết dạng list YAML hoặc một chuỗi các pattern cách nhau bằng dấu phẩy. Có trường này thì rule chỉ được nạp khi Claude làm việc với file khớp pattern. Không có thì rule được nạp lúc mở phiên, giống `CLAUDE.md`. |
 
-Đây là file `.cursor/rules/openapi.mdc` hoàn chỉnh dùng cho hai demo cuối bài. Các bạn chép nguyên vào là chạy được:
+`paths` là trường duy nhất Claude Code đọc trong rule. Mọi trường khác, chẳng hạn một `description` hay một cờ bật tắt mang từ công cụ khác sang, đều bị bỏ qua mà không báo lỗi. Claude Code cũng cắt frontmatter ra trước khi đưa rule vào context.
+
+Đây là file `.claude/rules/openapi.md` hoàn chỉnh dùng cho hai demo cuối bài. Các bạn chép nguyên vào là chạy được:
 
 ````markdown
 ---
-description: Quy ước viết và cập nhật tài liệu OpenAPI của project
-globs: docs/**/*.yaml, docs/**/*.yml
-alwaysApply: false
+paths:
+  - "docs/**/*.yaml"
+  - "docs/**/*.yml"
 ---
 
 # OpenAPI docs
@@ -309,42 +326,69 @@ alwaysApply: false
 
 Sáu dòng là đủ để bắt đầu. Các bạn thêm dòng mới mỗi khi bắt gặp agent sai một kiểu lỗi cụ thể.
 
+Hãy đặt pattern trong dấu nháy kép như trên. Trong YAML, ký tự `*` đứng đầu một giá trị có nghĩa riêng, nên một pattern như `**/*.ts` không có nháy sẽ làm hỏng cả khối frontmatter.
+
+> **Lưu ý:** Nếu YAML trong frontmatter sai cú pháp, Claude Code bỏ qua cả khối frontmatter và nạp rule **như thể không có `paths`**. Rule gắn theo file lặng lẽ biến thành rule luôn nạp và tốn context ở mọi phiên. Chạy `claude --debug` để xem lỗi parse.
+
+### Import file bằng `@`
+
+`CLAUDE.md` có thể kéo thêm file khác vào bằng cú pháp `@đường/dẫn`:
+
+```markdown
+See @README.md for project overview and @package.json for available npm commands.
+
+# Additional instructions
+- Git workflow: @docs/git-instructions.md
+```
+
+- Đường dẫn tương đối được tính từ file chứa dòng import, không phải từ thư mục các bạn đang đứng. Đường dẫn tuyệt đối và `~/...` cũng dùng được.
+- File được import có thể import tiếp, tối đa bốn cấp.
+- Lần đầu gặp import trỏ ra ngoài thư mục project, Claude Code hiện hộp thoại xin phép. Các bạn từ chối thì các import đó bị tắt.
+- `@` nằm trong backtick hoặc trong code block không phải import.
+
+Import giúp chia file cho gọn nhưng **không giảm** chi phí context, vì file được import vẫn nạp cùng lúc với `CLAUDE.md`. Đó là lý do phần pattern ở trên viết đường dẫn trong backtick chứ không import. Công dụng hay gặp nhất của import là dòng `@AGENTS.md`, sẽ gặp ở [phần AGENTS.md](#agentsmd-chuẩn-chung-giữa-các-agent).
+
+Đừng nhầm với `@` trong ô prompt: gõ `@docs/openapi.yaml` khi đang chat là đưa nội dung file đó vào hội thoại ngay lượt này, như đã nói ở phần [Nhắc file bằng `@`](07-claude-code-co-ban.md#nhắc-file-bằng-) của Bài 7.
+
 ---
 
-## Bốn kiểu áp dụng project rule
+## Claude Code nạp chỉ dẫn theo những cách nào
 
-Bảng dưới dùng tên hiển thị trong Cursor; cột thứ hai là frontmatter tương ứng.
+Nhìn từ phía nhu cầu, một chỉ dẫn có thể cần có mặt theo bốn kiểu: luôn có mặt, có mặt khi agent chạm vào một nhóm file, có mặt khi agent tự thấy cần, và có mặt khi các bạn gọi. Một số công cụ gom cả bốn kiểu vào một loại file rule. Claude Code thì không: rule của nó chỉ có hai chế độ (có hoặc không có `paths`), hai nhu cầu còn lại do skill và cú pháp `@` đảm nhận.
 
-| Kiểu | Frontmatter | Hoạt động | Nhận xét |
+| Nhu cầu | Cơ chế trong Claude Code | Được nạp khi nào | Nhận xét |
 |---|---|---|---|
-| **Always Apply** | `alwaysApply: true` | Rule được nạp vào mọi cuộc chat | Chỉ hợp với rule thật sự chung. Rule viết doc mà luôn bật là tốn token vô ích. |
-| **Apply Intelligently** | `alwaysApply: false`, có `description`, không có `globs` | Agent đọc mô tả rồi tự quyết định có nạp rule hay không | Tiết kiệm token, nhưng phụ thuộc hoàn toàn vào chất lượng mô tả. Mô tả mơ hồ thì agent bỏ qua. |
-| **Apply to Specific Files** | `alwaysApply: false`, có `globs` | Rule được nạp khi agent làm việc với file khớp pattern | Dễ đoán nhất, vì điều kiện nạp là đường dẫn chứ không phải phán đoán của model. Mình dùng nhiều nhất. |
-| **Apply Manually** | `alwaysApply: false`, không có `description` lẫn `globs` | Các bạn gõ `@` trong chat và chọn rule, ví dụ `@openapi` | Dùng khi muốn chủ động |
+| **Luôn có mặt** | `CLAUDE.md`, rule không có `paths`, file được import bằng `@` | Lúc mở phiên | Chỉ hợp với chỉ dẫn thật sự chung. Rule viết doc mà luôn nạp là tốn token vô ích. |
+| **Gắn theo đường dẫn** | Rule có `paths`; `CLAUDE.md` đặt trong thư mục con | Khi Claude đọc, ghi hoặc sửa file khớp pattern (hoặc file nằm trong thư mục con đó) | Dễ đoán nhất, vì điều kiện nạp là đường dẫn chứ không phải phán đoán của model. Mình dùng nhiều nhất. |
+| **Agent tự quyết dựa trên mô tả** | Skill, với trường `description` | Mô tả luôn nằm trong context; nội dung chỉ nạp khi Claude thấy yêu cầu khớp mô tả | Rule không có trường mô tả, nên muốn kiểu này thì viết skill. Phụ thuộc hoàn toàn vào chất lượng mô tả. |
+| **Các bạn chủ động gọi** | Gõ `/tên-skill` ở đầu tin nhắn, hoặc nhắc file bằng `@` trong prompt | Ngay lượt đó | Skill chỉ cho gọi tay thì thêm `disable-model-invocation: true`. Với một file chỉ dẫn lẻ, gõ `@.claude/rules/openapi.md` trong prompt là đủ. |
 
 ```mermaid
 flowchart TD
-    S["Một project rule"] --> Q1{"alwaysApply: true?"}
-    Q1 -->|"Có"| A["Always Apply<br/>nạp vào mọi cuộc chat"]
-    Q1 -->|"Không"| Q2{"Có globs?"}
-    Q2 -->|"Có"| C["Apply to Specific Files<br/>nạp khi file khớp pattern"]
-    Q2 -->|"Không"| Q3{"Có description?"}
-    Q3 -->|"Có"| B["Apply Intelligently<br/>agent đọc mô tả rồi tự quyết định"]
-    Q3 -->|"Không"| D["Apply Manually<br/>nạp khi các bạn gõ @ và chọn rule"]
+    S["Một chỉ dẫn cho project"] --> Q1{"Cần ở mọi phiên?"}
+    Q1 -->|"Có"| A["CLAUDE.md hoặc rule không có paths<br/>nạp lúc mở phiên"]
+    Q1 -->|"Không"| Q2{"Gắn với một nhóm file<br/>xác định bằng đường dẫn?"}
+    Q2 -->|"Có"| C["Rule có paths<br/>nạp khi Claude chạm file khớp pattern"]
+    Q2 -->|"Không"| Q3{"Muốn Claude tự nhận ra<br/>lúc nào cần?"}
+    Q3 -->|"Có"| B["Skill có description<br/>Claude đọc mô tả rồi tự quyết định"]
+    Q3 -->|"Không, mình tự gọi"| D["Gõ /tên-skill<br/>hoặc nhắc file bằng @ trong prompt"]
 ```
 
-Với kiểu Apply Intelligently, mô tả đóng đúng vai trò của description trong tool MCP ở Bài 4: nó là thứ duy nhất agent thấy trước khi quyết định. Hãy viết mô tả nói rõ **khi nào** dùng rule ("dùng khi viết hoặc sửa tài liệu OpenAPI, Swagger, file YAML trong docs"), không chỉ nói rule **là gì**.
+Với skill, mô tả đóng đúng vai trò của description trong tool MCP ở Bài 4: nó là thứ duy nhất agent thấy trước khi quyết định. Hãy viết mô tả nói rõ **khi nào** dùng ("dùng khi viết hoặc sửa tài liệu OpenAPI, Swagger, file YAML trong docs"), không chỉ nói nó **là gì**. Skill được giới thiệu ở [phần Agent Skills](#agent-skills) bên dưới.
 
-### Viết pattern cho kiểu Apply to Specific Files
+### Viết pattern cho trường `paths`
+
+Pattern của project rule được tính từ thư mục chứa thư mục `.claude` của rule, tức gốc project. Pattern của rule trong `~/.claude/rules/` được tính từ thư mục các bạn mở phiên.
 
 | Pattern | Ý nghĩa |
 |---|---|
-| `docs/*.yaml` | Các file YAML nằm ngay trong `docs` |
+| `docs/*.yaml` | Các file YAML nằm ngay trong `docs`, không tính thư mục con |
 | `docs/**/*.yaml` | Các file YAML trong `docs` và mọi thư mục con |
 | `src/**/*.dto.ts` | Mọi file DTO trong `src` |
-| `docs/**/*.yaml, docs/**/*.yml` | Hai pattern cùng lúc |
+| `**/*.test.ts` | Mọi file test ở bất kỳ đâu trong project |
+| `docs/**/*.{yaml,yml}` | Hai đuôi file trong một pattern |
 
-Cú pháp này gọi là glob: `*` khớp một đoạn tên bất kỳ trong một cấp thư mục, `**` khớp số cấp thư mục bất kỳ. Nhớ kiểm tra đuôi file thật của các bạn: pattern `*.yaml` không khớp file `.yml`.
+Cú pháp này gọi là glob: `*` khớp một đoạn tên bất kỳ trong một cấp thư mục, `**` khớp số cấp thư mục bất kỳ, `{yaml,yml}` khớp một trong các lựa chọn trong ngoặc. Nhớ kiểm tra đuôi file thật của các bạn: pattern `*.yaml` không khớp file `.yml`.
 
 ### Mẹo kiểm tra rule có ăn hay không
 
@@ -356,20 +400,30 @@ First, say hello as "Doc Bot, API documentation engineer".
 
 Rồi kiểm tra:
 
-1. Tạo một file khớp pattern, ví dụ `docs/openapi.yaml`, mở chat mới và yêu cầu agent làm một việc trên file đó.
+1. Tạo một file khớp pattern, ví dụ `docs/openapi.yaml`. Bắt đầu phiên mới (gõ `/clear`, hoặc thoát rồi chạy lại `claude` ở gốc project) và giao một việc buộc Claude mở file đó, ví dụ `Read docs/openapi.yaml and tell me what is in it.`
 2. Câu chào xuất hiện ở đầu câu trả lời nghĩa là rule đã được nạp.
 3. Thử với một file trong thư mục con, ví dụ `docs/a/test.yaml`. Rule vẫn phải được nạp.
-4. Không thấy câu chào thì kiểm tra theo thứ tự: đuôi file có phải `.mdc` không, frontmatter có đủ hai dòng `---` không, pattern có khớp đường dẫn thật không. Trang **Customize → Rules** liệt kê các rule Cursor đã nhận; rule không có trong danh sách tức là file chưa được nhận diện.
+4. Gõ `/clear`, rồi hỏi một câu không đụng tới `docs`, ví dụ `What does src/main.ts do?`. Lần này **không** được có câu chào. Nếu vẫn có, rule đang bị nạp ở mọi phiên, thường do frontmatter hỏng.
+5. Không thấy câu chào ở bước 2 thì kiểm tra theo thứ tự: file có nằm trong `.claude/rules/` với đuôi `.md` không; frontmatter có nằm ở đầu file và đủ hai dòng `---` không; pattern có khớp đường dẫn thật không; các bạn có chạy `claude` từ gốc project không. Nhấn `Ctrl+O` để xem Claude đã thật sự mở những file nào. Rule gắn theo đường dẫn chỉ được nạp khi Claude chạm tới file khớp pattern; nếu nó trả lời mà không mở file nào trong `docs`, rule chưa có dịp được nạp.
+
+Ngoài câu chào còn hai công cụ để nhìn tận nơi:
+
+- `/context all` cho biết context đang chứa những gì; mục **Memory files** liệt kê các file `CLAUDE.md` đã nạp lúc mở phiên. Cách đọc lệnh này nằm ở [Bài 7](07-claude-code-co-ban.md#quản-lý-context-và-phiên-làm-việc).
+- Hook `InstructionsLoaded` ghi lại file `CLAUDE.md` và rule nào được nạp, lúc nào, vì sao. Hook được dạy ở [Bài 8](08-claude-code-skills-subagent-hooks.md#hooks).
 
 Kiểm tra xong thì xoá dòng chào đi. Cách này dùng được cho mọi cơ chế ở phần sau, kể cả AGENTS.md và skill.
 
 ---
 
-## User rule và bộ rule mình đang dùng
+## Chỉ dẫn cá nhân và bộ rule mình đang dùng
 
-**User Rules** là chỉ dẫn cá nhân, áp dụng cho mọi project, khai báo ở **Customize → Rules**. Chúng không nằm trong project nên không vào Git: đồng nghiệp của các bạn không thấy chúng. Vì vậy user rule chỉ nên chứa **sở thích cá nhân**, còn quy ước của project phải nằm trong project rule hoặc AGENTS.md.
+Chỉ dẫn cá nhân áp dụng cho mọi project nằm ở `~/.claude/CLAUDE.md`, hoặc chia thành nhiều file trong `~/.claude/rules/`. Cách nhanh nhất để mở file là gõ `/memory` trong một phiên Claude Code rồi chọn file `CLAUDE.md` ở phạm vi user; file chưa có thì Claude Code tạo cho các bạn. Ở Windows, `~/.claude` là `%USERPROFILE%\.claude`.
 
-Đây là bộ user rule mình dùng cho mọi project, các bạn chép vào ô User Rules rồi sửa theo ý:
+Những file này không nằm trong project nên không vào Git: đồng nghiệp của các bạn không thấy chúng. Vì vậy chỉ dẫn cá nhân chỉ nên chứa **sở thích cá nhân**, còn quy ước của project phải nằm trong `CLAUDE.md`, `.claude/rules/` hoặc `AGENTS.md` của project. Ghi chú riêng cho một project (URL môi trường thử của các bạn, dữ liệu test ưa dùng) thì đặt vào `CLAUDE.local.md` ở gốc project và thêm file này vào `.gitignore`.
+
+Đừng nhầm các file này với **auto memory**, nơi Claude tự ghi lại những điều nó học được trong lúc làm việc. Auto memory được giới thiệu ở [Bài 7](07-claude-code-co-ban.md#auto-memory-và-lệnh-memory).
+
+Đây là bộ chỉ dẫn cá nhân mình dùng cho mọi project, các bạn chép vào `~/.claude/CLAUDE.md` rồi sửa theo ý:
 
 ```text
 - Always respond in English, even when I write in Vietnamese.
@@ -383,13 +437,13 @@ Kiểm tra xong thì xoá dòng chào đi. Cách này dùng được cho mọi c
 | Rule | Lý do |
 |---|---|
 | Trả lời bằng tiếng Anh | Thói quen làm việc của mình. Các bạn đổi thành ngôn ngữ mình muốn. |
-| Câu chào cố định | Mẹo kiểm tra: thấy câu chào tức là user rule đang được nạp |
+| Câu chào cố định | Mẹo kiểm tra: thấy câu chào tức là file chỉ dẫn cá nhân đang được nạp |
 | Không sinh comment | Comment do AI viết thường chỉ lặp lại code, tốn token output và làm file dài thêm |
 | Tách dữ liệu khỏi logic | File logic ngắn hơn, agent khỏi đọc cả khối dữ liệu khi sửa logic |
 | Code clean, xoá code thừa | Khi đổi giải pháp, agent hay để nguyên các hàm cũ không còn dùng |
 | **Tóm tắt việc đã xong và chưa xong** | Xem bên dưới |
 
-Theo kinh nghiệm của mình, rule cuối cùng là rule **hữu ích nhất**. Bản tóm tắt cuối mỗi task để lại trong context một mục ghi rõ việc đã làm và việc còn lại. Agent dùng nó để đi tiếp mà không phải suy lại từ cả chuỗi tool call phía trên, còn các bạn dùng nó để quyết định có mở chat mới hay không.
+Theo kinh nghiệm của mình, rule cuối cùng là rule **hữu ích nhất**. Bản tóm tắt cuối mỗi task để lại trong context một mục ghi rõ việc đã làm và việc còn lại. Agent dùng nó để đi tiếp mà không phải suy lại từ cả chuỗi tool call phía trên, còn các bạn dùng nó để quyết định có bắt đầu phiên mới hay không.
 
 Hai điều cần nhớ khi viết rule:
 
@@ -400,7 +454,7 @@ Hai điều cần nhớ khi viết rule:
 
 ## AGENTS.md chuẩn chung giữa các agent
 
-Project rule của Cursor chỉ Cursor đọc. Khi team có người dùng Cursor, người dùng Codex, người dùng Claude Code, các bạn cần một chỗ ghi chỉ dẫn mà agent nào cũng đọc. Đó là **AGENTS.md**.
+`CLAUDE.md` và `.claude/rules/` chỉ Claude Code đọc. Khi team có người dùng Claude Code, người dùng Codex, người dùng GitHub Copilot, các bạn cần một chỗ ghi chỉ dẫn mà agent nào cũng đọc. Đó là **AGENTS.md**.
 
 [AGENTS.md](https://agents.md/) là một định dạng mở, do Agentic AI Foundation thuộc Linux Foundation bảo trợ. Trang chủ mô tả nó là "README dành cho agent": README viết cho người, AGENTS.md chứa những chi tiết agent cần mà đặt vào README thì rối (lệnh build và test, quy ước code, điều cấm). Nó là Markdown thuần:
 
@@ -409,7 +463,29 @@ Project rule của Cursor chỉ Cursor đọc. Khi team có người dùng Curso
 - **Có thể đặt thêm trong thư mục con.** File gần với file đang sửa nhất được ưu tiên. Cách này hợp với monorepo: `apps/web/AGENTS.md` cho frontend, `apps/api/AGENTS.md` cho backend.
 - **Lời các bạn nói trong chat vẫn thắng** mọi thứ ghi trong file.
 
-Trang agents.md liệt kê các công cụ đọc định dạng này, trong đó có Codex, Cursor, GitHub Copilot coding agent, VS Code, Zed, Devin, Jules, Aider. Cách từng công cụ xử lý file lồng nhau khác nhau đôi chút. Cursor gộp file ở thư mục con với file ở thư mục cha và ưu tiên chỉ dẫn cụ thể hơn. Codex nối các file từ gốc project xuống thư mục đang đứng, file càng gần càng đứng sau nên ghi đè được file phía trên, và ngừng nạp khi tổng dung lượng chạm giới hạn (mặc định 32 KiB, theo [tài liệu Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)). Claude Code đọc `AGENTS.md` khi project không có `CLAUDE.md`; chi tiết về `CLAUDE.md` nằm ở [Bài 7](07-claude-code-co-ban.md).
+Trang agents.md liệt kê các công cụ đọc định dạng này, trong đó có Codex, GitHub Copilot coding agent, VS Code, Zed, Devin, Jules, Aider. Cách từng công cụ xử lý file lồng nhau khác nhau đôi chút.
+
+**Codex** coi `AGENTS.md` là file chỉ dẫn gốc của nó. Theo [tài liệu Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md), Codex đọc một file cá nhân trong `~/.codex`, rồi nối các file từ gốc project xuống thư mục đang đứng. File càng gần thư mục hiện tại càng đứng sau, nên chỉ dẫn của nó ghi đè được file phía trên. Codex ngừng nạp khi tổng dung lượng chạm giới hạn, mặc định 32 KiB.
+
+**Claude Code** dùng `CLAUDE.md` làm file chính, và [đọc `AGENTS.md`](https://code.claude.com/docs/en/memory) theo quy tắc sau:
+
+| Trong project có | Claude Code đọc |
+|---|---|
+| `AGENTS.md`, không có `CLAUDE.md` hay `CLAUDE.local.md` ở thư mục làm việc và các thư mục cha | `AGENTS.md` |
+| Cả `AGENTS.md` lẫn `CLAUDE.md` | Chỉ `CLAUDE.md` |
+| `CLAUDE.md` có dòng `@AGENTS.md` | `CLAUDE.md`, kèm nội dung `AGENTS.md` qua import |
+
+Hàng thứ hai là cái bẫy hay gặp: chỉ cần thêm một `CLAUDE.md` (kể cả một `CLAUDE.local.md` ghi chú riêng) là Claude Code thôi đọc `AGENTS.md`. Cách chắc chắn nhất khi team dùng nhiều công cụ là giữ `AGENTS.md` làm nguồn chung và để `CLAUDE.md` import nó, phần dành riêng cho Claude Code viết bên dưới dòng import:
+
+```markdown
+@AGENTS.md
+
+## Claude Code
+
+- Rule theo loại file nằm trong `.claude/rules/`.
+```
+
+Các bạn kiểm tra bằng `/memory`: đường dẫn của `AGENTS.md` (hoặc `CLAUDE.md` có import) phải nằm trong danh sách. Chi tiết về `CLAUDE.md` nằm ở [Bài 7](07-claude-code-co-ban.md#claudemd-và-memory).
 
 ### Một file AGENTS.md hoàn chỉnh
 
@@ -479,9 +555,9 @@ File này khoảng năm chục dòng và được nạp ở mọi phiên, nên m
 
 ## Agent Skills
 
-Rule gắn theo file và AGENTS.md giải quyết được chỉ dẫn ngắn. Còn một loại nữa: **quy trình dài chỉ thỉnh thoảng mới dùng**, ví dụ "tạo một module mới đúng kiến trúc" gồm mười bước, kèm template và script. Đặt nó vào AGENTS.md thì phiên nào cũng trả tiền cho nó; đặt vào rule gắn theo file thì không có đường dẫn nào đại diện cho "lúc cần tạo module mới".
+Rule gắn theo file và `CLAUDE.md` hay AGENTS.md giải quyết được chỉ dẫn ngắn. Còn một loại nữa: **quy trình dài chỉ thỉnh thoảng mới dùng**, ví dụ "tạo một module mới đúng kiến trúc" gồm mười bước, kèm template và script. Đặt nó vào `CLAUDE.md` hay AGENTS.md thì phiên nào cũng trả tiền cho nó; đặt vào rule có `paths` thì không có đường dẫn nào đại diện cho "lúc cần tạo module mới".
 
-**Agent Skills** sinh ra cho loại này. Đây là một [chuẩn mở](https://agentskills.io/specification): mỗi skill là một thư mục chứa file `SKILL.md`, có thể kèm script, tài liệu và template.
+**Agent Skills** sinh ra cho loại này, và trong Claude Code đây cũng là cơ chế duy nhất cho kiểu "agent đọc mô tả rồi tự quyết định có nạp hay không". Đây là một [chuẩn mở](https://agentskills.io/specification): mỗi skill là một thư mục chứa file `SKILL.md`, có thể kèm script, tài liệu và template.
 
 ```text
 new-module/
@@ -511,11 +587,11 @@ Các bạn sẽ nhận ra đây chính là kỹ thuật "ghi tên pattern rồi 
 | `description` | Có | Tối đa 1024 ký tự. Nói skill làm gì **và khi nào dùng** |
 | `license`, `compatibility`, `metadata` | Không | Thông tin bổ sung |
 
-Từng công cụ có thể thêm trường riêng. Cursor chẳng hạn có `paths` (giới hạn skill theo glob) và `disable-model-invocation` (đặt `true` thì skill chỉ chạy khi các bạn gõ `/tên-skill`), theo [tài liệu Skills của Cursor](https://cursor.com/docs/context/skills).
+Từng công cụ có thể thêm trường riêng. Claude Code chẳng hạn có thêm `when_to_use` (bổ sung câu mẫu và tình huống kích hoạt, nối vào sau `description`), `disable-model-invocation` (đặt `true` thì Claude không tự gọi, skill chỉ chạy khi các bạn gõ `/tên-skill`), `user-invocable` (đặt `false` thì chỉ Claude gọi được) và `paths` (giới hạn skill theo glob, viết giống trường `paths` của rule), theo [tài liệu Skills của Claude Code](https://code.claude.com/docs/en/skills). Claude Code cũng không bắt buộc `name`: bỏ trống thì tên thư mục được dùng làm tên lệnh. Bảng đầy đủ nằm ở phần [Cấu trúc của SKILL.md](08-claude-code-skills-subagent-hooks.md#cấu-trúc-của-skillmd) của Bài 8. Một skill chỉ dùng các trường của chuẩn thì chạy được trên nhiều công cụ; dùng trường riêng của Claude Code thì công cụ khác bỏ qua hoặc báo lỗi.
 
 ### Một skill hoàn chỉnh
 
-File `.agents/skills/new-module/SKILL.md`:
+File `.claude/skills/new-module/SKILL.md`:
 
 ````markdown
 ---
@@ -550,21 +626,21 @@ Ba file trong `references/` chính là các file pattern của các bạn (có t
 
 ### Skill nằm ở đâu và chạy thế nào
 
-Cursor tự tìm skill ở các thư mục sau:
+Claude Code tìm skill ở các thư mục sau (danh sách đầy đủ, kể cả skill của plugin, ở phần [Vị trí đặt skill](08-claude-code-skills-subagent-hooks.md#vị-trí-đặt-skill) của Bài 8):
 
-| Phạm vi | Thư mục |
-|---|---|
-| Project | `.agents/skills/`, `.cursor/skills/` |
-| Cá nhân (mọi project trên máy) | `~/.agents/skills/`, `~/.cursor/skills/` |
+| Phạm vi | Thư mục | Lệnh để gọi |
+|---|---|---|
+| Project, commit lên Git cho cả team | `.claude/skills/<tên-skill>/SKILL.md` | `/tên-skill` |
+| Cá nhân, mọi project trên máy | `~/.claude/skills/<tên-skill>/SKILL.md` | `/tên-skill` |
 
-`.agents/skills/` là vị trí trung lập, một số agent khác cũng đọc; mỗi công cụ còn có thư mục riêng, các bạn xem tài liệu của công cụ mình dùng. Skills của Claude Code (thư mục, slash command, tham số) được dạy kỹ ở [Bài 8](08-claude-code-skills-subagent-hooks.md).
+Một số agent khác đọc skill ở thư mục trung lập `.agents/skills/`, nhưng tài liệu của Claude Code không liệt kê thư mục này. Khi dùng Claude Code, các bạn đặt skill trong `.claude/skills/`; công cụ khác thì xem tài liệu của chính công cụ đó.
 
-Có hai cách kích hoạt một skill trong Cursor:
+Có hai cách kích hoạt một skill trong Claude Code:
 
-- **Tự động:** agent thấy task khớp `description` thì tự nạp skill. Vì vậy mô tả phải chứa những từ người dùng thật sự gõ ("thêm module", "scaffold CRUD").
-- **Chủ động:** gõ `/` trong khung chat của Agent và chọn skill.
+- **Tự động:** Claude thấy yêu cầu khớp `description` thì tự nạp skill. Vì vậy mô tả phải chứa những từ người dùng thật sự gõ ("thêm module", "scaffold CRUD").
+- **Chủ động:** gõ `/new-module` ở **đầu** tin nhắn, có thể kèm yêu cầu phía sau, ví dụ `/new-module invoice with fields number, amount, dueDate`. Gõ `/` là thấy danh sách skill để chọn.
 
-Danh sách skill đã được nhận nằm ở **Customize → Skills**. Lệnh có sẵn `/create-skill` nhờ agent viết skill cho các bạn, và `/migrate-to-skills` chuyển các rule kiểu Apply Intelligently thành skill.
+Gõ `/skills` để xem các skill Claude Code đã nhận. Skill vừa tạo mà chưa hiện thì chạy `/reload-skills`. Skill có tác dụng phụ (deploy, gửi tin nhắn) thì thêm `disable-model-invocation: true` để chỉ các bạn mới gọi được; quy tắc chọn nằm ở phần [Ai được gọi skill](08-claude-code-skills-subagent-hooks.md#ai-được-gọi-skill) của Bài 8.
 
 > **Lưu ý:** Skill có thể chứa script và agent sẽ chạy script đó trên máy các bạn. Skill tải từ nơi khác về cần được đọc kỹ như đọc một dependency lạ: mở `SKILL.md` và mọi file trong `scripts/` trước khi dùng. Nguyên tắc an toàn với MCP server ở Bài 4 áp dụng y nguyên cho skill.
 
@@ -577,46 +653,47 @@ Câu hỏi để chọn là: **chỉ dẫn này cần có mặt trong context l�
 ```mermaid
 flowchart TD
     Q0{"Chỉ dẫn của riêng mình<br/>hay của project?"}
-    Q0 -->|"Riêng mình, mọi project"| U["User rule"]
+    Q0 -->|"Riêng mình, mọi project"| U["~/.claude/CLAUDE.md"]
     Q0 -->|"Của project"| Q1{"Cần ở mọi phiên làm việc?"}
-    Q1 -->|"Có, và ngắn"| AG["AGENTS.md"]
+    Q1 -->|"Có, và ngắn"| AG["CLAUDE.md<br/>(import @AGENTS.md nếu team<br/>dùng nhiều công cụ)"]
     Q1 -->|"Không"| Q2{"Gắn với một nhóm file<br/>xác định bằng đường dẫn?"}
-    Q2 -->|"Có"| GL["Rule gắn theo glob"]
+    Q2 -->|"Có"| GL["Rule trong .claude/rules/<br/>có paths"]
     Q2 -->|"Không"| Q3{"Quy trình nhiều bước,<br/>có file kèm theo?"}
     Q3 -->|"Có"| SK["Agent Skill"]
-    Q3 -->|"Không, chỉ vài dòng"| RI["Rule kiểu Apply Intelligently<br/>hoặc một dòng trong AGENTS.md"]
+    Q3 -->|"Không, chỉ vài dòng"| RI["Skill ngắn chỉ có SKILL.md<br/>hoặc một dòng trong CLAUDE.md"]
 ```
 
 | Cơ chế | Được nạp khi nào | Dùng chung giữa các công cụ | Hợp với |
 |---|---|---|---|
-| **AGENTS.md** | Mọi phiên | Có, đây là chuẩn mở | Lệnh build và test, bản đồ kiến trúc, ranh giới, link tới pattern |
-| **Project rule gắn theo glob** | Khi agent chạm file khớp pattern | Không, mỗi công cụ một định dạng | Quy ước của một loại file: tài liệu OpenAPI, test, migration, DTO |
-| **Project rule luôn bật** | Mọi phiên | Không | Giống AGENTS.md. Nếu team dùng nhiều công cụ, ưu tiên AGENTS.md |
-| **User rule** | Mọi phiên, mọi project | Không | Sở thích cá nhân: ngôn ngữ trả lời, cách tóm tắt |
-| **Team rule** | Theo cấu hình của admin | Không | Quy định của tổ chức cần áp cho mọi người |
-| **Agent Skill** | Mô tả luôn có mặt, nội dung chỉ nạp khi cần | Có, đây là chuẩn mở | Quy trình dài, có script hoặc template: tạo module, release, viết migration |
+| **AGENTS.md** | Mọi phiên. Claude Code đọc khi không có `CLAUDE.md`, hoặc qua dòng `@AGENTS.md` | Có, đây là chuẩn mở | Lệnh build và test, bản đồ kiến trúc, ranh giới, link tới pattern |
+| **`CLAUDE.md` của project** | Mọi phiên | Không, chỉ Claude Code | Như AGENTS.md. Team dùng nhiều công cụ thì để nội dung chung ở AGENTS.md và import vào |
+| **Rule không có `paths`** | Mọi phiên | Không | Tách một `CLAUDE.md` dài thành từng chủ đề cho dễ bảo trì. Không tiết kiệm context |
+| **Rule có `paths`** | Khi Claude chạm file khớp pattern | Không, mỗi công cụ một định dạng | Quy ước của một loại file: tài liệu OpenAPI, test, migration, DTO |
+| **`CLAUDE.md` trong thư mục con** | Khi Claude chạm file trong thư mục đó | Không | Quy ước của một vùng code, ví dụ `apps/web/` trong monorepo |
+| **`~/.claude/CLAUDE.md`, `CLAUDE.local.md`** | Mọi phiên (mọi project, hoặc một project) | Không | Sở thích cá nhân: ngôn ngữ trả lời, cách tóm tắt, URL môi trường thử của riêng mình |
+| **Managed policy `CLAUDE.md`** | Mọi phiên của mọi người dùng trên máy | Không | Quy định của tổ chức do bộ phận IT triển khai |
+| **Agent Skill** | Mô tả luôn có mặt, nội dung chỉ nạp khi Claude thấy cần hoặc khi các bạn gõ `/tên-skill` | Có, đây là chuẩn mở | Quy trình dài, có script hoặc template: tạo module, release, viết migration |
 
 Rule gắn theo đường dẫn là khái niệm chung, chỉ khác định dạng ở từng công cụ:
 
-| Công cụ | Chỉ dẫn luôn bật | Chỉ dẫn gắn theo đường dẫn |
+| Công cụ | Chỉ dẫn luôn nạp | Chỉ dẫn gắn theo đường dẫn |
 |---|---|---|
-| Cursor | `AGENTS.md`, rule có `alwaysApply: true` | `.cursor/rules/*.mdc` với `globs` |
+| Claude Code | `CLAUDE.md`, `.claude/rules/*.md` không có `paths` | `.claude/rules/*.md` với `paths`, `CLAUDE.md` trong thư mục con |
+| Codex | `AGENTS.md` | `AGENTS.md` đặt trong thư mục con |
 | GitHub Copilot | `.github/copilot-instructions.md`, `AGENTS.md` | `.github/instructions/*.instructions.md` với `applyTo` |
 | Devin Desktop | `AGENTS.md`, rule có `trigger: always_on` | `.devin/rules/*.md` với `trigger: glob` và `globs` |
-| Claude Code | `CLAUDE.md` (xem Bài 7) | `.claude/rules/*.md` với `paths` (xem Bài 7) |
-| Codex | `AGENTS.md` | `AGENTS.md` đặt trong thư mục con |
 
-Nguồn: [Cursor](https://cursor.com/docs/rules), [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions), [Devin Desktop](https://docs.devin.ai/desktop/cascade/memories), [Claude Code](https://code.claude.com/docs/en/memory), [Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md). Tên trường và vị trí file thay đổi theo phiên bản, các bạn đối chiếu với tài liệu trước khi dùng.
+Nguồn: [Claude Code](https://code.claude.com/docs/en/memory), [Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions), [Devin Desktop](https://docs.devin.ai/desktop/cascade/memories). Tên trường và vị trí file thay đổi theo phiên bản, các bạn đối chiếu với tài liệu trước khi dùng.
 
-Cách mình phối hợp trong một project: một `AGENTS.md` ngắn làm bản đồ; vài rule gắn theo glob cho những loại file mà agent hay làm sai; một hai skill cho quy trình lặp lại; còn user rule chỉ có sáu dòng ở trên. Đừng ghi cùng một chỉ dẫn ở hai nơi: khi sửa một nơi mà quên nơi kia, agent nhận hai chỉ dẫn mâu thuẫn và các bạn không biết nó theo bên nào.
+Cách mình phối hợp trong một project: một `AGENTS.md` ngắn làm bản đồ, được `CLAUDE.md` import; vài rule có `paths` cho những loại file mà agent hay làm sai; một hai skill cho quy trình lặp lại; còn `~/.claude/CLAUDE.md` chỉ có sáu dòng ở trên. Đừng ghi cùng một chỉ dẫn ở hai nơi: khi sửa một nơi mà quên nơi kia, agent nhận hai chỉ dẫn mâu thuẫn và các bạn không biết nó theo bên nào.
 
 ---
 
 ## Demo 1: viết OpenAPI doc với project rule
 
-Mục tiêu: dùng rule `openapi` (kiểu Apply to Specific Files, pattern trỏ vào `docs`) để agent viết tài liệu OpenAPI cho project.
+Mục tiêu: dùng rule `openapi` (rule trong `.claude/rules/` có `paths` trỏ vào `docs`) để agent viết tài liệu OpenAPI cho project.
 
-Nếu chưa có project, các bạn mở một thư mục trống trong Cursor và dựng nhanh bằng prompt sau, rồi commit kết quả:
+Nếu chưa có project, các bạn tạo một thư mục trống, chạy `git init`, mở thư mục đó trong VS Code, mở terminal tích hợp (`` Ctrl+` ``), gõ `claude` rồi dựng nhanh bằng prompt sau. Claude Code sẽ hỏi quyền trước khi tạo file và chạy lệnh như `npm install`; các bạn đọc và duyệt từng bước (các chế độ quyền được giải thích ở [Bài 7](07-claude-code-co-ban.md#quyền-và-permission-mode)). Xong thì commit kết quả:
 
 ```text
 Create a NestJS + TypeORM REST API with two modules: todo and user.
@@ -630,30 +707,38 @@ Use SQLite for local development. Do not write OpenAPI docs yet.
 
 ### Bước 1: tạo rule và file tài liệu
 
-1. Tạo file `.cursor/rules/openapi.mdc` với nội dung ở phần [Cấu tạo của một file rule](#cấu-tạo-của-một-file-rule). Thêm tạm dòng chào ở phần [Mẹo kiểm tra rule có ăn hay không](#mẹo-kiểm-tra-rule-có-ăn-hay-không).
-2. Tạo file trống `docs/openapi.yaml` và mở nó trong editor.
+1. Ở gốc project, tạo file rule và một file tài liệu trống:
+
+```bash
+mkdir -p .claude/rules docs
+touch .claude/rules/openapi.md docs/openapi.yaml
+```
+
+2. Mở `.claude/rules/openapi.md` trong VS Code, dán nội dung ở phần [Cấu tạo của một file rule](#cấu-tạo-của-một-file-rule), rồi thêm tạm dòng chào ở phần [Mẹo kiểm tra rule có ăn hay không](#mẹo-kiểm-tra-rule-có-ăn-hay-không) vào cuối file.
+
+File `docs/openapi.yaml` trống có một vai trò: rule gắn theo đường dẫn chỉ được nạp khi Claude đọc, ghi hoặc sửa một file khớp pattern. Có sẵn `docs/openapi.yaml` thì ngay từ đầu Claude đã có một file khớp để mở, và rule vào context trước khi nó viết phần lớn tài liệu.
 
 ### Bước 2: viết doc cho module todo
 
-Mở chat mới, để file `docs/openapi.yaml` đang mở, và prompt:
+Ở gốc project, chạy `claude` (hoặc gõ `/clear` nếu đang ở trong một phiên) để bắt đầu với context trống, rồi prompt:
 
 ```text
-Write OpenAPI docs for the todo module into docs/.
+Write OpenAPI docs for the todo module, starting from docs/openapi.yaml.
 ```
 
 Các bạn không cần nhắc tới rule. Những điều cần quan sát:
 
-- Câu chào xuất hiện ở đầu câu trả lời, nghĩa là rule đã được nạp.
-- Danh sách file agent đọc. Với cách chia file ở phần kiến trúc, agent chỉ cần mở controller, các DTO và entity của `todo`, không lấn sang module khác. Nếu nó đọc lan man, đó là tín hiệu tên file hoặc ranh giới module chưa rõ.
-- Lượng context đã dùng sau lượt chạy, hiển thị trong khung chat. Ghi lại con số này để so với Demo 2.
+- Câu chào xuất hiện, nghĩa là rule đã được nạp. Câu chào có thể xuất hiện sau vài bước đọc code chứ không phải ngay dòng đầu, vì rule chỉ vào context lúc Claude chạm tới file trong `docs`.
+- Danh sách file agent đọc, xem bằng `Ctrl+O`. Với cách chia file ở phần kiến trúc, agent chỉ cần mở controller, các DTO và entity của `todo`, không lấn sang module khác. Nếu nó đọc lan man, đó là tín hiệu tên file hoặc ranh giới module chưa rõ.
+- Lượng context đã dùng sau lượt chạy: gõ `/context` và ghi lại con số này để so với Demo 2.
 
-Mở file bằng extension xem OpenAPI để xem giao diện tài liệu. Agent viết phần schema dựa trên DTO, nên DTO càng gọn thì schema càng chuẩn.
+Mở file trong VS Code bằng extension xem OpenAPI để xem giao diện tài liệu. Agent viết phần schema dựa trên DTO, nên DTO càng gọn thì schema càng chuẩn.
 
 **Vì sao DTO nhỏ có lợi.** Nếu API create nhận nguyên một object khổng lồ thay vì một DTO chỉ gồm những trường cần thiết, thì agent tốn context để đọc, còn tài liệu thì khó dùng. DTO nhỏ có lợi cho cả tài liệu lẫn người đọc tài liệu.
 
 ### Bước 3: viết tiếp cho module user
 
-Trong cùng cuộc chat:
+Trong cùng phiên:
 
 ```text
 Continue for the user module.
@@ -661,7 +746,7 @@ Continue for the user module.
 
 Agent đọc các file của `user` rồi viết thêm. Lượt này có thể không có câu chào, vì chỉ dẫn "first, say hello" đã được thực hiện ở lượt đầu. Muốn lượt nào cũng chào thì ghi rõ trong rule: `Every time you respond, first say hello...`. Chi tiết nhỏ này cho thấy model đọc rule theo đúng nghĩa đen của câu chữ.
 
-Nếu rule không tự được nạp, các bạn gõ `@`, chọn rule `openapi` và đính bằng tay. Đó là kiểu Apply Manually.
+Nếu rule không tự được nạp, các bạn đưa nó vào bằng tay: nhắc file rule bằng `@` ở đầu prompt, ví dụ `@.claude/rules/openapi.md Continue for the user module.` Nội dung file được đưa thẳng vào hội thoại ở lượt đó. Đây là cách "chủ động gọi" ở phần [Claude Code nạp chỉ dẫn theo những cách nào](#claude-code-nạp-chỉ-dẫn-theo-những-cách-nào). Sau đó các bạn vẫn nên quay lại tìm vì sao rule không tự nạp, theo các bước ở phần mẹo kiểm tra.
 
 ### Bước 4: rà lại kết quả
 
@@ -688,11 +773,16 @@ Xong demo, xoá dòng chào khỏi rule và commit.
 
 Giả sử ở Demo 1 các bạn không dùng rule tách file, hoặc nhận lại một project có sẵn một file `openapi.yaml` duy nhất. Mới hai module file đã dài vài trăm dòng. Một hệ thống thật có vài chục API mỗi module, file sẽ phình rất nhanh và mỗi lần agent đọc lại là một lần hao context. Cách xử lý là áp dụng đúng tư duy kiến trúc cho tài liệu: chia nhỏ.
 
-Để làm lại demo này từ kết quả Demo 1, các bạn yêu cầu agent gộp mọi thứ về một file `docs/openapi.yaml` trước, commit, rồi bắt đầu.
+Để làm lại demo này từ kết quả Demo 1, các bạn yêu cầu agent gộp mọi thứ về một file `docs/openapi.yaml` trước, commit, rồi bắt đầu. Rule `openapi` sẽ được nạp khi agent chạm vào `docs` và nó yêu cầu tách file theo module, nên trong prompt gộp các bạn nói rõ là tạm bỏ qua dòng đó:
 
-### Bước 1: mở chat mới
+```text
+Merge all files in docs/ into a single docs/openapi.yaml and delete the others.
+For this task only, ignore the file layout line in the OpenAPI rule.
+```
 
-Bấm tạo cuộc chat mới để bỏ hết context cũ. Để file `docs/openapi.yaml` đang mở.
+### Bước 1: bắt đầu phiên mới
+
+Gõ `/clear` để bỏ hết context cũ. Phiên mới vẫn có `CLAUDE.md` và các rule, vì chúng được nạp lại từ file.
 
 ### Bước 2: yêu cầu tách file
 
@@ -731,7 +821,7 @@ Những điều cần biết về loại lệnh này:
 
 ### Bước 3: thử cập nhật sau khi tách
 
-Sửa entity và DTO của user: thêm trường `avatar` (chuỗi URL, không bắt buộc), có ở cả thao tác update. Sau đó mở một chat mới hoàn toàn trống, không đính file nào, và prompt:
+Sửa entity và DTO của user: thêm trường `avatar` (chuỗi URL, không bắt buộc), có ở cả thao tác update. Sau đó gõ `/clear` để có một phiên hoàn toàn trống, không nhắc file nào bằng `@`, và prompt:
 
 ```text
 I have updated some fields in the user model. Update OpenAPI docs.
@@ -739,7 +829,7 @@ I have updated some fields in the user model. Update OpenAPI docs.
 
 Agent đọc entity và DTO của user, rồi chỉ mở và sửa `docs/schemas/user.yaml` và `docs/paths/user.yaml`. Rule `openapi` tự được nạp khi agent chạm tới file trong `docs`, và dòng "chỉ sửa các file tài liệu của module liên quan" trong rule giữ cho nó không đụng tới `todo`.
 
-So sánh lượng context đã dùng với con số các bạn ghi ở Demo 1. Lượt cập nhật trên file đã tách phải nhỏ hơn rõ rệt so với việc đọc lại cả một file gộp. Cách này cũng tránh một kiểu lỗi hay gặp với file lớn: agent chỉ đọc một khúc, tưởng là đủ, hiểu sai rồi sửa sai.
+Gõ `/context` và so lượng context đã dùng với con số các bạn ghi ở Demo 1. Lượt cập nhật trên file đã tách phải nhỏ hơn rõ rệt so với việc đọc lại cả một file gộp. Cách này cũng tránh một kiểu lỗi hay gặp với file lớn: agent chỉ đọc một khúc, tưởng là đủ, hiểu sai rồi sửa sai.
 
 Bài học từ hai demo: kiến trúc tốt (cho cả code lẫn tài liệu) cộng vài dòng rule đúng chỗ thì agent làm rất gọn. Nhưng **đừng lạm dụng rule**. Rule dài gây hại cho context, và context càng đầy thì model càng dễ bỏ sót chỉ dẫn, kể cả chính những rule đó.
 
@@ -749,12 +839,15 @@ Bài học từ hai demo: kiến trúc tốt (cho cả code lẫn tài liệu) c
 
 - **File service quá lớn.** Một class nhiều method dài cả nghìn dòng buộc agent đọc toàn bộ dù chỉ sửa một luồng. Chia theo luồng, mỗi file một nhiệm vụ, tên file nói rõ việc nó làm.
 - **Master context phình to.** Đừng chép code mẫu của mọi pattern vào. Ghi tên pattern và link sang file.
-- **Dùng cú pháp import thay cho link.** Cú pháp `@path` trong một số công cụ nạp nguyên file vào context ngay từ đầu phiên. Muốn agent chỉ đọc khi cần thì viết đường dẫn dạng chữ thường.
+- **Dùng cú pháp import thay cho link.** Trong `CLAUDE.md`, `@path` nạp nguyên file vào context ngay từ đầu phiên. Muốn agent chỉ đọc khi cần thì viết đường dẫn dạng chữ thường trong backtick.
 - **Nghĩ rule càng dài càng tốt.** Rule được gửi lại ở mọi lượt gọi; rule dài làm dày context và làm loãng chính nó.
 - **Bê nguyên bộ rule của người khác.** Thường không hợp và chỉ làm tăng context. Kiểm tra năng lực nội tại của model trước, sai đâu thêm rule đó.
-- **Để Always Apply cho rule chuyên biệt.** Rule viết doc mà gắn vào mọi cuộc chat là tốn token vô ích. Dùng kiểu gắn theo glob.
-- **Rule không được nạp.** Kiểm tra lần lượt: đuôi `.mdc`, frontmatter đủ hai dòng `---`, pattern khớp đường dẫn thật (`.yaml` khác `.yml`, `docs` khác `doc`). Cần thì gõ `@` để đính bằng tay.
-- **Đặt quy ước của project vào user rule.** Đồng nghiệp không có user rule của các bạn, nên agent của họ làm khác. Quy ước chung phải nằm trong Git.
+- **Để rule chuyên biệt luôn nạp.** Rule viết doc mà không có `paths` thì bị nạp vào mọi phiên, tốn token vô ích. Thêm `paths` để nó chỉ nạp khi agent chạm vào `docs`.
+- **Rule không được nạp.** Kiểm tra lần lượt: file nằm trong `.claude/rules/` với đuôi `.md`, frontmatter ở đầu file và đủ hai dòng `---`, pattern khớp đường dẫn thật (`.yaml` khác `.yml`, `docs` khác `doc`), `claude` được chạy từ gốc project, và agent có thật sự mở file khớp pattern hay không (`Ctrl+O`). Cần thì nhắc file rule bằng `@` trong prompt để đưa vào bằng tay.
+- **Rule gắn theo file lại nạp ở mọi phiên.** Thường do YAML của frontmatter hỏng, ví dụ pattern bắt đầu bằng `*` mà không đặt trong dấu nháy. Claude Code khi đó bỏ qua `paths` mà không báo gì; chạy `claude --debug` để xem lỗi.
+- **Mang rule từ công cụ khác sang mà giữ nguyên frontmatter.** Các trường như `description`, `globs` hay một cờ "always apply" không có nghĩa gì với Claude Code và bị bỏ qua, nên rule thành luôn nạp. Đổi sang `paths`, hoặc chuyển thành skill nếu các bạn cần agent tự quyết định dựa trên mô tả.
+- **Thêm `CLAUDE.md` rồi thấy Claude Code "quên" AGENTS.md.** Có `CLAUDE.md` (kể cả `CLAUDE.local.md`) thì Claude Code thôi đọc `AGENTS.md`. Thêm dòng `@AGENTS.md` vào `CLAUDE.md`.
+- **Đặt quy ước của project vào `~/.claude/CLAUDE.md`.** Đồng nghiệp không có file cá nhân của các bạn, nên agent của họ làm khác. Quy ước chung phải nằm trong Git.
 - **Ghi cùng một chỉ dẫn ở nhiều nơi.** AGENTS.md nói một kiểu, rule nói kiểu khác, skill nói kiểu thứ ba. Mỗi chỉ dẫn một chỗ.
 - **Mô tả skill hoặc rule quá chung chung.** "Helps with docs" không giúp agent quyết định. Viết rõ làm gì và dùng khi nào, có những từ người dùng thật sự gõ.
 - **Tên skill không trùng tên thư mục.** Đặc tả yêu cầu `name` trùng tên thư mục chứa `SKILL.md`.
@@ -763,7 +856,7 @@ Bài học từ hai demo: kiến trúc tốt (cho cả code lẫn tài liệu) c
 - **Tách file khi đã quá lớn.** Lệnh refactor buộc agent đọc toàn bộ nên rất hao token và dễ sai. Tách sớm.
 - **Mẹo: thêm câu chào cố định** để biết rule có đang chạy hay không, xong thì xoá.
 - **Mẹo: thêm rule "tóm tắt việc đã xong và chưa xong sau mỗi task".** Đây là rule mình thấy hữu ích nhất để giữ mạch công việc.
-- **Mẹo: mở chat mới khi đổi việc**, và để rule cùng AGENTS.md mang lại phần context cần thiết thay vì kéo theo cả hội thoại cũ.
+- **Mẹo: gõ `/clear` khi đổi việc**, và để `CLAUDE.md`, rule cùng AGENTS.md mang lại phần context cần thiết thay vì kéo theo cả hội thoại cũ.
 
 ---
 
@@ -773,47 +866,47 @@ Bài học từ hai demo: kiến trúc tốt (cho cả code lẫn tài liệu) c
 Về bản chất thì cùng loại: đều là chỉ dẫn đặt ở đầu context và được gửi lại ở mỗi lượt gọi model. Điểm khác là system prompt của hãng các bạn không sửa được và có mức ưu tiên cao hơn, nên đôi khi agent không tuân thủ rule.
 
 **Rule khác gì một câu dặn trong prompt thông thường?**
-Câu dặn trong prompt nằm ở một vị trí trong hội thoại và trôi dần ra xa khi hội thoại dài, hoặc mất khi hội thoại bị tóm tắt. Rule được công cụ đưa lại vào đầu context ở mỗi lượt, và có mặt ở cả những cuộc chat mới.
+Câu dặn trong prompt nằm ở một vị trí trong hội thoại và trôi dần ra xa khi hội thoại dài, hoặc mất khi hội thoại bị tóm tắt. Rule nằm ở đầu context nên được gửi lại ở mỗi lượt, và được nạp lại từ file ở mỗi phiên mới.
 
-**Nên dùng kiểu áp dụng nào cho project rule?**
-Mình dùng Apply to Specific Files nhiều nhất vì điều kiện nạp là đường dẫn, dễ đoán và dễ kiểm tra. Apply Intelligently hợp khi không có đường dẫn nào đại diện cho tình huống, và cần mô tả viết kỹ. Always Apply chỉ dành cho rule thật sự chung. Apply Manually dùng khi các bạn muốn tự đính.
+**Nên để rule luôn nạp hay gắn theo đường dẫn?**
+Mình dùng rule có `paths` nhiều nhất vì điều kiện nạp là đường dẫn, dễ đoán và dễ kiểm tra. Rule không có `paths` thì tốn context như `CLAUDE.md`, chỉ đáng dùng cho chỉ dẫn thật sự chung mà các bạn muốn tách khỏi `CLAUDE.md` cho dễ bảo trì. Khi không có đường dẫn nào đại diện cho tình huống, các bạn viết skill với mô tả viết kỹ. Muốn tự đưa một chỉ dẫn vào đúng lúc thì gõ `/tên-skill` hoặc nhắc file bằng `@`.
 
-**Đã có AGENTS.md thì có cần project rule của Cursor nữa không?**
+**Đã có AGENTS.md thì có cần `.claude/rules/` nữa không?**
 AGENTS.md luôn được nạp nên chỉ hợp với nội dung ngắn và chung. Thứ chỉ liên quan tới một loại file (quy ước OpenAPI, quy ước viết test) nên nằm trong rule gắn theo glob để không chiếm context ở những phiên không liên quan. Nếu project nhỏ và chỉ có vài chục dòng chỉ dẫn, một file AGENTS.md là đủ.
 
 **Team dùng nhiều công cụ khác nhau thì tổ chức thế nào?**
-Đặt phần chung vào AGENTS.md và các file pattern mà AGENTS.md link tới, vì đó là thứ agent nào cũng đọc. Quy trình dài thì viết thành Agent Skill. Rule theo định dạng riêng của từng editor chỉ dùng cho phần thật sự cần cơ chế gắn theo glob, và giữ chúng ngắn để việc duy trì song song không thành gánh nặng.
+Đặt phần chung vào AGENTS.md và các file pattern mà AGENTS.md link tới, vì đó là thứ agent nào cũng đọc. Quy trình dài thì viết thành Agent Skill. Rule theo định dạng riêng của từng công cụ chỉ dùng cho phần thật sự cần cơ chế gắn theo đường dẫn, và giữ chúng ngắn để việc duy trì song song không thành gánh nặng.
 
-**Rule Apply Intelligently và Agent Skill khác nhau thế nào?**
-Cùng một cơ chế kích hoạt: agent đọc mô tả rồi tự quyết định nạp. Skill hơn ở chỗ là một thư mục, mang theo được script, template và tài liệu tham chiếu chỉ đọc khi cần, và theo chuẩn mở nên dùng lại được ở công cụ khác. Chỉ dẫn vài dòng thì rule là đủ; quy trình nhiều bước có file kèm theo thì dùng skill.
+**Sao rule của Claude Code không có trường mô tả như skill?**
+Vì Claude Code chia việc rõ ràng: rule trả lời câu hỏi "nạp lúc nào" bằng thời điểm (mở phiên) hoặc đường dẫn (`paths`), không bằng phán đoán của model. Kiểu "agent đọc mô tả rồi tự quyết định" thuộc về skill. Một skill không nhất thiết phải dài: một `SKILL.md` vài dòng với `description` viết kỹ là đủ cho chỉ dẫn ngắn mà không gắn được với đường dẫn nào. Khi cần thêm script, template hay tài liệu tham chiếu, skill mang theo được, và theo chuẩn mở nên dùng lại được ở công cụ khác.
 
-**Vì sao lượt sau trong cùng cuộc chat agent không chào theo rule nữa?**
+**Vì sao lượt sau trong cùng phiên agent không chào theo rule nữa?**
 Vì chỉ dẫn "first, say hello" đã được thực hiện ở lượt đầu. Muốn lượt nào cũng chào thì ghi rõ "every time" trong rule.
 
 **Có nên đặt rule "mỗi file không quá N dòng" không?**
 Ý tưởng giữ file ngắn là đúng, nhưng một con số trong rule không đảm bảo được điều đó: agent đang viết dở thì vẫn vượt. Cách chắc hơn là kiến trúc: mỗi use case một file thì file tự ngắn. Nếu muốn có giới hạn cứng, đặt nó vào lint.
 
 **AGENTS.md nên dài bao nhiêu?**
-Chuẩn không quy định. Vì file được nạp ở mọi phiên, mình giữ nó trong khoảng một màn hình rưỡi và đẩy mọi thứ chi tiết sang file được link. Tài liệu Cursor khuyên mỗi rule dưới 500 dòng; đó là trần, không phải mục tiêu.
+Chuẩn không quy định. Vì file được nạp ở mọi phiên, mình giữ nó trong khoảng một màn hình rưỡi và đẩy mọi thứ chi tiết sang file được link. Tài liệu Claude Code khuyên mỗi file `CLAUDE.md` dưới 200 dòng; đó là trần, không phải mục tiêu.
 
 ---
 
 ## Bài tập thực hành
 
 **Bài 1: tạo một project rule gắn theo file và kiểm tra nó có ăn.**
-Trong một project bất kỳ, tạo `.cursor/rules/openapi.mdc` theo ví dụ ở phần [Cấu tạo của một file rule](#cấu-tạo-của-một-file-rule) và thêm tạm dòng chào. Tạo `docs/openapi.yaml` và `docs/a/test.yaml`, lần lượt yêu cầu agent sửa từng file trong một chat mới. Sau đó cố ý làm hỏng rule theo ba cách, mỗi lần một cách: đổi pattern thành `doc/**/*.yaml`, đổi đuôi file thành `.md`, xoá dòng `---` thứ hai. Tiêu chí đạt: một bảng năm dòng (hai trường hợp đúng, ba trường hợp hỏng) ghi rule có được nạp hay không và lời giải thích của các bạn cho từng dòng. Nếu không dùng Cursor, làm bài tương đương bằng cơ chế gắn theo đường dẫn của công cụ các bạn dùng.
+Trong một project bất kỳ, tạo `.claude/rules/openapi.md` theo ví dụ ở phần [Cấu tạo của một file rule](#cấu-tạo-của-một-file-rule) và thêm tạm dòng chào. Tạo `docs/openapi.yaml` và `docs/a/test.yaml`, lần lượt yêu cầu agent sửa từng file, mỗi lần trong một phiên mới (`/clear`). Sau đó cố ý làm hỏng rule theo ba cách, mỗi lần một cách, và với mỗi cách thử cả một việc trong `docs` lẫn một câu hỏi không liên quan tới `docs`: đổi pattern thành `doc/**/*.yaml`; chuyển file ra `.claude/openapi.md`; làm hỏng YAML bằng cách bỏ dấu nháy đóng của pattern đầu tiên. Tiêu chí đạt: một bảng năm dòng (hai trường hợp đúng, ba trường hợp hỏng) ghi rule có được nạp hay không, nạp ở những phiên nào, và lời giải thích của các bạn cho từng dòng. Gợi ý: không phải lỗi nào cũng khiến rule "không ăn"; có lỗi khiến rule ăn ở khắp nơi.
 
 **Bài 2: viết AGENTS.md cho project của các bạn.**
-Viết một file `AGENTS.md` không quá 60 dòng cho một project thật, gồm ít nhất: lệnh build, test, lint; bản đồ thư mục; ba ranh giới (điều không được làm); và ít nhất hai pattern viết theo kiểu link file. Mở chat mới, không đính file nào, giao một task nhỏ (thêm một endpoint hoặc một hàm). Tiêu chí đạt: agent tự chạy đúng lệnh test các bạn ghi, tự mở đúng file pattern liên quan và không mở file pattern không liên quan. Ghi lại danh sách file agent đã đọc làm bằng chứng.
+Viết một file `AGENTS.md` không quá 60 dòng cho một project thật, gồm ít nhất: lệnh build, test, lint; bản đồ thư mục; ba ranh giới (điều không được làm); và ít nhất hai pattern viết theo kiểu link file. Mở phiên mới, không nhắc file nào bằng `@`, giao một task nhỏ (thêm một endpoint hoặc một hàm). Tiêu chí đạt: agent tự chạy đúng lệnh test các bạn ghi, tự mở đúng file pattern liên quan và không mở file pattern không liên quan. Ghi lại danh sách file agent đã đọc làm bằng chứng.
 
 **Bài 3: viết OpenAPI doc, rà lỗi, rồi bổ sung rule.**
-Dùng rule ở Bài 1 để agent viết tài liệu OpenAPI cho một module. Chọn ba chi tiết trong tài liệu (một ràng buộc độ dài, một enum, danh sách trường của một request body) và đối chiếu với source code. Với mỗi chỗ sai, thêm đúng một dòng rule nhắm vào kiểu lỗi đó rồi chạy lại trong chat mới. Tiêu chí đạt: danh sách lỗi tìm được kèm dòng rule tương ứng, và kết quả lần chạy lại. Không tìm ra lỗi nào cũng là một kết quả hợp lệ, miễn là các bạn ghi rõ đã đối chiếu những gì.
+Dùng rule ở Bài 1 để agent viết tài liệu OpenAPI cho một module. Chọn ba chi tiết trong tài liệu (một ràng buộc độ dài, một enum, danh sách trường của một request body) và đối chiếu với source code. Với mỗi chỗ sai, thêm đúng một dòng rule nhắm vào kiểu lỗi đó rồi chạy lại trong một phiên mới. Tiêu chí đạt: danh sách lỗi tìm được kèm dòng rule tương ứng, và kết quả lần chạy lại. Không tìm ra lỗi nào cũng là một kết quả hợp lệ, miễn là các bạn ghi rõ đã đối chiếu những gì.
 
 **Bài 4: đo lợi ích của việc tách file.**
-Bắt đầu từ một file OpenAPI gộp có ít nhất hai module. Mở chat mới, thêm một trường vào một model rồi prompt "I have updated some fields in ... model. Update OpenAPI docs." Ghi lại agent đọc những file nào và lượng context đã dùng. Quay lui bằng Git, tách file như Demo 2, rồi lặp lại đúng thao tác đó trong một chat mới. Tiêu chí đạt: một bảng so sánh hai lần chạy (file đã đọc, context đã dùng, có sửa nhầm chỗ nào không) và một câu kết luận.
+Bắt đầu từ một file OpenAPI gộp có ít nhất hai module. Thêm một trường vào một model, mở phiên mới rồi prompt "I have updated some fields in ... model. Update OpenAPI docs." Ghi lại agent đọc những file nào (`Ctrl+O`) và lượng context đã dùng (`/context`). Quay lui bằng Git, tách file như Demo 2, rồi lặp lại đúng thao tác đó trong một phiên mới. Tiêu chí đạt: một bảng so sánh hai lần chạy (file đã đọc, context đã dùng, có sửa nhầm chỗ nào không) và một câu kết luận.
 
 **Bài 5: đóng gói một quy trình thành Agent Skill.**
-Chọn một việc các bạn làm lặp lại trong project (tạo module mới, thêm migration, viết test cho một service). Viết skill trong `.agents/skills/<tên>/` gồm `SKILL.md` và ít nhất một file trong `references/`. Thử hai cách kích hoạt: gõ `/` chọn skill, và mô tả task bằng lời thường mà không nhắc tên skill. Tiêu chí đạt: skill hiện trong danh sách skill của công cụ; cả hai cách kích hoạt đều chạy đúng quy trình; và các bạn chỉ ra được file reference nào chỉ được đọc khi tới bước cần nó. Nếu cách thứ hai không kích hoạt, sửa `description` cho tới khi được và ghi lại bản mô tả trước và sau.
+Chọn một việc các bạn làm lặp lại trong project (tạo module mới, thêm migration, viết test cho một service). Viết skill trong `.claude/skills/<tên>/` gồm `SKILL.md` và ít nhất một file trong `references/`. Thử hai cách kích hoạt, mỗi cách trong một phiên mới: gõ `/<tên>` ở đầu tin nhắn, và mô tả task bằng lời thường mà không nhắc tên skill. Tiêu chí đạt: skill hiện trong `/skills`; cả hai cách kích hoạt đều chạy đúng quy trình; và các bạn chỉ ra được file reference nào chỉ được đọc khi tới bước cần nó. Nếu cách thứ hai không kích hoạt, sửa `description` cho tới khi được và ghi lại bản mô tả trước và sau.
 
 ---
 
@@ -823,10 +916,10 @@ Chọn một việc các bạn làm lặp lại trong project (tạo module mớ
 - **Hexagonal** có hai lớp: lõi bên trong (domain, service) và bên ngoài (controller ở phía driving, repository và adapter ở phía driven). Hai lớp nối qua interface (port), dependency hướng vào tâm. Thứ tự làm: domain, service, rồi infra. Service chia command và query. DTO chỉ chứa thứ thao tác cần.
 - **Master context nên ngắn:** ghi tên pattern và link sang file thay vì chép code. Phân biệt link (đọc khi cần) với import (nạp ngay).
 - **Rule là prompt nằm ở đầu context,** được gửi lại ở mọi lượt gọi nên bám hơn câu dặn trong chat, và cũng vì vậy mà rule dài rất tốn context. Rule đứng sau system prompt của hãng về mức ưu tiên và không phải cơ chế cưỡng chế.
-- **Rule trong Cursor:** project rule là file `.mdc` trong `.cursor/rules/` với ba trường `description`, `globs`, `alwaysApply`; bốn kiểu áp dụng là Always Apply, Apply Intelligently, Apply to Specific Files, Apply Manually. User rule cho sở thích cá nhân, team rule cho quy định của tổ chức. Ưu tiên khi mâu thuẫn: team, project, user.
-- **AGENTS.md** là Markdown thuần ở gốc project, chuẩn mở mà nhiều agent cùng đọc, có thể đặt thêm trong thư mục con. Dùng cho lệnh, bản đồ kiến trúc, ranh giới và link tới pattern.
+- **Rule trong Claude Code:** `CLAUDE.md` có các phạm vi user (`~/.claude/CLAUDE.md`), project (`./CLAUDE.md`), local (`./CLAUDE.local.md`) và managed policy của tổ chức; các file được nối vào nhau, không file nào ghi đè file nào. Rule trong `.claude/rules/*.md` chỉ có một trường frontmatter là `paths`: không có thì luôn nạp, có thì nạp khi Claude chạm file khớp pattern. `@path` trong `CLAUDE.md` là import, nạp ngay từ đầu phiên. Kiểu "agent tự quyết dựa trên mô tả" là việc của skill; muốn tự gọi thì gõ `/tên-skill` hoặc nhắc file bằng `@` trong prompt. Kiểm tra bằng câu chào tạm, `Ctrl+O`, `/context all` và `/memory`.
+- **AGENTS.md** là Markdown thuần ở gốc project, chuẩn mở mà nhiều agent cùng đọc, có thể đặt thêm trong thư mục con. Đây là file gốc của Codex; Claude Code chỉ đọc nó khi không có `CLAUDE.md`, nên khi có cả hai thì viết `@AGENTS.md` trong `CLAUDE.md`. Dùng cho lệnh, bản đồ kiến trúc, ranh giới và link tới pattern.
 - **Agent Skills** là thư mục có `SKILL.md` (`name`, `description`) kèm script và tài liệu, nạp theo ba mức: mô tả, chỉ dẫn, tài nguyên. Dùng cho quy trình dài chỉ thỉnh thoảng mới cần.
-- **Chọn theo thời điểm cần nạp:** mọi phiên thì AGENTS.md; theo loại file thì rule gắn glob; theo loại việc thì skill; sở thích cá nhân thì user rule. Mỗi chỉ dẫn chỉ ở một chỗ.
+- **Chọn theo thời điểm cần nạp:** mọi phiên thì `CLAUDE.md` hoặc AGENTS.md; theo loại file thì rule có `paths`; theo loại việc thì skill; sở thích cá nhân thì `~/.claude/CLAUDE.md`. Mỗi chỉ dẫn chỉ ở một chỗ.
 - **Viết rule theo lỗi thực tế:** kiểm tra năng lực nội tại của model trước, sai đâu thêm rule đó. Rule mình thấy hữu ích nhất: tóm tắt việc đã xong và chưa xong sau mỗi task.
 - **Tài liệu cũng cần kiến trúc.** File OpenAPI nên tách theo module và theo loại (path, schema) khi còn nhỏ. Sau khi tách, agent chỉ đọc và sửa đúng file liên quan. Luôn rà lại tài liệu do AI viết.
 

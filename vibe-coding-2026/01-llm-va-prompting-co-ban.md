@@ -66,6 +66,8 @@ Ngày nay LLM được dùng để tạo nội dung, dịch, phân tích dữ li
 
 Lấy ví dụ câu đầu vào là "The weather is very". Nhiệm vụ của model là viết tiếp câu này. Bên trong model có nhiều bước tính toán, và bước cuối cùng là **token prediction**: model tính ra một bảng xác suất cho những chữ có thể xuất hiện tiếp theo. Chẳng hạn "sunny" được 87%, "nice" và vài chữ khác chia nhau phần còn lại. Chữ "sunny" được chọn, câu trở thành "The weather is very sunny".
 
+![Dãy chữ The weather is very, bên cạnh là các chữ ứng viên đứng trên cột xác suất, sunny cao nhất được nhấc lên nối vào cuối câu](hinh/01-du-doan-token.webp)
+
 Sau đó model lấy cả câu mới làm đầu vào và dự đoán chữ tiếp theo nữa. Cứ như thế cho tới khi model sinh ra một token đặc biệt báo hiệu kết thúc. LLM chạy theo một vòng lặp, mỗi vòng sinh đúng một token.
 
 ```mermaid
@@ -152,6 +154,8 @@ Temperature, top-p và top-k điều khiển cách chọn token. Các bạn sẽ
 - Temperature càng thấp, model càng thiên về token có xác suất cao nhất, câu trả lời càng nhất quán giữa các lần hỏi (tiếng Anh gọi là deterministic). Hỏi "Thủ đô của Việt Nam là gì?" với temperature bằng 0, model gần như lần nào cũng trả lời y như nhau.
 - Temperature càng cao, phân bố xác suất càng "phẳng", những chữ ít khả năng cũng có cơ hội được chọn, câu trả lời càng bay bổng và khác nhau giữa các lần.
 
+![Nhiệt kế lạnh đi với một cột xác suất vượt hẳn các cột khác, nhiệt kế nóng đi với cùng các cột đó nhưng đã thấp đều nhau](hinh/01-temperature.webp)
+
 Ví dụ với câu hỏi về thủ đô nước Pháp trên một model nhỏ:
 
 | Temperature | Câu trả lời thường thấy |
@@ -171,6 +175,8 @@ Hai điều cần biết để không hiểu quá lời khuyên "việc cần ch
 
 **Top-p** giới hạn nhóm token được xem xét theo **tổng xác suất tích luỹ** (cumulative): sắp xếp các token từ xác suất cao xuống thấp, cộng dồn dần, và chỉ giữ những token nằm trong ngưỡng p.
 
+![Chín cột xác suất xếp từ cao xuống thấp được nối đuôi đổ vào ống đong, các cột tràn qua vạch ngưỡng bị để ra ngoài](hinh/01-top-p.webp)
+
 Ví dụ có chín token ứng viên, token đầu có xác suất 0,28 và token thứ hai 0,22:
 
 | Top-p | Token được xem xét |
@@ -183,6 +189,8 @@ Top-p càng cao thì model có càng nhiều lựa chọn. Top-p thấp chỉ lo
 ### Top-k
 
 **Top-k** không quan tâm tới tổng xác suất, chỉ quan tâm tới số lượng: top-k bằng 5 nghĩa là chỉ xét năm token có xác suất lớn nhất, bất kể xác suất của chúng là bao nhiêu. Quy luật giống hệt: k càng thấp thì model càng dễ đoán trước (predictable), k càng cao thì nội dung càng đa dạng.
+
+![Một khung giấy đặt lên hàng chín cột xác suất, chỉ lộ ra đúng năm cột đầu, các cột còn lại bị che mờ](hinh/01-top-k.webp)
 
 | Tham số | Điều khiển gì | Giá trị thấp | Giá trị cao |
 |---|---|---|---|
@@ -217,6 +225,8 @@ Một ví dụ về việc đặt sai: chatbot chăm sóc khách hàng chạy mo
 ### Effort (mức độ suy luận)
 
 **Effort** cho model biết nên dành bao nhiêu công sức xử lý một yêu cầu. Mức cao thường cho model thêm dư địa để phân tích nhiều bước hoặc cân nhắc các giả thuyết. Các bạn có thể phải đợi lâu hơn và dùng nhiều token hơn, dù phần trả lời nhìn thấy vẫn chỉ có vài dòng. Số token thực tế còn phụ thuộc vào model và độ khó của yêu cầu.
+
+![Ba bàn làm việc với đồng hồ cát lớn dần: một tấm thẻ làm nhanh, một trang ghi các bước, một bảng điều tra có log và nhiều giả thuyết; cả ba cùng ra một mẩu trả lời nhỏ như nhau](hinh/01-effort.webp)
 
 | Mức tham khảo | Ví dụ khi lập trình |
 |---|---|
@@ -457,6 +467,8 @@ sequenceDiagram
 2. LLM nhận ra nó cần gọi tool thời tiết với địa điểm và thời gian tương ứng.
 3. API trả về nhiệt độ 28.
 4. LLM lấy con số 28 và viết thành một câu trả lời cho người dùng.
+
+![Model chỉ viết phiếu yêu cầu thời tiết, đôi tay của phần mềm agent cầm phiếu bấm máy đo thời tiết rồi mang kết quả nhiệt độ quay lại cho model](hinh/01-tool-calling.webp)
 
 Cơ chế này có tên là **tool calling** (còn gọi là function calling). Có hai chi tiết mà người mới rất hay hiểu nhầm:
 

@@ -445,6 +445,8 @@ Nếu làm tất cả trên **main agent** (agent các bạn đang trò chuyện
 
 Vì vậy những việc như research nên được giao cho một **subagent**: agent con làm toàn bộ phần nghiên cứu trong context riêng, rồi chỉ bàn giao lại bản kết luận.
 
+![Bàn chính gọn gàng chỉ nhận một mẩu tóm tắt qua ô cửa, phòng bên cạnh ngập sách, trang web và bản in code](hinh/08-subagent.webp)
+
 ```mermaid
 flowchart LR
     subgraph M["Main agent (context chính)"]
@@ -720,6 +722,8 @@ Chiều ngược lại cũng cần chú ý. Subagent chỉ biết những gì ma
 Rule, skill và `CLAUDE.md` đều là **lời nhắn cho model**: model đọc, và thường làm theo, nhưng không có gì bảo đảm. **Hook** là lệnh shell do các bạn viết, được chính Claude Code chạy tại một thời điểm xác định trong vòng đời của agent. Model có muốn hay không thì hook vẫn chạy.
 
 Từ đó có quy tắc chọn: điều gì **phải** xảy ra mọi lần (format file sau khi sửa, chặn sửa file `.env`, báo cho các bạn khi agent chờ) thì dùng hook. Điều gì cần phán đoán thì viết thành rule hoặc skill.
+
+![Tờ giấy nhắc dán ở mép màn hình bên trái, bên phải băng chuyền tự động đóng dấu mọi tấm thẻ file và chặn tấm có biểu tượng ổ khoá](hinh/08-hook.webp)
 
 ```mermaid
 flowchart TB

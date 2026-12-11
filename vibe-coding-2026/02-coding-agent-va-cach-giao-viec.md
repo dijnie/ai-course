@@ -2,7 +2,7 @@
 
 [← Bài trước](01-llm-va-prompting-co-ban.md) · [Mục lục](README.md) · [Bài tiếp →](03-context-engineering-cho-du-an.md)
 
-Ở bài trước, các bạn đã chat với một model chạy trong LM Studio và luyện prompt cơ bản. Khi chỉ chat, model trả lời ra code rồi các bạn phải tự tạo file, tự dán code, tự chạy. **Coding agent** làm thay các bạn phần đó: nó tự tạo file, tự chạy lệnh, tự đọc lỗi và tự sửa. Bài này giải thích agent hoạt động thế nào và vì sao chi phí của nó phụ thuộc vào prompt caching, điểm qua các nhóm công cụ, rồi cùng làm hai demo từ thư mục rỗng: một app chat gọi vào LM Studio (dùng **Cursor**) và một landing page sinh từ một file prompt khởi tạo (dùng **Codex CLI**).
+Ở bài trước, các bạn đã chat với một model chạy trong LM Studio và luyện prompt cơ bản. Khi chỉ chat, model trả lời ra code rồi các bạn phải tự tạo file, tự dán code, tự chạy. **Coding agent** làm thay các bạn phần đó: nó tự tạo file, tự chạy lệnh, tự đọc lỗi và tự sửa. Bài này giải thích agent hoạt động thế nào và vì sao chi phí của nó phụ thuộc vào prompt caching, điểm qua các nhóm công cụ, rồi cùng làm hai demo từ thư mục rỗng: một app chat gọi vào LM Studio (dùng **Claude Code** chạy trong terminal của VS Code) và một landing page sinh từ một file prompt khởi tạo (dùng **Codex CLI** làm agent thứ hai để so sánh).
 
 Bài chỉ dừng ở mức sử dụng cơ bản. Quản lý context cho dự án thật nằm ở [Bài 3](03-context-engineering-cho-du-an.md), MCP ở [Bài 4](04-mcp-noi-agent-voi-cong-cu.md), rule ở [Bài 5](05-kien-truc-code-va-rules.md). Công cụ đổi giá và đổi giao diện rất nhanh, nên bài nêu ít con số và dẫn link trang chính thức; còn cách làm việc với agent (viết prompt, đọc lỗi, kiểm tra kết quả) thì dùng được ở mọi công cụ.
 
@@ -14,7 +14,7 @@ Bài chỉ dừng ở mức sử dụng cơ bản. Quản lý context cho dự �
 - [Vòng lặp agent](#vòng-lặp-agent)
 - [Prompt caching và chi phí](#prompt-caching-và-chi-phí)
 - [Các coding agent hiện hành và cách tính phí](#các-coding-agent-hiện-hành-và-cách-tính-phí)
-- [Demo 1 - App chat gọi vào LM Studio bằng Cursor](#demo-1---app-chat-gọi-vào-lm-studio-bằng-cursor)
+- [Demo 1 - App chat gọi vào LM Studio bằng Claude Code](#demo-1---app-chat-gọi-vào-lm-studio-bằng-claude-code)
 - [Nhận diện cấu hình Tailwind lệch phiên bản](#nhận-diện-cấu-hình-tailwind-lệch-phiên-bản)
 - [Demo 2 - Landing page từ prompt khởi tạo bằng Codex CLI](#demo-2---landing-page-từ-prompt-khởi-tạo-bằng-codex-cli)
 - [Cùng một model nhưng mỗi agent cho kết quả khác nhau](#cùng-một-model-nhưng-mỗi-agent-cho-kết-quả-khác-nhau)
@@ -43,12 +43,13 @@ Sau bài này, các bạn sẽ:
 - **LM Studio** bản 0.4.0 trở lên, đã tải sẵn ít nhất một model nhỏ. Nên chọn model không có thinking để phản hồi nhanh.
 - **Node.js** 20.19 trở lên hoặc 22.12 trở lên (yêu cầu của Vite 8) và **pnpm** (các bạn dùng npm cũng được).
 - **Git**.
-- Một AI editor và một CLI agent. Bài này dùng:
-  - **Cursor** cho demo 1. Tải tại [cursor.com](https://cursor.com); gói nào dùng được model nào xem ở [trang giá của Cursor](https://cursor.com/docs/account/pricing).
-  - **Codex CLI** cho demo 2, đăng nhập bằng tài khoản ChatGPT. Gói nào kèm Codex xem ở [trang giá của Codex](https://developers.openai.com/codex/pricing).
+- **VS Code** làm editor để đọc file và xem diff, cùng terminal tích hợp của nó để chạy agent.
+- Hai CLI agent. Bài này dùng:
+  - **Claude Code** cho demo 1. Cần một gói Claude trả phí từ Pro trở lên (gói miễn phí của claude.ai không kèm Claude Code) hoặc tài khoản Claude Console; bảng gói xem ở [claude.com/pricing](https://claude.com/pricing). Cách cài và đăng nhập tối thiểu nằm ở bước 2 của demo 1, phần đầy đủ ở [Bài 7](07-claude-code-co-ban.md).
+  - **Codex CLI** cho demo 2, đăng nhập bằng tài khoản ChatGPT từ gói Plus trở lên (gói Free và Go chỉ có Codex trong ứng dụng desktop, không có CLI). Bảng gói xem ở [trang giá của Codex](https://learn.chatgpt.com/docs/pricing).
 - Một AI chat để viết prompt khởi tạo ở demo 2. Bài dùng **Perplexity**; các bạn thay bằng AI chat nào đang có cũng được.
 
-Nếu các bạn đang dùng công cụ khác (Claude Code, Cline, Devin Desktop, Antigravity CLI…), cứ làm theo bằng công cụ đó: prompt và quy trình giữ nguyên, chỉ khác tên nút và tên lệnh. Cách chọn công cụ theo túi tiền nằm ở [Bài 0](00-gioi-thieu-khoa-hoc.md).
+Nếu các bạn đang dùng công cụ khác (Cline, Antigravity CLI, Devin Desktop…), cứ làm theo bằng công cụ đó: prompt và quy trình giữ nguyên, chỉ khác tên nút và tên lệnh. Cách chọn công cụ theo túi tiền nằm ở [Bài 0](00-gioi-thieu-khoa-hoc.md).
 
 ---
 
@@ -97,9 +98,9 @@ Ba điều cần nhớ từ sơ đồ này:
 
 - **Một prompt của các bạn thành nhiều request tới model.** Mỗi tool call là một lượt đi về. Sinh cả một project từ thư mục rỗng có thể tốn vài chục lượt. Khi đọc hạn mức của một gói cước, hãy nhớ "một prompt" không phải "một request".
 - **LLM không nhớ gì giữa các request.** Ở mỗi lượt, ứng dụng gửi lại **toàn bộ**: system prompt, định nghĩa tool, lịch sử hội thoại, nội dung các file đã đọc, kết quả các tool đã chạy, rồi mới thêm phần mới vào cuối. Context vì thế chỉ có lớn dần trong một hội thoại.
-- **System prompt của agent rất dài.** Các bạn không nhìn thấy nó, nhưng nó có mặt trong mọi request. Trong Cursor, bấm vào vòng tròn context cạnh ô nhập prompt sẽ thấy bảng chia token theo nhóm (System prompt, Tools, Rules, Conversation…), kể cả khi các bạn mới gõ một câu ngắn.
+- **System prompt của agent rất dài.** Các bạn không nhìn thấy nó, nhưng nó có mặt trong mọi request. Trong Claude Code, gõ `/context` sẽ thấy context đang bị chiếm bởi những gì (system prompt, tool, file chỉ dẫn, hội thoại…), kể cả khi các bạn mới gõ một câu ngắn.
 
-Về bước lập kế hoạch: các agent thường tự nghĩ một kế hoạch ngắn rồi làm luôn. Nếu muốn tách bạch, các bạn yêu cầu agent **viết plan trước**, đọc và sửa plan, rồi mới cho nó implement. Nhiều công cụ có sẵn chế độ cho việc này: Cursor có mode **Plan** (nhấn `Shift+Tab` trong ô chat để đổi mode), Codex CLI có lệnh `/plan`. Quy trình plan cho dự án thật được học kỹ ở [Bài 3](03-context-engineering-cho-du-an.md).
+Về bước lập kế hoạch: các agent thường tự nghĩ một kế hoạch ngắn rồi làm luôn. Nếu muốn tách bạch, các bạn yêu cầu agent **viết plan trước**, đọc và sửa plan, rồi mới cho nó implement. Nhiều công cụ có sẵn chế độ cho việc này: Claude Code có **plan mode** (nhấn `Shift+Tab` cho tới khi thanh trạng thái hiện `⏸ plan mode on`, hoặc gõ `/plan` kèm mô tả việc), Codex CLI có lệnh `/plan`. Quy trình plan cho dự án thật được học kỹ ở [Bài 3](03-context-engineering-cho-du-an.md).
 
 ---
 
@@ -120,6 +121,8 @@ flowchart LR
     end
     R1 --> R2 --> R3
 ```
+
+![Ba chồng giấy cao dần, phần dưới mỗi chồng giống hệt chồng trước và được tô màu cache, chỉ vài tờ mới trên cùng tính giá thường](hinh/02-prompt-cache.webp)
 
 Cache hoạt động theo **tiền tố** (prefix): nhà cung cấp so request mới với các request trước từ token đầu tiên, khớp tới đâu thì phần đó được đọc từ cache. Chỉ cần một ký tự ở đầu thay đổi (ví dụ chèn ngày giờ hiện tại vào đầu system prompt) là toàn bộ phần phía sau không còn khớp.
 
@@ -167,22 +170,22 @@ Bức tranh công cụ đầy đủ và cách chọn theo túi tiền đã có �
 
 | Nhóm | Ví dụ | Cách trả tiền | Hợp với |
 |---|---|---|---|
-| AI editor | Cursor, Devin Desktop | Subscription theo tháng, kèm một hạn mức dùng; vượt hạn mức thì trả thêm theo mức dùng | Người mới bắt đầu, thích xem diff và duyệt thay đổi trong giao diện |
+| AI editor | Devin Desktop, Antigravity, VS Code với GitHub Copilot | Subscription theo tháng, kèm một hạn mức dùng; vượt hạn mức thì trả thêm theo mức dùng | Người mới bắt đầu, thích xem diff và duyệt thay đổi trong giao diện |
 | Extension dùng API key | Cline (VS Code, JetBrains) với key của nhà cung cấp model hoặc của OpenRouter | Trả theo token, đúng bảng giá của nhà cung cấp | Thử nhanh một model mới, hoặc dùng model chạy trên máy |
-| CLI agent | Codex CLI, Claude Code, Antigravity CLI | Đi kèm subscription của hãng làm model (ChatGPT, Claude, Google), có hạn mức theo chu kỳ | Người đã quen terminal; công cụ do chính hãng làm model tối ưu cho model của họ |
+| CLI agent | Claude Code, Codex CLI, Antigravity CLI | Đi kèm subscription của hãng làm model (ChatGPT, Claude, Google), có hạn mức theo chu kỳ | Người đã quen terminal; công cụ do chính hãng làm model tối ưu cho model của họ |
 
 Vài điểm cần biết khi đọc bảng giá của hai công cụ dùng trong bài:
 
-- **Cursor.** Các gói cá nhân trả phí kèm một quỹ dùng làm mới theo tuần cho các model của chính Cursor (dòng Composer và Grok). Model của hãng khác (Claude, GPT, Gemini) chỉ có từ gói Premium trở lên và tính theo giá API niêm yết, trừ vào credit nạp trước. Lượng đã dùng và ngày làm mới hiện trong phần cài đặt của editor và ở mục **Usage** trên dashboard tài khoản. Chi tiết: [Pricing](https://cursor.com/docs/account/pricing) và [Models](https://cursor.com/docs/models).
-- **Codex CLI.** Đăng nhập bằng tài khoản ChatGPT; hạn mức tính theo chu kỳ 5 tiếng và có thể kèm giới hạn theo tuần, tuỳ gói. Có thể đăng nhập bằng API key để trả theo token, nhưng đường này chủ yếu dành cho tự động hoá. Chi tiết: [Codex pricing](https://developers.openai.com/codex/pricing).
+- **Claude Code.** Có hai cách trả tiền. Đăng nhập bằng subscription của claude.ai (Pro, Max, Ultra) thì trả cố định theo tháng, hạn mức gồm hai cửa sổ năm giờ và theo tuần, dùng chung với ứng dụng chat Claude. Đăng nhập bằng tài khoản Claude Console thì trả theo token, trừ vào credit nạp trước. Gõ `/usage` trong phiên để xem các thanh hạn mức và lượng token của phiên hiện tại. Chi tiết: [claude.com/pricing](https://claude.com/pricing) và phần [Cài đặt và đăng nhập](07-claude-code-co-ban.md#cài-đặt-và-đăng-nhập) ở Bài 7.
+- **Codex CLI.** Đăng nhập bằng tài khoản ChatGPT, bắt đầu từ gói Plus (20 USD mỗi tháng); gói Pro có các mức 100, 200 và 500 USD. Gói Free và Go chỉ dùng được Codex trong ứng dụng desktop, không có CLI. Hạn mức tính theo chu kỳ 5 tiếng và có thể kèm giới hạn theo tuần, tuỳ gói. Có thể đăng nhập bằng API key để trả theo token, nhưng đường này chủ yếu dành cho tự động hoá. Chi tiết: [Codex pricing](https://learn.chatgpt.com/docs/pricing).
 
-> **Lưu ý:** Với công cụ có credit nạp trước, hãy đặt giới hạn chi thêm hằng tháng và cân nhắc kỹ trước khi bật tự nạp tiền (trong Cursor là mục **Auto Top-up**). Một agent chạy vài chục lượt cho mỗi prompt có thể tiêu credit nhanh hơn các bạn nghĩ. Hết hạn mức thì nghỉ hoặc chuyển sang công cụ khác vẫn là cách an toàn nhất khi mới học.
+> **Lưu ý:** Với công cụ có credit nạp trước hoặc cho dùng thêm ngoài gói, hãy đặt giới hạn chi thêm hằng tháng và cân nhắc kỹ trước khi bật. Ở Claude Code có hai đường phát sinh tiền ngoài gói: bật **usage credits** khi chạm hạn mức, và biến môi trường `ANTHROPIC_API_KEY` khiến Claude Code tính tiền theo token thay cho subscription; cách kiểm tra bằng `/status` nằm ở [Bài 7](07-claude-code-co-ban.md#bẫy-tính-tiền-với-biến-môi-trường-api-key). Một agent chạy vài chục lượt cho mỗi prompt có thể tiêu credit nhanh hơn các bạn nghĩ. Hết hạn mức thì nghỉ hoặc chuyển sang công cụ khác vẫn là cách an toàn nhất khi mới học.
 
 Về nhóm dùng API key: thay vì nạp tiền riêng cho từng hãng, các bạn có thể dùng [OpenRouter](https://openrouter.ai), nạp tiền một chỗ và gọi được model của nhiều hãng. Cline cũng nối được với model chạy trên máy, nên các bạn có thể thử cho nó gọi LM Studio. Model nhỏ chạy cục bộ thường yếu ở khâu tool calling nên kết quả sẽ kém xa model lớn, nhưng đó là cách không tốn tiền để nhìn một agent chạy.
 
 ---
 
-## Demo 1 - App chat gọi vào LM Studio bằng Cursor
+## Demo 1 - App chat gọi vào LM Studio bằng Claude Code
 
 Mục tiêu: từ một thư mục rỗng, dùng agent sinh ra một web app chat gọi vào model đang chạy trong LM Studio. Đây là kiểu sinh mới từ thư mục rỗng, khác với làm việc trên một dự án có sẵn (học ở [Bài 3](03-context-engineering-cho-du-an.md)).
 
@@ -228,7 +231,7 @@ curl http://localhost:1234/v1/chat/completions \
 
 Nếu lệnh trả về JSON có câu trả lời của model thì server ổn; lỗi về sau nằm ở phía app chứ không phải LM Studio.
 
-### Bước 2 - Tạo thư mục, khởi tạo Git và mở bằng Cursor
+### Bước 2 - Tạo thư mục, khởi tạo Git và mở Claude Code trong VS Code
 
 Làm việc với agent thì **nên có Git ngay từ đầu**, để mọi thay đổi đều xem lại và hoàn tác được.
 
@@ -247,17 +250,43 @@ dist
 .DS_Store
 ```
 
-Mở thư mục `agent-demo` bằng Cursor, rồi mở khung Agent (`Cmd+I` trên macOS, `Ctrl+I` trên Windows và Linux). Kiểm tra ba thứ trước khi gõ prompt:
+**Cài Claude Code.** Đây là bài đầu tiên dùng Claude Code, nên các bạn chỉ cần cài và đăng nhập ở mức tối thiểu; giải thích đầy đủ nằm ở [Bài 7](07-claude-code-co-ban.md#cài-đặt-và-đăng-nhập). Chọn một dòng lệnh đúng với hệ điều hành của mình:
 
-- **Mode** đang là **Agent**. Nhấn `Shift+Tab` trong ô chat hoặc dùng ô chọn mode để đổi giữa Agent và Plan.
-- **Model.** Chọn một model mà gói của các bạn có. Các model của Cursor nằm trong quỹ dùng của mọi gói trả phí nên hợp để làm demo.
-- **Run Mode**, tức cách agent chạy lệnh, nằm ở **Settings > Agents > Approvals & Execution**. Có ba mức: **Auto-review** (lệnh trong danh sách cho phép thì chạy ngay, lệnh khác chạy trong sandbox hoặc được một model phân loại duyệt), **Allowlist** (chỉ những hành động trong danh sách mới chạy không cần hỏi) và **Run Everything** (chạy mọi thứ không hỏi). Cứ để Auto-review.
+```bash
+# macOS, Linux, WSL
+curl -fsSL https://claude.ai/install.sh | bash
 
-> **Lưu ý:** Run Everything chỉ nên bật trong thư mục demo vừa tạo, không chứa gì quan trọng. Tài liệu của Cursor cũng nói rõ Auto-review không phải là một ranh giới bảo mật: model phân loại có thể duyệt nhầm. Với project thật, các bạn vẫn phải đọc lệnh agent định chạy.
+# Windows PowerShell
+irm https://claude.ai/install.ps1 | iex
+```
+
+Cài xong, mở một cửa sổ terminal **mới** và chạy `claude --version`. Lệnh in ra số phiên bản kèm chữ `(Claude Code)` là được.
+
+**Mở thư mục bằng VS Code.** Mở thư mục `agent-demo` bằng VS Code (**File > Open Folder**). Vào khung Extensions, tìm và cài extension **Claude Code** (mã `anthropic.claude-code`). Các bạn vẫn gõ prompt trong terminal; extension giúp bản CLI nối được với VS Code để mở diff bằng trình xem diff của VS Code. Sau đó mở terminal tích hợp (**View > Terminal**); terminal này mở sẵn ở thư mục `agent-demo`. Chạy:
+
+```bash
+claude
+```
+
+Lần đầu chạy, các bạn làm theo các bước sau:
+
+1. Chọn giao diện ở vài bước thiết lập đầu tiên rồi nhấn Enter.
+2. Ở bước đăng nhập, chọn đăng nhập bằng tài khoản Claude (subscription). Trình duyệt mở ra, các bạn đăng nhập và bấm **Authorize**. Terminal báo `Login successful` là xong; lần sau không phải làm lại.
+3. Claude Code hỏi các bạn có tin thư mục này không. Đây là thư mục các bạn vừa tạo nên đồng ý.
+
+Mình khuyên mở thêm một terminal thứ hai trong VS Code (nút `+` ở khung terminal) để tự gõ lệnh `git`, `pnpm` của mình, còn terminal đầu dành riêng cho Claude Code.
+
+Kiểm tra ba thứ trước khi gõ prompt:
+
+- **Đăng nhập và kết nối.** Gõ `/status`: phương thức đăng nhập phải là subscription, và VS Code phải hiện là đã kết nối. Nếu máy có sẵn biến môi trường `ANTHROPIC_API_KEY`, Claude Code có thể tính tiền theo token thay cho gói; xem [Bài 7](07-claude-code-co-ban.md#bẫy-tính-tiền-với-biến-môi-trường-api-key) trước khi đi tiếp.
+- **Model.** Gõ `/model` để chọn. Với tài khoản subscription, model mặc định là `opus`; chọn `sonnet` sẽ tốn ít hạn mức hơn và đủ sức cho demo này.
+- **Permission mode**, tức cách agent xin phép trước khi sửa file và chạy lệnh. Thanh trạng thái dưới ô nhập cho biết mode đang bật, và `Shift+Tab` chuyển vòng qua các mode: Manual (hỏi trước khi sửa file hay chạy lệnh không thuộc nhóm chỉ đọc) → accept edits (tự sửa file, vẫn hỏi với phần lớn lệnh shell) → plan (chỉ đọc và lập plan), rồi tới auto nếu tài khoản có auto mode (một model phân loại xét từng hành động và chặn hành động rủi ro). Phiên mới có thể bắt đầu sẵn ở auto mode. Ở bài đầu tiên này, mình khuyên chuyển sang **Manual** để thấy rõ agent định làm gì ở từng bước. Khi Claude Code hỏi chạy một lệnh như `pnpm install`, chọn **Yes, and don't ask again for …** để lưu thành rule cho các lượt sau trong project này.
+
+> **Lưu ý:** Auto mode giảm số lần hỏi nhưng không phải một ranh giới bảo mật: model phân loại có thể duyệt nhầm. Chế độ `bypassPermissions` (chạy mọi thứ không kiểm tra) thì đừng bật trên máy làm việc của mình, kể cả trong thư mục demo. Với project thật, các bạn vẫn phải đọc lệnh agent định chạy. Các mode và rule cho phép được giải thích kỹ ở [Bài 7](07-claude-code-co-ban.md#quyền-và-permission-mode).
 
 ### Bước 3 - Viết prompt khởi tạo
 
-Với thư mục rỗng, các bạn cần một prompt đủ thông tin: mô tả app và nêu rõ stack muốn dùng. Dùng `Shift+Enter` để xuống dòng trong khung chat.
+Với thư mục rỗng, các bạn cần một prompt đủ thông tin: mô tả app và nêu rõ stack muốn dùng. Cách nhanh nhất là copy cả đoạn dưới đây rồi dán vào ô nhập của Claude Code; nếu gõ tay, xuống dòng bằng `\` rồi Enter, hoặc `Ctrl+J`.
 
 ```text
 Generate a chatbot web app that talks to a local LLM.
@@ -266,7 +295,7 @@ Generate a chatbot web app that talks to a local LLM.
 - Load the model list from GET /v1/models and let the user pick a model.
 - Stack: React, TypeScript, Vite 8, Tailwind CSS v4 (use the @tailwindcss/vite plugin).
 - Use pnpm, not npm.
-- Scaffold the project with the Vite CLI (pnpm create vite), do not write the boilerplate by hand.
+- Scaffold the project with the Vite CLI: pnpm create vite local-chat-app --template react-ts. Do not write the boilerplate by hand. If the CLI asks an interactive question, stop and tell me.
 - The frontend calls LM Studio directly from the browser, no backend.
 - Put the code in a folder named "local-chat-app".
 - When you finish, run the build to check for errors and fix them.
@@ -284,12 +313,13 @@ Ghi chú về prompt này:
 Trong lúc agent chạy, các bạn để ý mấy điều sau:
 
 - **Agent khởi tạo project bằng lệnh hay viết tay?** Nếu nó vẫn viết tay dù prompt đã dặn, dừng lại và nhắc. Nếu vẫn không được, dán thẳng link [hướng dẫn khởi tạo của Vite](https://vite.dev/guide/) vào chat.
-- **Vòng tròn context** cạnh ô nhập prompt cho biết context đã đầy tới đâu. Bấm vào để xem token chia theo nhóm.
-- **Checkpoint.** Cursor tự tạo checkpoint trước các thay đổi lớn; bấm vào một checkpoint trong dòng thời gian của chat để xem trước rồi khôi phục file. Checkpoint lưu cục bộ và tách khỏi Git, nên nó bổ sung chứ không thay cho commit.
-- **Muốn nói thêm khi agent đang chạy?** Gõ tin nhắn rồi nhấn `Enter` để xếp vào hàng đợi; tin nhắn sẽ được xử lý sau khi lượt hiện tại xong.
+- **Diff trong VS Code.** Ở Manual mode, mỗi lần Claude Code muốn sửa file, VS Code mở thay đổi đó bằng trình xem diff của nó để các bạn đọc trước khi chọn Yes hoặc No. Nhấn `Ctrl+O` trong terminal để xem chi tiết từng bước agent đã làm (tool nào, đọc file nào).
+- **Context.** Gõ `/context` để xem context đã đầy tới đâu và token chia theo nhóm nào.
+- **Checkpoint.** Mỗi prompt các bạn gửi tạo ra một checkpoint. Gõ `/rewind` (hoặc nhấn `Esc` hai lần khi ô nhập trống) để quay code, hội thoại hoặc cả hai về một prompt trước. Checkpoint chỉ theo dõi file Claude sửa bằng tool sửa file của nó; file do lệnh shell tạo ra, như cả bộ khung mà `pnpm create vite` sinh, thì không được khôi phục. Vì vậy checkpoint bổ sung chứ không thay cho commit.
+- **Muốn dừng hoặc nói thêm khi agent đang chạy?** Nhấn `Esc` để dừng ngay mà vẫn giữ phần đã làm, rồi nói lại hướng đi. Nếu chỉ muốn bổ sung, gõ tin nhắn rồi nhấn `Enter`: Claude Code xếp nó vào hàng đợi và chuyển cho agent ngay khi các tool call đang chạy xong, không cắt ngang lượt hiện tại.
 - **Đừng tự tay sửa file khi agent đang chạy.** Thấy chỗ nào chưa ưng thì ghi lại, chờ nó chạy xong rồi sửa hoặc prompt tiếp. Sửa song song dễ làm agent ghi đè lên thay đổi của các bạn.
 
-Khi agent báo xong, đọc lướt diff rồi commit:
+Khi agent báo xong, đọc lướt diff: gõ `/diff` trong Claude Code, hoặc mở khung **Source Control** của VS Code và bấm vào từng file để xem thay đổi cạnh bản cũ. Rồi commit ở terminal thứ hai:
 
 ```bash
 git add .
@@ -304,7 +334,7 @@ Yêu cầu agent chạy ứng dụng:
 Run the application.
 ```
 
-Agent sẽ cài dependency, khởi động dev server và đưa ra địa chỉ để mở (mặc định của Vite là `http://localhost:5173`). Dev server chạy trong terminal của agent nên agent đọc được log: với lỗi hiện ra ở terminal (lỗi build, thiếu import), nó tự thấy và tự sửa mà các bạn không cần dán gì. Nếu muốn tự cầm quyền điều khiển, các bạn dừng lệnh của agent rồi tự chạy, nhớ `cd` vào đúng thư mục con:
+Agent sẽ cài dependency, khởi động dev server và đưa ra địa chỉ để mở (mặc định của Vite là `http://localhost:5173`). Claude Code thường chạy dev server thành một tiến trình nền, nên agent vẫn đọc được log: với lỗi hiện ra ở terminal (lỗi build, thiếu import), nó tự thấy và tự sửa mà các bạn không cần dán gì. Gõ `/tasks` để xem các tiến trình nền đang chạy và dừng chúng. Nếu muốn tự cầm quyền điều khiển, các bạn dừng tiến trình của agent trong `/tasks` rồi tự chạy ở terminal thứ hai, nhớ `cd` vào đúng thư mục con:
 
 ```bash
 cd local-chat-app
@@ -409,7 +439,7 @@ Endpoint `/v1/chat/completions` của LM Studio nhận các tham số `model`, `
 
 ### Bước 7 - Bật streaming
 
-Khi `stream` đang tắt, app phải chờ model trả lời xong mới hiện cả đoạn. Mở một hội thoại mới, và nếu không nhớ tên tham số thì chỉ cần mô tả hành vi mong muốn:
+Khi `stream` đang tắt, app phải chờ model trả lời xong mới hiện cả đoạn. Mở một hội thoại mới bằng lệnh `/clear` trong Claude Code (hội thoại cũ vẫn được lưu, mở lại được bằng `/resume`), và nếu không nhớ tên tham số thì chỉ cần mô tả hành vi mong muốn:
 
 ```text
 The assistant response should stream in real time, token by token.
@@ -483,7 +513,7 @@ Vì context trống nên agent phải tự khảo sát lại project, rồi tự
 Make the UI more fancy and modern.
 ```
 
-Đây là một **prompt tệ** vì quá thiếu thông tin: đẹp là đẹp thế nào, sửa ở đâu, giữ lại gì? Các bạn cứ chạy thử một lần để thấy: agent sẽ tự chọn một phong cách nào đó, có chỗ ổn, có chỗ lệch, và đụng tới cả những phần các bạn không định sửa. Xem xong thì hoàn tác bằng Git:
+Đây là một **prompt tệ** vì quá thiếu thông tin: đẹp là đẹp thế nào, sửa ở đâu, giữ lại gì? Các bạn cứ chạy thử một lần để thấy: agent sẽ tự chọn một phong cách nào đó, có chỗ ổn, có chỗ lệch, và đụng tới cả những phần các bạn không định sửa. Xem xong thì hoàn tác bằng Git ở terminal thứ hai:
 
 ```bash
 git restore .
@@ -643,13 +673,13 @@ Về quyền: Codex chạy lệnh trong một sandbox, và các bạn chọn m�
 
 ### Bước 5 - Giao việc
 
-Trong terminal không kéo thả file vào khung chat được. Gõ `@` để tìm file rồi chèn vào prompt:
+Giống Claude Code, Codex dùng `@` để nhắc file: gõ `@` để tìm file rồi chèn vào prompt:
 
 ```text
 Implement @prompt.md. When you finish, run the build and fix any errors.
 ```
 
-Trong lúc Codex chạy, hãy quan sát cách nó làm việc và so với Cursor ở demo 1:
+Trong lúc Codex chạy, hãy quan sát cách nó làm việc và so với Claude Code ở demo 1:
 
 - Nó khởi tạo project bằng lệnh hay viết tay?
 - Nó sửa file bằng cách nào? Có agent đọc lại cả file rồi xuất lại nội dung mới; có agent dùng một bản vá nhỏ hoặc một lệnh shell để thay đúng chỗ cần sửa, đỡ tốn cả token đọc lẫn token output.
@@ -675,7 +705,7 @@ Dòng cuối là đặc tính cần nhớ: agent không tự biết mình đang 
 
 ## Cùng một model nhưng mỗi agent cho kết quả khác nhau
 
-Các bạn sẽ gặp tình huống này: cùng một model, ví dụ cùng một bản Claude Sonnet, chạy trong Cursor và chạy trong Claude Code cho hai kết quả khác nhau từ cùng một prompt. Lý do là mỗi agent là một ứng dụng đứng giữa các bạn và LLM, thường được gọi là **harness**. Hãng làm ra nó đã xây sẵn nhiều thứ mà các bạn không nhìn thấy:
+Các bạn sẽ gặp tình huống này: cùng một model, ví dụ cùng một bản Claude Sonnet, chạy trong Claude Code và chạy trong Cline với API key cho hai kết quả khác nhau từ cùng một prompt. Lý do là mỗi agent là một ứng dụng đứng giữa các bạn và LLM, thường được gọi là **harness**. Hãng làm ra nó đã xây sẵn nhiều thứ mà các bạn không nhìn thấy:
 
 - **System prompt:** chỉ dẫn model nên làm việc thế nào, khi nào nên chạy thử, khi nào nên hỏi lại, trả lời dài hay ngắn.
 - **Bộ tool:** agent có những công cụ gì, mỗi tool được mô tả ra sao, sửa file bằng cách ghi đè hay bằng bản vá.
@@ -686,14 +716,15 @@ Hai mục tiêu chi phối các lựa chọn này: phát huy sức mạnh của 
 
 Ngay giữa hai công cụ dùng trong bài đã có những khác biệt đọc được từ tài liệu chính thức:
 
-| | Cursor | Codex CLI |
+| | Claude Code | Codex CLI |
 |---|---|---|
-| Giao diện | Editor, xem diff và duyệt bằng chuột | Terminal |
-| Model | Model của Cursor, cùng model của nhiều hãng khác | Các model GPT của OpenAI |
-| Tool nổi bật | Tìm file, đọc ảnh, sửa file, chạy shell, tìm web, điều khiển trình duyệt, sinh ảnh, hỏi lại người dùng | Chạy shell trong sandbox, sửa file, review thay đổi (`/review`), plan (`/plan`) |
-| Kiểm soát lệnh | Run Mode: Auto-review, Allowlist, Run Everything | Sandbox (`read-only`, `workspace-write`, `danger-full-access`) kết hợp chính sách duyệt |
-| Hoàn tác | Checkpoint tự động, lưu cục bộ, tách khỏi Git | Dựa vào Git; tài liệu khuyên commit trước và sau mỗi task |
-| Xem context | Vòng tròn context, chia token theo nhóm | `/status`, và `/compact` để tóm tắt |
+| Giao diện | Terminal; khi cài extension, diff mở trong trình xem diff của VS Code | Terminal |
+| Model | Các model Claude của Anthropic (`opus`, `sonnet`, `haiku`, `fable`) | Các model GPT của OpenAI |
+| File chỉ dẫn của project | `CLAUDE.md` (đọc `AGENTS.md` khi project không có `CLAUDE.md`) | `AGENTS.md` |
+| Tool nổi bật | Đọc và sửa file, chạy shell, tải trang web, plan mode (`Shift+Tab` hoặc `/plan`) | Chạy shell trong sandbox, sửa file, review thay đổi (`/review`), plan (`/plan`) |
+| Kiểm soát lệnh | Permission mode (Manual, accept edits, plan, auto) kết hợp rule allow, ask, deny | Sandbox (`read-only`, `workspace-write`, `danger-full-access`) kết hợp chính sách duyệt |
+| Hoàn tác | Checkpoint theo từng prompt, quay lại bằng `/rewind`; không khôi phục file do lệnh shell đổi | Dựa vào Git; tài liệu khuyên commit trước và sau mỗi task |
+| Xem context và lượng dùng | `/context` chia token theo nhóm, `/usage` cho lượng dùng, `/compact` để tóm tắt | `/status`, và `/compact` để tóm tắt |
 
 Vài hệ quả rút ra:
 
@@ -732,9 +763,8 @@ Với hội thoại mới, các bạn không cần đính kèm gì thêm cho cá
 
 | Công cụ | Hội thoại mới | Tóm tắt hội thoại đang có |
 |---|---|---|
-| Cursor | Mở một chat mới trong khung Agent | Cursor tự tóm tắt phần cũ khi hội thoại dài |
+| Claude Code | `/clear` | `/compact`; Claude Code cũng tự compact khi context gần đầy |
 | Codex CLI | `/new`, hoặc `/clear` để xoá luôn màn hình | `/compact` |
-| Claude Code | `/clear` | `/compact` |
 
 Khác biệt giữa hai cột: mở mới thì agent quên hết và phải khảo sát lại; tóm tắt thì giữ lại ý chính, hợp khi task còn dang dở nhưng context đã đầy.
 
@@ -763,7 +793,7 @@ Các bạn không cần biết tham số tên là `stream` để bật streaming
 - **Lỗi CORS khi frontend gọi thẳng LM Studio.** Trình duyệt chặn request sang origin khác. Bật **Enable CORS** trong Server Settings của LM Studio khi thử nhanh, hoặc để agent cấu hình proxy của Vite. Sản phẩm thật thì dùng backend đứng giữa.
 - **Agent không thấy lỗi trong trình duyệt.** Lỗi hiện ở console hay trên trang thì các bạn phải copy đưa cho nó. Trang báo lỗi của Vite thường kèm sẵn tên file và dòng lỗi, cứ dán nguyên văn.
 - **Trang không có style.** Kiểm tra cấu hình Tailwind theo bảng ở mục [Nhận diện cấu hình Tailwind lệch phiên bản](#nhận-diện-cấu-hình-tailwind-lệch-phiên-bản) trước khi nghi ngờ thứ khác.
-- **Trùng port dev server.** Nhiều project cùng chạy sẽ tranh port 5173, hoặc một dev server từ lượt trước vẫn chạy ngầm. Khi port bị chiếm, Vite tự nhảy sang port kế tiếp như 5174, nên hãy nhìn đúng địa chỉ mà terminal in ra; mở nhầm port là xem nhầm app của project khác. Dọn bằng lệnh dưới đây, hoặc nhờ agent: "Stop the process on port 5173, then run dev".
+- **Trùng port dev server.** Nhiều project cùng chạy sẽ tranh port 5173, hoặc một dev server từ lượt trước vẫn chạy ngầm. Khi port bị chiếm, Vite tự nhảy sang port kế tiếp như 5174, nên hãy nhìn đúng địa chỉ mà terminal in ra; mở nhầm port là xem nhầm app của project khác. Nếu dev server cũ do Claude Code chạy nền, gõ `/tasks` để dừng nó. Ngoài ra, dọn bằng lệnh dưới đây, hoặc nhờ agent: "Stop the process on port 5173, then run dev".
 
   ```bash
   # macOS, Linux: in ra PID đang giữ port 5173 rồi dừng tiến trình đó
@@ -796,10 +826,10 @@ Vì mỗi công cụ có system prompt, bộ tool, cách quản lý context và 
 Vì lỗi đến từ yêu cầu trong prompt (frontend gọi thẳng LM Studio), không phải từ model hay công cụ. LM Studio không từ chối kết nối từ phía client: bên chặn là trình duyệt, vì server của LM Studio mặc định không gửi header cho phép. Bật Enable CORS, dùng proxy hoặc dùng backend là xử lý được.
 
 **Một prompt của mình tốn bao nhiêu request?**
-Không cố định. Mỗi tool call là một lượt gọi model, nên một prompt sửa một dòng có thể chỉ vài lượt, còn một prompt sinh cả project có thể vài chục lượt. Trang usage của công cụ hoặc lệnh `/status` trong Codex CLI cho các bạn con số thật.
+Không cố định. Mỗi tool call là một lượt gọi model, nên một prompt sửa một dòng có thể chỉ vài lượt, còn một prompt sinh cả project có thể vài chục lượt. Lệnh `/usage` trong Claude Code (khối **Session**) hoặc `/status` trong Codex CLI cho các bạn con số thật.
 
 **Dùng AI editor hay CLI agent thì tốt hơn?**
-Tuỳ thói quen. AI editor dễ bắt đầu vì diff và nút duyệt nằm ngay trước mắt. CLI agent gọn, chạy được ở mọi nơi có terminal, và thường là nơi hãng làm model đưa tính năng mới vào trước. Nhiều người dùng cả hai: CLI agent chạy trong terminal tích hợp của editor. Khoá này đi sâu vào Claude Code từ [Bài 7](07-claude-code-co-ban.md).
+Tuỳ thói quen. AI editor dễ bắt đầu vì diff và nút duyệt nằm ngay trước mắt. CLI agent gọn, chạy được ở mọi nơi có terminal, và thường là nơi hãng làm model đưa tính năng mới vào trước. Khoá này chọn cách kết hợp cả hai: chạy Claude Code trong terminal tích hợp của VS Code, còn VS Code lo phần đọc file và xem diff. Claude Code được học kỹ ở [Bài 7](07-claude-code-co-ban.md).
 
 **Muốn agent đọc hiểu một tài liệu thì làm thế nào?**
 Đưa tài liệu vào: đính kèm file bằng `@`, hoặc dán link trang document, rồi yêu cầu làm theo đúng tài liệu đó. Nếu nghi agent chưa đọc link, dán thẳng nội dung.
@@ -837,7 +867,7 @@ Hoàn thành khi: lịch sử Git có ít nhất ba commit tương ứng, và c�
 
 ### Bài 3 - Tự tính chi phí một request
 
-Mở trang usage của công cụ các bạn dùng (hoặc gõ `/status` trong Codex CLI) và chọn một lượt vừa chạy. Ghi lại số token input, output và cache read. Tra bảng giá API của đúng model đó trên trang chính thức rồi tính lại chi phí theo cách làm ở mục [Tự tính chi phí một request](#tự-tính-chi-phí-một-request).
+Sau một lượt vừa chạy, gõ `/usage` trong Claude Code và đọc khối **Session** (dòng theo từng model ghi số token input, output, cache read và cache write), hoặc gõ `/status` trong Codex CLI. Ghi lại số token input, output và cache read. Tra bảng giá API của đúng model đó trên trang chính thức rồi tính lại chi phí theo cách làm ở mục [Tự tính chi phí một request](#tự-tính-chi-phí-một-request).
 
 Hoàn thành khi: các bạn trả lời được hai câu hỏi bằng con số của chính mình: cache read chiếm bao nhiêu phần trăm số token, và chiếm bao nhiêu phần trăm số tiền?
 
@@ -864,7 +894,7 @@ Hoàn thành khi: các bạn nói được project đang cấu hình theo kiểu
 - **Vòng lặp agent:** một prompt thành nhiều request; mỗi request gửi lại toàn bộ system prompt, định nghĩa tool và lịch sử, rồi thêm phần mới ở cuối.
 - **Prompt caching** hoạt động theo tiền tố và làm phần lặp lại rẻ đi nhiều lần. Trong ví dụ tính tay, cache read chiếm gần 89% số token nhưng chỉ 10% số tiền, còn output chiếm phần lớn chi phí. Cache có hạn sử dụng; khi tự viết system prompt, để phần thay đổi ở cuối.
 - **Ba nhóm công cụ:** AI editor (subscription kèm hạn mức), extension dùng API key (trả theo token), CLI agent (đi kèm subscription của hãng làm model). Luôn xem trang giá chính thức và đặt giới hạn chi tiêu.
-- **Demo 1:** bật server LM Studio (`localhost:1234`, API OpenAI-compatible dưới `/v1`), viết prompt nêu rõ stack và phiên bản, để agent khởi tạo bằng Vite CLI, rồi xử lý CORS (bật Enable CORS, proxy của Vite, hoặc backend), bật stream, thêm Markdown và highlight.
+- **Demo 1:** chạy Claude Code trong terminal tích hợp của VS Code, bật server LM Studio (`localhost:1234`, API OpenAI-compatible dưới `/v1`), viết prompt nêu rõ stack và phiên bản, để agent khởi tạo bằng Vite CLI, rồi xử lý CORS (bật Enable CORS, proxy của Vite, hoặc backend), bật stream, thêm Markdown và highlight.
 - **Tailwind lệch phiên bản** là nguyên nhân số một của trang không có style: project v4 đúng chỉ cần plugin `@tailwindcss/vite` và một dòng `@import "tailwindcss";`.
 - **Demo 2:** nhờ một AI đóng vai senior prompt engineer viết prompt chi tiết, đọc và chỉnh, lưu thành `prompt.md`, rồi giao cho Codex CLI bằng `Implement @prompt.md`.
 - **Cùng model, khác agent thì khác kết quả,** vì system prompt, bộ tool, cách quản lý context và cấu hình gọi model của từng harness. Muốn đánh giá một model, thử trên công cụ của chính hãng làm ra nó; muốn so sánh hai agent, dùng cùng một file prompt và chấm theo tiêu chí cụ thể.
